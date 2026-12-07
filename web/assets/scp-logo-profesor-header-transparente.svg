@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2169" height="725" viewBox="0 0 2169 725">
+  <defs>
+    <filter id="remove-green-backdrop" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  8 0 0 0 -0.22"/>
+    </filter>
+  </defs>
+  <image href="/assets/scp-logo-profesor-final.png?v=20261122-sin-lema-completo" width="2169" height="725" filter="url(#remove-green-backdrop)"/>
+</svg>
