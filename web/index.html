@@ -115,6 +115,17 @@ html body #scp-publication-promos .scp-role-cta{padding:18px 22px!important;gap:
 html body #scp-publication-promos .scp-role-label{font-size:12px!important}
 html body #scp-publication-promos .scp-role-cta svg{width:34px!important;height:34px!important}
 @media(min-width:761px){html body.lp-prueba-b header.lex-organized-header.scp-header-refined:has(#scp-home-account-access .scp-role-cta){grid-template-rows:76px auto 48px!important}html body #scp-home-account-access .scp-role-cta{min-height:112px!important;padding:8px 9px!important}}
+</style><style id="scp-header-compact-two-rows">
+html body #scp-home-account-access#scp-home-account-access{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto!important;gap:5px 8px!important;width:min(100%,850px)!important;max-width:850px!important;align-items:stretch!important}
+html body #scp-home-account-access#scp-home-account-access .scp-role-cta{display:flex!important;flex-direction:row!important;gap:8px!important;min-height:54px!important;height:auto!important;min-width:0!important;width:100%!important;padding:5px 9px!important;grid-row:1!important}
+html body #scp-home-account-access#scp-home-account-access .lex-service-registration{grid-column:1!important}
+html body #scp-home-account-access#scp-home-account-access .lex-service-offer{grid-column:2!important}
+html body #scp-home-account-access#scp-home-account-access .scp-role-cta .lex-service-cta-copy{gap:2px!important;min-width:0!important}
+html body #scp-home-account-access#scp-home-account-access .scp-role-cta small{border:0!important;padding:0!important}
+html body #scp-home-account-access#scp-home-account-access .lex-account-signin,html body #scp-home-account-access#scp-home-account-access .lex-account-membership{grid-row:2!important;min-height:29px!important;height:auto!important;padding:4px 8px!important;width:100%!important;font-size:12px!important}
+html body #scp-home-account-access#scp-home-account-access .lex-account-signin{grid-column:1!important}
+html body #scp-home-account-access#scp-home-account-access .lex-account-membership{grid-column:2!important}
+@media(max-width:760px){html body #scp-home-account-access#scp-home-account-access .scp-role-cta{padding:5px!important;gap:4px!important}html body #scp-home-account-access#scp-home-account-access .scp-role-cta svg{width:18px!important;height:18px!important}}
 </style></head>
 <body class="lp-elegant-home lp-prueba-b"><!--lp-header:start--><header class="lex-organized-header scp-header-refined">
   <div class="scp-header-main">
@@ -159,12 +170,11 @@ html body #scp-publication-promos .scp-role-cta svg{width:34px!important;height:
   </div>
   <a class="scp-header-whatsapp" aria-label="Contactar con SCP por WhatsApp" href="https://wa.me/34673735059" rel="noopener noreferrer" target="_blank"><span class="scp-header-whatsapp-icon" aria-hidden="true">☏</span><span class="scp-header-whatsapp-copy"><strong>WhatsApp</strong><small>Escríbenos · +34 673 735 059</small></span></a>
   <nav id="scp-home-account-access" class="lex-account-access" aria-label="Acceso a tu perfil y recorridos SCP">
-    
-    <a class="lex-account-signin" href="/iniciar-sesion.html">Iniciar sesión</a>
-    <a class="lex-account-membership" href="/planes.html">Suscríbete</a>
-    <a class="lex-service-registration scp-role-cta" href="/registro.html?tipo=titular&amp;solicitud=servicio"><span class="scp-role-label">DEMANDA · USUARIO TITULAR</span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="lex-service-cta-copy"><span class="lex-service-cta-title">Publica el servicio que buscas</span><small>Hazte una cuenta de titular</small></span></a>
-    <a class="lex-service-offer scp-role-cta" href="/registro.html?tipo=especialista"><span class="scp-role-label">OFERTA · USUARIO ESPECIALISTA</span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18M10 13v2h4v-2"/></svg><span class="lex-service-cta-copy"><span class="lex-service-cta-title">Publica los servicios que ofreces</span><small>Hazte una cuenta de especialista</small></span></a>
-  </nav>
+<a class="lex-service-registration scp-role-cta" href="/registro.html?tipo=titular&amp;solicitud=servicio"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="lex-service-cta-copy"><span class="scp-role-label">DEMANDA · USUARIO TITULAR</span><span class="lex-service-cta-title">Publica el servicio que buscas</span><small>Hazte una cuenta de titular</small></span></a>
+<a class="lex-service-offer scp-role-cta" href="/registro.html?tipo=especialista"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18M10 13v2h4v-2"/></svg><span class="lex-service-cta-copy"><span class="scp-role-label">OFERTA · USUARIO ESPECIALISTA</span><span class="lex-service-cta-title">Publica los servicios que ofreces</span><small>Hazte una cuenta de especialista</small></span></a>
+<a class="lex-account-signin" href="/iniciar-sesion.html">Iniciar sesión</a>
+<a class="lex-account-membership" href="/planes.html">Suscríbete</a>
+</nav>
 </header><!--lp-header:end-->
 
 <main><section class="lp-scp-hero" aria-labelledby="scp-home-title"><div class="lp-scp-hero-inner"><div class="lp-scp-carousel" id="scp-home-carousel" role="region" aria-roledescription="carrusel" aria-label="Escaparate principal de SCP"><div class="lp-scp-carousel-stage"><div class="lp-scp-carousel-slide is-active" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="1 de 6" aria-hidden="false"><div class="lp-scp-intro-grid"><div class="lp-scp-intro-copy" style="gap:6px"><p class="lp-scp-hero-kicker lp-scp-promo-kicker">MUCHO MÁS QUE UNA PLATAFORMA DE SERVICIOS</p>
