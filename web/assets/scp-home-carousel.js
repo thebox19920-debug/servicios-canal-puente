@@ -9,7 +9,7 @@
   const playback=carousel.querySelector('.lp-scp-carousel-toggle');
   const playbackIcon=playback?.querySelector('.lp-scp-carousel-toggle-icon');
   const playbackLabel=playback?.querySelector('.lp-scp-carousel-toggle-label');
-  if(slides.length!==4||dots.length!==4||!previous||!next||!playback||!playbackIcon||!playbackLabel)return;
+  if(slides.length<2||dots.length!==slides.length||!previous||!next||!playback||!playbackIcon||!playbackLabel)return;
   let active=0;
   let timer=null;
   let touchTimer=null;
