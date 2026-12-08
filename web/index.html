@@ -343,6 +343,37 @@ html body.scp-upper-page>:not(header):not(main):not(script):not(style){display:n
  }
  html body.scp-upper-page #scp-demo-marketplace{width:calc(100% - 26px)!important}
 }
+
+/* Ajustes finales de retícula: dos filas útiles, sin huecos ni fondos lavados */
+html body.scp-upper-page header.lex-organized-header.scp-header-refined{
+ grid-template-columns:minmax(150px,190px) minmax(0,1fr) minmax(95px,140px)!important;
+ grid-template-rows:52px 78px!important;align-content:center!important;row-gap:5px!important
+}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access#scp-home-account-access#scp-home-account-access{
+ grid-column:2/4!important;grid-row:2!important;display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:44px 29px!important;
+ width:100%!important;max-width:660px!important;min-width:0!important;height:auto!important;min-height:0!important;
+ margin:0 auto!important;gap:4px 8px!important
+}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access#scp-home-account-access#scp-home-account-access>a:nth-child(1),
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access#scp-home-account-access#scp-home-account-access>a:nth-child(2){grid-row:1!important;min-height:42px!important}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access#scp-home-account-access#scp-home-account-access>a:nth-child(3),
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access#scp-home-account-access#scp-home-account-access>a:nth-child(4){grid-row:2!important;min-height:28px!important}
+html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined>a.scp-header-whatsapp{
+ grid-column:1!important;grid-row:2!important;align-self:center!important;justify-self:start!important;
+ width:min(100%,180px)!important;max-width:180px!important;min-width:0!important
+}
+html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined nav.scp-header-utilities{
+ grid-column:3!important;grid-row:1!important;justify-self:end!important;align-self:center!important
+}
+html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-stage{
+ background-color:#0b3023!important;
+ background-image:linear-gradient(110deg,rgba(7,42,30,.82) 0%,rgba(11,48,35,.60) 48%,rgba(77,18,42,.53) 100%),url('/assets/puente-atardecer-lexpuente.webp')!important;
+ background-position:center 55%!important;background-size:cover!important;background-repeat:no-repeat!important
+}
+html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide,
+html body.scp-upper-page #scp-home-carousel .lp-scp-intro-grid,
+html body.scp-upper-page #scp-home-carousel .lp-scp-intro-copy{background:transparent!important;background-image:none!important}
 </style></head>
 <body class="lp-elegant-home lp-prueba-b"><!--lp-header:start--><header class="lex-organized-header scp-header-refined">
   <div class="scp-header-main">
