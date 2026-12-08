@@ -765,5 +765,58 @@ const currentLang=new URLSearchParams(window.location.search).get('lang');setLan
    if((event.target.id==='lp-service-need'||event.target.id==='lp-service-location')&&event.target.value.trim())body.classList.add('scp-search-results-open');
   },true);
  }
+
+function finalizeUpperLayout(){
+ if(window.innerWidth<=760)return;
+ if(header){
+  header.style.setProperty('display','grid','important');
+  header.style.setProperty('grid-template-columns','190px minmax(0,1fr) 140px','important');
+  header.style.setProperty('grid-template-rows','52px 78px','important');
+  header.style.setProperty('height','150px','important');
+  header.style.setProperty('min-height','150px','important');
+  header.style.setProperty('max-height','150px','important');
+  header.style.setProperty('align-content','center','important');
+  header.style.setProperty('padding','7px 28px','important');
+  header.style.setProperty('gap','5px 14px','important');
+  const brand=header.querySelector('a.logo');
+  const primary=header.querySelector('.scp-reference-primary-nav');
+  const utility=header.querySelector('.scp-header-utilities');
+  const whatsapp=header.querySelector(':scope > .scp-header-whatsapp');
+  const account=header.querySelector('#scp-home-account-access');
+  [[brand,'1','1'],[primary,'2','1'],[utility,'3','1'],[whatsapp,'1','2'],[account,'2 / 4','2']].forEach(([el,col,row])=>{
+   if(!el)return;
+   el.style.setProperty('grid-column',col,'important');
+   el.style.setProperty('grid-row',row,'important');
+   el.style.setProperty('position','relative','important');
+   el.style.setProperty('inset','auto','important');
+   el.style.setProperty('transform','none','important')
+  });
+  if(account){
+   account.style.setProperty('display','grid','important');
+   account.style.setProperty('grid-template-columns','repeat(2,minmax(0,1fr))','important');
+   account.style.setProperty('grid-template-rows','44px 29px','important');
+   account.style.setProperty('width','100%','important');
+   account.style.setProperty('max-width','660px','important');
+   account.style.setProperty('margin','0 auto','important')
+  }
+ }
+ const inner=document.querySelector('main .lp-scp-hero-inner');
+ const stage=document.querySelector('#scp-home-carousel .lp-scp-carousel-stage');
+ if(inner){
+  inner.style.setProperty('position','relative','important');
+  inner.style.setProperty('left','50%','important');
+  inner.style.setProperty('width','100vw','important');
+  inner.style.setProperty('max-width','100vw','important');
+  inner.style.setProperty('margin-left','-50vw','important');
+  inner.style.setProperty('padding','0','important')
+ }
+ if(stage){
+  stage.style.setProperty('width','100%','important');
+  stage.style.setProperty('max-width','none','important');
+  stage.style.setProperty('margin','0','important');
+  stage.style.setProperty('left','auto','important')
+ }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',finalizeUpperLayout,{once:true});else finalizeUpperLayout();
 })();
 </script></body></html>
