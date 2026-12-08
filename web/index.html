@@ -800,6 +800,13 @@ function finalizeUpperLayout(){
    account.style.setProperty('margin','0 auto','important')
   }
  }
+ const hero=document.querySelector('main .lp-scp-hero');
+ if(hero){
+  hero.style.setProperty('padding','0','important');
+  hero.style.setProperty('margin','0','important');
+  hero.style.setProperty('min-height','0','important');
+  hero.style.setProperty('background-color','#0b3023','important')
+ }
  const inner=document.querySelector('main .lp-scp-hero-inner');
  const stage=document.querySelector('#scp-home-carousel .lp-scp-carousel-stage');
  if(inner){
