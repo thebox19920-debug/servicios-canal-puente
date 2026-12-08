@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="160" viewBox="0 0 570 160" role="img" aria-labelledby="title">
+  <title id="title">Logotipo SCP extraído de la diapositiva Garantizar</title>
+  <defs>
+    <filter id="gold-mark" color-interpolation-filters="sRGB" x="-2%" y="-2%" width="104%" height="104%">
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        4 -3.2 0 0 -0.12"/>
+    </filter>
+  </defs>
+  <svg x="0" y="0" width="570" height="160" viewBox="58 92 570 160" overflow="hidden" filter="url(#gold-mark)">
+    <image href="/assets/scp-slide-4-garantizar-final.svg" width="1672" height="941"/>
+  </svg>
+</svg>
