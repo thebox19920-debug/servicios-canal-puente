@@ -444,6 +444,46 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
   -webkit-mask-image:none!important;mask-image:none!important;mix-blend-mode:normal!important
  }
 }
+
+html body.scp-upper-page #lp-service-search{
+ box-sizing:border-box!important;position:relative!important;z-index:12!important;
+ display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) auto!important;
+ align-items:end!important;gap:8px!important;width:min(970px,calc(100% - 36px))!important;
+ max-width:970px!important;margin:21px auto 28px!important;padding:7px 9px!important;
+ border:1px solid #f0dfb7!important;border-radius:11px!important;
+ background:linear-gradient(135deg,#e7d39f,#c9a66a)!important;
+ box-shadow:0 3px 11px rgba(2,27,19,.22)!important
+}
+html body.scp-upper-page #lp-service-search .lp-search-field{box-sizing:border-box!important;position:relative!important;min-width:0!important}
+html body.scp-upper-page #lp-service-search label{
+ display:block!important;margin:0 0 4px!important;color:#173b2e!important;
+ font:700 11px/1.25 Arial,sans-serif!important
+}
+html body.scp-upper-page #lp-service-search input{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;height:39px!important;
+ padding:8px 34px 8px 10px!important;border:1px solid #aa8547!important;border-radius:8px!important;
+ background:#fff7e4!important;color:#173b2e!important;font:14px/1.25 Arial,sans-serif!important
+}
+html body.scp-upper-page #lp-service-search input::placeholder{color:#776b55!important;opacity:1!important}
+html body.scp-upper-page #lp-service-search input:focus{outline:2px solid #d4af37!important;outline-offset:1px!important}
+html body.scp-upper-page #lp-service-search>button[type="submit"]{
+ box-sizing:border-box!important;min-width:110px!important;min-height:39px!important;height:39px!important;
+ padding:8px 12px!important;border:1px solid #d4b66f!important;border-radius:8px!important;
+ background:#681d36!important;color:#fff2d5!important;font:700 13px/1.2 Arial,sans-serif!important;white-space:nowrap!important
+}
+html body.scp-upper-page #lp-service-search>button[type="submit"]:hover{background:#531328!important}
+@media(max-width:760px){
+ html body.scp-upper-page #lp-service-search{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;
+  width:calc(100% - 28px)!important;margin:17px auto 22px!important;padding:11px!important
+ }
+ html body.scp-upper-page #lp-service-search>button[type="submit"]{grid-column:1/-1!important;width:100%!important}
+}
+@media(max-width:540px){
+ html body.scp-upper-page #lp-service-search{grid-template-columns:minmax(0,1fr)!important}
+ html body.scp-upper-page #lp-service-search>button[type="submit"]{grid-column:auto!important}
+}
+
 </style>
 
 
