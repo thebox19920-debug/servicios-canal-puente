@@ -399,6 +399,11 @@ html body.scp-upper-page main .lp-scp-hero:before{
  background:linear-gradient(110deg,rgba(7,42,30,.78) 0%,rgba(11,48,35,.60) 48%,rgba(77,18,42,.52) 100%),url('/assets/puente-atardecer-lexpuente.webp') center 55%/cover no-repeat!important
 }
 html body.scp-upper-page main .lp-scp-hero-inner{position:relative!important;z-index:2!important;background:transparent!important}
+
+html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-stage{
+ position:relative!important;left:50%!important;width:100vw!important;max-width:100vw!important;
+ margin-left:-50vw!important
+}
 </style></head>
 <body class="lp-elegant-home lp-prueba-b"><!--lp-header:start--><header class="lex-organized-header scp-header-refined">
   <div class="scp-header-main">
@@ -735,6 +740,8 @@ const currentLang=new URLSearchParams(window.location.search).get('lang');setLan
  const market=document.getElementById('scp-demo-marketplace');
  const main=document.querySelector('main');
  body.classList.add('scp-upper-page');
+ const setHeaderHeight=()=>{if(!header)return;if(window.innerWidth>760){header.style.setProperty('height','150px','important');header.style.setProperty('min-height','150px','important');header.style.setProperty('grid-template-rows','52px 78px','important')}else{header.style.removeProperty('height');header.style.removeProperty('min-height');header.style.removeProperty('grid-template-rows')}};
+ setHeaderHeight();window.addEventListener('resize',setHeaderHeight,{passive:true});
  if(header&&categories&&menu&&logo&&!header.querySelector('.scp-reference-primary-nav')){
   const primary=document.createElement('nav');primary.className='scp-reference-primary-nav';
   primary.setAttribute('aria-label','Navegación principal');
