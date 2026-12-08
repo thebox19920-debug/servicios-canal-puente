@@ -592,8 +592,9 @@ const currentLang=new URLSearchParams(window.location.search).get('lang');setLan
   const carousel=document.getElementById('scp-home-carousel');
   const search=document.getElementById('lp-service-search');
   const account=document.getElementById('scp-home-account-access');
-  const first=carousel&&carousel.querySelector('[data-scp-slide]');
   if(menu&&nav&&menu.parentElement!==nav)nav.insertBefore(menu,nav.firstChild);
+  if(carousel&&search&&carousel.parentElement&&search.previousElementSibling!==carousel)carousel.insertAdjacentElement('afterend',search);
+  const first=carousel&&carousel.querySelector('[data-scp-slide]');
   if(first&&account){
    const copy=first.querySelector('.lp-scp-intro-copy');
    const kicker=copy&&copy.querySelector('.lp-scp-hero-kicker');
@@ -616,7 +617,6 @@ const currentLang=new URLSearchParams(window.location.search).get('lang');setLan
     if(search.nextElementSibling!==description)search.insertAdjacentElement('afterend',description);
    }
   }
-  if(carousel&&search&&carousel.parentElement&&search.previousElementSibling!==carousel){carousel.insertAdjacentElement('afterend',search);}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();
 })();
