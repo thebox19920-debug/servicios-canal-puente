@@ -802,6 +802,8 @@ function finalizeUpperLayout(){
  }
  const hero=document.querySelector('main .lp-scp-hero');
  if(hero){
+  hero.style.setProperty('display','block','important');
+  hero.style.setProperty('align-items','initial','important');
   hero.style.setProperty('padding','0','important');
   hero.style.setProperty('margin','0','important');
   hero.style.setProperty('min-height','0','important');
