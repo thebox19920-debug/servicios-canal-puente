@@ -287,25 +287,16 @@ html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-arrow{
  z-index:6!important;background:#0b3023d9!important;color:#fff4df!important;border:1px solid #c9a66a!important
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-dots{z-index:6!important}
-html body.scp-upper-page #lp-service-search{
- box-sizing:border-box!important;position:relative!important;z-index:10!important;display:grid!important;
- grid-template-columns:minmax(0,1fr) minmax(190px,.48fr) auto!important;align-items:end!important;gap:12px!important;
- width:min(calc(100% - 48px),960px)!important;max-width:960px!important;margin:-42px auto 26px!important;padding:14px 18px!important;
- border:1px solid #d8c49c!important;border-radius:14px!important;background:#fffdf8!important;box-shadow:0 14px 30px #051b142d!important
-}
-html body.scp-upper-page #lp-service-search label{color:#183d2d!important;font-weight:700!important}
-html body.scp-upper-page #lp-service-search input{
- color:#19392d!important;background:#fff!important;border:1px solid #d9d0be!important;border-radius:8px!important
-}
-html body.scp-upper-page #lp-service-search input::placeholder{color:#77766f!important;opacity:1!important}
-html body.scp-upper-page #lp-service-search button[type=submit]{
- color:#fff7e7!important;background:#176142!important;border:1px solid #c9a66a!important;border-radius:8px!important
-}
-html body.scp-upper-page #lp-service-search .scp-header-picker__panel{z-index:30!important}
-html body.scp-upper-page [data-scp-top-hidden="true"]{display:none!important}
-html body.scp-upper-page:not(.scp-search-results-open) #scp-demo-marketplace{display:none!important}
-html body.scp-upper-page.scp-search-results-open #scp-demo-marketplace{display:block!important;margin:0 auto 30px!important}
-html body.scp-upper-page>:not(header):not(main):not(script):not(style){display:none!important}
+
+
+
+
+
+
+
+
+
+
 @media(max-width:1180px) and (min-width:761px){
  html body.scp-upper-page header.lex-organized-header.scp-header-refined{
   grid-template-columns:minmax(140px,170px) minmax(0,1fr) minmax(95px,125px)!important;gap:5px 10px!important
@@ -338,9 +329,7 @@ html body.scp-upper-page>:not(header):not(main):not(script):not(style){display:n
  html body.scp-upper-page #scp-home-carousel figure.lp-scp-intro-photo{max-width:min(100%,380px)!important}
  html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide>div:has(>img){min-height:500px!important;padding:16px 12px 60px!important}
  html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide>div:has(>img)>img{max-height:54vh!important}
- html body.scp-upper-page #lp-service-search{
-  grid-template-columns:1fr!important;width:calc(100% - 26px)!important;margin:10px auto 24px!important;padding:14px!important
- }
+ 
  html body.scp-upper-page #scp-demo-marketplace{width:calc(100% - 26px)!important}
 }
 
@@ -737,7 +726,6 @@ const currentLang=new URLSearchParams(window.location.search).get('lang');setLan
  const logo=header&&header.querySelector('a.logo');
  const carousel=document.getElementById('scp-home-carousel');
  const search=document.getElementById('lp-service-search');
- const market=document.getElementById('scp-demo-marketplace');
  const main=document.querySelector('main');
  body.classList.add('scp-upper-page');
  const setHeaderHeight=()=>{if(!header)return;if(window.innerWidth>760){header.style.setProperty('height','150px','important');header.style.setProperty('min-height','150px','important');header.style.setProperty('grid-template-rows','52px 78px','important')}else{header.style.removeProperty('height');header.style.removeProperty('min-height');header.style.removeProperty('grid-template-rows')}};
@@ -745,26 +733,10 @@ const currentLang=new URLSearchParams(window.location.search).get('lang');setLan
  if(header&&categories&&menu&&logo&&!header.querySelector('.scp-reference-primary-nav')){
   const primary=document.createElement('nav');primary.className='scp-reference-primary-nav';
   primary.setAttribute('aria-label','Navegación principal');
-  Array.from(categories.querySelectorAll('a')).slice(0,5).forEach(link=>primary.appendChild(link));
+  Array.from(categories.querySelectorAll('a')).slice(0,5).forEach(link=>primary.appendChild(link.cloneNode(true)));
   primary.appendChild(menu);logo.insertAdjacentElement('afterend',primary);
  }
  if(carousel&&search&&search.previousElementSibling!==carousel)carousel.insertAdjacentElement('afterend',search);
- if(search&&market&&market.previousElementSibling!==search)search.insertAdjacentElement('afterend',market);
- if(search&&main){
-  let node=search;
-  while(node&&node!==main){
-   for(let sibling=node.nextElementSibling;sibling;sibling=sibling.nextElementSibling){
-    if(sibling!==market)sibling.dataset.scpTopHidden='true';
-   }
-   node=node.parentElement;
-  }
- }
- if(search&&market){
-  search.addEventListener('submit',()=>body.classList.add('scp-search-results-open'),true);
-  search.addEventListener('input',event=>{
-   if((event.target.id==='lp-service-need'||event.target.id==='lp-service-location')&&event.target.value.trim())body.classList.add('scp-search-results-open');
-  },true);
- }
 
 function finalizeUpperLayout(){
  if(window.innerWidth<=760)return;
