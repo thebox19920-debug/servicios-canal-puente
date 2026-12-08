@@ -138,27 +138,29 @@ html body.lp-elegant-home figure.lp-scp-intro-photo.lp-scp-intro-photo--campaign
 </style>
 
 <style id="scp-upper-format-structure">
-/* Estructura superior SCP: navegación, carrusel y buscador */
+/* Formato superior SCP: navegación compacta, carrusel y buscador */
 html body.scp-upper-page{background:#f4efe3!important}
 html body.scp-upper-page header.lex-organized-header.scp-header-refined{
- box-sizing:border-box!important;position:relative!important;display:flex!important;flex-flow:row wrap!important;
- align-items:center!important;justify-content:space-between!important;gap:8px 14px!important;width:100%!important;
- max-width:none!important;min-height:96px!important;height:auto!important;margin:0!important;padding:8px clamp(14px,2.4vw,34px)!important;
- background:#fffdf7!important;border:0!important;border-bottom:1px solid #e8dfcc!important;border-radius:0!important;
+ box-sizing:border-box!important;position:relative!important;display:grid!important;
+ grid-template-columns:minmax(150px,190px) minmax(0,1fr) minmax(110px,150px)!important;
+ grid-template-rows:52px 48px!important;align-items:center!important;justify-content:stretch!important;
+ gap:5px 16px!important;width:100%!important;max-width:none!important;min-height:110px!important;height:auto!important;
+ margin:0!important;padding:7px clamp(14px,2.4vw,34px)!important;background:#fffdf7!important;
+ border:0!important;border-bottom:1px solid #e8dfcc!important;border-radius:0!important;
  box-shadow:0 2px 12px #102e2010!important;z-index:20!important
 }
 html body.scp-upper-page header.lex-organized-header .scp-header-main{display:contents!important}
 html body.scp-upper-page header.lex-organized-header a.logo{
- order:1!important;position:relative!important;display:flex!important;flex:0 0 174px!important;width:174px!important;
- max-width:174px!important;min-width:0!important;margin:0!important;transform:none!important
+ grid-column:1!important;grid-row:1!important;position:relative!important;display:flex!important;
+ width:100%!important;max-width:190px!important;min-width:0!important;margin:0!important;transform:none!important
 }
 html body.scp-upper-page header.lex-organized-header a.logo img{
- display:block!important;width:100%!important;max-width:174px!important;max-height:58px!important;height:auto!important;object-fit:contain!important
+ display:block!important;width:100%!important;max-width:190px!important;max-height:54px!important;height:auto!important;object-fit:contain!important
 }
 html body.scp-upper-page header.lex-organized-header nav.scp-reference-primary-nav{
- order:2!important;position:relative!important;display:flex!important;flex:1 1 420px!important;align-items:center!important;
- justify-content:center!important;gap:clamp(8px,1vw,15px)!important;width:auto!important;min-width:min(100%,360px)!important;
- max-width:560px!important;margin:0!important;transform:none!important;overflow:visible!important
+ grid-column:2!important;grid-row:1!important;position:relative!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;gap:clamp(8px,1vw,16px)!important;width:100%!important;min-width:0!important;
+ max-width:none!important;margin:0!important;transform:none!important;overflow:visible!important
 }
 html body.scp-upper-page header .scp-reference-primary-nav>a{
  color:#19392d!important;-webkit-text-fill-color:#19392d!important;text-decoration:none!important;
@@ -166,49 +168,56 @@ html body.scp-upper-page header .scp-reference-primary-nav>a{
 }
 html body.scp-upper-page header .scp-reference-primary-nav>a:hover{color:#8f6d2d!important;-webkit-text-fill-color:#8f6d2d!important}
 html body.scp-upper-page header.lex-organized-header #scp-home-account-access{
- order:3!important;position:relative!important;inset:auto!important;transform:none!important;box-sizing:border-box!important;
- display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto!important;
- flex:0 1 344px!important;width:344px!important;max-width:344px!important;min-width:270px!important;height:auto!important;
- min-height:0!important;margin:0!important;padding:0!important;gap:5px 7px!important;align-self:center!important
+ grid-column:2/4!important;grid-row:2!important;position:relative!important;inset:auto!important;transform:none!important;
+ box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-template-rows:1fr!important;align-items:stretch!important;gap:7px!important;width:100%!important;max-width:760px!important;
+ min-width:0!important;height:auto!important;min-height:0!important;margin:0 auto!important;padding:0!important;align-self:center!important
 }
 html body.scp-upper-page header.lex-organized-header #scp-home-account-access>a{
  box-sizing:border-box!important;position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;
- justify-content:center!important;flex:initial!important;min-width:0!important;width:auto!important;max-width:none!important;
- height:auto!important;min-height:30px!important;margin:0!important;padding:5px 7px!important;white-space:normal!important;
- text-align:center!important;border-radius:8px!important;font-size:11px!important;line-height:1.15!important
+ justify-content:center!important;min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;
+ min-height:34px!important;margin:0!important;padding:5px 7px!important;white-space:normal!important;text-align:center!important;
+ border-radius:8px!important;font-size:11px!important;line-height:1.15!important
 }
-html body.scp-upper-page header.lex-organized-header #scp-home-account-access .scp-role-cta{min-height:58px!important;padding:5px 7px!important;gap:5px!important}
-html body.scp-upper-page header.lex-organized-header #scp-home-account-access .scp-role-cta svg{width:20px!important;height:20px!important;flex:none!important}
-html body.scp-upper-page header.lex-organized-header #scp-home-account-access .scp-role-label{font-size:8.5px!important;line-height:1.05!important}
-html body.scp-upper-page header.lex-organized-header #scp-home-account-access .lex-service-cta-copy{gap:2px!important;font-size:10px!important;line-height:1.1!important}
-html body.scp-upper-page header.lex-organized-header #scp-home-account-access .lex-service-cta-title{font-size:10.5px!important;line-height:1.1!important}
-html body.scp-upper-page header.lex-organized-header #scp-home-account-access .scp-role-cta small{border:0!important;padding:0!important;font-size:9px!important;line-height:1.05!important}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access .scp-role-cta{min-height:42px!important;padding:5px 7px!important;gap:4px!important}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access .scp-role-cta svg{width:17px!important;height:17px!important;flex:none!important}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access .scp-role-label{font-size:8px!important;line-height:1.05!important}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access .lex-service-cta-copy{gap:2px!important;font-size:9px!important;line-height:1.1!important}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access .lex-service-cta-title{font-size:10px!important;line-height:1.1!important}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access .scp-role-cta small{border:0!important;padding:0!important;font-size:8px!important;line-height:1.05!important}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access .scp-header-whatsapp,
 html body.scp-upper-page header.lex-organized-header #scp-home-account-access .lex-account-signin,
-html body.scp-upper-page header.lex-organized-header #scp-home-account-access .lex-account-membership{min-height:28px!important;padding:4px 8px!important;font-size:11px!important}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access .lex-account-membership{
+ min-height:34px!important;padding:5px 8px!important;font-size:11px!important
+}
 html body.scp-upper-page header.lex-organized-header>a.scp-header-whatsapp{
- order:4!important;position:relative!important;inset:auto!important;transform:none!important;box-sizing:border-box!important;
- display:flex!important;flex:0 0 130px!important;align-items:center!important;justify-content:center!important;gap:5px!important;
- width:130px!important;min-width:130px!important;max-width:130px!important;min-height:42px!important;margin:0!important;padding:5px 7px!important;
+ grid-column:1!important;grid-row:2!important;position:relative!important;inset:auto!important;transform:none!important;
+ box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+ width:100%!important;min-width:0!important;max-width:170px!important;min-height:36px!important;margin:0!important;padding:4px 7px!important;
  border:1px solid #c9a66a!important;border-radius:9px!important;background:#176142!important;color:#fff7e7!important;
- -webkit-text-fill-color:#fff7e7!important;font:700 11px/1.15 Arial,sans-serif!important;text-align:center!important;white-space:normal!important
+ -webkit-text-fill-color:#fff7e7!important;font:700 10px/1.15 Arial,sans-serif!important;text-align:center!important;white-space:normal!important
 }
 html body.scp-upper-page header.lex-organized-header .scp-header-whatsapp-copy{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
 html body.scp-upper-page header.lex-organized-header .scp-header-whatsapp-copy strong{color:#fff7e7!important;-webkit-text-fill-color:#fff7e7!important;font:700 10px/1.1 Arial,sans-serif!important}
 html body.scp-upper-page header.lex-organized-header .scp-header-whatsapp-copy small{color:#e8d7b7!important;-webkit-text-fill-color:#e8d7b7!important;font:500 8px/1.1 Arial,sans-serif!important}
 html body.scp-upper-page header.lex-organized-header .scp-header-utilities{
- order:5!important;position:relative!important;inset:auto!important;transform:none!important;flex:0 0 auto!important;width:auto!important;margin:0!important
+ grid-column:3!important;grid-row:1!important;position:relative!important;inset:auto!important;transform:none!important;
+ display:flex!important;justify-content:flex-end!important;flex:0 0 auto!important;width:auto!important;margin:0!important
 }
 html body.scp-upper-page main .lp-scp-hero{
  box-sizing:border-box!important;position:relative!important;isolation:isolate!important;display:block!important;overflow:visible!important;
  width:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
- color:#fff7e8!important;background-color:#0b3023!important;
- background-image:linear-gradient(110deg,rgba(7,42,30,.82) 0%,rgba(11,48,35,.60) 48%,rgba(77,18,42,.53) 100%),url('/assets/puente-atardecer-lexpuente.webp')!important;
- background-position:center 55%!important;background-size:cover!important
+ color:#fff7e8!important;background:#0b3023!important
 }
-html body.scp-upper-page main .lp-scp-hero:before,html body.scp-upper-page main .lp-scp-hero:after{display:none!important;content:none!important}
+html body.scp-upper-page main .lp-scp-hero:before{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+ background-image:linear-gradient(110deg,rgba(7,42,30,.82) 0%,rgba(11,48,35,.60) 48%,rgba(77,18,42,.53) 100%),url('/assets/puente-atardecer-lexpuente.webp')!important;
+ background-position:center 55%!important;background-size:cover!important;background-repeat:no-repeat!important
+}
+html body.scp-upper-page main .lp-scp-hero:after{display:none!important;content:none!important}
 html body.scp-upper-page main .lp-scp-hero-inner{
- box-sizing:border-box!important;position:relative!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
- background:transparent!important;background-image:none!important
+ box-sizing:border-box!important;position:relative!important;z-index:1!important;width:100%!important;max-width:none!important;
+ margin:0!important;padding:0!important;background:transparent!important;background-image:none!important
 }
 html body.scp-upper-page #scp-home-carousel{
  position:relative!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0!important;
@@ -216,7 +225,7 @@ html body.scp-upper-page #scp-home-carousel{
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-stage{
  box-sizing:border-box!important;position:relative!important;width:100%!important;max-width:none!important;
- height:clamp(480px,42vw,550px)!important;min-height:0!important;margin:0!important;padding:0!important;
+ height:clamp(420px,36vw,500px)!important;min-height:0!important;margin:0!important;padding:0!important;
  overflow:hidden!important;background:transparent!important;transform:none!important
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide{
@@ -229,8 +238,7 @@ html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide.is-active{
 html body.scp-upper-page #scp-home-carousel .lp-scp-intro-grid{
  box-sizing:border-box!important;display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
  align-items:center!important;gap:clamp(18px,3vw,42px)!important;width:min(100%,1280px)!important;max-width:1280px!important;
- height:100%!important;min-height:0!important;margin:0 auto!important;padding:28px clamp(22px,4vw,58px)!important;
- background:transparent!important
+ height:100%!important;min-height:0!important;margin:0 auto!important;padding:24px clamp(22px,4vw,58px)!important;background:transparent!important
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-intro-grid:not(:has(figure)){grid-template-columns:minmax(0,1fr)!important}
 html body.scp-upper-page #scp-home-carousel .lp-scp-intro-copy{
@@ -238,7 +246,8 @@ html body.scp-upper-page #scp-home-carousel .lp-scp-intro-copy{
  color:#fff7e8!important;text-align:center!important
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-hero-kicker{
- margin:0 0 8px!important;color:#f0d596!important;font:700 11px/1.4 Arial,sans-serif!important;letter-spacing:.16em!important
+ margin:0 0 8px!important;color:#f0d596!important;-webkit-text-fill-color:#f0d596!important;
+ font:700 11px/1.4 Arial,sans-serif!important;letter-spacing:.16em!important
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-hero-title{
  margin:0!important;color:#fff7e8!important;-webkit-text-fill-color:#fff7e8!important;
@@ -254,22 +263,24 @@ html body.scp-upper-page #scp-home-carousel .lp-scp-intro-copy>p{
  font:400 clamp(15px,1.3vw,18px)/1.5 Arial,sans-serif!important;text-shadow:0 1px 9px #001c1680!important
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-intro-copy strong{color:#fff7e8!important;-webkit-text-fill-color:#fff7e8!important}
-html body.scp-upper-page #scp-home-carousel .lp-scp-intro-copy svg{display:block!important;width:min(100%,360px)!important;height:auto!important;max-height:130px!important;margin:8px auto!important}
+html body.scp-upper-page #scp-home-carousel .lp-scp-intro-copy svg{
+ display:block!important;width:min(100%,360px)!important;height:auto!important;max-height:115px!important;margin:7px auto!important
+}
 html body.scp-upper-page #scp-home-carousel figure.lp-scp-intro-photo{
  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
- width:100%!important;max-width:520px!important;height:auto!important;max-height:500px!important;aspect-ratio:1/1!important;
+ width:100%!important;max-width:480px!important;height:auto!important;max-height:450px!important;aspect-ratio:1/1!important;
  margin:0 auto!important;background:transparent!important;border:0!important;box-shadow:none!important
 }
 html body.scp-upper-page #scp-home-carousel figure.lp-scp-intro-photo img:first-child{
- display:block!important;width:100%!important;height:100%!important;max-height:500px!important;object-fit:contain!important
+ display:block!important;width:100%!important;height:100%!important;max-height:450px!important;object-fit:contain!important
 }
-html body.scp-upper-page #scp-home-carousel figure.lp-scp-intro-photo img:nth-child(2){max-width:150px!important}
+html body.scp-upper-page #scp-home-carousel figure.lp-scp-intro-photo img:nth-child(2){max-width:140px!important}
 html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide>div:has(>img){
  box-sizing:border-box!important;width:100%!important;height:100%!important;min-height:0!important;display:flex!important;
- align-items:center!important;justify-content:center!important;padding:20px 24px!important;background:transparent!important
+ align-items:center!important;justify-content:center!important;padding:15px 24px!important;background:transparent!important
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide>div:has(>img)>img{
- display:block!important;width:min(100%,1280px)!important;max-width:1280px!important;max-height:500px!important;height:auto!important;
+ display:block!important;width:min(100%,1240px)!important;max-width:1240px!important;max-height:460px!important;height:auto!important;
  object-fit:contain!important;margin:auto!important
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-arrow{
@@ -279,9 +290,8 @@ html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-dots{z-index:6!impo
 html body.scp-upper-page #lp-service-search{
  box-sizing:border-box!important;position:relative!important;z-index:10!important;display:grid!important;
  grid-template-columns:minmax(0,1fr) minmax(190px,.48fr) auto!important;align-items:end!important;gap:12px!important;
- width:min(calc(100% - 48px),960px)!important;max-width:960px!important;margin:-46px auto 26px!important;padding:14px 18px!important;
- border:1px solid #d8c49c!important;border-radius:14px!important;background:#fffdf8!important;
- box-shadow:0 14px 30px #051b142d!important
+ width:min(calc(100% - 48px),960px)!important;max-width:960px!important;margin:-42px auto 26px!important;padding:14px 18px!important;
+ border:1px solid #d8c49c!important;border-radius:14px!important;background:#fffdf8!important;box-shadow:0 14px 30px #051b142d!important
 }
 html body.scp-upper-page #lp-service-search label{color:#183d2d!important;font-weight:700!important}
 html body.scp-upper-page #lp-service-search input{
@@ -297,19 +307,26 @@ html body.scp-upper-page:not(.scp-search-results-open) #scp-demo-marketplace{dis
 html body.scp-upper-page.scp-search-results-open #scp-demo-marketplace{display:block!important;margin:0 auto 30px!important}
 html body.scp-upper-page>:not(header):not(main):not(script):not(style){display:none!important}
 @media(max-width:1180px) and (min-width:761px){
- html body.scp-upper-page header.lex-organized-header.scp-header-refined{gap:8px 12px!important}
- html body.scp-upper-page header.lex-organized-header nav.scp-reference-primary-nav{flex-basis:360px!important;min-width:340px!important}
- html body.scp-upper-page header.lex-organized-header #scp-home-account-access{flex-basis:330px!important;width:330px!important}
- html body.scp-upper-page main .lp-scp-hero-inner{padding:0!important}
+ html body.scp-upper-page header.lex-organized-header.scp-header-refined{
+  grid-template-columns:minmax(140px,170px) minmax(0,1fr) minmax(95px,125px)!important;gap:5px 10px!important
+ }
+ html body.scp-upper-page header.lex-organized-header #scp-home-account-access{max-width:700px!important}
+ html body.scp-upper-page header .scp-reference-primary-nav{gap:8px!important}
+ html body.scp-upper-page header .scp-reference-primary-nav>a{font-size:10px!important}
 }
 @media(max-width:760px){
- html body.scp-upper-page header.lex-organized-header.scp-header-refined{display:flex!important;flex-wrap:wrap!important;min-height:0!important;padding:8px 12px!important}
+ html body.scp-upper-page header.lex-organized-header.scp-header-refined{
+  display:flex!important;flex-wrap:wrap!important;min-height:0!important;padding:8px 12px!important
+ }
  html body.scp-upper-page header.lex-organized-header a.logo{flex:0 0 150px!important;width:150px!important}
  html body.scp-upper-page header.lex-organized-header nav.scp-reference-primary-nav{
   order:5!important;flex:1 1 100%!important;width:100%!important;min-width:0!important;max-width:none!important;
   justify-content:flex-start!important;overflow-x:auto!important
  }
- html body.scp-upper-page header.lex-organized-header #scp-home-account-access{order:3!important;flex:1 1 100%!important;width:100%!important;max-width:none!important}
+ html body.scp-upper-page header.lex-organized-header #scp-home-account-access{
+  order:3!important;flex:1 1 100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:none!important
+ }
+ html body.scp-upper-page header.lex-organized-header #scp-home-account-access>a{min-height:38px!important}
  html body.scp-upper-page header.lex-organized-header>a.scp-header-whatsapp{order:2!important;flex:0 0 110px!important;width:110px!important;min-width:110px!important}
  html body.scp-upper-page main .lp-scp-hero{background-position:center!important}
  html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-stage{height:auto!important;min-height:500px!important}
