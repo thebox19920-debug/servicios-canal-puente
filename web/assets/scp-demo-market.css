@@ -82,55 +82,55 @@
 
 
 /* Desplegable del buscador: mismo patrón sencillo que «Todas las categorías». */
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .lp-search-field:first-child{position:relative!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--service{position:absolute!important;right:5px!important;top:20px!important;z-index:9999!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--service>summary{display:flex!important;align-items:center!important;justify-content:center!important;width:25px!important;height:27px!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#D4AF37!important;font:700 17px/1 Arial,sans-serif!important;cursor:pointer!important;list-style:none!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--service>summary::-webkit-details-marker{display:none!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--service[open]>summary{background:#f4ead0!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--service .scp-header-picker__panel{position:absolute!important;top:calc(100% + 5px)!important;right:0!important;left:auto!important;display:grid!important;grid-template-columns:1fr!important;gap:2px!important;box-sizing:border-box!important;width:min(420px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:min(420px,72vh)!important;overflow-y:auto!important;overflow-x:hidden!important;padding:10px!important;border:1px solid #c9a66a!important;border-radius:12px!important;background:#0b3023!important;color:#f5e9ce!important;box-shadow:0 16px 36px rgba(0,0,0,.3)!important;z-index:9999!important;scrollbar-width:thin!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-node{margin:0!important;padding:0!important;border:0!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-toggle,
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-service{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;min-width:0!important;margin:0!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#f5e9ce!important;text-align:left!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.35!important;cursor:pointer!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-node--level-1>.scp-taxonomy-toggle{padding:9px 12px!important;font:700 13px/1.35 Arial,sans-serif!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-node--level-2>.scp-taxonomy-toggle{padding:7px 12px 7px 22px!important;font:600 12.5px/1.35 Arial,sans-serif!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-node--level-3>.scp-taxonomy-toggle{padding:6px 12px 6px 36px!important;font:500 12px/1.35 Arial,sans-serif!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-node--level-4>.scp-taxonomy-service{display:block!important;padding:6px 12px 6px 50px!important;font:400 12px/1.35 Arial,sans-serif!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-toggle:hover,
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-service:hover{background:rgba(255,255,255,.09)!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-arrow{flex:0 0 13px!important;width:13px!important;color:#e6ca88!important;font:700 13px/1 Arial,sans-serif!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-children{display:block!important;margin:0!important;padding:0!important;border:0!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-label{min-width:0!important;font:inherit!important;line-height:inherit!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-label strong,
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-service strong{font-weight:700!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-empty{margin:0!important;padding:12px!important;color:#f5e9ce!important;font:400 12px/1.35 Arial,sans-serif!important}
-@media(max-width:680px){html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--service .scp-header-picker__panel{width:min(420px,90vw)!important;max-width:calc(100vw - 24px)!important}}
+html body.lp-prueba-b #lp-service-search .lp-search-field:first-child{position:relative!important}
+html body.lp-prueba-b #lp-service-search .scp-header-picker--service{position:absolute!important;right:5px!important;top:20px!important;z-index:9999!important}
+html body.lp-prueba-b #lp-service-search .scp-header-picker--service>summary{display:flex!important;align-items:center!important;justify-content:center!important;width:25px!important;height:27px!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#D4AF37!important;font:700 17px/1 Arial,sans-serif!important;cursor:pointer!important;list-style:none!important}
+html body.lp-prueba-b #lp-service-search .scp-header-picker--service>summary::-webkit-details-marker{display:none!important}
+html body.lp-prueba-b #lp-service-search .scp-header-picker--service[open]>summary{background:#f4ead0!important}
+html body.lp-prueba-b #lp-service-search .scp-header-picker--service .scp-header-picker__panel{position:absolute!important;top:calc(100% + 5px)!important;right:0!important;left:auto!important;display:grid!important;grid-template-columns:1fr!important;gap:2px!important;box-sizing:border-box!important;width:min(420px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:min(420px,72vh)!important;overflow-y:auto!important;overflow-x:hidden!important;padding:10px!important;border:1px solid #c9a66a!important;border-radius:12px!important;background:#0b3023!important;color:#f5e9ce!important;box-shadow:0 16px 36px rgba(0,0,0,.3)!important;z-index:9999!important;scrollbar-width:thin!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-node{margin:0!important;padding:0!important;border:0!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-toggle,
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-service{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;min-width:0!important;margin:0!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#f5e9ce!important;text-align:left!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.35!important;cursor:pointer!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-node--level-1>.scp-taxonomy-toggle{padding:9px 12px!important;font:700 13px/1.35 Arial,sans-serif!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-node--level-2>.scp-taxonomy-toggle{padding:7px 12px 7px 22px!important;font:600 12.5px/1.35 Arial,sans-serif!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-node--level-3>.scp-taxonomy-toggle{padding:6px 12px 6px 36px!important;font:500 12px/1.35 Arial,sans-serif!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-node--level-4>.scp-taxonomy-service{display:block!important;padding:6px 12px 6px 50px!important;font:400 12px/1.35 Arial,sans-serif!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-toggle:hover,
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-service:hover{background:rgba(255,255,255,.09)!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-arrow{flex:0 0 13px!important;width:13px!important;color:#e6ca88!important;font:700 13px/1 Arial,sans-serif!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-children{display:block!important;margin:0!important;padding:0!important;border:0!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-label{min-width:0!important;font:inherit!important;line-height:inherit!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-label strong,
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-service strong{font-weight:700!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-empty{margin:0!important;padding:12px!important;color:#f5e9ce!important;font:400 12px/1.35 Arial,sans-serif!important}
+@media(max-width:680px){html body.lp-prueba-b #lp-service-search .scp-header-picker--service .scp-header-picker__panel{width:min(420px,90vw)!important;max-width:calc(100vw - 24px)!important}}
 
 /* Mantiene el desplegable del buscador por encima del escaparate superior. */
 html body.lp-prueba-b header.scp-header-refined{position:relative!important;z-index:10000!important;overflow:visible!important;isolation:isolate!important}
 html body.lp-prueba-b header.scp-header-refined .scp-header-main{position:relative!important;z-index:10001!important;overflow:visible!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search{position:relative!important;z-index:10002!important;overflow:visible!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--service{z-index:10003!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--service .scp-header-picker__panel{z-index:10004!important}
+html body.lp-prueba-b #lp-service-search{position:relative!important;z-index:10002!important;overflow:visible!important}
+html body.lp-prueba-b #lp-service-search .scp-header-picker--service{z-index:10003!important}
+html body.lp-prueba-b #lp-service-search .scp-header-picker--service .scp-header-picker__panel{z-index:10004!important}
 
 /* Corrige la regla compartida de cabecera, que mantenía z-index:auto. */
 html body.lp-prueba-b header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined{z-index:10000!important}
 
 /* Desplegable de ubicación mundial: comparte el aspecto y la capa del menú de servicios. */
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--location{position:absolute!important;right:5px!important;top:20px!important;z-index:10003!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--location>summary{display:flex!important;align-items:center!important;justify-content:center!important;width:25px!important;height:27px!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#D4AF37!important;font:700 17px/1 Arial,sans-serif!important;cursor:pointer!important;list-style:none!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--location>summary::-webkit-details-marker{display:none!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--location[open]>summary{background:#f4ead0!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-header-picker--location .scp-header-picker__panel{position:absolute!important;top:calc(100% + 5px)!important;right:0!important;left:auto!important;display:grid!important;grid-template-columns:1fr!important;gap:2px!important;box-sizing:border-box!important;width:min(420px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:min(420px,72vh)!important;overflow-y:auto!important;overflow-x:hidden!important;padding:10px!important;border:1px solid #c9a66a!important;border-radius:12px!important;background:#0b3023!important;color:#f5e9ce!important;box-shadow:0 16px 36px rgba(0,0,0,.3)!important;z-index:10004!important;scrollbar-width:thin!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-location-hint,
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-location-source{margin:4px 8px!important;color:#d8ccb0!important;font:400 11px/1.35 Arial,sans-serif!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-location-source{padding-top:8px!important;border-top:1px solid rgba(201,166,106,.36)!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-location-source a{color:#f0d18a!important;text-decoration:underline!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-location-back{width:100%!important;padding:8px 10px!important;border:0!important;border-radius:7px!important;background:rgba(255,255,255,.08)!important;color:#f5e9ce!important;text-align:left!important;font:600 12px/1.35 Arial,sans-serif!important;cursor:pointer!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-location-back:hover{background:rgba(255,255,255,.14)!important}
+html body.lp-prueba-b #lp-service-search .scp-header-picker--location{position:absolute!important;right:5px!important;top:20px!important;z-index:10003!important}
+html body.lp-prueba-b #lp-service-search .scp-header-picker--location>summary{display:flex!important;align-items:center!important;justify-content:center!important;width:25px!important;height:27px!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#D4AF37!important;font:700 17px/1 Arial,sans-serif!important;cursor:pointer!important;list-style:none!important}
+html body.lp-prueba-b #lp-service-search .scp-header-picker--location>summary::-webkit-details-marker{display:none!important}
+html body.lp-prueba-b #lp-service-search .scp-header-picker--location[open]>summary{background:#f4ead0!important}
+html body.lp-prueba-b #lp-service-search .scp-header-picker--location .scp-header-picker__panel{position:absolute!important;top:calc(100% + 5px)!important;right:0!important;left:auto!important;display:grid!important;grid-template-columns:1fr!important;gap:2px!important;box-sizing:border-box!important;width:min(420px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:min(420px,72vh)!important;overflow-y:auto!important;overflow-x:hidden!important;padding:10px!important;border:1px solid #c9a66a!important;border-radius:12px!important;background:#0b3023!important;color:#f5e9ce!important;box-shadow:0 16px 36px rgba(0,0,0,.3)!important;z-index:10004!important;scrollbar-width:thin!important}
+html body.lp-prueba-b #lp-service-search .scp-location-hint,
+html body.lp-prueba-b #lp-service-search .scp-location-source{margin:4px 8px!important;color:#d8ccb0!important;font:400 11px/1.35 Arial,sans-serif!important}
+html body.lp-prueba-b #lp-service-search .scp-location-source{padding-top:8px!important;border-top:1px solid rgba(201,166,106,.36)!important}
+html body.lp-prueba-b #lp-service-search .scp-location-source a{color:#f0d18a!important;text-decoration:underline!important}
+html body.lp-prueba-b #lp-service-search .scp-location-back{width:100%!important;padding:8px 10px!important;border:0!important;border-radius:7px!important;background:rgba(255,255,255,.08)!important;color:#f5e9ce!important;text-align:left!important;font:600 12px/1.35 Arial,sans-serif!important;cursor:pointer!important}
+html body.lp-prueba-b #lp-service-search .scp-location-back:hover{background:rgba(255,255,255,.14)!important}
 
 /* Buscador SCP: jerarquía visible y diferenciada sin acordeones. */
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-node--level-1>.scp-taxonomy-toggle{background:rgba(212,175,55,.16)!important;color:#ffe2a1!important;border-left:3px solid #d4af37!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-node--level-2>.scp-taxonomy-toggle{background:rgba(255,255,255,.055)!important;color:#f5e9ce!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-node--level-3>.scp-taxonomy-toggle{color:#dce8dc!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-node--level-4>.scp-taxonomy-service{color:#f5e9ce!important}
-html body.lp-prueba-b header.scp-header-refined #lp-service-search .scp-taxonomy-toggle{cursor:default!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-node--level-1>.scp-taxonomy-toggle{background:rgba(212,175,55,.16)!important;color:#ffe2a1!important;border-left:3px solid #d4af37!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-node--level-2>.scp-taxonomy-toggle{background:rgba(255,255,255,.055)!important;color:#f5e9ce!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-node--level-3>.scp-taxonomy-toggle{color:#dce8dc!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-node--level-4>.scp-taxonomy-service{color:#f5e9ce!important}
+html body.lp-prueba-b #lp-service-search .scp-taxonomy-toggle{cursor:default!important}
