@@ -518,8 +518,12 @@ html body #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active>div.s
  box-sizing:border-box!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
  display:block!important;padding:0!important;background:transparent!important;z-index:2!important;pointer-events:none!important
 }
-html body #scp-home-carousel .scp-slide-2-logo{
- position:absolute!important;left:2.2%!important;top:2.5%!important;width:min(17%,260px)!important;height:auto!important;max-height:90px!important;
+html body #scp-home-carousel .scp-slide-2-logo-wrap{
+ position:absolute!important;left:2.2%!important;top:2.5%!important;width:min(17%,260px)!important;max-height:90px!important;height:auto!important;
+ display:block!important;z-index:5!important;background:transparent!important
+}
+html body #scp-home-carousel .scp-slide-2-logo-wrap img.scp-slide-2-logo{
+ display:block!important;position:relative!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:90px!important;
  object-fit:contain!important;filter:drop-shadow(0 2px 6px #00140d99)!important
 }
 html body #scp-home-carousel .scp-slide-2-kicker{
@@ -545,7 +549,7 @@ html body #scp-home-carousel .scp-slide-2-issues span{
 }
 @media(max-width:760px){
  html body #scp-home-carousel:has(.lp-scp-carousel-slide:nth-child(2).is-active) .lp-scp-carousel-stage{height:51.083vw!important;min-height:0!important}
- html body #scp-home-carousel .scp-slide-2-logo{left:2%!important;top:2%!important;width:20%!important;max-height:40px!important}
+ html body #scp-home-carousel .scp-slide-2-logo-wrap{left:2%!important;top:2%!important;width:20%!important;max-height:40px!important} html body #scp-home-carousel .scp-slide-2-logo-wrap img.scp-slide-2-logo{max-height:40px!important}
  html body #scp-home-carousel .scp-slide-2-kicker{left:22%!important;top:4%!important;width:74%!important;font-size:clamp(8px,2.4vw,12px)!important}
  html body #scp-home-carousel .scp-slide-2-title{left:27%!important;top:15%!important;width:68%!important;font-size:clamp(14px,4vw,24px)!important;line-height:1.08!important}
  html body #scp-home-carousel .scp-slide-2-subtitle{left:29%!important;top:40%!important;width:66%!important;font-size:clamp(10px,2.8vw,16px)!important}
@@ -605,7 +609,7 @@ html body #scp-home-carousel .scp-slide-2-issues span{
 </header><!--lp-header:end-->
 
 <main><section class="lp-scp-hero" aria-labelledby="scp-home-title"><div class="lp-scp-hero-inner"><div class="lp-scp-carousel" id="scp-home-carousel" role="region" aria-roledescription="carrusel" aria-label="Escaparate principal de SCP"><div class="lp-scp-carousel-stage"><div class="lp-scp-carousel-slide is-active" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="1 de 9" aria-hidden="false"><canvas id="scp-slide-1-integrated-canvas" class="scp-slide-1-integrated-image" role="img" aria-label="El puente ideal entre la oferta y la demanda. Usuarios titulares a la izquierda; especialistas abogados y médicos a la derecha. El circuito SCP conecta, acompaña y garantiza a los titulares; visibiliza, facilita y gestiona para los especialistas. Haz tu puente." width="1671" height="941"></canvas></div>
-<div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="12000" role="group" aria-roledescription="diapositiva" aria-label="2 de 9" aria-hidden="true" inert><div class="scp-slide-2-overlay" aria-label="SCP · La rebelión inteligente. Matemos el antiguo método de compra y venta de servicios. No hemos venido a repetir el sistema. Hemos venido a transformarlo."><img class="scp-slide-2-logo" src="/assets/scp-logo-blanco.png" alt="Servicios Canal Puente SCP" decoding="async"><p class="scp-slide-2-kicker">SCP · LA REBELIÓN INTELIGENTE</p><h2 class="scp-slide-2-title">Matemos el antiguo método<br>de compra y venta de servicios.</h2><p class="scp-slide-2-subtitle">No hemos venido a repetir el sistema.<br>Hemos venido a transformarlo.</p><div class="scp-slide-2-issues" aria-label="Problemas del método antiguo"><span>Papeleo innecesario</span><span>Contratos confusos</span><span>Procesos complicados</span><span>Retrasos constantes</span><span>Pagos opacos</span><span>Transacciones de servicios caóticas</span></div></div></div>
+<div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="12000" role="group" aria-roledescription="diapositiva" aria-label="2 de 9" aria-hidden="true" inert><div class="scp-slide-2-overlay" aria-label="SCP · La rebelión inteligente. Matemos el antiguo método de compra y venta de servicios. No hemos venido a repetir el sistema. Hemos venido a transformarlo."><span class="scp-slide-2-logo-wrap"><img class="scp-slide-2-logo" src="/assets/scp-logo-blanco.png" alt="Servicios Canal Puente SCP" decoding="async"></span><p class="scp-slide-2-kicker">SCP · LA REBELIÓN INTELIGENTE</p><h2 class="scp-slide-2-title">Matemos el antiguo método<br>de compra y venta de servicios.</h2><p class="scp-slide-2-subtitle">No hemos venido a repetir el sistema.<br>Hemos venido a transformarlo.</p><div class="scp-slide-2-issues" aria-label="Problemas del método antiguo"><span>Papeleo innecesario</span><span>Contratos confusos</span><span>Procesos complicados</span><span>Retrasos constantes</span><span>Pagos opacos</span><span>Transacciones de servicios caóticas</span></div></div></div>
 <div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="3 de 9" aria-hidden="true" inert><div class="lp-scp-intro-grid" style="grid-template-columns:1fr"><div class="lp-scp-intro-copy" style="max-width:850px;margin:auto;text-align:center;padding:24px;gap:16px"><h2 class="lp-scp-hero-title">Toda oferta merece encontrar su demanda. Toda demanda, su oferta ideal.</h2>
 <p class="lp-scp-hero-description" style="font-size:18px;line-height:1.35;margin:0">Publica lo que buscas o da visibilidad a lo que ofreces en un canal donde la oferta y la demanda se encuentran, se eligen y crecen juntas.</p>
 <p style="font-size:18px;line-height:1.35;margin:0"><strong>El encuentro es solo el principio. Te acompañamos de principio a fin.</strong></p>
@@ -958,9 +962,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  const labels=[["CONECTA",808,530],["ACOMPAÑA",668,630],["GARANTIZA",819,730],["VISIBILIZA",1360,530],["FACILITA",1500,630],["GESTIONA",1350,730]];
  labels.forEach(([label,x,y])=>{
   const g=ctx.createLinearGradient(0,y-25,0,y+25);g.addColorStop(0,"#fff2b0");g.addColorStop(.48,"#f4c34d");g.addColorStop(1,"#d99013");
-  ctx.save();ctx.beginPath();ctx.ellipse(x,y,76,25,0,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="#b86c07";ctx.lineWidth=1.5;ctx.stroke();
+  ctx.save();ctx.beginPath();ctx.ellipse(x,y,88,35,0,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="#b86c07";ctx.lineWidth=1.5;ctx.stroke();
   ctx.fillStyle="#17110a";ctx.textAlign="center";ctx.textBaseline="middle";
-  let size=25;ctx.font="bold "+size+"px Georgia,serif";while(ctx.measureText(label).width>134&&size>18){size--;ctx.font="bold "+size+"px Georgia,serif"}
+  let size=25;ctx.font="bold "+size+"px Georgia,serif";while(ctx.measureText(label).width>156&&size>18){size--;ctx.font="bold "+size+"px Georgia,serif"}
   ctx.fillText(label,x,y+1);ctx.restore()
  });
  canvas.setAttribute("aria-label","El puente ideal entre la oferta y la demanda. SCP conecta, acompaña, garantiza, visibiliza, facilita y gestiona. Haz tu puente.");
