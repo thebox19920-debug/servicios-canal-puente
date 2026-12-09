@@ -509,7 +509,7 @@ html body.scp-upper-page #lp-service-search>button[type="submit"]:hover{backgrou
 
 <style id="scp-slide-2-humanized-background">
 html body #scp-home-carousel:has(.lp-scp-carousel-slide:nth-child(2).is-active) .lp-scp-carousel-stage{
- height:56.32vw!important;min-height:0!important;max-height:none!important;
+ height:51.083vw!important;min-height:0!important;max-height:none!important;
  background-color:#0b3023!important;
  background-image:linear-gradient(180deg,rgba(5,25,19,.08),rgba(5,25,19,.02)),url('/assets/scp-slide-2-humanizado.webp')!important;
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important
@@ -552,7 +552,7 @@ html body #scp-home-carousel .scp-slide-2-issues span{
  box-shadow:0 3px 9px #071a12a6!important;text-align:center!important;font:700 clamp(9px,.86vw,13px)/1.12 Georgia,serif!important
 }
 @media(max-width:760px){
- html body #scp-home-carousel:has(.lp-scp-carousel-slide:nth-child(2).is-active) .lp-scp-carousel-stage{height:56.32vw!important;min-height:0!important}
+ html body #scp-home-carousel:has(.lp-scp-carousel-slide:nth-child(2).is-active) .lp-scp-carousel-stage{height:51.083vw!important;min-height:0!important}
  html body #scp-home-carousel .scp-slide-2-logo-wrap{left:2%!important;top:2%!important;width:20%!important;max-height:40px!important} html body #scp-home-carousel .scp-slide-2-logo-wrap img.scp-slide-2-logo{max-height:40px!important}
  html body #scp-home-carousel .scp-slide-2-kicker{left:22%!important;top:4%!important;width:74%!important;font-size:clamp(8px,2.4vw,12px)!important}
  html body #scp-home-carousel .scp-slide-2-title{left:27%!important;top:15%!important;width:68%!important;font-size:clamp(14px,4vw,24px)!important;line-height:1.08!important}
@@ -582,23 +582,13 @@ html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active>.scp-slide-2-restored-art>img{
  position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
- margin:0!important;padding:0!important;object-fit:fill!important;object-position:center top!important;clip-path:none!important;z-index:1!important
+ margin:0!important;padding:0!important;object-fit:fill!important;object-position:center top!important;clip-path:inset(0 0 14% 0)!important;z-index:1!important
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active>.scp-slide-2-restored-art::after{
  content:""!important;display:none!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:14%!important;z-index:3!important;
- display:none!important;background:linear-gradient(180deg,rgba(8,38,28,.32) 0%,rgba(8,38,28,.92) 28%,rgba(8,38,28,.94) 70%,rgba(52,21,37,.98) 100%)!important;
+ display:block!important;background:linear-gradient(180deg,rgba(8,38,28,.32) 0%,rgba(8,38,28,.92) 28%,rgba(8,38,28,.94) 70%,rgba(52,21,37,.98) 100%)!important;
  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important
 }
-</style>
-
-<style id="scp-carousel-quality-pair">
-/* Unifica el encuadre del primer y segundo panel y mantiene el arte de la diapositiva 2 completo. */
-html body #scp-home-carousel:has(.lp-scp-carousel-slide:nth-child(2).is-active) .lp-scp-carousel-stage{height:56.32vw!important;aspect-ratio:1671/941!important;min-height:0!important;max-height:none!important;background:#0b3023!important}
-html body #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active{height:100%!important;min-height:0!important;padding:0!important;background:transparent!important}
-html body #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active::before,html body #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active::after{content:none!important;display:none!important}
-html body #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active>.scp-slide-2-restored-art{inset:0!important;width:100%!important;height:100%!important;background:transparent!important}
-html body #scp-home-carousel .scp-slide-2-restored-art>img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;clip-path:none!important;mask-image:none!important;opacity:1!important;visibility:visible!important}
-html body #scp-home-carousel canvas.scp-slide-1-integrated-image{filter:saturate(1.04) contrast(1.025)!important}
 </style>
 </head>
 <body class="lp-elegant-home lp-prueba-b"><!--lp-header:start--><header class="lex-organized-header scp-header-refined">
@@ -652,7 +642,7 @@ html body #scp-home-carousel canvas.scp-slide-1-integrated-image{filter:saturate
 </header><!--lp-header:end-->
 
 <main><section class="lp-scp-hero" aria-labelledby="scp-home-title"><div class="lp-scp-hero-inner"><div class="lp-scp-carousel" id="scp-home-carousel" role="region" aria-roledescription="carrusel" aria-label="Escaparate principal de SCP"><div class="lp-scp-carousel-stage"><div class="lp-scp-carousel-slide is-active" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="1 de 9" aria-hidden="false"><canvas id="scp-slide-1-integrated-canvas" class="scp-slide-1-integrated-image" role="img" aria-label="El puente ideal entre la oferta y la demanda. Usuarios titulares a la izquierda; especialistas abogados y médicos a la derecha. El circuito SCP conecta, acompaña y garantiza a los titulares; visibiliza, facilita y gestiona para los especialistas. Haz tu puente." width="1671" height="941"></canvas></div>
-<div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="12000" role="group" aria-roledescription="diapositiva" aria-label="2 de 9" aria-hidden="true" inert><div class="scp-slide-2-restored-art"><img src="/assets/scp-slide-2-campaign.webp" width="1671" height="941" alt="SCP: la rebelión inteligente. Matemos el antiguo método de compra y venta de servicios. Papeleo innecesario, contratos confusos, procesos complicados, retrasos constantes, pagos opacos y transacciones caóticas. Haz tu puente." loading="lazy" decoding="async"></div></div>
+<div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="12000" role="group" aria-roledescription="diapositiva" aria-label="2 de 9" aria-hidden="true" inert><div class="scp-slide-2-restored-art"><img src="/assets/scp-banner-optimizado-transparent.svg" alt="SCP: la rebelión inteligente. Matemos el antiguo método de compra y venta de servicios. Papeleo innecesario, contratos confusos, procesos complicados, retrasos constantes, pagos opacos y transacciones caóticas. Haz tu puente." loading="lazy" decoding="async"></div></div>
 <div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="3 de 9" aria-hidden="true" inert><div class="lp-scp-intro-grid" style="grid-template-columns:1fr"><div class="lp-scp-intro-copy" style="max-width:850px;margin:auto;text-align:center;padding:24px;gap:16px"><h2 class="lp-scp-hero-title">Toda oferta merece encontrar su demanda. Toda demanda, su oferta ideal.</h2>
 <p class="lp-scp-hero-description" style="font-size:18px;line-height:1.35;margin:0">Publica lo que buscas o da visibilidad a lo que ofreces en un canal donde la oferta y la demanda se encuentran, se eligen y crecen juntas.</p>
 <p style="font-size:18px;line-height:1.35;margin:0"><strong>El encuentro es solo el principio. Te acompañamos de principio a fin.</strong></p>
