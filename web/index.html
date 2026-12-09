@@ -565,20 +565,29 @@ html body #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active>.scp-
 html body #scp-home-carousel .scp-slide-2-restored-art>img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:fill!important;object-position:center!important}
 </style>
 <style id="scp-slide-2-restored-art-fit">
-html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-stage:has(.lp-scp-carousel-slide:nth-child(2).is-active){
- background:#0b3023 url('/assets/scp-slide-2-humanizado.webp') center center/cover no-repeat!important
-}
+html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-stage:has(.lp-scp-carousel-slide:nth-child(2).is-active){background:#0b3023!important}
 html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active{
  position:relative!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
- margin:0!important;padding:0!important;background:#0b3023 url('/assets/scp-slide-2-humanizado.webp') center center/cover no-repeat!important;overflow:hidden!important
+ margin:0!important;padding:0!important;background:linear-gradient(110deg,#0b3023 0%,#123b2c 46%,#451528 100%)!important;overflow:hidden!important
+}
+html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active::before{
+ content:""!important;position:absolute!important;inset:-12px!important;display:block!important;z-index:0!important;
+ background:url('/assets/scp-slide-2-humanizado.webp') center center/cover no-repeat!important;
+ filter:blur(13px) brightness(.62) saturate(.82)!important;opacity:.72!important;transform:scale(1.03)!important
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active>.scp-slide-2-restored-art{
  position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
- margin:0!important;padding:0!important;transform:none!important;z-index:3!important;overflow:hidden!important;background:transparent!important
+ margin:0!important;padding:0!important;transform:none!important;z-index:2!important;overflow:hidden!important;
+ background:radial-gradient(ellipse 52% 42% at 56% 28%,rgba(255,249,235,.96) 0%,rgba(255,246,225,.78) 28%,rgba(255,246,225,0) 76%)!important
 }
 html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active>.scp-slide-2-restored-art>img{
  position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
- margin:0!important;padding:0!important;object-fit:fill!important;object-position:center!important
+ margin:0!important;padding:0!important;object-fit:fill!important;object-position:center!important;z-index:1!important
+}
+html body.scp-upper-page #scp-home-carousel .lp-scp-carousel-slide:nth-child(2).is-active>.scp-slide-2-restored-art::after{
+ content:""!important;position:absolute!important;left:18%!important;right:18%!important;bottom:2%!important;height:13%!important;z-index:3!important;
+ display:block!important;background:linear-gradient(90deg,rgba(11,48,35,.12),rgba(11,48,35,.91) 12%,rgba(24,44,35,.95) 52%,rgba(69,21,40,.92) 88%,rgba(69,21,40,.12))!important;
+ -webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important;pointer-events:none!important
 }
 </style>
 </head>
