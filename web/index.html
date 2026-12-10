@@ -417,8 +417,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
   --scp-stage-h:clamp(440px,46vw,760px);
   /* altura común de TODAS las diapositivas (mínima) */
   --scp-photo:450px;                       /* lado máximo de la foto en texto + foto */
-  --scp-s2-ratio:1.9576;                   /* proporción del SVG de la diapositiva 2 */
-  --scp-s2-crop:0%;                       /* franja inferior que ya ocultabas en la diapositiva 2 (pon 0% para verla entera) */
+  --scp-s2-ratio:2.3325;                   /* proporción de la imagen panorámica de la diapositiva 2 */
   position:relative; box-sizing:border-box; width:100%; max-width:none;
   margin:0; padding:0; background:transparent; color:#fff7e8;
 }
@@ -447,26 +446,20 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
   width:100%; height:auto; max-width:calc(var(--scp-stage-h) * 1.7758);
   aspect-ratio:1671 / 941; object-fit:contain;
 }
-/* scp-slide-2-foto: escritorio y móvil */
+/* scp-slide-2-cinematografica */
 #scp-home-carousel .lp-scp-carousel-slide:has(> .scp-slide-2-restored-art){
   overflow:hidden;
   background:linear-gradient(110deg,#0b3023 0%,#123b2c 46%,#451528 100%);
 }
-#scp-home-carousel .lp-scp-carousel-slide:has(> .scp-slide-2-restored-art)::before{
-  content:""; position:absolute; inset:-12px; z-index:0;
-  background:url('/assets/scp-slide-2-humanizado.webp') center/cover no-repeat;
-  filter:blur(13px) brightness(.62) saturate(.82); opacity:.72; transform:scale(1.03);
-}
 #scp-home-carousel .scp-slide-2-restored-art{
-  position:relative; z-index:2; isolation:isolate; margin:0 auto;
-  width:min(100%, calc(var(--scp-stage-h) * var(--scp-s2-ratio)));
-  aspect-ratio:var(--scp-s2-ratio) / 1;
-  background:radial-gradient(ellipse 52% 42% at 56% 28%,rgba(255,249,235,.96) 0%,rgba(255,246,225,.78) 28%,rgba(255,246,225,0) 76%);
+  position:relative; z-index:2; isolation:isolate; display:flex; align-items:center; justify-content:center;
+  box-sizing:border-box; width:min(100%,calc(var(--scp-stage-h) * var(--scp-s2-ratio)));
+  height:var(--scp-stage-h); margin:0 auto; padding:0;
+  background:linear-gradient(110deg,#0b3023 0%,#123b2c 46%,#451528 100%);
 }
 #scp-home-carousel .scp-slide-2-desktop-image{
   display:block; width:100%; height:100%; margin:0; padding:0;
-  object-fit:contain; object-position:center top;
-  clip-path:inset(0 0 var(--scp-s2-crop) 0);
+  object-fit:contain; object-position:center;
 }
 #scp-home-carousel .scp-slide-2-desktop-link{
   position:absolute; z-index:4; left:59%; top:75%; transform:translate(-50%,-50%);
@@ -598,14 +591,14 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
 }
 @media (max-width:760px){
   #scp-home-carousel .scp-slide-2-restored-art{
-    display:flex; align-items:stretch; width:100%; min-height:calc(var(--scp-stage-h) - 62px);
-    height:auto; aspect-ratio:auto; box-sizing:border-box; background:#0b3023;
+    display:flex; align-items:stretch; width:100%; height:calc(var(--scp-stage-h) - 62px);
+    box-sizing:border-box; background:#0b3023;
   }
   #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-image,
   #scp-home-carousel .scp-slide-2-desktop-link{display:none}
   #scp-home-carousel .scp-slide-2-mobile{
     display:flex; flex:1 1 auto; flex-direction:column; gap:6px; box-sizing:border-box;
-    width:100%; min-height:calc(var(--scp-stage-h) - 62px); padding:14px 16px 18px;
+    width:100%; height:100%; padding:14px 16px 18px;
     color:#fff7e8; background:radial-gradient(ellipse at 50% 0%,#194938 0%,#0b3023 68%);
   }
   #scp-home-carousel .scp-slide-2-mobile-kicker{
@@ -690,7 +683,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
 
 <main><section class="lp-scp-hero" aria-labelledby="scp-home-title"><div class="lp-scp-hero-inner"><div class="lp-scp-carousel" id="scp-home-carousel" role="region" aria-roledescription="carrusel" aria-label="Escaparate principal de SCP"><div class="lp-scp-carousel-stage"><div class="lp-scp-carousel-slide is-active" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="1 de 9" aria-hidden="false"><canvas id="scp-slide-1-integrated-canvas" class="scp-slide-1-integrated-image" role="img" aria-label="El puente ideal entre la oferta y la demanda. Usuarios titulares a la izquierda; especialistas abogados y médicos a la derecha. El circuito SCP conecta, acompaña y garantiza a los titulares; visibiliza, facilita y gestiona para los especialistas. Haz tu puente." width="1671" height="941"></canvas></div>
 <div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="12000" role="group" aria-roledescription="diapositiva" aria-label="2 de 9" aria-hidden="true" inert><div class="scp-slide-2-restored-art">
-  <img class="scp-slide-2-desktop-image" src="/assets/scp-slide-2.webp" width="1754" height="896" alt="SCP: la rebelión inteligente. Matemos el antiguo método de compra y venta de servicios. Papeleo innecesario, contratos confusos, procesos complicados, retrasos constantes, pagos opacos y transacciones caóticas. Haz tu puente." loading="lazy" decoding="async">
+  <img class="scp-slide-2-desktop-image" src="/assets/scp-slide-2-cinematografica.webp" width="1915" height="821" alt="Mujer con traje burdeos y top verde apunta hacia una diana rota con la etiqueta antiguo método y problemas de servicios." loading="lazy" decoding="async">
   <a href="#scp-home-carousel" class="lp-scp-intro-action-primary scp-slide-2-desktop-link" onclick="event.preventDefault();document.querySelector('#scp-home-carousel [data-scp-dot=&quot;2&quot;]')?.click();return false">Descubre el nuevo método →</a>
   <div class="scp-slide-2-mobile" aria-label="SCP · la rebelión inteligente">
     <p class="scp-slide-2-mobile-kicker">SCP · LA REBELIÓN INTELIGENTE</p>
