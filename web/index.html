@@ -414,7 +414,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
 }
 /* 2 · Carrusel: variables */
 #scp-home-carousel{
-  --scp-stage-h:clamp(440px,46vw,760px);
+  --scp-stage-h:clamp(420px,42vw,680px);
   /* altura común de TODAS las diapositivas (mínima) */
   --scp-photo:450px;                       /* lado máximo de la foto en texto + foto */
   --scp-s2-ratio:2.3325;                   /* proporción de la imagen panorámica de la diapositiva 2 */
@@ -434,11 +434,15 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
   min-width:0; min-height:var(--scp-stage-h); margin:0; padding:0;
   background:transparent; color:#fff7e8;
   visibility:hidden; opacity:0; pointer-events:none;
-  transition:opacity .45s ease, visibility 0s linear .45s;
+  transform:translate3d(22px,0,0);
+  transition:transform .68s cubic-bezier(.22,.61,.36,1), opacity .55s ease, visibility 0s linear .68s;
+}
+#scp-home-carousel[data-transition-direction="previous"] .lp-scp-carousel-slide{
+  transform:translate3d(-22px,0,0);
 }
 #scp-home-carousel .lp-scp-carousel-slide.is-active{
-  z-index:1; visibility:visible; opacity:1; pointer-events:auto;
-  transition:opacity .45s ease;
+  z-index:1; visibility:visible; opacity:1; pointer-events:auto; transform:translate3d(0,0,0);
+  transition:transform .68s cubic-bezier(.22,.61,.36,1), opacity .55s ease;
 }
 /* 4 · Diapositiva 1 (canvas): conserva su proporción, nunca se estira */
 #scp-home-carousel canvas.scp-slide-1-integrated-image{
@@ -588,6 +592,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
   #scp-home-carousel .lp-scp-carousel-arrow,
   #scp-home-carousel .lp-scp-carousel-dots button,
   #scp-home-carousel .lp-scp-carousel-toggle{transition:none}
+  #scp-home-carousel .lp-scp-carousel-slide{transform:none}
 }
 @media (max-width:760px){
   #scp-home-carousel .scp-slide-2-restored-art{
@@ -1046,7 +1051,8 @@ function finalizeUpperLayout(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',finalizeUpperLayout,{once:true});else finalizeUpperLayout();
 })();
 </script><script id="scp-slide-1-integrated-canvas-loader">
-(()=>{const canvas=document.getElementById("scp-slide-1-integrated-canvas");if(!canvas)return;const ctx=canvas.getContext("2d");canvas.width=1671;canvas.height=941;const tasks=Array.from({length:16},(_,i)=>new Promise(resolve=>{const img=new Image();img.onload=()=>{const y=i*59,h=i===15?56:61;ctx.drawImage(img,0,0,img.naturalWidth,img.naturalHeight,0,y,1671,h);resolve(true)};img.onerror=()=>resolve(false);img.src="/assets/scp-slide-1-integrado-"+String(i).padStart(2,"0")+".webp"}));Promise.all(tasks).then(results=>{
+(()=>{const canvas=document.getElementById("scp-slide-1-integrated-canvas");if(!canvas)return;const ctx=canvas.getContext("2d");canvas.width=1671;canvas.height=941;const img=new Image();img.onload=()=>{
+ ctx.drawImage(img,0,0,1671,941);
  const labels=[["CONECTA",808,530],["ACOMPAÑA",668,630],["GARANTIZA",819,730],["VISIBILIZA",1360,530],["FACILITA",1500,630],["GESTIONA",1350,730]];
  labels.forEach(([label,x,y])=>{
   const g=ctx.createLinearGradient(0,y-25,0,y+25);g.addColorStop(0,"#fff2b0");g.addColorStop(.48,"#f4c34d");g.addColorStop(1,"#d99013");
@@ -1055,8 +1061,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   let size=25;ctx.font="bold "+size+"px Georgia,serif";while(ctx.measureText(label).width>156&&size>18){size--;ctx.font="bold "+size+"px Georgia,serif"}
   ctx.fillText(label,x,y+1);ctx.restore()
  });
- canvas.setAttribute("aria-label","El puente ideal entre la oferta y la demanda. SCP conecta, acompaña, garantiza, visibiliza, facilita y gestiona. Haz tu puente.");
- canvas.dataset.ready=results.every(Boolean)?"true":"partial"
-})})();
+ canvas.setAttribute("aria-label","El puente ideal entre la oferta y la demanda. Usuarios titulares y especialistas conectan en un puente cinematográfico. SCP conecta, acompaña, garantiza, visibiliza, facilita y gestiona. Haz tu puente.");
+ canvas.dataset.ready="true"
+};img.onerror=()=>{canvas.dataset.ready="error"};img.src="/assets/scp-slide-1-cinematica.webp"})();
 </script>
 </body></html>
