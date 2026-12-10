@@ -826,7 +826,7 @@ html body.scp-upper-page header.lex-organized-header #scp-home-account-access a:
       </nav>
     </details>
     <a class="logo" href="/index.html" aria-label="Servicios Canal Puente SCP">
-      <img class="lp-brand-emblem" src="/assets/scp-logo-garantizar-header.svg" alt="Logotipo de Servicios Canal Puente SCP con su puente dorado y sus iniciales SCP" decoding="async" fetchpriority="high">
+      <img class="lp-brand-emblem" src="/assets/scp-logo-profesor-header-transparente.svg" alt="Logotipo de Servicios Canal Puente SCP con su puente dorado y sus iniciales SCP" decoding="async" fetchpriority="high">
     </a>
     <form class="lp-service-search" id="lp-service-search" role="search"><div class="lp-search-field"><label for="lp-service-need">¿Qué servicio necesitas?</label><input id="lp-service-need" name="need" type="search" maxlength="240" autocomplete="off" placeholder="Ej.: limpieza dental, extranjería o diseño web"><details class="scp-header-picker scp-header-picker--service" id="scp-service-picker"><summary aria-label="Mostrar sectores y servicios" title="Mostrar sectores y servicios">▾</summary><div class="scp-header-picker__panel" id="scp-service-picker-options"></div></details></div><div class="lp-search-field lp-search-field--location"><label for="lp-service-location">¿Dónde?</label><input id="lp-service-location" name="location" type="text" maxlength="160" autocomplete="off" placeholder="País, ciudad, localidad o zona"><details class="scp-header-picker scp-header-picker--location" id="scp-location-picker"><summary aria-label="Mostrar países, regiones y ciudades" title="Mostrar países, regiones y ciudades">▾</summary><div class="scp-header-picker__panel" id="scp-location-picker-options"></div></details></div><button type="submit">Buscar <span aria-hidden="true">⌕</span></button><datalist id="scp-service-suggestions"><option value="Abogado"><option value="Trámite de extranjería"><option value="Nacionalidad y residencia"><option value="Homologación de títulos"><option value="Gestión documental"><option value="Limpieza dental"><option value="Odontología general"><option value="Ortodoncia"><option value="Fisioterapia"><option value="Cuidados a domicilio"><option value="Alquiler de vivienda"><option value="Revisión de contratos"><option value="Tasación"><option value="Reformas y mantenimiento"><option value="Clases de idiomas"><option value="Refuerzo escolar"><option value="Preparación de exámenes"><option value="Formación digital"><option value="Atención psicológica"><option value="Nutrición"><option value="Acompañamiento personal"><option value="Asesoría general"><option value="Diseño web y comunicación"><option value="Servicios a medida"></datalist><datalist id="scp-location-suggestions"><option value="Barcelona"><option value="Madrid"><option value="Valencia"><option value="Sevilla"><option value="Málaga"><option value="Bilbao"><option value="Zaragoza"><option value="Online / Internacional"><option value="París"><option value="Lisboa"><option value="Londres"><option value="Buenos Aires"><option value="Bogotá"><option value="Ciudad de México"></datalist></form>
     <nav class="scp-header-utilities" aria-label="Idioma">
@@ -1261,7 +1261,7 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
  function finalizeUpperLayout(){
   if(!header)return;
   const width=window.innerWidth;
-  const desktop=width>=900;
+  const desktop=width>=800;
   const mobile=width<=760;
   setImportant(header,'display','grid');
   setImportant(header,'box-sizing','border-box');
@@ -1271,7 +1271,7 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
   setImportant(header,'overflow','visible');
   setImportant(header,'grid-template-rows',desktop?'1fr':mobile?'58px auto auto':'50px 64px');
   setImportant(header,'grid-template-columns',desktop
-   ?'minmax(170px,200px) max-content minmax(0,380px) 40px max-content'
+   ?'minmax(112px,150px) minmax(190px,240px) minmax(200px,1fr) 36px max-content'
    :mobile
     ?'minmax(0,1fr) 46px max-content'
     :'minmax(150px,190px) minmax(0,1fr) 48px max-content');
@@ -1294,8 +1294,8 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
    setImportant(logo,'display','flex');setImportant(logo,'align-items','center');setImportant(logo,'justify-content','flex-start');
    setImportant(logo,'position','relative');setImportant(logo,'inset','auto');setImportant(logo,'transform','none');
    setImportant(logo,'grid-column',desktop?'1':mobile?'1':'1');setImportant(logo,'grid-row','1');
-   setImportant(logo,'width',desktop?'200px':mobile?'150px':'180px');setImportant(logo,'max-width','100%');
-   setImportant(logo,'height',desktop?'64px':mobile?'50px':'48px');setImportant(logo,'max-height','none');setImportant(logo,'overflow','visible');
+   setImportant(logo,'width',desktop?'148px':mobile?'150px':'180px');setImportant(logo,'max-width','100%');
+   setImportant(logo,'height',desktop?'50px':mobile?'50px':'48px');setImportant(logo,'max-height','none');setImportant(logo,'overflow','visible');
    const emblem=logo.querySelector('.lp-brand-emblem');
    if(emblem){setImportant(emblem,'position','static');setImportant(emblem,'display','block');setImportant(emblem,'width','100%');setImportant(emblem,'max-width','100%');setImportant(emblem,'height','100%');setImportant(emblem,'max-height','100%');setImportant(emblem,'object-fit','contain');setImportant(emblem,'clip-path','none');}
   }
@@ -1311,7 +1311,7 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
    setImportant(account,'grid-column',desktop?'2':mobile?'1 / -1':'2');
    setImportant(account,'grid-row',desktop?'1':mobile?'2':'1');
    setImportant(account,'align-items','center');setImportant(account,'justify-content',mobile?'stretch':'flex-end');setImportant(account,'flex-wrap','nowrap');
-   setImportant(account,'gap',mobile?'8px':'8px');setImportant(account,'width',mobile?'100%':'max-content');setImportant(account,'max-width','100%');setImportant(account,'min-width','0');setImportant(account,'height','auto');setImportant(account,'margin','0');setImportant(account,'padding','0');
+   setImportant(account,'gap',mobile?'8px':'8px');setImportant(account,'width',mobile?'100%':'max-content');setImportant(account,'max-width',desktop?'240px':'100%');setImportant(account,'min-width','0');setImportant(account,'height','auto');setImportant(account,'margin','0');setImportant(account,'padding','0');
    account.querySelectorAll(':scope > a').forEach(link=>{
     setImportant(link,'position','relative');setImportant(link,'inset','auto');setImportant(link,'transform','none');
     setImportant(link,'grid-column','auto');setImportant(link,'grid-row','auto');setImportant(link,'flex','0 1 auto');
