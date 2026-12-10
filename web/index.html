@@ -1138,7 +1138,7 @@ const currentLang=new URLSearchParams(window.location.search).get('lang');setLan
 /* Formulario existente, compacto y con el panel original anclado al campo. */
 html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined #lp-service-search{
  box-sizing:border-box!important;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) auto!important;
- align-items:end!important;gap:6px!important;padding:4px 6px!important;
+ align-items:end!important;gap:5px!important;padding:3px 5px!important;
  border:1px solid rgba(201,166,106,.78)!important;border-radius:11px!important;
  background:rgba(8,44,32,.92)!important;box-shadow:0 3px 10px rgba(0,0,0,.18)!important
 }
@@ -1147,32 +1147,31 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
  display:block!important;margin:0 0 2px!important;color:#f0d99e!important;font:600 10px/1.2 Arial,sans-serif!important
 }
 html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined #lp-service-search input{
- box-sizing:border-box!important;width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;height:32px!important;min-height:32px!important;
  padding:6px 31px 6px 10px!important;border:1px solid #aa8547!important;border-radius:8px!important;
  background:#fff7e4!important;color:#193a2d!important;font:13px/1.2 Arial,sans-serif!important
 }
 html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined #lp-service-search>button[type="submit"]{
- box-sizing:border-box!important;min-height:34px!important;height:34px!important;padding:6px 12px!important;
+ box-sizing:border-box!important;min-height:32px!important;height:32px!important;padding:5px 10px!important;
  border:1px solid #d4b66f!important;border-radius:8px!important;background:#681d36!important;
  color:#fff2d5!important;font:700 12px/1.2 Arial,sans-serif!important
 }
-html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined #lp-service-search .scp-header-picker{top:16px!important}
+html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined #lp-service-search .scp-header-picker{top:3px!important}
 html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined #lp-service-search .scp-header-picker__panel{
  position:absolute!important;top:calc(100% + 5px)!important;right:0!important;bottom:auto!important;left:auto!important;
  box-sizing:border-box!important;width:min(340px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;
  max-height:min(52vh,340px)!important;overflow-y:auto!important;overflow-x:hidden!important
 }
-@media(min-width:1181px){
- html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined #lp-service-search{
-  justify-self:center!important
- }
+html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined #lp-service-search .lp-search-field>label{
+ position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+ overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important
 }
-@media(max-width:1180px){
+@media(min-width:761px) and (max-width:1180px){
  html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined #lp-service-search{
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) auto!important;gap:5px!important
  }
  html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined #lp-service-search>button[type="submit"]{
-  grid-column:1/-1!important;width:100%!important
+  grid-column:auto!important;width:auto!important
  }
 }
 @media(max-width:540px){
@@ -1304,7 +1303,7 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
    setImportant(searchForm,'display','grid');setImportant(searchForm,'position','relative');setImportant(searchForm,'inset','auto');setImportant(searchForm,'transform','none');
    setImportant(searchForm,'grid-column',desktop?'2':mobile?'1 / -1':'1 / -1');
    setImportant(searchForm,'grid-row',desktop?'1':mobile?'3':'2');
-   setImportant(searchForm,'width','100%');setImportant(searchForm,'max-width',desktop?'600px':'100%');setImportant(searchForm,'min-width','0');setImportant(searchForm,'justify-self',desktop?'center':'stretch');setImportant(searchForm,'margin','0');
+   setImportant(searchForm,'width','100%');setImportant(searchForm,'max-width',desktop?'430px':(width>=761?'480px':'100%'));setImportant(searchForm,'min-width','0');setImportant(searchForm,'justify-self',mobile?'stretch':'center');setImportant(searchForm,'margin','0');
    setImportant(searchForm,'align-self','center');setImportant(searchForm,'z-index','12');
   }
   if(account){
