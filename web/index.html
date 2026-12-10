@@ -632,7 +632,37 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
   }
 }
 </style>
-</head>
+<style id="scp-under-carousel-access-controls">
+#scp-home-under-carousel-actions{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;width:100%;margin:0 auto;padding:10px 24px;box-sizing:border-box}
+#scp-home-under-carousel-actions .scp-categories-menu{position:relative;display:block;min-width:0}
+#scp-home-under-carousel-actions .scp-categories-menu>summary,
+#scp-home-under-carousel-actions .scp-categories-trigger{display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:9px 12px;border:1px solid rgba(223,194,129,.62);border-radius:9px;background:rgba(255,255,255,.055);color:#f6e8c9;font:700 13px/1.2 Arial,sans-serif;cursor:pointer;list-style:none;white-space:nowrap;box-sizing:border-box}
+#scp-home-under-carousel-actions .scp-categories-menu[open]>summary{background:#174334}
+#scp-home-under-carousel-actions .scp-categories-menu>summary::-webkit-details-marker{display:none}
+#scp-home-under-carousel-actions .scp-hamburger{font:22px/1 Arial,sans-serif;color:#e6ca88}
+#scp-home-under-carousel-actions .scp-categories-panel{position:absolute;z-index:1300;top:calc(100% + 10px);left:0;display:grid;grid-template-columns:1fr;gap:2px;width:min(310px,90vw);max-height:min(72vh,600px);overflow:auto;padding:10px;border:1px solid #c9a66a;border-radius:12px;background:#0b3023;box-shadow:0 16px 36px #0005;box-sizing:border-box}
+#scp-home-under-carousel-actions .scp-categories-panel a{display:block;padding:10px 12px;border-radius:7px;color:#f5e9ce;font:600 13px/1.35 Arial,sans-serif;text-decoration:none}
+#scp-home-under-carousel-actions .scp-categories-panel a:hover,
+#scp-home-under-carousel-actions .scp-categories-panel a:focus-visible{background:#ffffff13}
+#scp-home-under-carousel-actions>.scp-header-whatsapp{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:10px;width:min(100%,230px);min-width:206px;max-width:230px;height:44px;margin:0;padding:6px 13px;border:1px solid #c9a66a;border-radius:999px;background:linear-gradient(135deg,#164a36,#0c3024);color:#fff7e7;box-shadow:0 3px 10px #03181035,inset 0 1px #fff2d622;text-decoration:none}
+#scp-home-under-carousel-actions .scp-header-whatsapp-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid #c9a66a;border-radius:50%;background:#0b3023;color:#f3d18e;font:700 19px/1 Arial,sans-serif}
+#scp-home-under-carousel-actions .scp-header-whatsapp-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+#scp-home-under-carousel-actions .scp-header-whatsapp-copy strong{color:#fff7e7;font:700 13px/1.1 Arial,sans-serif}
+#scp-home-under-carousel-actions .scp-header-whatsapp-copy small{color:#e8d7b7;font:500 10px/1.1 Arial,sans-serif}
+#scp-home-under-carousel-actions .scp-categories-trigger,
+#scp-home-under-carousel-actions .lp-mobile-whatsapp{display:none}
+@media(max-width:760px){
+ #scp-home-under-carousel-actions{justify-content:center;gap:9px;padding:10px 14px}
+ #scp-home-under-carousel-actions>.scp-categories-menu,
+ #scp-home-under-carousel-actions>.scp-header-whatsapp{display:none}
+ #scp-home-under-carousel-actions .scp-categories-trigger{display:flex}
+ #scp-home-under-carousel-actions .lp-mobile-whatsapp{display:inline-flex;align-items:center;gap:9px;padding:5px 12px 5px 6px;border:1px solid #c6a66b;border-radius:999px;background:linear-gradient(135deg,#123b2c,#08291f);box-shadow:0 3px 10px #0003,inset 0 1px #fff2d622;color:#f3d18e;text-decoration:none;font:700 13px/1.35 Arial,sans-serif}
+ #scp-home-under-carousel-actions .lex-whatsapp-icon-shell{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border:1px solid #c4a367;border-radius:50%;background:radial-gradient(circle at 35% 28%,#285440,#0b2e21 72%);box-shadow:inset 0 1px #fff2d633}
+ #scp-home-under-carousel-actions .lex-whatsapp-icon{display:block;width:15px;height:15px;flex:0 0 15px;fill:none;stroke:#f0d28d;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ #scp-home-under-carousel-actions .scp-categories-trigger:focus-visible,
+ #scp-home-under-carousel-actions .lp-mobile-whatsapp:focus-visible{outline:3px solid #cc9d47;outline-offset:3px}
+}
+</style></head>
 <body class="lp-elegant-home lp-prueba-b"><!--lp-header:start--><header class="lex-organized-header scp-header-refined">
   <div class="scp-header-main">
     <details class="scp-categories-menu">
@@ -656,7 +686,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
       </nav>
     </details>
     <a class="logo" href="/index.html" aria-label="Servicios Canal Puente SCP">
-      <img class="lp-brand-emblem" src="/assets/scp-logo-garantizar-header.svg" alt="Logotipo de Servicios Canal Puente SCP con su puente dorado y sus iniciales SCP" decoding="async" fetchpriority="high">
+      <img class="lp-brand-emblem" src="/assets/scp-logo-puente-corazon-header.webp" alt="Logotipo de Servicios Canal Puente SCP con su puente dorado y sus iniciales SCP" decoding="async" fetchpriority="high">
     </a>
     <form class="lp-service-search" id="lp-service-search" role="search"><div class="lp-search-field"><label for="lp-service-need">¿Qué servicio necesitas?</label><input id="lp-service-need" name="need" type="search" maxlength="240" autocomplete="off" placeholder="Ej.: limpieza dental, extranjería o diseño web"><details class="scp-header-picker scp-header-picker--service" id="scp-service-picker"><summary aria-label="Mostrar sectores y servicios" title="Mostrar sectores y servicios">▾</summary><div class="scp-header-picker__panel" id="scp-service-picker-options"></div></details></div><div class="lp-search-field lp-search-field--location"><label for="lp-service-location">¿Dónde?</label><input id="lp-service-location" name="location" type="text" maxlength="160" autocomplete="off" placeholder="País, ciudad, localidad o zona"><details class="scp-header-picker scp-header-picker--location" id="scp-location-picker"><summary aria-label="Mostrar países, regiones y ciudades" title="Mostrar países, regiones y ciudades">▾</summary><div class="scp-header-picker__panel" id="scp-location-picker-options"></div></details></div><button type="submit">Buscar <span aria-hidden="true">⌕</span></button><datalist id="scp-service-suggestions"><option value="Abogado"><option value="Trámite de extranjería"><option value="Nacionalidad y residencia"><option value="Homologación de títulos"><option value="Gestión documental"><option value="Limpieza dental"><option value="Odontología general"><option value="Ortodoncia"><option value="Fisioterapia"><option value="Cuidados a domicilio"><option value="Alquiler de vivienda"><option value="Revisión de contratos"><option value="Tasación"><option value="Reformas y mantenimiento"><option value="Clases de idiomas"><option value="Refuerzo escolar"><option value="Preparación de exámenes"><option value="Formación digital"><option value="Atención psicológica"><option value="Nutrición"><option value="Acompañamiento personal"><option value="Asesoría general"><option value="Diseño web y comunicación"><option value="Servicios a medida"></datalist><datalist id="scp-location-suggestions"><option value="Barcelona"><option value="Madrid"><option value="Valencia"><option value="Sevilla"><option value="Málaga"><option value="Bilbao"><option value="Zaragoza"><option value="Online / Internacional"><option value="París"><option value="Lisboa"><option value="Londres"><option value="Buenos Aires"><option value="Bogotá"><option value="Ciudad de México"></datalist></form>
     <nav class="scp-header-utilities" aria-label="Idioma">
@@ -683,7 +713,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
 </nav>
 </header><!--lp-header:end-->
 
-<main><section class="lp-scp-hero" aria-labelledby="scp-home-title"><div class="lp-scp-hero-inner"><div class="lp-scp-carousel" id="scp-home-carousel" role="region" aria-roledescription="carrusel" aria-label="Escaparate principal de SCP"><div class="lp-scp-carousel-stage"><div class="lp-scp-carousel-slide is-active" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="1 de 9" aria-hidden="false"><canvas id="scp-slide-1-integrated-canvas" class="scp-slide-1-integrated-image" role="img" aria-label="El puente ideal entre la oferta y la demanda. Usuarios titulares a la izquierda; especialistas abogados y médicos a la derecha. El circuito SCP conecta, acompaña y garantiza a los titulares; visibiliza, facilita y gestiona para los especialistas. Haz tu puente." width="1671" height="941"></canvas></div>
+<main><section class="lp-scp-hero" aria-labelledby="scp-home-title"><div class="lp-scp-hero-inner"><div class="lp-scp-carousel" id="scp-home-carousel" role="region" aria-roledescription="carrusel" aria-label="Escaparate principal de SCP"><div class="lp-scp-carousel-stage"><div class="lp-scp-carousel-slide is-active" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="1 de 9" aria-hidden="false"><img id="scp-slide-1-integrated-canvas" class="scp-slide-1-integrated-image" src="/assets/scp-slide-1-segunda-opcion.webp" width="1671" height="941" alt="Puente de Barcelona al atardecer con personas que conectan, botones de Demanda y Oferta y el circuito SCP reflejado en el agua." decoding="async" fetchpriority="high"></div>
 <div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="12000" role="group" aria-roledescription="diapositiva" aria-label="2 de 9" aria-hidden="true" inert><div class="scp-slide-2-restored-art">
   <img class="scp-slide-2-desktop-image" src="/assets/scp-slide-2-cinematografica.webp" width="1915" height="821" alt="Mujer con traje burdeos y top verde apunta hacia una diana rota con la etiqueta antiguo método y problemas de servicios." loading="lazy" decoding="async">
   <a href="#scp-home-carousel" class="lp-scp-intro-action-primary scp-slide-2-desktop-link" onclick="event.preventDefault();document.querySelector('#scp-home-carousel [data-scp-dot=&quot;2&quot;]')?.click();return false">Descubre el nuevo método →</a>
@@ -982,7 +1012,17 @@ const currentLang=new URLSearchParams(window.location.search).get('lang');setLan
   Array.from(categories.querySelectorAll('a')).slice(0,5).forEach(link=>primary.appendChild(link.cloneNode(true)));
   primary.appendChild(menu);logo.insertAdjacentElement('afterend',primary);
  }
- if(carousel&&search&&search.previousElementSibling!==carousel)carousel.insertAdjacentElement('afterend',search);
+ let actions=carousel&&document.getElementById('scp-home-under-carousel-actions');
+ if(carousel&&!actions){
+  actions=document.createElement('div');actions.id='scp-home-under-carousel-actions';actions.setAttribute('aria-label','Accesos rápidos');
+  carousel.insertAdjacentElement('afterend',actions);
+ }
+ if(actions){
+  if(menu)actions.appendChild(menu);
+  const desktopWhatsapp=header&&header.querySelector(':scope > .scp-header-whatsapp');
+  if(desktopWhatsapp)actions.appendChild(desktopWhatsapp);
+ }
+ if(actions&&search&&search.previousElementSibling!==actions)actions.insertAdjacentElement('afterend',search);
 
 function finalizeUpperLayout(){
  if(window.innerWidth<=760)return;
@@ -1001,7 +1041,7 @@ function finalizeUpperLayout(){
   const utility=header.querySelector('.scp-header-utilities');
   const whatsapp=header.querySelector(':scope > .scp-header-whatsapp');
   const account=header.querySelector('#scp-home-account-access');
-  [[brand,'1','1'],[primary,'2','1'],[utility,'3','1'],[whatsapp,'1','2'],[account,'2 / 4','2']].forEach(([el,col,row])=>{
+  [[brand,'1','1 / 3'],[primary,'2','1'],[utility,'3','1'],[account,'2 / 4','2']].forEach(([el,col,row])=>{
    if(!el)return;
    el.style.setProperty('grid-column',col,'important');
    el.style.setProperty('grid-row',row,'important');
@@ -1009,6 +1049,12 @@ function finalizeUpperLayout(){
    el.style.setProperty('inset','auto','important');
    el.style.setProperty('transform','none','important')
   });
+  if(brand){
+   brand.style.setProperty('display','flex','important');brand.style.setProperty('align-items','center','important');brand.style.setProperty('justify-content','center','important');
+   brand.style.setProperty('width','190px','important');brand.style.setProperty('max-width','190px','important');brand.style.setProperty('height','132px','important');brand.style.setProperty('max-height','132px','important');brand.style.setProperty('overflow','visible','important');
+   const emblem=brand.querySelector('.lp-brand-emblem');
+   if(emblem){emblem.style.setProperty('position','static','important');emblem.style.setProperty('width','190px','important');emblem.style.setProperty('max-width','190px','important');emblem.style.setProperty('height','auto','important');emblem.style.setProperty('max-height','none','important');emblem.style.setProperty('object-fit','contain','important');emblem.style.setProperty('clip-path','none','important')}
+  }
   if(account){
    account.style.setProperty('display','grid','important');
    account.style.setProperty('grid-template-columns','repeat(2,minmax(0,1fr))','important');
@@ -1046,19 +1092,5 @@ function finalizeUpperLayout(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',finalizeUpperLayout,{once:true});else finalizeUpperLayout();
 })();
-</script><script id="scp-slide-1-integrated-canvas-loader">
-(()=>{const canvas=document.getElementById("scp-slide-1-integrated-canvas");if(!canvas)return;const ctx=canvas.getContext("2d");canvas.width=1671;canvas.height=941;const img=new Image();img.onload=()=>{
- ctx.drawImage(img,0,0,1671,941);
- const labels=[["CONECTA",808,530],["ACOMPAÑA",668,630],["GARANTIZA",819,730],["VISIBILIZA",1360,530],["FACILITA",1500,630],["GESTIONA",1350,730]];
- labels.forEach(([label,x,y])=>{
-  const g=ctx.createLinearGradient(0,y-25,0,y+25);g.addColorStop(0,"#fff2b0");g.addColorStop(.48,"#f4c34d");g.addColorStop(1,"#d99013");
-  ctx.save();ctx.beginPath();ctx.ellipse(x,y,88,35,0,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="#b86c07";ctx.lineWidth=1.5;ctx.stroke();
-  ctx.fillStyle="#17110a";ctx.textAlign="center";ctx.textBaseline="middle";
-  let size=25;ctx.font="bold "+size+"px Georgia,serif";while(ctx.measureText(label).width>156&&size>18){size--;ctx.font="bold "+size+"px Georgia,serif"}
-  ctx.fillText(label,x,y+1);ctx.restore()
- });
- canvas.setAttribute("aria-label","El puente ideal entre la oferta y la demanda. Usuarios titulares y especialistas conectan en un puente cinematográfico. SCP conecta, acompaña, garantiza, visibiliza, facilita y gestiona. Haz tu puente.");
- canvas.dataset.ready="true"
-};img.onerror=()=>{canvas.dataset.ready="error"};img.src="/assets/scp-slide-1-cinematica.webp"})();
 </script>
 </body></html>
