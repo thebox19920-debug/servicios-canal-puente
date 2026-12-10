@@ -445,7 +445,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
   transition:transform .68s cubic-bezier(.22,.61,.36,1), opacity .55s ease;
 }
 /* 4 · Diapositiva 1 (canvas): conserva su proporción, nunca se estira */
-#scp-home-carousel canvas.scp-slide-1-integrated-image{
+#scp-home-carousel img.scp-slide-1-integrated-image{
   display:block; box-sizing:border-box; margin:0; padding:0;
   width:100%; height:auto; max-width:calc(var(--scp-stage-h) * 1.7758);
   aspect-ratio:1671 / 941; object-fit:contain;
@@ -662,6 +662,69 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
  #scp-home-under-carousel-actions .scp-categories-trigger:focus-visible,
  #scp-home-under-carousel-actions .lp-mobile-whatsapp:focus-visible{outline:3px solid #cc9d47;outline-offset:3px}
 }
+</style><style id="scp-reference-header-and-slide-actions">
+html body.scp-upper-page header.lex-organized-header.lex-organized-header{
+ background:linear-gradient(90deg,#062b20 0%,#0b3426 52%,#062b20 100%)!important;
+ border:0!important;border-bottom:1px solid #c9a66a!important;border-radius:0!important;
+ box-shadow:0 6px 20px rgba(0,0,0,.2)!important;z-index:40!important
+}
+html body.scp-upper-page header.lex-organized-header.lex-organized-header nav.scp-reference-primary-nav{
+ grid-column:2!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:nowrap!important;gap:clamp(10px,1.35vw,22px)!important;width:100%!important;min-width:0!important
+}
+html body.scp-upper-page header.lex-organized-header .scp-reference-primary-nav>a{
+ color:#fff7e7!important;-webkit-text-fill-color:#fff7e7!important;font:500 clamp(13px,1vw,16px)/1.2 Arial,sans-serif!important;
+ padding:8px 0!important;text-decoration:none!important
+}
+html body.scp-upper-page header.lex-organized-header .scp-reference-primary-nav>a:hover,
+html body.scp-upper-page header.lex-organized-header .scp-reference-primary-nav>a:focus-visible{
+ color:#f0d28d!important;-webkit-text-fill-color:#f0d28d!important
+}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access{
+ grid-column:3!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex-wrap:nowrap!important;gap:12px!important;width:max-content!important;max-width:none!important;margin:0!important;padding:0!important
+}
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access>a.lex-account-signin,
+html body.scp-upper-page header.lex-organized-header #scp-home-account-access>a.lex-account-membership{
+ grid-column:auto!important;grid-row:1!important;min-height:42px!important;white-space:nowrap!important
+}
+html body.scp-upper-page header.lex-organized-header .scp-header-utilities{grid-column:4!important;grid-row:1!important;color:#fff7e7!important}
+html body.scp-upper-page header.lex-organized-header .lex-language-menu>summary{color:#fff7e7!important}
+#scp-home-carousel .lp-scp-carousel-slide:has(> img.scp-slide-1-integrated-image){position:relative}
+#scp-home-carousel img.scp-slide-1-integrated-image{
+ display:block;box-sizing:border-box;margin:0;padding:0;width:100%;height:auto;
+ max-width:calc(var(--scp-stage-h) * 1.7758);aspect-ratio:1671 / 941;object-fit:contain
+}
+#scp-home-carousel .scp-slide-1-html-actions{
+ position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:min(100%,calc(var(--scp-stage-h) * 1.7758));aspect-ratio:1671 / 941;height:auto;
+ pointer-events:none
+}
+#scp-home-carousel .scp-slide-1-html-actions>a.scp-slide-1-demand-link,
+#scp-home-carousel .scp-slide-1-html-actions>a.scp-slide-1-offer-link{
+ position:absolute;display:block;box-sizing:border-box;top:66.2%;height:16.2%;width:15.2%;
+ padding:0;margin:0;border:0;border-radius:14px;background:transparent!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;font-size:0!important;
+ opacity:0!important;box-shadow:none!important;text-decoration:none!important;pointer-events:auto;z-index:5
+}
+#scp-home-carousel .scp-slide-1-html-actions>a.scp-slide-1-demand-link{left:3%}
+#scp-home-carousel .scp-slide-1-html-actions>a.scp-slide-1-offer-link{left:18.8%}
+#scp-home-carousel .scp-slide-1-html-actions>a:focus-visible{
+ opacity:.14!important;outline:3px solid #ffe6a1!important;outline-offset:1px!important;background:rgba(255,230,161,.18)!important
+}
+@media(min-width:761px) and (max-width:1120px){
+ html body.scp-upper-page header.lex-organized-header.lex-organized-header{grid-template-columns:210px minmax(0,1fr) max-content max-content!important;gap:0 10px!important;padding-inline:20px!important}
+ html body.scp-upper-page header.lex-organized-header .logo,
+ html body.scp-upper-page header.lex-organized-header .logo .lp-brand-emblem{width:210px!important;max-width:210px!important}
+ html body.scp-upper-page header.lex-organized-header .scp-reference-primary-nav>a{font-size:12px!important}
+ html body.scp-upper-page header.lex-organized-header #scp-home-account-access{gap:6px!important}
+}
+@media(max-width:760px){
+ html body header.lp-mobile-head{background:#0b3023!important;border-bottom:1px solid #c9a66a!important;color:#fff7e7!important}
+ html body header.lp-mobile-head .lp-mobile-quicklinks a,
+ html body header.lp-mobile-head .lp-mobile-account>a{color:#fff7e7!important}
+ #scp-home-carousel .scp-slide-1-html-actions>a{height:16.2%;top:66.2%}
+}
 </style></head>
 <body class="lp-elegant-home lp-prueba-b"><!--lp-header:start--><header class="lex-organized-header scp-header-refined">
   <div class="scp-header-main">
@@ -686,7 +749,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
       </nav>
     </details>
     <a class="logo" href="/index.html" aria-label="Servicios Canal Puente SCP">
-      <img class="lp-brand-emblem" src="/assets/scp-logo-puente-corazon-header.webp" alt="Logotipo de Servicios Canal Puente SCP con su puente dorado y sus iniciales SCP" decoding="async" fetchpriority="high">
+      <img class="lp-brand-emblem" src="/assets/scp-logo-header-referencia.png" alt="Logotipo de Servicios Canal Puente SCP con su puente dorado y sus iniciales SCP" decoding="async" fetchpriority="high">
     </a>
     <form class="lp-service-search" id="lp-service-search" role="search"><div class="lp-search-field"><label for="lp-service-need">¿Qué servicio necesitas?</label><input id="lp-service-need" name="need" type="search" maxlength="240" autocomplete="off" placeholder="Ej.: limpieza dental, extranjería o diseño web"><details class="scp-header-picker scp-header-picker--service" id="scp-service-picker"><summary aria-label="Mostrar sectores y servicios" title="Mostrar sectores y servicios">▾</summary><div class="scp-header-picker__panel" id="scp-service-picker-options"></div></details></div><div class="lp-search-field lp-search-field--location"><label for="lp-service-location">¿Dónde?</label><input id="lp-service-location" name="location" type="text" maxlength="160" autocomplete="off" placeholder="País, ciudad, localidad o zona"><details class="scp-header-picker scp-header-picker--location" id="scp-location-picker"><summary aria-label="Mostrar países, regiones y ciudades" title="Mostrar países, regiones y ciudades">▾</summary><div class="scp-header-picker__panel" id="scp-location-picker-options"></div></details></div><button type="submit">Buscar <span aria-hidden="true">⌕</span></button><datalist id="scp-service-suggestions"><option value="Abogado"><option value="Trámite de extranjería"><option value="Nacionalidad y residencia"><option value="Homologación de títulos"><option value="Gestión documental"><option value="Limpieza dental"><option value="Odontología general"><option value="Ortodoncia"><option value="Fisioterapia"><option value="Cuidados a domicilio"><option value="Alquiler de vivienda"><option value="Revisión de contratos"><option value="Tasación"><option value="Reformas y mantenimiento"><option value="Clases de idiomas"><option value="Refuerzo escolar"><option value="Preparación de exámenes"><option value="Formación digital"><option value="Atención psicológica"><option value="Nutrición"><option value="Acompañamiento personal"><option value="Asesoría general"><option value="Diseño web y comunicación"><option value="Servicios a medida"></datalist><datalist id="scp-location-suggestions"><option value="Barcelona"><option value="Madrid"><option value="Valencia"><option value="Sevilla"><option value="Málaga"><option value="Bilbao"><option value="Zaragoza"><option value="Online / Internacional"><option value="París"><option value="Lisboa"><option value="Londres"><option value="Buenos Aires"><option value="Bogotá"><option value="Ciudad de México"></datalist></form>
     <nav class="scp-header-utilities" aria-label="Idioma">
@@ -713,7 +776,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
 </nav>
 </header><!--lp-header:end-->
 
-<main><section class="lp-scp-hero" aria-labelledby="scp-home-title"><div class="lp-scp-hero-inner"><div class="lp-scp-carousel" id="scp-home-carousel" role="region" aria-roledescription="carrusel" aria-label="Escaparate principal de SCP"><div class="lp-scp-carousel-stage"><div class="lp-scp-carousel-slide is-active" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="1 de 9" aria-hidden="false"><img id="scp-slide-1-integrated-canvas" class="scp-slide-1-integrated-image" src="/assets/scp-slide-1-segunda-opcion.webp" width="1671" height="941" alt="Puente de Barcelona al atardecer con personas que conectan, botones de Demanda y Oferta y el circuito SCP reflejado en el agua." decoding="async" fetchpriority="high"></div>
+<main><section class="lp-scp-hero" aria-labelledby="scp-home-title"><div class="lp-scp-hero-inner"><div class="lp-scp-carousel" id="scp-home-carousel" role="region" aria-roledescription="carrusel" aria-label="Escaparate principal de SCP"><div class="lp-scp-carousel-stage"><div class="lp-scp-carousel-slide is-active" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="1 de 9" aria-hidden="false"><img id="scp-slide-1-integrated-image" class="scp-slide-1-integrated-image" src="/assets/scp-slide-1-segunda-opcion.webp" width="1671" height="941" alt="Puente de Barcelona al atardecer con personas que conectan, botones de Demanda y Oferta y el circuito SCP reflejado en el agua." decoding="async" fetchpriority="high"></div>
 <div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="12000" role="group" aria-roledescription="diapositiva" aria-label="2 de 9" aria-hidden="true" inert><div class="scp-slide-2-restored-art">
   <img class="scp-slide-2-desktop-image" src="/assets/scp-slide-2-cinematografica.webp" width="1915" height="821" alt="Mujer con traje burdeos y top verde apunta hacia una diana rota con la etiqueta antiguo método y problemas de servicios." loading="lazy" decoding="async">
   <a href="#scp-home-carousel" class="lp-scp-intro-action-primary scp-slide-2-desktop-link" onclick="event.preventDefault();document.querySelector('#scp-home-carousel [data-scp-dot=&quot;2&quot;]')?.click();return false">Descubre el nuevo método →</a>
@@ -1002,13 +1065,12 @@ const currentLang=new URLSearchParams(window.location.search).get('lang');setLan
  const logo=header&&header.querySelector('a.logo');
  const carousel=document.getElementById('scp-home-carousel');
  const search=document.getElementById('lp-service-search');
- const main=document.querySelector('main');
+ const account=header&&header.querySelector('#scp-home-account-access');
  body.classList.add('scp-upper-page');
- const setHeaderHeight=()=>{if(!header)return;if(window.innerWidth>760){header.style.setProperty('height','150px','important');header.style.setProperty('min-height','150px','important');header.style.setProperty('grid-template-rows','52px 78px','important')}else{header.style.removeProperty('height');header.style.removeProperty('min-height');header.style.removeProperty('grid-template-rows')}};
+ const setHeaderHeight=()=>{if(!header)return;if(window.innerWidth>760){header.style.setProperty('height','92px','important');header.style.setProperty('min-height','92px','important');header.style.setProperty('max-height','92px','important');header.style.setProperty('grid-template-rows','1fr','important')}else{header.style.removeProperty('height');header.style.removeProperty('min-height');header.style.removeProperty('max-height');header.style.removeProperty('grid-template-rows')}};
  setHeaderHeight();window.addEventListener('resize',setHeaderHeight,{passive:true});
  if(header&&categories&&menu&&logo&&!header.querySelector('.scp-reference-primary-nav')){
-  const primary=document.createElement('nav');primary.className='scp-reference-primary-nav';
-  primary.setAttribute('aria-label','Navegación principal');
+  const primary=document.createElement('nav');primary.className='scp-reference-primary-nav';primary.setAttribute('aria-label','Navegación principal');
   Array.from(categories.querySelectorAll('a')).slice(0,5).forEach(link=>primary.appendChild(link.cloneNode(true)));
   primary.appendChild(menu);logo.insertAdjacentElement('afterend',primary);
  }
@@ -1022,73 +1084,53 @@ const currentLang=new URLSearchParams(window.location.search).get('lang');setLan
   const desktopWhatsapp=header&&header.querySelector(':scope > .scp-header-whatsapp');
   if(desktopWhatsapp)actions.appendChild(desktopWhatsapp);
  }
+ const firstSlide=carousel&&carousel.querySelector('[data-scp-slide]');
+ const roleLinks=account?[...account.querySelectorAll('.lex-service-registration,.lex-service-offer')]:[];
+ if(firstSlide&&roleLinks.length){
+  let overlay=firstSlide.querySelector('.scp-slide-1-html-actions');
+  if(!overlay){overlay=document.createElement('div');overlay.className='scp-slide-1-html-actions';overlay.setAttribute('role','group');overlay.setAttribute('aria-label','Accesos de Usuarios Titulares y Especialistas');firstSlide.appendChild(overlay)}
+  roleLinks.forEach((link,index)=>{link.classList.add(index===0?'scp-slide-1-demand-link':'scp-slide-1-offer-link');overlay.appendChild(link)});
+ }
  if(actions&&search&&search.previousElementSibling!==actions)actions.insertAdjacentElement('afterend',search);
 
 function finalizeUpperLayout(){
  if(window.innerWidth<=760)return;
  if(header){
   header.style.setProperty('display','grid','important');
-  header.style.setProperty('grid-template-columns','190px minmax(0,1fr) 140px','important');
-  header.style.setProperty('grid-template-rows','52px 78px','important');
-  header.style.setProperty('height','150px','important');
-  header.style.setProperty('min-height','150px','important');
-  header.style.setProperty('max-height','150px','important');
-  header.style.setProperty('align-content','center','important');
-  header.style.setProperty('padding','7px 28px','important');
-  header.style.setProperty('gap','5px 14px','important');
+  header.style.setProperty('grid-template-columns','260px minmax(0,1fr) max-content max-content','important');
+  header.style.setProperty('grid-template-rows','1fr','important');
+  header.style.setProperty('height','92px','important');header.style.setProperty('min-height','92px','important');header.style.setProperty('max-height','92px','important');
+  header.style.setProperty('align-content','center','important');header.style.setProperty('padding','4px clamp(22px,4.4vw,74px)','important');header.style.setProperty('gap','0 18px','important');
   const brand=header.querySelector('a.logo');
   const primary=header.querySelector('.scp-reference-primary-nav');
   const utility=header.querySelector('.scp-header-utilities');
-  const whatsapp=header.querySelector(':scope > .scp-header-whatsapp');
   const account=header.querySelector('#scp-home-account-access');
-  [[brand,'1','1 / 3'],[primary,'2','1'],[utility,'3','1'],[account,'2 / 4','2']].forEach(([el,col,row])=>{
+  [[brand,'1','1'],[primary,'2','1'],[account,'3','1'],[utility,'4','1']].forEach(([el,col,row])=>{
    if(!el)return;
-   el.style.setProperty('grid-column',col,'important');
-   el.style.setProperty('grid-row',row,'important');
-   el.style.setProperty('position','relative','important');
-   el.style.setProperty('inset','auto','important');
-   el.style.setProperty('transform','none','important')
+   el.style.setProperty('grid-column',col,'important');el.style.setProperty('grid-row',row,'important');
+   el.style.setProperty('position','relative','important');el.style.setProperty('inset','auto','important');el.style.setProperty('transform','none','important')
   });
   if(brand){
    brand.style.setProperty('display','flex','important');brand.style.setProperty('align-items','center','important');brand.style.setProperty('justify-content','center','important');
-   brand.style.setProperty('width','190px','important');brand.style.setProperty('max-width','190px','important');brand.style.setProperty('height','132px','important');brand.style.setProperty('max-height','132px','important');brand.style.setProperty('overflow','visible','important');
+   brand.style.setProperty('width','260px','important');brand.style.setProperty('max-width','260px','important');brand.style.setProperty('height','84px','important');brand.style.setProperty('max-height','84px','important');brand.style.setProperty('overflow','visible','important');
    const emblem=brand.querySelector('.lp-brand-emblem');
-   if(emblem){emblem.style.setProperty('position','static','important');emblem.style.setProperty('width','190px','important');emblem.style.setProperty('max-width','190px','important');emblem.style.setProperty('height','auto','important');emblem.style.setProperty('max-height','none','important');emblem.style.setProperty('object-fit','contain','important');emblem.style.setProperty('clip-path','none','important')}
+   if(emblem){emblem.style.setProperty('position','static','important');emblem.style.setProperty('width','260px','important');emblem.style.setProperty('max-width','260px','important');emblem.style.setProperty('height','auto','important');emblem.style.setProperty('max-height','84px','important');emblem.style.setProperty('object-fit','contain','important');emblem.style.setProperty('clip-path','none','important')}
   }
+  if(primary){primary.style.setProperty('grid-column','2','important');primary.style.setProperty('grid-row','1','important');primary.style.setProperty('min-width','0','important')}
   if(account){
-   account.style.setProperty('display','grid','important');
-   account.style.setProperty('grid-template-columns','repeat(2,minmax(0,1fr))','important');
-   account.style.setProperty('grid-template-rows','44px 29px','important');
-   account.style.setProperty('width','100%','important');
-   account.style.setProperty('max-width','660px','important');
-   account.style.setProperty('margin','0 auto','important')
+   account.style.setProperty('display','flex','important');account.style.setProperty('grid-template-columns','none','important');account.style.setProperty('grid-template-rows','none','important');
+   account.style.setProperty('align-items','center','important');account.style.setProperty('justify-content','flex-end','important');account.style.setProperty('flex-wrap','nowrap','important');
+   account.style.setProperty('gap','12px','important');account.style.setProperty('width','max-content','important');account.style.setProperty('max-width','none','important');account.style.setProperty('margin','0','important');account.style.setProperty('padding','0','important');
+   account.querySelectorAll(':scope > a').forEach(link=>{link.style.setProperty('grid-column','auto','important');link.style.setProperty('grid-row','auto','important');link.style.setProperty('position','relative','important');link.style.setProperty('inset','auto','important');link.style.setProperty('transform','none','important')});
   }
+  if(utility){utility.style.setProperty('grid-column','4','important');utility.style.setProperty('grid-row','1','important')}
  }
  const hero=document.querySelector('main .lp-scp-hero');
- if(hero){
-  hero.style.setProperty('display','block','important');
-  hero.style.setProperty('align-items','initial','important');
-  hero.style.setProperty('padding','0','important');
-  hero.style.setProperty('margin','0','important');
-  hero.style.setProperty('min-height','0','important');
-  hero.style.setProperty('background-color','#0b3023','important')
- }
+ if(hero){hero.style.setProperty('display','block','important');hero.style.setProperty('align-items','initial','important');hero.style.setProperty('padding','0','important');hero.style.setProperty('margin','0','important');hero.style.setProperty('min-height','0','important');hero.style.setProperty('background-color','#0b3023','important')}
  const inner=document.querySelector('main .lp-scp-hero-inner');
  const stage=document.querySelector('#scp-home-carousel .lp-scp-carousel-stage');
- if(inner){
-  inner.style.setProperty('position','relative','important');
-  inner.style.setProperty('left','50%','important');
-  inner.style.setProperty('width','100vw','important');
-  inner.style.setProperty('max-width','100vw','important');
-  inner.style.setProperty('margin-left','-50vw','important');
-  inner.style.setProperty('padding','0','important')
- }
- if(stage){
-  stage.style.setProperty('width','100%','important');
-  stage.style.setProperty('max-width','none','important');
-  stage.style.setProperty('margin','0','important');
-  stage.style.setProperty('left','auto','important')
- }
+ if(inner){inner.style.setProperty('position','relative','important');inner.style.setProperty('left','50%','important');inner.style.setProperty('width','100vw','important');inner.style.setProperty('max-width','100vw','important');inner.style.setProperty('margin-left','-50vw','important');inner.style.setProperty('padding','0','important')}
+ if(stage){stage.style.setProperty('width','100%','important');stage.style.setProperty('max-width','none','important');stage.style.setProperty('margin','0','important');stage.style.setProperty('left','auto','important')}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',finalizeUpperLayout,{once:true});else finalizeUpperLayout();
 })();

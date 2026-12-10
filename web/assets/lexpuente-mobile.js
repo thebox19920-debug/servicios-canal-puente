@@ -30,9 +30,8 @@
   account.setAttribute('aria-label','Acceso a tu cuenta');
   const categoriesTrigger=head.querySelector('.scp-categories-trigger');
   account.innerHTML='<a class="lex-account-signin" href="/iniciar-sesion.html">Iniciar sesión</a>'+
-    '<a class="lex-account-membership" href="/planes.html">Suscripciones</a>'+
-    '<a class="lex-service-registration" href="/registro.html?tipo=titular&solicitud=servicio"><span aria-hidden="true">+</span> Publica el servicio que buscas</a>'+
-    '<a class="lex-service-offer" href="/registro.html?tipo=especialista"><span aria-hidden="true">+</span> Publica los servicios que ofreces</a>'+
+    '<a class="lex-account-membership" href="/planes.html">Suscripciones</a>';
+
 
   if(categoriesTrigger)account.prepend(categoriesTrigger);
   head.append(account);
