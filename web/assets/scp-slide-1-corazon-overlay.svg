@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="216" viewBox="0 0 252 216">
+  <defs>
+    <linearGradient id="heartFill" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#09291f"/>
+      <stop offset=".52" stop-color="#073126"/>
+      <stop offset="1" stop-color="#041d18"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0b0"/>
+      <stop offset=".28" stop-color="#d6a64e"/>
+      <stop offset=".5" stop-color="#fff0a3"/>
+      <stop offset=".76" stop-color="#b77920"/>
+      <stop offset="1" stop-color="#f8d980"/>
+    </linearGradient>
+    <linearGradient id="typeGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0b4"/>
+      <stop offset=".48" stop-color="#f0cb70"/>
+      <stop offset="1" stop-color="#b77c28"/>
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="textShadow" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="blur"/>
+      <feOffset dy="1.5" result="offset"/>
+      <feMerge><feMergeNode in="offset"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M126 211
+    C113 199 8 134 8 78
+    C8 39 39 15 73 16
+    C98 17 115 37 126 55
+    C137 37 154 17 179 16
+    C213 15 244 39 244 78
+    C244 134 139 199 126 211Z"
+    fill="url(#heartFill)" stroke="#b37a28" stroke-width="8" opacity=".8" filter="url(#glow)"/>
+  <path d="M126 211
+    C113 199 8 134 8 78
+    C8 39 39 15 73 16
+    C98 17 115 37 126 55
+    C137 37 154 17 179 16
+    C213 15 244 39 244 78
+    C244 134 139 199 126 211Z"
+    fill="url(#heartFill)" stroke="url(#gold)" stroke-width="3.1"/>
+  <path d="M126 204
+    C112 192 16 132 16 79
+    C16 45 43 23 73 24
+    C96 25 113 45 126 63
+    C139 45 156 25 179 24
+    C209 23 236 45 236 79
+    C236 132 140 192 126 204Z"
+    fill="none" stroke="#f3d37e" stroke-width="1" opacity=".83"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity=".83">
+    <path d="M72 55 C81 43 96 45 102 57 C105 64 100 71 94 70 C88 69 88 61 94 59 C98 58 100 61 99 64"/>
+    <path d="M180 55 C171 43 156 45 150 57 C147 64 152 71 158 70 C164 69 164 61 158 59 C154 58 152 61 153 64"/>
+    <path d="M108 51 C113 57 119 60 126 61 C133 60 139 57 144 51"/>
+    <path d="M107 184 C113 176 120 175 126 184 C132 175 139 176 145 184 C139 190 132 193 126 195 C120 193 113 190 107 184Z"/>
+    <path d="M118 186 L126 180 L134 186"/>
+  </g>
+  <circle cx="126" cy="68" r="2" fill="url(#gold)"/>
+  <text x="126" y="115" text-anchor="middle" fill="url(#typeGold)" stroke="#4a2d0b" stroke-width=".7" paint-order="stroke" font-family="Georgia, 'Times New Roman', serif" font-size="57" font-weight="700" letter-spacing="1.5" filter="url(#textShadow)">SCP</text>
+  <text x="126" y="144" text-anchor="middle" fill="#f3d77e" stroke="#3a2a12" stroke-width=".35" paint-order="stroke" font-family="Georgia, 'Times New Roman', serif" font-size="21.5" font-style="italic" filter="url(#textShadow)">Haz tu puente</text>
+  <text x="126" y="167" text-anchor="middle" fill="#f7e4ac" stroke="#263022" stroke-width=".25" paint-order="stroke" font-family="Georgia, 'Times New Roman', serif" font-size="15.3" font-style="italic">Match de servicios</text>
+</svg>
