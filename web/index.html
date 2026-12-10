@@ -1261,7 +1261,7 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
  function finalizeUpperLayout(){
   if(!header)return;
   const width=window.innerWidth;
-  const desktop=width>=1181;
+  const desktop=width>=900;
   const mobile=width<=760;
   setImportant(header,'display','grid');
   setImportant(header,'box-sizing','border-box');
