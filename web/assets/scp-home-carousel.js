@@ -23,8 +23,15 @@
   };
   const pause=reason=>{pauses.add(reason);window.clearTimeout(timer);};
   const resume=reason=>{pauses.delete(reason);schedule();};
-  function show(index){
-    active=(index+slides.length)%slides.length;
+  function show(index,direction){
+    const target=(index+slides.length)%slides.length;
+    if(direction===undefined){
+      const forward=(target-active+slides.length)%slides.length;
+      const backward=(active-target+slides.length)%slides.length;
+      direction=forward<=backward?1:-1;
+    }
+    carousel.dataset.transitionDirection=direction>0?'next':'previous';
+    active=target;
     slides.forEach((slide,i)=>{
       const selected=i===active;
       slide.classList.toggle('is-active',selected);
@@ -46,8 +53,8 @@
     if(userPaused)window.clearTimeout(timer);else schedule();
   });
   updatePlayback();
-  previous.addEventListener('click',()=>show(active-1));
-  next.addEventListener('click',()=>show(active+1));
+  previous.addEventListener('click',()=>show(active-1,-1));
+  next.addEventListener('click',()=>show(active+1,1));
   dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
   carousel.addEventListener('mouseenter',()=>pause('hover'));
   carousel.addEventListener('mouseleave',()=>resume('hover'));
@@ -57,8 +64,8 @@
   carousel.addEventListener('touchend',()=>{window.clearTimeout(touchTimer);touchTimer=window.setTimeout(()=>resume('touch'),6000);},{passive:true});
   carousel.addEventListener('touchcancel',()=>{window.clearTimeout(touchTimer);touchTimer=window.setTimeout(()=>resume('touch'),6000);},{passive:true});
   carousel.addEventListener('keydown',event=>{
-    if(event.key==='ArrowLeft'){event.preventDefault();show(active-1);}
-    if(event.key==='ArrowRight'){event.preventDefault();show(active+1);}
+    if(event.key==='ArrowLeft'){event.preventDefault();show(active-1,-1);}
+    if(event.key==='ArrowRight'){event.preventDefault();show(active+1,1);}
   });
   document.addEventListener('visibilitychange',()=>document.hidden?pause('hidden'):resume('hidden'));
   schedule();
