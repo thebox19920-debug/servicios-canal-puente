@@ -50,6 +50,46 @@ html body.lp-prueba-b header.lp-mobile-head .lp-mobile-account .lex-service-cta-
 @media(max-width:760px){
  html body.lp-prueba-b header.lp-mobile-head .lp-mobile-account .scp-quick-whatsapp{order:-1!important;flex:1 1 100%!important;min-height:44px!important;padding:9px 12px!important;background:#176142!important;color:#fff7e7!important;-webkit-text-fill-color:#fff7e7!important;border:1px solid #c9a66a!important;border-radius:9px!important;font:700 13px/1.2 Arial,sans-serif!important;text-align:center!important}
 }
+@media (max-width:760px){
+  #scp-home-carousel .scp-slide-2-restored-art{
+    display:flex; align-items:stretch; width:100%; min-height:calc(var(--scp-stage-h) - 62px);
+    height:auto; aspect-ratio:auto; box-sizing:border-box; background:#0b3023;
+  }
+  #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-image,
+  #scp-home-carousel .scp-slide-2-desktop-link{display:none}
+  #scp-home-carousel .scp-slide-2-mobile{
+    display:flex; flex:1 1 auto; flex-direction:column; gap:6px; box-sizing:border-box;
+    width:100%; min-height:calc(var(--scp-stage-h) - 62px); padding:14px 16px 18px;
+    color:#fff7e8; background:radial-gradient(ellipse at 50% 0%,#194938 0%,#0b3023 68%);
+  }
+  #scp-home-carousel .scp-slide-2-mobile-kicker{
+    margin:0; color:#f0d596; font:700 15px/1.25 Arial,sans-serif; letter-spacing:.08em;
+  }
+  #scp-home-carousel .scp-slide-2-mobile h2{
+    margin:0; color:#fff7e8; font:700 23px/1.08 Georgia,serif; text-wrap:balance;
+  }
+  #scp-home-carousel .scp-slide-2-mobile-intro{
+    margin:0; color:#fff7e8; font:400 16px/1.3 Arial,sans-serif;
+  }
+  #scp-home-carousel .scp-slide-2-mobile-chips{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:0; padding:0; list-style:none;
+  }
+  #scp-home-carousel .scp-slide-2-mobile-chips li{
+    display:flex; align-items:center; min-height:34px; box-sizing:border-box; padding:6px 8px;
+    border:1px solid #d5b568; border-radius:8px; background:#fff7e8; color:#0b3023;
+    font:600 15px/1.15 Arial,sans-serif; overflow-wrap:anywhere;
+  }
+  #scp-home-carousel .scp-slide-2-mobile-link{
+    position:relative; isolation:isolate; display:flex; align-items:center; justify-content:center;
+    width:100%; min-height:48px; box-sizing:border-box; padding:11px 16px; border-radius:999px;
+    box-shadow:0 6px 18px rgba(0,0,0,.32),inset 0 0 0 2px #f7df9d;
+    font:700 16px/1.2 Arial,sans-serif; text-decoration:none; text-align:center;
+    -webkit-text-fill-color:#30200b;
+  }
+  #scp-home-carousel .scp-slide-2-mobile-ribbon{
+    margin:0; color:#f0d596; font:600 15px/1.25 Arial,sans-serif; text-align:center;
+  }
+}
 </style><style id="scp-home-header-layout-final">
 @media(min-width:761px){
  html body.lp-prueba-b header.lex-organized-header.scp-header-refined{
@@ -417,7 +457,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
   /* altura común de TODAS las diapositivas (mínima) */
   --scp-photo:450px;                       /* lado máximo de la foto en texto + foto */
   --scp-s2-ratio:1.9576;                   /* proporción del SVG de la diapositiva 2 */
-  --scp-s2-crop:14%;                       /* franja inferior que ya ocultabas en la diapositiva 2 (pon 0% para verla entera) */
+  --scp-s2-crop:0%;                       /* franja inferior que ya ocultabas en la diapositiva 2 (pon 0% para verla entera) */
   position:relative; box-sizing:border-box; width:100%; max-width:none;
   margin:0; padding:0; background:transparent; color:#fff7e8;
 }
@@ -446,7 +486,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
   width:100%; height:auto; max-width:calc(var(--scp-stage-h) * 1.7758);
   aspect-ratio:1671 / 941; object-fit:contain;
 }
-/* 5 · Diapositiva 2 (SVG sobre fondo difuminado) */
+/* scp-slide-2-foto: escritorio y móvil */
 #scp-home-carousel .lp-scp-carousel-slide:has(> .scp-slide-2-restored-art){
   overflow:hidden;
   background:linear-gradient(110deg,#0b3023 0%,#123b2c 46%,#451528 100%);
@@ -462,16 +502,30 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
   aspect-ratio:var(--scp-s2-ratio) / 1;
   background:radial-gradient(ellipse 52% 42% at 56% 28%,rgba(255,249,235,.96) 0%,rgba(255,246,225,.78) 28%,rgba(255,246,225,0) 76%);
 }
-#scp-home-carousel .scp-slide-2-restored-art > img{
+#scp-home-carousel .scp-slide-2-desktop-image{
   display:block; width:100%; height:100%; margin:0; padding:0;
   object-fit:contain; object-position:center top;
   clip-path:inset(0 0 var(--scp-s2-crop) 0);
 }
-#scp-home-carousel .scp-slide-2-restored-art::after{
-  content:""; position:absolute; bottom:0; left:50%; width:100vw; transform:translateX(-50%);
-  height:var(--scp-s2-crop); pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,38,28,.32) 0%,rgba(8,38,28,.92) 28%,rgba(8,38,28,.94) 70%,rgba(52,21,37,.98) 100%);
+#scp-home-carousel .scp-slide-2-desktop-link{
+  position:absolute; z-index:4; left:59%; top:75%; transform:translate(-50%,-50%);
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:48px; padding:11px 22px; border-radius:999px;
+  isolation:isolate; box-shadow:0 6px 18px rgba(0,0,0,.32),inset 0 0 0 2px #f7df9d;
+  font:700 16px/1.2 Arial,sans-serif; text-decoration:none; white-space:nowrap;
+  -webkit-text-fill-color:#30200b;
 }
+#scp-home-carousel .scp-slide-2-desktop-link::before,
+#scp-home-carousel .scp-slide-2-mobile-link::before{
+  content:""; position:absolute; z-index:-1; inset:0; border-radius:inherit;
+  background:linear-gradient(180deg,#f9dc8b 0%,#d4a541 56%,#f2cd71 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72);
+}
+#scp-home-carousel .scp-slide-2-desktop-link:focus-visible,
+#scp-home-carousel .scp-slide-2-mobile-link:focus-visible{
+  outline:3px solid #fff7e8; outline-offset:3px;
+}
+#scp-home-carousel .scp-slide-2-mobile{display:none}
 /* 6 · Diapositivas 4 y 5 (SVG a ancho completo) */
 #scp-home-carousel .lp-scp-carousel-slide > div:has(> img):not(.scp-slide-2-restored-art){
   box-sizing:border-box; width:100%; padding:15px 24px; background:transparent;
@@ -634,7 +688,21 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
 </header><!--lp-header:end-->
 
 <main><section class="lp-scp-hero" aria-labelledby="scp-home-title"><div class="lp-scp-hero-inner"><div class="lp-scp-carousel" id="scp-home-carousel" role="region" aria-roledescription="carrusel" aria-label="Escaparate principal de SCP"><div class="lp-scp-carousel-stage"><div class="lp-scp-carousel-slide is-active" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="1 de 9" aria-hidden="false"><canvas id="scp-slide-1-integrated-canvas" class="scp-slide-1-integrated-image" role="img" aria-label="El puente ideal entre la oferta y la demanda. Usuarios titulares a la izquierda; especialistas abogados y médicos a la derecha. El circuito SCP conecta, acompaña y garantiza a los titulares; visibiliza, facilita y gestiona para los especialistas. Haz tu puente." width="1671" height="941"></canvas></div>
-<div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="12000" role="group" aria-roledescription="diapositiva" aria-label="2 de 9" aria-hidden="true" inert><div class="scp-slide-2-restored-art"><img src="/assets/scp-banner-optimizado-transparent.svg" alt="SCP: la rebelión inteligente. Matemos el antiguo método de compra y venta de servicios. Papeleo innecesario, contratos confusos, procesos complicados, retrasos constantes, pagos opacos y transacciones caóticas. Haz tu puente." loading="lazy" decoding="async"></div></div>
+<div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="12000" role="group" aria-roledescription="diapositiva" aria-label="2 de 9" aria-hidden="true" inert><div class="scp-slide-2-restored-art">
+  <img class="scp-slide-2-desktop-image" src="/assets/scp-slide-2.webp" width="1754" height="896" alt="SCP: la rebelión inteligente. Matemos el antiguo método de compra y venta de servicios. Papeleo innecesario, contratos confusos, procesos complicados, retrasos constantes, pagos opacos y transacciones caóticas. Haz tu puente." loading="lazy" decoding="async">
+  <a href="#scp-home-carousel" class="lp-scp-intro-action-primary scp-slide-2-desktop-link" onclick="event.preventDefault();document.querySelector('#scp-home-carousel [data-scp-dot=&quot;2&quot;]')?.click();return false">Descubre el nuevo método →</a>
+  <div class="scp-slide-2-mobile" aria-label="SCP · la rebelión inteligente">
+    <p class="scp-slide-2-mobile-kicker">SCP · LA REBELIÓN INTELIGENTE</p>
+    <h2>Matemos el antiguo método de compra y venta de servicios.</h2>
+    <p class="scp-slide-2-mobile-intro">No hemos venido a repetir el sistema. Hemos venido a transformarlo.</p>
+    <ul class="scp-slide-2-mobile-chips">
+      <li>Papeleo innecesario</li><li>Contratos confusos</li><li>Procesos complicados</li>
+      <li>Retrasos constantes</li><li>Pagos opacos</li><li>Precios sorpresa</li>
+    </ul>
+    <a href="#scp-home-carousel" class="lp-scp-intro-action-primary scp-slide-2-mobile-link" onclick="event.preventDefault();document.querySelector('#scp-home-carousel [data-scp-dot=&quot;2&quot;]')?.click();return false">Descubre el nuevo método →</a>
+    <p class="scp-slide-2-mobile-ribbon">SCP · Conecta · Acompaña · Garantiza · Visibiliza · Facilita · Gestiona</p>
+  </div>
+</div></div>
 <div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="3 de 9" aria-hidden="true" inert><div class="lp-scp-intro-grid" style="grid-template-columns:1fr"><div class="lp-scp-intro-copy" style="max-width:850px;margin:auto;text-align:center;padding:24px;gap:16px"><h2 class="lp-scp-hero-title">Toda oferta merece encontrar su demanda. Toda demanda, su oferta ideal.</h2>
 <p class="lp-scp-hero-description" style="font-size:18px;line-height:1.35;margin:0">Publica lo que buscas o da visibilidad a lo que ofreces en un canal donde la oferta y la demanda se encuentran, se eligen y crecen juntas.</p>
 <p style="font-size:18px;line-height:1.35;margin:0"><strong>El encuentro es solo el principio. Te acompañamos de principio a fin.</strong></p>
