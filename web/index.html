@@ -782,7 +782,7 @@ html body.scp-upper-page header.lex-organized-header #scp-home-account-access a:
  outline:3px solid #f0d28d!important;outline-offset:3px!important
 }
 @media(min-width:1181px){
- html body.scp-upper-page header.lex-organized-header.scp-header-refined{grid-template-columns:minmax(190px,230px) max-content minmax(0,430px) 48px max-content!important;grid-template-rows:1fr!important;min-height:104px!important;padding:8px clamp(18px,2.4vw,36px)!important;gap:0 12px!important}
+ html body.scp-upper-page header.lex-organized-header.scp-header-refined{grid-template-columns:minmax(170px,200px) max-content minmax(0,380px) 40px max-content!important;grid-template-rows:1fr!important;min-height:104px!important;padding:8px clamp(18px,2.4vw,36px)!important;gap:0 12px!important}
 }
 @media(min-width:761px) and (max-width:1180px){
  html body.scp-upper-page header.lex-organized-header.scp-header-refined{grid-template-columns:minmax(150px,190px) minmax(0,1fr) 48px max-content!important;grid-template-rows:50px 64px!important;min-height:122px!important;padding:8px 18px!important;gap:4px 10px!important}
@@ -826,7 +826,7 @@ html body.scp-upper-page header.lex-organized-header #scp-home-account-access a:
       </nav>
     </details>
     <a class="logo" href="/index.html" aria-label="Servicios Canal Puente SCP">
-      <img class="lp-brand-emblem" src="/assets/scp-logo-header-referencia.png" alt="Logotipo de Servicios Canal Puente SCP con su puente dorado y sus iniciales SCP" decoding="async" fetchpriority="high">
+      <img class="lp-brand-emblem" src="/assets/scp-logo-garantizar-header.svg" alt="Logotipo de Servicios Canal Puente SCP con su puente dorado y sus iniciales SCP" decoding="async" fetchpriority="high">
     </a>
     <form class="lp-service-search" id="lp-service-search" role="search"><div class="lp-search-field"><label for="lp-service-need">¿Qué servicio necesitas?</label><input id="lp-service-need" name="need" type="search" maxlength="240" autocomplete="off" placeholder="Ej.: limpieza dental, extranjería o diseño web"><details class="scp-header-picker scp-header-picker--service" id="scp-service-picker"><summary aria-label="Mostrar sectores y servicios" title="Mostrar sectores y servicios">▾</summary><div class="scp-header-picker__panel" id="scp-service-picker-options"></div></details></div><div class="lp-search-field lp-search-field--location"><label for="lp-service-location">¿Dónde?</label><input id="lp-service-location" name="location" type="text" maxlength="160" autocomplete="off" placeholder="País, ciudad, localidad o zona"><details class="scp-header-picker scp-header-picker--location" id="scp-location-picker"><summary aria-label="Mostrar países, regiones y ciudades" title="Mostrar países, regiones y ciudades">▾</summary><div class="scp-header-picker__panel" id="scp-location-picker-options"></div></details></div><button type="submit">Buscar <span aria-hidden="true">⌕</span></button><datalist id="scp-service-suggestions"><option value="Abogado"><option value="Trámite de extranjería"><option value="Nacionalidad y residencia"><option value="Homologación de títulos"><option value="Gestión documental"><option value="Limpieza dental"><option value="Odontología general"><option value="Ortodoncia"><option value="Fisioterapia"><option value="Cuidados a domicilio"><option value="Alquiler de vivienda"><option value="Revisión de contratos"><option value="Tasación"><option value="Reformas y mantenimiento"><option value="Clases de idiomas"><option value="Refuerzo escolar"><option value="Preparación de exámenes"><option value="Formación digital"><option value="Atención psicológica"><option value="Nutrición"><option value="Acompañamiento personal"><option value="Asesoría general"><option value="Diseño web y comunicación"><option value="Servicios a medida"></datalist><datalist id="scp-location-suggestions"><option value="Barcelona"><option value="Madrid"><option value="Valencia"><option value="Sevilla"><option value="Málaga"><option value="Bilbao"><option value="Zaragoza"><option value="Online / Internacional"><option value="París"><option value="Lisboa"><option value="Londres"><option value="Buenos Aires"><option value="Bogotá"><option value="Ciudad de México"></datalist></form>
     <nav class="scp-header-utilities" aria-label="Idioma">
@@ -1271,15 +1271,15 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
   setImportant(header,'overflow','visible');
   setImportant(header,'grid-template-rows',desktop?'1fr':mobile?'58px auto auto':'50px 64px');
   setImportant(header,'grid-template-columns',desktop
-   ?'minmax(190px,230px) max-content minmax(0,430px) 48px max-content'
+   ?'minmax(170px,200px) max-content minmax(0,380px) 40px max-content'
    :mobile
     ?'minmax(0,1fr) 46px max-content'
     :'minmax(150px,190px) minmax(0,1fr) 48px max-content');
   setImportant(header,'height','auto');
-  setImportant(header,'min-height',desktop?'104px':mobile?'0':'122px');
+  setImportant(header,'min-height',desktop?'76px':mobile?'0':'122px');
   setImportant(header,'max-height','none');
-  setImportant(header,'padding',desktop?'8px clamp(18px,2.4vw,36px)':mobile?'8px 12px':'8px 18px');
-  setImportant(header,'gap',desktop?'0 12px':mobile?'8px 8px':'4px 10px');
+  setImportant(header,'padding',desktop?'3px clamp(12px,1.4vw,20px)':mobile?'8px 12px':'8px 18px');
+  setImportant(header,'gap',desktop?'0 8px':mobile?'8px 8px':'4px 10px');
   setImportant(header,'background','linear-gradient(110deg,#002913 0%,#0b3023 54%,#06271d 100%)');
   setImportant(header,'border-bottom','1px solid #c9a66a');
   setImportant(header,'border-radius','0');
@@ -1294,8 +1294,8 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
    setImportant(logo,'display','flex');setImportant(logo,'align-items','center');setImportant(logo,'justify-content','flex-start');
    setImportant(logo,'position','relative');setImportant(logo,'inset','auto');setImportant(logo,'transform','none');
    setImportant(logo,'grid-column',desktop?'1':mobile?'1':'1');setImportant(logo,'grid-row','1');
-   setImportant(logo,'width',desktop?'230px':mobile?'150px':'180px');setImportant(logo,'max-width','100%');
-   setImportant(logo,'height',desktop?'88px':mobile?'50px':'48px');setImportant(logo,'max-height','none');setImportant(logo,'overflow','visible');
+   setImportant(logo,'width',desktop?'200px':mobile?'150px':'180px');setImportant(logo,'max-width','100%');
+   setImportant(logo,'height',desktop?'64px':mobile?'50px':'48px');setImportant(logo,'max-height','none');setImportant(logo,'overflow','visible');
    const emblem=logo.querySelector('.lp-brand-emblem');
    if(emblem){setImportant(emblem,'position','static');setImportant(emblem,'display','block');setImportant(emblem,'width','100%');setImportant(emblem,'max-width','100%');setImportant(emblem,'height','100%');setImportant(emblem,'max-height','100%');setImportant(emblem,'object-fit','contain');setImportant(emblem,'clip-path','none');}
   }
@@ -1303,7 +1303,7 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
    setImportant(searchForm,'display','grid');setImportant(searchForm,'position','relative');setImportant(searchForm,'inset','auto');setImportant(searchForm,'transform','none');
    setImportant(searchForm,'grid-column',desktop?'3':mobile?'1 / -1':'1 / -1');
    setImportant(searchForm,'grid-row',desktop?'1':mobile?'3':'2');
-   setImportant(searchForm,'width','100%');setImportant(searchForm,'max-width',desktop?'430px':(width>=761?'480px':'100%'));setImportant(searchForm,'min-width','0');setImportant(searchForm,'justify-self',mobile?'stretch':'center');setImportant(searchForm,'margin','0');
+   setImportant(searchForm,'width','100%');setImportant(searchForm,'max-width',desktop?'380px':(width>=761?'480px':'100%'));setImportant(searchForm,'min-width','0');setImportant(searchForm,'justify-self',mobile?'stretch':'center');setImportant(searchForm,'margin','0');
    setImportant(searchForm,'align-self','center');setImportant(searchForm,'z-index','12');
   }
   if(account){
@@ -1316,7 +1316,7 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
     setImportant(link,'position','relative');setImportant(link,'inset','auto');setImportant(link,'transform','none');
     setImportant(link,'grid-column','auto');setImportant(link,'grid-row','auto');setImportant(link,'flex','0 1 auto');
     setImportant(link,'width',mobile?'auto':'auto');setImportant(link,'min-width','0');setImportant(link,'max-width','none');
-    setImportant(link,'min-height',mobile?'36px':'40px');setImportant(link,'height','auto');setImportant(link,'margin','0');
+    setImportant(link,'min-height',mobile?'36px':'34px');setImportant(link,'height','auto');setImportant(link,'margin','0');
     setImportant(link,'white-space','nowrap');
    });
   }
@@ -1324,6 +1324,8 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
    setImportant(categories,'display','block');setImportant(categories,'position','relative');setImportant(categories,'inset','auto');setImportant(categories,'transform','none');
    setImportant(categories,'grid-column',desktop?'4':mobile?'2':'3');setImportant(categories,'grid-row','1');
    setImportant(categories,'justify-self','end');setImportant(categories,'align-self','center');setImportant(categories,'z-index','80');
+   const menuTrigger=categories.querySelector(':scope > summary');
+   if(menuTrigger){setImportant(menuTrigger,'box-sizing','border-box');setImportant(menuTrigger,'width',desktop?'40px':'46px');setImportant(menuTrigger,'height',desktop?'40px':'46px');setImportant(menuTrigger,'min-height',desktop?'40px':'46px');setImportant(menuTrigger,'padding','0');}
   }
   if(utility){
    setImportant(utility,'display','flex');setImportant(utility,'position','relative');setImportant(utility,'inset','auto');setImportant(utility,'transform','none');
