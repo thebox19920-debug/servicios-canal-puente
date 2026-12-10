@@ -782,7 +782,7 @@ html body.scp-upper-page header.lex-organized-header #scp-home-account-access a:
  outline:3px solid #f0d28d!important;outline-offset:3px!important
 }
 @media(min-width:1181px){
- html body.scp-upper-page header.lex-organized-header.scp-header-refined{grid-template-columns:minmax(190px,230px) minmax(390px,1fr) max-content 48px max-content!important;grid-template-rows:1fr!important;min-height:104px!important;padding:8px clamp(18px,2.4vw,36px)!important;gap:0 12px!important}
+ html body.scp-upper-page header.lex-organized-header.scp-header-refined{grid-template-columns:minmax(190px,230px) max-content minmax(0,430px) 48px max-content!important;grid-template-rows:1fr!important;min-height:104px!important;padding:8px clamp(18px,2.4vw,36px)!important;gap:0 12px!important}
 }
 @media(min-width:761px) and (max-width:1180px){
  html body.scp-upper-page header.lex-organized-header.scp-header-refined{grid-template-columns:minmax(150px,190px) minmax(0,1fr) 48px max-content!important;grid-template-rows:50px 64px!important;min-height:122px!important;padding:8px 18px!important;gap:4px 10px!important}
@@ -1271,7 +1271,7 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
   setImportant(header,'overflow','visible');
   setImportant(header,'grid-template-rows',desktop?'1fr':mobile?'58px auto auto':'50px 64px');
   setImportant(header,'grid-template-columns',desktop
-   ?'minmax(190px,230px) minmax(390px,1fr) max-content 48px max-content'
+   ?'minmax(190px,230px) max-content minmax(0,430px) 48px max-content'
    :mobile
     ?'minmax(0,1fr) 46px max-content'
     :'minmax(150px,190px) minmax(0,1fr) 48px max-content');
@@ -1301,14 +1301,14 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
   }
   if(searchForm){
    setImportant(searchForm,'display','grid');setImportant(searchForm,'position','relative');setImportant(searchForm,'inset','auto');setImportant(searchForm,'transform','none');
-   setImportant(searchForm,'grid-column',desktop?'2':mobile?'1 / -1':'1 / -1');
+   setImportant(searchForm,'grid-column',desktop?'3':mobile?'1 / -1':'1 / -1');
    setImportant(searchForm,'grid-row',desktop?'1':mobile?'3':'2');
    setImportant(searchForm,'width','100%');setImportant(searchForm,'max-width',desktop?'430px':(width>=761?'480px':'100%'));setImportant(searchForm,'min-width','0');setImportant(searchForm,'justify-self',mobile?'stretch':'center');setImportant(searchForm,'margin','0');
    setImportant(searchForm,'align-self','center');setImportant(searchForm,'z-index','12');
   }
   if(account){
    setImportant(account,'display','flex');setImportant(account,'position','relative');setImportant(account,'inset','auto');setImportant(account,'transform','none');
-   setImportant(account,'grid-column',desktop?'3':mobile?'1 / -1':'2');
+   setImportant(account,'grid-column',desktop?'2':mobile?'1 / -1':'2');
    setImportant(account,'grid-row',desktop?'1':mobile?'2':'1');
    setImportant(account,'align-items','center');setImportant(account,'justify-content',mobile?'stretch':'flex-end');setImportant(account,'flex-wrap','nowrap');
    setImportant(account,'gap',mobile?'8px':'8px');setImportant(account,'width',mobile?'100%':'max-content');setImportant(account,'max-width','100%');setImportant(account,'min-width','0');setImportant(account,'height','auto');setImportant(account,'margin','0');setImportant(account,'padding','0');
