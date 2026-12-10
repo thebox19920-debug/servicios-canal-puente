@@ -993,10 +993,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   ctx.fillText(label,x,y+1);ctx.restore()
  });
  canvas.setAttribute("aria-label","El puente ideal entre la oferta y la demanda. SCP conecta, acompaña, garantiza, visibiliza, facilita y gestiona. Haz tu puente.");
- const heartOverlay=new Image();
-heartOverlay.onload=()=>{ctx.drawImage(heartOverlay,952,500,252,216);canvas.dataset.ready=results.every(Boolean)?"true":"partial"};
-heartOverlay.onerror=()=>{canvas.dataset.ready=results.every(Boolean)?"true":"partial"};
-heartOverlay.src="/assets/scp-slide-1-corazon-overlay.svg"
+ canvas.dataset.ready=results.every(Boolean)?"true":"partial"
 })})();
 </script>
 </body></html>
