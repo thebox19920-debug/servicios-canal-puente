@@ -840,18 +840,38 @@ html body.scp-upper-page header.lex-organized-header #scp-home-account-access a:
  html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-organized-header.scp-header-refined .scp-categories-menu>summary{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 }
 </style><style id="scp-slide-1-layout-correction">
+#scp-home-carousel .scp-slide-1-primary{
+ left:5%;top:3%;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+ box-sizing:border-box;width:min(34%,430px);min-width:290px;height:17%;min-height:76px;padding:14px 28px;
+ border-radius:14px;font:700 clamp(17px,1.5vw,22px)/1.2 Arial,sans-serif;cursor:pointer
+}
+#scp-home-carousel .scp-slide-1-primary:hover{filter:brightness(1.05)}
+#scp-home-carousel .scp-slide-1-role-choices[hidden]{display:none}
+#scp-slide-1-role-choices{
+ display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;box-sizing:border-box;
+ padding:14px 20px 10px;background:#0b3023
+}
+#scp-slide-1-role-choices .scp-slide-1-role-choices-title{
+ margin:0;color:#f2d99f;font:700 15px/1.3 Arial,sans-serif;text-align:center
+}
+#scp-slide-1-role-choices .scp-slide-1-role-choices-links{
+ display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:min(100%,850px)
+}
+#scp-slide-1-role-choices .scp-role-cta{
+ position:relative;inset:auto;left:auto;top:auto;width:min(100%,400px);min-width:280px;min-height:82px;
+ box-sizing:border-box;flex:1 1 340px;pointer-events:auto
+}
 @media(min-width:761px){
 #scp-home-carousel .scp-slide-1-copy{top:33%;width:42%;max-width:620px}
 #scp-home-carousel .scp-slide-1-copy h2{font-size:clamp(32px,3.35vw,52px)}
-#scp-home-carousel .scp-slide-1-html-actions>a.scp-slide-1-demand-link,
-#scp-home-carousel .scp-slide-1-html-actions>a.scp-slide-1-offer-link{top:3%;height:17%}
-#scp-home-carousel .scp-slide-1-primary{top:90%}
+#scp-home-carousel .scp-slide-1-primary{left:5%;top:3%;width:min(34%,430px);height:17%;min-width:290px}
 }
 @media(max-width:760px){
 #scp-home-carousel .scp-slide-1-copy{left:5%;top:27%;width:90%;max-width:none}
-#scp-home-carousel .scp-slide-1-html-actions>a.scp-slide-1-demand-link,
-#scp-home-carousel .scp-slide-1-html-actions>a.scp-slide-1-offer-link{top:2%;height:16%}
-#scp-home-carousel .scp-slide-1-primary{top:84%}
+#scp-home-carousel .scp-slide-1-primary{left:5%;top:2%;width:90%;min-width:0;height:16%;min-height:68px;padding:10px 16px}
+#scp-slide-1-role-choices{padding:12px 14px 8px}
+#scp-slide-1-role-choices .scp-slide-1-role-choices-links{flex-direction:column;align-items:stretch}
+#scp-slide-1-role-choices .scp-role-cta{flex:none;width:100%;min-width:0;min-height:72px}
 #scp-home-carousel .scp-slide-1-circuit{bottom:1%;height:12%}
 }
 #scp-publication-promos{display:none}
@@ -907,7 +927,7 @@ html body.scp-upper-page header.lex-organized-header #scp-home-account-access a:
 </nav>
 </header><!--lp-header:end-->
 
-<main><section class="lp-scp-hero" aria-labelledby="scp-home-title"><div class="lp-scp-hero-inner"><div class="lp-scp-carousel" id="scp-home-carousel" role="region" aria-roledescription="carrusel" aria-label="Escaparate principal de SCP"><div class="lp-scp-carousel-stage"><div class="lp-scp-carousel-slide is-active" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="1 de 9" aria-hidden="false"><img id="scp-slide-1-integrated-image" class="scp-slide-1-integrated-image" src="/assets/scp-slide-1-fotografia-prueba.webp" width="1672" height="941" alt="Fotografía panorámica del puente de Barcelona al atardecer, con personas reuniéndose y el río reflejando la luz." decoding="async" fetchpriority="high"><div class="scp-slide-1-copy"><div class="scp-slide-1-copy-main"><p class="scp-slide-1-kicker">SCP es mucho más que una plataforma de servicios</p><h2>Tu puente ideal entre la oferta y la demanda.</h2><p class="scp-slide-1-subtitle">Tu búsqueda, su oportunidad. Su talento, tu solución.</p><p class="scp-slide-1-description">Si tienes una demanda, publica lo que buscas. Si eres especialista, publica lo que ofreces. SCP crea tu puente de encuentro, construye un canal de confianza y te acompaña de principio a fin.</p><p class="scp-slide-1-closing">Los mejores encuentros no tienen por qué ser casualidad.</p></div></div><div class="scp-slide-1-circuit" role="img" aria-label="Circuito SCP: conecta, acompaña y garantiza a Usuarios Titulares; visibiliza, facilita y gestiona para Usuarios Especialistas."><svg class="scp-slide-1-circuit-art" viewBox="0 0 960 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="scpCircuitGold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe8a0"/><stop offset=".48" stop-color="#c49337"/><stop offset="1" stop-color="#fff0b8"/></linearGradient><linearGradient id="scpCircuitTitular" x1="0" x2="1"><stop stop-color="#32101e"/><stop offset=".5" stop-color="#641d37"/><stop offset="1" stop-color="#3d1424"/></linearGradient><linearGradient id="scpCircuitSpecialist" x1="0" x2="1"><stop stop-color="#06251b"/><stop offset=".5" stop-color="#0b3023"/><stop offset="1" stop-color="#0f4934"/></linearGradient></defs><path d="M56 139C56 37 261 23 466 139c205 116 438 104 438 0S672 24 466 139 56 241 56 139Z" fill="none" stroke="url(#scpCircuitGold)" stroke-width="8" opacity=".92"/><path d="M56 139C56 37 261 23 466 139" fill="none" stroke="#7d263c" stroke-width="13" opacity=".95"/><path d="M466 139c205 116 438 104 438 0S672 24 466 139" fill="none" stroke="#0c6a43" stroke-width="13" opacity=".9"/><path d="M44 99h377l23 40-23 40H44l21-40Z" fill="url(#scpCircuitTitular)" stroke="url(#scpCircuitGold)" stroke-width="3"/><path d="M916 99H539l-23 40 23 40h377l-21-40Z" fill="url(#scpCircuitSpecialist)" stroke="url(#scpCircuitGold)" stroke-width="3"/><path d="M480 250c-22-20-78-61-78-101 0-35 42-49 78-14 36-35 78-21 78 14 0 40-56 81-78 101Z" fill="#082c20" stroke="url(#scpCircuitGold)" stroke-width="7"/><path d="M431 215c20 17 37 29 49 40 12-11 29-23 49-40" fill="none" stroke="#f0cf75" stroke-width="2"/></svg><div class="scp-slide-1-circuit-titular"><strong>CONECTA <i>|</i> ACOMPAÑA <i>|</i> GARANTIZA</strong><span>USUARIOS TITULARES</span></div><div class="scp-slide-1-circuit-specialist"><strong>VISIBILIZA <i>|</i> FACILITA <i>|</i> GESTIONA</strong><span>USUARIOS ESPECIALISTAS</span></div><div class="scp-slide-1-circuit-heart"><strong>SCP</strong><span>Haz tu puente</span></div></div><a class="scp-slide-1-primary" href="#scp-demo-marketplace">HAZ TU PUENTE <span aria-hidden="true">→</span></a></div>
+<main><section class="lp-scp-hero" aria-labelledby="scp-home-title"><div class="lp-scp-hero-inner"><div class="lp-scp-carousel" id="scp-home-carousel" role="region" aria-roledescription="carrusel" aria-label="Escaparate principal de SCP"><div class="lp-scp-carousel-stage"><div class="lp-scp-carousel-slide is-active" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="1 de 9" aria-hidden="false"><img id="scp-slide-1-integrated-image" class="scp-slide-1-integrated-image" src="/assets/scp-slide-1-fotografia-prueba.webp" width="1672" height="941" alt="Fotografía panorámica del puente de Barcelona al atardecer, con personas reuniéndose y el río reflejando la luz." decoding="async" fetchpriority="high"><div class="scp-slide-1-copy"><div class="scp-slide-1-copy-main"><p class="scp-slide-1-kicker">SCP es mucho más que una plataforma de servicios</p><h2>Tu puente ideal entre la oferta y la demanda.</h2><p class="scp-slide-1-subtitle">Tu búsqueda, su oportunidad. Su talento, tu solución.</p><p class="scp-slide-1-description">Si tienes una demanda, publica lo que buscas. Si eres especialista, publica lo que ofreces. SCP crea tu puente de encuentro, construye un canal de confianza y te acompaña de principio a fin.</p><p class="scp-slide-1-closing">Los mejores encuentros no tienen por qué ser casualidad.</p></div></div><div class="scp-slide-1-circuit" role="img" aria-label="Circuito SCP: conecta, acompaña y garantiza a Usuarios Titulares; visibiliza, facilita y gestiona para Usuarios Especialistas."><svg class="scp-slide-1-circuit-art" viewBox="0 0 960 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="scpCircuitGold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe8a0"/><stop offset=".48" stop-color="#c49337"/><stop offset="1" stop-color="#fff0b8"/></linearGradient><linearGradient id="scpCircuitTitular" x1="0" x2="1"><stop stop-color="#32101e"/><stop offset=".5" stop-color="#641d37"/><stop offset="1" stop-color="#3d1424"/></linearGradient><linearGradient id="scpCircuitSpecialist" x1="0" x2="1"><stop stop-color="#06251b"/><stop offset=".5" stop-color="#0b3023"/><stop offset="1" stop-color="#0f4934"/></linearGradient></defs><path d="M56 139C56 37 261 23 466 139c205 116 438 104 438 0S672 24 466 139 56 241 56 139Z" fill="none" stroke="url(#scpCircuitGold)" stroke-width="8" opacity=".92"/><path d="M56 139C56 37 261 23 466 139" fill="none" stroke="#7d263c" stroke-width="13" opacity=".95"/><path d="M466 139c205 116 438 104 438 0S672 24 466 139" fill="none" stroke="#0c6a43" stroke-width="13" opacity=".9"/><path d="M44 99h377l23 40-23 40H44l21-40Z" fill="url(#scpCircuitTitular)" stroke="url(#scpCircuitGold)" stroke-width="3"/><path d="M916 99H539l-23 40 23 40h377l-21-40Z" fill="url(#scpCircuitSpecialist)" stroke="url(#scpCircuitGold)" stroke-width="3"/><path d="M480 250c-22-20-78-61-78-101 0-35 42-49 78-14 36-35 78-21 78 14 0 40-56 81-78 101Z" fill="#082c20" stroke="url(#scpCircuitGold)" stroke-width="7"/><path d="M431 215c20 17 37 29 49 40 12-11 29-23 49-40" fill="none" stroke="#f0cf75" stroke-width="2"/></svg><div class="scp-slide-1-circuit-titular"><strong>CONECTA <i>|</i> ACOMPAÑA <i>|</i> GARANTIZA</strong><span>USUARIOS TITULARES</span></div><div class="scp-slide-1-circuit-specialist"><strong>VISIBILIZA <i>|</i> FACILITA <i>|</i> GESTIONA</strong><span>USUARIOS ESPECIALISTAS</span></div><div class="scp-slide-1-circuit-heart"><strong>SCP</strong><span>Haz tu puente</span></div></div><button class="scp-slide-1-primary" id="scp-slide-1-create-bridge" type="button" aria-controls="scp-slide-1-role-choices" aria-expanded="false">Crea tu puente de confianza <span aria-hidden="true">→</span></button></div>
 <div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="12000" role="group" aria-roledescription="diapositiva" aria-label="2 de 9" aria-hidden="true" inert><div class="scp-slide-2-restored-art">
   <img class="scp-slide-2-desktop-image" src="/assets/scp-slide-2-cinematografica.webp" width="1915" height="821" alt="Mujer con traje burdeos y top verde apunta hacia una diana rota con la etiqueta antiguo método y problemas de servicios." loading="lazy" decoding="async">
   <a href="#scp-home-carousel" class="lp-scp-intro-action-primary scp-slide-2-desktop-link" onclick="event.preventDefault();document.querySelector('#scp-home-carousel [data-scp-dot=&quot;2&quot;]')?.click();return false">Descubre el nuevo método →</a>
@@ -1305,10 +1325,40 @@ html body.scp-upper-page header.lex-organized-header.lex-organized-header.lex-or
 
  const firstSlide=carousel&&carousel.querySelector('[data-scp-slide]');
  const roleLinks=account?[...account.querySelectorAll('.lex-service-registration,.lex-service-offer')]:[];
- if(firstSlide&&roleLinks.length){
-  let overlay=firstSlide.querySelector('.scp-slide-1-html-actions');
-  if(!overlay){overlay=document.createElement('div');overlay.className='scp-slide-1-html-actions';overlay.setAttribute('role','group');overlay.setAttribute('aria-label','Accesos de Usuarios Titulares y Especialistas');firstSlide.appendChild(overlay)}
-  roleLinks.forEach((link,index)=>{link.classList.add(index===0?'scp-slide-1-demand-link':'scp-slide-1-offer-link');overlay.appendChild(link)});
+ let rolePanel=carousel&&document.getElementById('scp-slide-1-role-choices');
+ if(carousel&&!rolePanel){
+  rolePanel=document.createElement('div');
+  rolePanel.id='scp-slide-1-role-choices';
+  rolePanel.className='scp-slide-1-role-choices';
+  rolePanel.setAttribute('role','group');
+  rolePanel.setAttribute('aria-label','Elige cómo quieres crear tu puente de confianza');
+  rolePanel.hidden=true;
+  const panelTitle=document.createElement('p');
+  panelTitle.className='scp-slide-1-role-choices-title';
+  panelTitle.textContent='Elige cómo quieres continuar';
+  rolePanel.appendChild(panelTitle);
+  const linksWrap=document.createElement('div');
+  linksWrap.className='scp-slide-1-role-choices-links';
+  rolePanel.appendChild(linksWrap);
+  if(actions)actions.insertAdjacentElement('beforebegin',rolePanel);
+  else carousel.insertAdjacentElement('afterend',rolePanel);
+ }
+ if(rolePanel&&roleLinks.length){
+  const linksWrap=rolePanel.querySelector('.scp-slide-1-role-choices-links');
+  roleLinks.forEach((link,index)=>{
+   link.classList.add('scp-role-cta',index===0?'scp-slide-1-demand-link':'scp-slide-1-offer-link');
+   linksWrap.appendChild(link);
+  });
+ }
+ const createBridge=firstSlide&&firstSlide.querySelector('#scp-slide-1-create-bridge');
+ if(createBridge&&rolePanel&&!createBridge.dataset.toggleReady){
+  createBridge.dataset.toggleReady='true';
+  createBridge.addEventListener('click',()=>{
+   const open=rolePanel.hidden;
+   rolePanel.hidden=!open;
+   createBridge.setAttribute('aria-expanded',String(open));
+   if(open)rolePanel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+  });
  }
 
  function setImportant(el,property,value){if(el)el.style.setProperty(property,value,'important')}
