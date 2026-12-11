@@ -881,6 +881,8 @@ html body.scp-upper-page header.lex-organized-header #scp-home-account-access a:
 <style id="scp-slide-1-preview-layout">
 #scp-home-carousel .lp-scp-carousel-slide:has(> img.scp-slide-1-integrated-image){height:var(--scp-stage-h);overflow:hidden}
 #scp-home-carousel .scp-slide-1-preview-kicker{position:absolute;z-index:3;top:9%;right:5%;width:40%;margin:0;color:#f3d9a1;font:italic 500 clamp(15px,1.2vw,19px)/1.25 "Palatino Linotype","Book Antiqua",serif;letter-spacing:.01em;text-align:center;text-shadow:0 1px 3px rgba(4,24,18,.9),0 0 14px rgba(4,24,18,.58)}
+#scp-home-carousel .scp-slide-1-brand-mark{position:absolute;z-index:4;top:4.5%;left:4.2%;width:48%;margin:0;color:#f0d18a;font:italic 700 clamp(30px,3vw,48px)/1 "Palatino Linotype","Book Antiqua",Georgia,serif;letter-spacing:.13em;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.62),0 0 18px rgba(8,37,27,.7)}
+#scp-home-carousel .scp-slide-1-brand-mark::after{display:block;width:clamp(54px,6vw,84px);height:1px;margin:7px auto 0;background:linear-gradient(90deg,transparent,#d4ad65,transparent);content:""}
 #scp-home-carousel .scp-slide-1-preview-kicker i{padding:0 9px;color:#987546;font-style:normal}
 #scp-home-carousel .scp-slide-1-copy{left:4.2%;top:17%;width:48%;max-width:820px}
 #scp-home-carousel .scp-slide-1-copy h2{margin:0 0 12px;color:#f4dfb2;font:500 clamp(28px,2.5vw,42px)/1.05 "Palatino Linotype","Book Antiqua",serif;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 2px 16px rgba(0,0,0,.52)}
@@ -917,7 +919,9 @@ html body.scp-upper-page header.lex-organized-header #scp-home-account-access a:
 }
 @media(max-width:760px){
 #scp-home-carousel .lp-scp-carousel-slide:has(> img.scp-slide-1-integrated-image)::after{background:linear-gradient(180deg,rgba(5,31,24,.34),rgba(5,31,24,.56) 52%,rgba(5,31,24,.22))}
-#scp-home-carousel .scp-slide-1-preview-kicker{top:5%;right:5%;width:90%;font-size:14px}
+#scp-home-carousel .scp-slide-1-preview-kicker{top:5%;right:4%;width:55%;font-size:13px}
+#scp-home-carousel .scp-slide-1-brand-mark{top:4.2%;left:4%;width:34%;font-size:clamp(21px,5.5vw,27px);letter-spacing:.09em}
+#scp-home-carousel .scp-slide-1-brand-mark::after{width:42px;margin-top:4px}
 #scp-home-carousel .scp-slide-1-copy{left:5%;top:13%;width:90%;max-width:none}
 #scp-home-carousel .scp-slide-1-copy h2{max-width:600px;margin-bottom:7px;font-size:clamp(21px,6.1vw,27px);line-height:1.03}
 #scp-home-carousel .scp-slide-1-subtitle{max-width:600px;font-size:15px;line-height:1.28}
@@ -985,6 +989,7 @@ html body.scp-upper-page header.lex-organized-header #scp-home-account-access a:
 </header><!--lp-header:end-->
 
 <main><section class="lp-scp-hero" aria-labelledby="scp-home-title"><div class="lp-scp-hero-inner"><div class="lp-scp-carousel" id="scp-home-carousel" role="region" aria-roledescription="carrusel" aria-label="Escaparate principal de SCP"><div class="lp-scp-carousel-stage"><div class="lp-scp-carousel-slide is-active" data-scp-slide data-scp-duration="9000" role="group" aria-roledescription="diapositiva" aria-label="1 de 9" aria-hidden="false"><img id="scp-slide-1-integrated-image" class="scp-slide-1-integrated-image" src="/assets/scp-slide-1-fotografia-prueba.webp" width="1672" height="941" alt="Fotografía panorámica del puente de Barcelona al atardecer, con personas reuniéndose y el río reflejando la luz." decoding="async" fetchpriority="high">
+<p class="scp-slide-1-brand-mark" aria-label="Servicios Canal Puente">SCP</p>
 <p class="scp-slide-1-preview-kicker">Los mejores encuentros no tienen por qué ser casualidad.</p>
 <div class="scp-slide-1-copy"><div class="scp-slide-1-copy-main"><h2>Tu puente de confianza para publicar los servicios que buscas y dar visibilidad a lo que ofreces.</h2><p class="scp-slide-1-subtitle">Te acompañamos de principio a fin, tanto si buscas contratar como si ofreces los servicios.</p></div></div>
 <div class="scp-slide-1-preview-cards" aria-label="Elige tu recorrido en SCP">
