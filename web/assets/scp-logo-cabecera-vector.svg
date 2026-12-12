@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="126" viewBox="0 0 500 126" role="img" aria-labelledby="title desc">
+<title id="title">Servicios Canal Puente SCP</title>
+<desc id="desc">Emblema dorado SCP sobre un puente estilizado y el nombre Servicios Canal Puente.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe8a0"/><stop offset=".42" stop-color="#d8ae58"/><stop offset="1" stop-color="#9a6d25"/></linearGradient>
+ <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#9b6e2b"/><stop offset=".25" stop-color="#f0d17d"/><stop offset=".5" stop-color="#fff0b0"/><stop offset=".75" stop-color="#d7a94d"/><stop offset="1" stop-color="#8f6426"/></linearGradient>
+ <filter id="softGlow" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="1.15" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="over"/></filter>
+</defs>
+<g fill="none" stroke="url(#goldLine)" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)">
+ <path d="M22 39 C82 39 134 20 204 20 M296 20 C366 20 418 39 478 39" stroke-width="2.6"/>
+ <path d="M24 43 C95 43 145 27 206 27 M294 27 C355 27 405 43 476 43" stroke-width="1.25" opacity=".9"/>
+ <path d="M27 48 H204 M296 48 H473" stroke-width="2.2"/>
+ <path d="M35 39 V59 M50 38 V60 M70 36 V61 M91 33 V62 M114 30 V64 M139 27 V65 M169 23 V67 M331 23 V67 M361 27 V65 M386 30 V64 M409 33 V62 M430 36 V61 M450 38 V60 M465 39 V59" stroke-width="1.3"/>
+ <path d="M27 62 H205 M295 62 H473" stroke-width="3"/>
+ <path d="M42 63 C66 63 77 84 100 84 C123 84 134 63 158 63 M342 63 C366 63 377 84 400 84 C423 84 434 63 458 63" stroke-width="1.7" opacity=".88"/>
+ <path d="M100 84 H205 M295 84 H400" stroke-width="1.2" opacity=".7"/>
+ <path d="M18 68 H201 M299 68 H482" stroke-width=".8" opacity=".62"/>
+ <path d="M17 70 H202 M298 70 H483" stroke-width=".8" opacity=".5"/>
+</g>
+<g fill="url(#gold)" stroke="#f4d98e" stroke-width=".7">
+ <circle cx="250" cy="31" r="29" fill="#09261d" stroke-width="2.2"/>
+ <circle cx="250" cy="31" r="24.8" fill="none" stroke-width=".9"/>
+</g>
+<text x="250" y="33.5" text-anchor="middle" fill="url(#gold)" font-family="Georgia,'Times New Roman',serif" font-size="20" font-weight="700" letter-spacing=".8">SCP</text>
+<g fill="none" stroke="url(#goldLine)" stroke-linecap="round" stroke-width="1">
+ <path d="M239 42 C244 38 248 46 253 42 C257 39 261 42 264 44"/>
+ <path d="M243 47 H258"/>
+</g>
+<path d="M35 92 H465" fill="none" stroke="url(#goldLine)" stroke-width="1.25" opacity=".75"/>
+<circle cx="27" cy="92" r="2" fill="#d9b560"/><circle cx="473" cy="92" r="2" fill="#d9b560"/>
+<text x="250" y="116" text-anchor="middle" fill="url(#gold)" font-family="Georgia,'Times New Roman',serif" font-size="20" font-weight="700" letter-spacing="1.3">SERVICIOS CANAL PUENTE</text>
+</svg>
