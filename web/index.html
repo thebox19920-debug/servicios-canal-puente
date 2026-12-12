@@ -1686,8 +1686,14 @@ html body.scp-upper-page .scp-profile-menu-foot{margin:0!important;padding:13px 
  }
  triggers.forEach(trigger=>{
   trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls',host.id);trigger.setAttribute('aria-expanded','false');
-  trigger.addEventListener('click',event=>{event.preventDefault();openPanel(trigger.dataset.scpProfile,trigger)});
  });
+ document.addEventListener('click',event=>{
+  const target=event.target instanceof Element?event.target:null;
+  const trigger=target?.closest('[data-scp-profile]');
+  if(!trigger||!profiles[trigger.dataset.scpProfile])return;
+  event.preventDefault();event.stopImmediatePropagation();
+  openPanel(trigger.dataset.scpProfile,trigger);
+ },true);
  close.addEventListener('click',closePanel);
  host.addEventListener('click',event=>{if(event.target===host)closePanel()});
  document.addEventListener('keydown',event=>{
