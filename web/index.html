@@ -964,8 +964,8 @@ html body.scp-upper-page header.lex-organized-header #scp-home-account-access a:
     </a>
     <form class="lp-service-search" id="lp-service-search" role="search"><div class="lp-search-field"><label for="lp-service-need">¿Qué servicio necesitas?</label><input id="lp-service-need" name="need" type="search" maxlength="240" autocomplete="off" placeholder="Buscar especialistas, servicios, titulares..."></div><div class="lp-search-field lp-search-field--location"><label for="lp-service-location">¿Dónde?</label><input id="lp-service-location" name="location" type="text" maxlength="160" autocomplete="off" placeholder="Provincia / Ciudad..."><details class="scp-header-picker scp-header-picker--location" id="scp-location-picker"><summary aria-label="Mostrar países, regiones y ciudades" title="Mostrar países, regiones y ciudades">▾</summary><div class="scp-header-picker__panel" id="scp-location-picker-options"></div></details></div><div class="lp-search-field lp-search-field--category"><details class="scp-header-picker scp-header-picker--service" id="scp-service-picker"><summary aria-label="Mostrar sectores y servicios" title="Mostrar sectores y servicios">Todas las categorías <span aria-hidden="true">⌄</span></summary><div class="scp-header-picker__panel" id="scp-service-picker-options"></div></details></div><button type="submit">BUSCAR <span aria-hidden="true">→</span></button><datalist id="scp-service-suggestions"><option value="Abogado"><option value="Trámite de extranjería"><option value="Nacionalidad y residencia"><option value="Homologación de títulos"><option value="Gestión documental"><option value="Limpieza dental"><option value="Odontología general"><option value="Ortodoncia"><option value="Fisioterapia"><option value="Cuidados a domicilio"><option value="Alquiler de vivienda"><option value="Revisión de contratos"><option value="Tasación"><option value="Reformas y mantenimiento"><option value="Clases de idiomas"><option value="Refuerzo escolar"><option value="Preparación de exámenes"><option value="Formación digital"><option value="Atención psicológica"><option value="Nutrición"><option value="Acompañamiento personal"><option value="Asesoría general"><option value="Diseño web y comunicación"><option value="Servicios a medida"></datalist><datalist id="scp-location-suggestions"><option value="Barcelona"><option value="Madrid"><option value="Valencia"><option value="Sevilla"><option value="Málaga"><option value="Bilbao"><option value="Zaragoza"><option value="Online / Internacional"><option value="París"><option value="Lisboa"><option value="Londres"><option value="Buenos Aires"><option value="Bogotá"><option value="Ciudad de México"></datalist></form>
     <nav class="scp-header-main-actions" aria-label="Accesos principales">
-      <a href="/registro.html?tipo=titular&amp;solicitud=servicio">BUSCO UN SERVICIO</a>
-      <a href="/registro.html?tipo=especialista">SOY ESPECIALISTA</a>
+      <a href="/registro.html?tipo=titular&amp;solicitud=servicio" data-scp-profile="titular" aria-haspopup="dialog" aria-controls="scp-profile-shared-menu" aria-expanded="false">BUSCO UN SERVICIO</a>
+      <a href="/registro.html?tipo=especialista" data-scp-profile="especialista" aria-haspopup="dialog" aria-controls="scp-profile-shared-menu" aria-expanded="false">SOY ESPECIALISTA</a>
     </nav>
     <nav class="scp-header-utilities" aria-label="Idioma">
       <details class="lex-menu lex-language-menu" id="lex-languages-menu">
@@ -996,11 +996,11 @@ html body.scp-upper-page header.lex-organized-header #scp-home-account-access a:
 <p class="scp-slide-1-preview-kicker">Los mejores encuentros no tienen por qué ser casualidad.</p>
 <div class="scp-slide-1-copy"><div class="scp-slide-1-copy-main"><h2>Tu puente de confianza para publicar los servicios que buscas y dar visibilidad a lo que ofreces.</h2><p class="scp-slide-1-subtitle">Te acompañamos de principio a fin, tanto si buscas contratar como si ofreces tus servicios.</p></div></div>
 <div class="scp-slide-1-preview-cards" aria-label="Elige tu recorrido en SCP">
-<a class="scp-slide-1-preview-card scp-slide-1-preview-demand" href="/registro.html?tipo=titular&amp;solicitud=servicio">
+<a class="scp-slide-1-preview-card scp-slide-1-preview-demand" href="/registro.html?tipo=titular&amp;solicitud=servicio" data-scp-profile="titular" aria-haspopup="dialog" aria-controls="scp-profile-shared-menu" aria-expanded="false">
 <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h19l7 7v14"/><path d="M31 5v8h7M17 19h12M17 25h8"/><circle cx="30" cy="31" r="8"/><path d="m36 37 6 6M13 34h7M13 40h8"/></svg>
 <strong>¿Buscas un servicio?</strong><span>Publica tu demanda y encontrarás su especialista.</span>
 </a>
-<a class="scp-slide-1-preview-card scp-slide-1-preview-specialist" href="/registro.html?tipo=especialista">
+<a class="scp-slide-1-preview-card scp-slide-1-preview-specialist" href="/registro.html?tipo=especialista" data-scp-profile="especialista" aria-haspopup="dialog" aria-controls="scp-profile-shared-menu" aria-expanded="false">
 <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="34" height="27" rx="4"/><path d="M18 9V5h12v4M7 20h34M20 20v5h8v-5M8 37l10 6 8-5 5 2 9-6M18 43l-4 3M26 38l4 4 5-2"/></svg>
 <strong>¿Eres especialista?</strong><span>Publica tu especialidad y encontrarás su demanda.</span>
 </a>
@@ -1589,6 +1589,118 @@ html body.scp-upper-page header.lex-organized-header.scp-header-refined .scp-cat
   if(stage){set(stage,'width','100%');set(stage,'max-width','none');set(stage,'margin','0');set(stage,'left','auto');}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',layout,{once:true});else layout();window.addEventListener('resize',layout,{passive:true});
+})();
+</script>
+
+
+<style id="scp-profile-unified-panels">
+html body.scp-upper-page.scp-profile-menu-open{overflow:hidden!important}
+html body.scp-upper-page .scp-profile-menu-host[hidden]{display:none!important}
+html body.scp-upper-page .scp-profile-menu-host{position:fixed!important;inset:0!important;z-index:10000!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;padding:24px!important;background:rgba(3,18,13,.64)!important;backdrop-filter:blur(4px)!important}
+html body.scp-upper-page .scp-profile-menu-panel{position:relative!important;box-sizing:border-box!important;width:min(620px,100%)!important;max-height:min(86vh,760px)!important;overflow:auto!important;padding:0!important;border:1px solid #c9a66a!important;border-radius:18px!important;background:#fffaf0!important;color:#17392c!important;box-shadow:0 24px 70px rgba(0,0,0,.38)!important}
+html body.scp-upper-page .scp-profile-menu-panel[data-profile="especialista"]{border-color:#8e4457!important}
+html body.scp-upper-page .scp-profile-menu-head{display:flex!important;align-items:center!important;gap:12px!important;padding:20px 58px 18px 22px!important;border-bottom:1px solid rgba(11,48,35,.18)!important;background:#eef4f0!important;color:#0b3023!important}
+html body.scp-upper-page .scp-profile-menu-panel[data-profile="especialista"] .scp-profile-menu-head{background:#f8edef!important;color:#451528!important}
+html body.scp-upper-page .scp-profile-menu-mark{display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;border:1px solid currentColor!important;border-radius:50%!important;font:700 15px/1 Arial,sans-serif!important}
+html body.scp-upper-page .scp-profile-menu-title{margin:0!important;font:700 clamp(15px,2vw,19px)/1.25 Arial,sans-serif!important;letter-spacing:.015em!important}
+html body.scp-upper-page .scp-profile-menu-close{position:absolute!important;top:14px!important;right:14px!important;display:grid!important;place-items:center!important;width:38px!important;height:38px!important;border:1px solid #c8bda8!important;border-radius:50%!important;background:#fffaf0!important;color:#17392c!important;font:600 23px/1 Arial,sans-serif!important;cursor:pointer!important}
+html body.scp-upper-page .scp-profile-menu-list{display:grid!important;gap:10px!important;padding:18px!important}
+html body.scp-upper-page .scp-profile-menu-option{display:grid!important;grid-template-columns:38px minmax(0,1fr) 20px!important;align-items:center!important;gap:12px!important;box-sizing:border-box!important;min-height:72px!important;padding:12px 14px!important;border:1px solid #d8d0c3!important;border-radius:11px!important;background:#fff!important;color:#17221d!important;text-decoration:none!important;transition:background .16s ease,border-color .16s ease,transform .16s ease!important}
+html body.scp-upper-page .scp-profile-menu-panel[data-profile="especialista"] .scp-profile-menu-option{border-color:#dfcfd2!important}
+html body.scp-upper-page .scp-profile-menu-option:hover,html body.scp-upper-page .scp-profile-menu-option:focus-visible{transform:translateY(-1px)!important;border-color:#c9a66a!important;background:#fffdf7!important;outline:2px solid #c9a66a!important;outline-offset:2px!important}
+html body.scp-upper-page .scp-profile-menu-num{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;border-radius:50%!important;background:#0b3023!important;color:#f8e6b9!important;font:700 15px/1 Arial,sans-serif!important}
+html body.scp-upper-page .scp-profile-menu-panel[data-profile="especialista"] .scp-profile-menu-num{background:#451528!important}
+html body.scp-upper-page .scp-profile-menu-copy{display:grid!important;gap:4px!important;min-width:0!important}
+html body.scp-upper-page .scp-profile-menu-copy strong{font:700 16px/1.2 Arial,sans-serif!important;color:#17221d!important}
+html body.scp-upper-page .scp-profile-menu-copy small{font:400 13px/1.35 Arial,sans-serif!important;color:#39433e!important}
+html body.scp-upper-page .scp-profile-menu-arrow{color:#8f7548!important;font:700 19px/1 Arial,sans-serif!important}
+html body.scp-upper-page .scp-profile-menu-foot{margin:0!important;padding:13px 20px 16px!important;border-top:1px solid rgba(11,48,35,.15)!important;color:#405048!important;font:400 13px/1.35 Arial,sans-serif!important}
+@media(max-width:600px){
+ html body.scp-upper-page .scp-profile-menu-host{padding:14px!important}
+ html body.scp-upper-page .scp-profile-menu-list{gap:8px!important;padding:12px!important}
+ html body.scp-upper-page .scp-profile-menu-option{grid-template-columns:34px minmax(0,1fr) 16px!important;gap:9px!important;min-height:68px!important;padding:10px!important}
+ html body.scp-upper-page .scp-profile-menu-copy small{font-size:12px!important}
+ html body.scp-upper-page .scp-profile-menu-head{padding:16px 54px 15px 16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body.scp-upper-page .scp-profile-menu-option{transition:none!important}
+}
+</style>
+<script id="scp-profile-unified-panels-script">
+(function(){
+ const triggers=[...document.querySelectorAll('[data-scp-profile]')];
+ if(!triggers.length)return;
+ const profiles={
+  titular:{
+   title:'ACCESO TITULAR · BUSCO UN SERVICIO',
+   options:[
+    ['Entrar a mi cuenta','¿Ya tienes cuenta? Accede a tu espacio de solicitudes y seguimiento.','/iniciar-sesion.html'],
+    ['Crear cuenta nueva','Publica lo que buscas y conecta con el especialista adecuado.','/registro.html?tipo=titular&solicitud=servicio'],
+    ['Suscríbete','Recibe novedades y alertas de servicios en tu zona.','/planes.html']
+   ],
+   footer:'Te acompañamos de principio a fin · SCP'
+  },
+  especialista:{
+   title:'ACCESO ESPECIALISTA · OFREZCO SERVICIOS',
+   options:[
+    ['Entrar a mi cuenta','¿Ya tienes cuenta? Accede a tu panel de encargos y agenda.','/iniciar-sesion.html'],
+    ['Crear cuenta nueva','Publica tu especialidad y conecta con clientes potenciales.','/registro.html?tipo=especialista'],
+    ['Suscríbete','Recibe avisos de nuevas solicitudes de servicios en tu sector.','/planes.html']
+   ],
+   footer:'Impulsa tu talento y visibilidad · SCP'
+  }
+ };
+ const host=document.createElement('div');
+ host.className='scp-profile-menu-host';host.id='scp-profile-shared-menu';host.hidden=true;host.setAttribute('aria-hidden','true');
+ const panel=document.createElement('section');panel.className='scp-profile-menu-panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('tabindex','-1');
+ const head=document.createElement('header');head.className='scp-profile-menu-head';
+ const mark=document.createElement('span');mark.className='scp-profile-menu-mark';mark.setAttribute('aria-hidden','true');
+ const title=document.createElement('h2');title.className='scp-profile-menu-title';title.id='scp-profile-menu-title';
+ const close=document.createElement('button');close.type='button';close.className='scp-profile-menu-close';close.setAttribute('aria-label','Cerrar menú');close.textContent='×';
+ head.append(mark,title);panel.append(head,close);
+ const list=document.createElement('div');list.className='scp-profile-menu-list';panel.appendChild(list);
+ const foot=document.createElement('p');foot.className='scp-profile-menu-foot';panel.appendChild(foot);
+ host.appendChild(panel);document.body.appendChild(host);
+ let lastTrigger=null,previousOverflow='';
+ function closePanel(){
+  if(host.hidden)return;
+  host.hidden=true;host.setAttribute('aria-hidden','true');document.body.classList.remove('scp-profile-menu-open');document.documentElement.style.overflow=previousOverflow;
+  triggers.forEach(t=>t.setAttribute('aria-expanded','false'));
+  if(lastTrigger&&document.contains(lastTrigger))lastTrigger.focus();
+ }
+ function openPanel(profile,trigger){
+  const data=profiles[profile];if(!data)return;
+  lastTrigger=trigger;panel.dataset.profile=profile;mark.textContent=profile==='titular'?'T':'E';title.textContent=data.title;foot.textContent=data.footer;list.replaceChildren();
+  data.options.forEach((item,index)=>{
+   const link=document.createElement('a');link.className='scp-profile-menu-option';link.href=item[2];
+   const num=document.createElement('span');num.className='scp-profile-menu-num';num.textContent=String(index+1);
+   const copy=document.createElement('span');copy.className='scp-profile-menu-copy';
+   const label=document.createElement('strong');label.textContent=item[0];
+   const desc=document.createElement('small');desc.textContent=item[1];copy.append(label,desc);
+   const arrow=document.createElement('span');arrow.className='scp-profile-menu-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='→';
+   link.append(num,copy,arrow);list.appendChild(link);
+  });
+  host.hidden=false;host.setAttribute('aria-hidden','false');previousOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';document.body.classList.add('scp-profile-menu-open');
+  triggers.forEach(t=>t.setAttribute('aria-expanded',String(t.dataset.scpProfile===profile)));
+  close.focus();
+ }
+ triggers.forEach(trigger=>{
+  trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls',host.id);trigger.setAttribute('aria-expanded','false');
+  trigger.addEventListener('click',event=>{event.preventDefault();openPanel(trigger.dataset.scpProfile,trigger)});
+ });
+ close.addEventListener('click',closePanel);
+ host.addEventListener('click',event=>{if(event.target===host)closePanel()});
+ document.addEventListener('keydown',event=>{
+  if(host.hidden)return;
+  if(event.key==='Escape'){event.preventDefault();closePanel();return}
+  if(event.key==='Tab'){
+   const focusable=[...panel.querySelectorAll('a[href],button:not([disabled])')];
+   if(!focusable.length)return;
+   const first=focusable[0],last=focusable[focusable.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+  }
+ });
 })();
 </script>
 
