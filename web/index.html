@@ -2049,4 +2049,97 @@ html body #scp-home-carousel .scp-slide-2-desktop-link{
   }
 }
 </style>
+<style id="scp-diapositivas-todo-fondo-sin-bordes">
+/* Diapositivas 1 y 2: empiezan debajo del cabezal y ocupan todo el inicio,
+   de borde a borde, sin franjas laterales ni arriba ni abajo.
+   Escenario mas alto (50vw) para que en la 2, con cover, entre la letra
+   incrustada completa y la cara, sin contain ni fondo desenfocado. */
+html body main .lp-scp-hero,
+html body main .lp-scp-hero-inner,
+html body #scp-home-carousel{
+  width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+}
+html body #scp-home-carousel{
+  --scp-stage-h:min(max(520px,50vw),calc(100svh - 88px));
+}
+html body #scp-home-carousel .lp-scp-carousel-stage{
+  width:100vw!important;max-width:100vw!important;margin:0 0 0 -50vw!important;padding:0!important;
+  min-height:var(--scp-stage-h)!important;overflow:hidden!important;background:#0b3023!important;
+}
+/* --- Diapositiva 1: foto a todo fondo + velo de contraste --- */
+html body #scp-home-carousel .lp-scp-carousel-slide:has(> img.scp-slide-1-integrated-image){
+  position:relative!important;display:block!important;isolation:isolate!important;overflow:hidden!important;
+  width:100%!important;height:100%!important;min-height:var(--scp-stage-h)!important;
+  margin:0!important;padding:0!important;background:#0b3023!important;
+}
+html body #scp-home-carousel img.scp-slide-1-integrated-image{
+  position:absolute!important;inset:0!important;z-index:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0!important;aspect-ratio:auto!important;
+  object-fit:cover!important;object-position:center 42%!important;
+}
+html body #scp-home-carousel .lp-scp-carousel-slide:has(> img.scp-slide-1-integrated-image)::after{
+  content:""!important;position:absolute!important;z-index:1!important;inset:0!important;pointer-events:none!important;
+  background:radial-gradient(ellipse 94% 80% at 50% 42%,rgba(2,20,15,.74) 0%,rgba(2,20,15,.60) 48%,rgba(2,20,15,.30) 74%,rgba(2,20,15,.10) 100%),linear-gradient(180deg,rgba(2,20,15,.60) 0%,rgba(2,20,15,.36) 42%,rgba(2,20,15,.54) 100%)!important;
+}
+html body #scp-home-carousel .lp-scp-carousel-slide:has(> img.scp-slide-1-integrated-image) .scp-slide-1-copy{
+  position:absolute!important;z-index:5!important;left:50%!important;right:auto!important;
+  top:clamp(84px,13%,124px)!important;bottom:auto!important;transform:translateX(-50%)!important;
+  width:min(94%,1040px)!important;max-width:1040px!important;
+  height:calc(100% - clamp(84px,13%,124px) - 54px)!important;
+  margin:0!important;padding:8px 18px 4px!important;background:transparent!important;text-align:center!important;
+  text-shadow:0 3px 6px rgba(0,0,0,.95),0 6px 28px rgba(0,0,0,.9),0 0 42px rgba(0,0,0,.65)!important;
+}
+/* --- Diapositiva 2: cover 100%, sin contain ni franjas desenfocadas --- */
+html body #scp-home-carousel .lp-scp-carousel-slide:has(> .scp-slide-2-restored-art){
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  width:100%!important;height:100%!important;min-height:var(--scp-stage-h)!important;
+  margin:0!important;padding:0!important;background:#0b3023!important;
+  align-items:stretch!important;justify-content:stretch!important;
+}
+html body #scp-home-carousel .lp-scp-carousel-slide:has(> .scp-slide-2-restored-art)::before,
+html body #scp-home-carousel .lp-scp-carousel-slide:has(> .scp-slide-2-restored-art)::after{
+  content:none!important;display:none!important;background:none!important;filter:none!important;
+}
+html body #scp-home-carousel .scp-slide-2-restored-art{
+  position:absolute!important;inset:0!important;z-index:2!important;display:block!important;
+  width:100%!important;max-width:none!important;height:100%!important;min-height:100%!important;
+  margin:0!important;padding:0!important;background:transparent!important;overflow:hidden!important;
+}
+html body #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-image{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0!important;filter:none!important;
+  object-fit:cover!important;object-position:center 88%!important;
+}
+html body #scp-home-carousel .scp-slide-2-mobile{display:none!important}
+html body #scp-home-carousel .scp-slide-2-desktop-link{
+  display:inline-flex!important;left:auto!important;right:22px!important;top:20px!important;bottom:auto!important;
+  transform:none!important;z-index:5!important;
+}
+@media(max-width:760px){
+  html body #scp-home-carousel{
+    --scp-stage-h:min(calc(100svh - 132px),128vw);
+  }
+  html body #scp-home-carousel .lp-scp-carousel-slide:has(> img.scp-slide-1-integrated-image),
+  html body #scp-home-carousel .lp-scp-carousel-slide:has(> .scp-slide-2-restored-art){
+    width:100%!important;height:100%!important;min-height:var(--scp-stage-h)!important;
+    margin:0!important;padding:0!important;
+  }
+  html body #scp-home-carousel img.scp-slide-1-integrated-image{
+    object-fit:cover!important;object-position:center 42%!important;
+  }
+  html body #scp-home-carousel .lp-scp-carousel-slide:has(> img.scp-slide-1-integrated-image) .scp-slide-1-copy{
+    top:72px!important;width:96%!important;height:calc(100% - 126px)!important;padding:6px 10px 4px!important;
+  }
+  html body #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-image{
+    display:block!important;width:100%!important;height:100%!important;
+    object-fit:cover!important;object-position:42% 88%!important;
+  }
+  html body #scp-home-carousel .scp-slide-2-desktop-link{
+    right:14px!important;top:14px!important;bottom:auto!important;min-height:44px!important;
+    padding:10px 14px!important;font-size:13px!important;
+  }
+}
+</style>
 </body></html>
