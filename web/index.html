@@ -452,6 +452,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
 }
 /* scp-slide-2-cinematografica */
 #scp-home-carousel .lp-scp-carousel-slide:has(> .scp-slide-2-restored-art){
+  align-items:flex-start;
   overflow:hidden;
   background:linear-gradient(110deg,#0b3023 0%,#123b2c 46%,#451528 100%);
 }
@@ -596,7 +597,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
 }
 @media (max-width:760px){
   #scp-home-carousel .scp-slide-2-restored-art{
-    display:flex; align-items:stretch; width:100%; height:calc(var(--scp-stage-h) - 62px); transform:translateY(-10px);
+    display:flex; align-items:stretch; width:100%; height:calc(var(--scp-stage-h) - 62px); transform:none;
     box-sizing:border-box; background:#0b3023;
   }
   #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-image,
