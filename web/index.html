@@ -482,6 +482,8 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
   font:600 clamp(14px,1.25vw,19px)/1.5 Arial,sans-serif;
 }
 #scp-home-carousel .scp-slide-2-top-text p+p{margin-top:10px}
+/* Frase larga 1 enter mas abajo para que no cruce la cara de la chica */
+#scp-home-carousel .scp-slide-2-top-text p:nth-of-type(2){margin-top:calc(10px + clamp(14px,1.25vw,19px) * 1.5)}
 #scp-home-carousel .scp-slide-2-top-text p:first-of-type{
   font-size:clamp(16px,1.5vw,22px); font-weight:800; line-height:1.35;
 }
@@ -630,6 +632,7 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
   #scp-home-carousel .scp-slide-2-top-text h2{font-size:21px;margin-bottom:10px}
   #scp-home-carousel .scp-slide-2-top-text p{font-size:13.5px;line-height:1.45}
   #scp-home-carousel .scp-slide-2-top-text p+p{margin-top:8px}
+  #scp-home-carousel .scp-slide-2-top-text p:nth-of-type(2){margin-top:calc(8px + 13.5px * 1.45)}
   #scp-home-carousel .scp-slide-2-top-text p:first-of-type{font-size:15px}
   #scp-home-carousel .scp-slide-2-top-text p:last-of-type{margin-top:10px;font-size:14.5px}
   #scp-home-carousel .scp-slide-2-desktop-link{left:50%;top:auto;bottom:14px;transform:translateX(-50%);min-height:42px;padding:9px 18px;font-size:14px}
