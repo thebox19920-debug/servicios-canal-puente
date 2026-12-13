@@ -2210,4 +2210,30 @@ html body #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-im
   }
 }
 </style>
+<style id="scp-slide-2-ultima-linea-visible">
+/* Ultima linea sin recorte: escenario 48vw y encuadre 38% 82%.
+   Foto a todo fondo, sin bordes, cara visible. */
+html body #scp-home-carousel{
+  --scp-stage-h:min(48vw,calc(100svh - 88px))!important;
+}
+html body #scp-home-carousel .lp-scp-carousel-stage,
+html body #scp-home-carousel .lp-scp-carousel-slide:has(> .scp-slide-2-restored-art),
+html body #scp-home-carousel .scp-slide-2-restored-art{
+  height:var(--scp-stage-h)!important;min-height:var(--scp-stage-h)!important;
+  max-height:calc(100svh - 88px)!important;
+  margin:0!important;padding:0!important;border:0!important;
+}
+html body #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-image{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0!important;border:0!important;
+  object-fit:cover!important;object-position:38% 82%!important;
+}
+@media(max-width:760px){
+  html body #scp-home-carousel{--scp-stage-h:min(calc(100svh - 132px),112vw)!important}
+  html body #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-image{
+    object-fit:cover!important;object-position:38% 82%!important;
+  }
+}
+</style>
 </body></html>
