@@ -457,14 +457,29 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
   background:linear-gradient(110deg,#0b3023 0%,#123b2c 46%,#451528 100%);
 }
 #scp-home-carousel .scp-slide-2-restored-art{
-  position:relative; z-index:2; isolation:isolate; display:flex; align-items:center; justify-content:center;
-  box-sizing:border-box; width:min(100%,calc(var(--scp-stage-h) * var(--scp-s2-ratio)));
-  height:var(--scp-stage-h); margin:0 auto; padding:0; transform:translateY(-24px);
+  position:relative; z-index:2; isolation:isolate; display:flex; align-items:flex-start; justify-content:center;
+  box-sizing:border-box; width:100%;
+  height:var(--scp-stage-h); margin:0 auto; padding:0; overflow:hidden;
   background:linear-gradient(110deg,#0b3023 0%,#123b2c 46%,#451528 100%);
 }
 #scp-home-carousel .scp-slide-2-desktop-image{
-  display:block; width:100%; height:100%; margin:0; padding:0;
-  object-fit:contain; object-position:center;
+  display:block; width:100%; height:134%; margin:0; padding:0;
+  object-fit:cover; object-position:center top;
+}
+/* Texto de la diapositiva 2 ARRIBA, justo debajo del cabezal (antes iba incrustado abajo en la foto) */
+#scp-home-carousel .scp-slide-2-top-text{
+  position:absolute; z-index:5; top:0; left:0; right:0; box-sizing:border-box;
+  padding:18px clamp(20px,4vw,56px) 16px; color:#fff;
+  background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.62));
+  text-shadow:0 1px 8px rgba(0,0,0,.8);
+}
+#scp-home-carousel .scp-slide-2-top-text h2{
+  margin:0 0 8px; color:#fff; -webkit-text-fill-color:#fff;
+  font:800 clamp(26px,3.2vw,46px)/1.05 Arial,sans-serif; letter-spacing:.01em;
+}
+#scp-home-carousel .scp-slide-2-top-text p{
+  margin:0; max-width:1180px; color:#fff; -webkit-text-fill-color:#fff;
+  font:600 clamp(14px,1.25vw,19px)/1.45 Arial,sans-serif;
 }
 #scp-home-carousel .scp-slide-2-desktop-link{
   position:absolute; z-index:4; left:59%; top:75%; transform:translate(-50%,-50%);
@@ -600,8 +615,13 @@ body.scp-upper-page main .lp-scp-hero-inner,body.lp-elegant-home main .lp-scp-he
     display:flex; align-items:stretch; width:100%; height:calc(var(--scp-stage-h) - 62px); transform:none;
     box-sizing:border-box; background:#0b3023;
   }
-  #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-image,
-  #scp-home-carousel .scp-slide-2-desktop-link{display:none}
+  #scp-home-carousel .scp-slide-2-mobile{display:none!important}
+  #scp-home-carousel .scp-slide-2-restored-art{align-items:flex-start}
+  #scp-home-carousel .scp-slide-2-desktop-image{flex:0 0 auto;height:134%}
+  #scp-home-carousel .scp-slide-2-top-text{padding:12px 16px 12px}
+  #scp-home-carousel .scp-slide-2-top-text h2{font-size:21px;margin-bottom:6px}
+  #scp-home-carousel .scp-slide-2-top-text p{font-size:13.5px;line-height:1.4}
+  #scp-home-carousel .scp-slide-2-desktop-link{left:50%;top:auto;bottom:14px;transform:translateX(-50%);min-height:42px;padding:9px 18px;font-size:14px}
   #scp-home-carousel .scp-slide-2-mobile{
     display:flex; flex:1 1 auto; flex-direction:column; gap:6px; box-sizing:border-box;
     width:100%; height:100%; padding:14px 16px 18px;
@@ -1121,6 +1141,7 @@ html body.lp-prueba-b header.lex-organized-header.scp-header-refined a.logo img.
 <button class="scp-slide-1-primary" id="scp-slide-1-create-bridge" type="button" aria-controls="scp-slide-1-role-choices" aria-expanded="false" aria-label="Publica tu solicitud o presenta tus servicios. Crea tu puente y busca tu match en SCP. No hay dos sin tres."><span class="scp-slide-1-primary-copy">Publica tu solicitud o presenta tus servicios. Crea tu puente y busca tu match en SCP.</span><span class="scp-slide-1-primary-seal">No hay<br>dos sin tres</span></button></div>
 <div class="lp-scp-carousel-slide" data-scp-slide data-scp-duration="12000" role="group" aria-roledescription="diapositiva" aria-label="2 de 9" aria-hidden="true" inert><div class="scp-slide-2-restored-art">
   <img class="scp-slide-2-desktop-image" src="/assets/scp-slide-2-cinematografica.webp" width="1915" height="821" alt="Mujer con traje burdeos y top verde apunta hacia una diana rota con la etiqueta antiguo método y problemas de servicios." loading="lazy" decoding="async">
+  <div class="scp-slide-2-top-text"><h2>«LA REBELIÓN INTELIGENTE.»</h2><p>Un pez podrido puede pudrir a todos los demás. Es hora de matar el antiguo método de vender y comprar servicios. Aquí protegemos a quien busca y contrata un servicio, cuidamos la reputación del especialista honesto y le ayudamos a evitar los errores que ponen en riesgo su negocio. Sensatez frente a las malas prácticas del sector. Win, win, win: todos ganamos, de forma sensata y honesta.<br>Únete a nuestra rebelión inteligente.</p></div>
   <a href="#scp-home-carousel" class="lp-scp-intro-action-primary scp-slide-2-desktop-link" onclick="event.preventDefault();document.querySelector('#scp-home-carousel [data-scp-dot=&quot;2&quot;]')?.click();return false">Descubre el nuevo método →</a>
   <div class="scp-slide-2-mobile" aria-label="SCP · la rebelión inteligente">
     <p class="scp-slide-2-mobile-kicker">SCP · LA REBELIÓN INTELIGENTE</p>
