@@ -2179,4 +2179,35 @@ html body #scp-home-carousel .scp-slide-2-desktop-link{
   html body #scp-home-carousel .scp-slide-2-desktop-link{right:14px!important;top:88px!important}
 }
 </style>
+<style id="scp-slide-2-escenario-cabe-pantalla">
+/* Escenario reducido para caber en pantalla bajo el cabezal:
+   maximo 100svh-88 y altura menor, para que la letra de abajo
+   entre en la zona visible sin bajar de pantalla. Sin bordes. */
+html body #scp-home-carousel{
+  --scp-stage-h:min(50vw,calc(100svh - 88px))!important;
+}
+html body #scp-home-carousel .lp-scp-carousel-stage,
+html body #scp-home-carousel .lp-scp-carousel-slide:has(> .scp-slide-2-restored-art),
+html body #scp-home-carousel .scp-slide-2-restored-art{
+  height:var(--scp-stage-h)!important;min-height:var(--scp-stage-h)!important;
+  max-height:calc(100svh - 88px)!important;
+  margin-top:0!important;margin-bottom:0!important;padding:0!important;border:0!important;
+}
+html body #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-image{
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0!important;border:0!important;
+  object-fit:cover!important;object-position:38% 68%!important;
+}
+@media(max-width:760px){
+  html body #scp-home-carousel{--scp-stage-h:min(calc(100svh - 132px),112vw)!important}
+  html body #scp-home-carousel .lp-scp-carousel-stage,
+  html body #scp-home-carousel .lp-scp-carousel-slide:has(> .scp-slide-2-restored-art),
+  html body #scp-home-carousel .scp-slide-2-restored-art{
+    max-height:calc(100svh - 88px)!important;
+  }
+  html body #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-image{
+    object-fit:cover!important;object-position:58% 42%!important;
+  }
+}
+</style>
 </body></html>
