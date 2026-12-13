@@ -1201,7 +1201,7 @@ html body.lp-prueba-b header.lex-organized-header.scp-header-refined a.logo img.
     <p>Aquí protegemos a quien busca. Y al especialista honesto le protegemos su reputación y le alejamos de los errores que llevan a la quiebra.</p>
     <p class="scp-rebelion-gold">Sensatez contra la corrupción del sector.</p>
     <p class="scp-rebelion-win">Win Win Win. Todos ganamos, de forma sensata y honesta.</p>
-    <a href="#scp-home-carousel" class="scp-rebelion-button" aria-label="Descubre el nuevo método" onclick="event.preventDefault();document.querySelector('#scp-home-carousel [data-scp-dot=&quot;3&quot;]')?.click();return false">Descubre el nuevo método&nbsp;&nbsp;›</a>
+    <a href="#scp-nuevo-metodo" class="scp-rebelion-button" aria-label="Descubre el nuevo método" aria-haspopup="dialog" aria-controls="scp-nuevo-metodo-modal" onclick="event.preventDefault();var m=document.getElementById('scp-nuevo-metodo-modal');m.hidden=false;m.style.display='flex';m.querySelector('.scp-nuevo-metodo-close')?.focus();return false">Descubre el nuevo método&nbsp;&nbsp;›</a>
   </div>
 </div></div>
 <div class="lp-scp-carousel-slide scp-slide-match" data-scp-slide data-scp-duration="12000" role="group" aria-roledescription="diapositiva" aria-label="3 de 11" aria-hidden="true" inert><div class="scp-slide-match-frame"><img class="scp-slide-match-image" src="/assets/scp-slide-2-match-normal.png?v=20261213-2203" width="1600" height="900" alt="Conectamos solicitudes y especialistas. Match inteligente. Te conectamos con especialistas verificados en medicina y derecho. Afinidad por área, experiencia y disponibilidad. Solicitudes gestionadas en tiempo real. Acompañamiento continuo. Seguimiento y asesoría hasta el resultado final. Transparencia y garantías en cada gestión. Custodia económica y devolución del dinero." loading="eager" decoding="async"><a href="#scp-home-carousel" class="scp-slide-match-link" aria-label="No te quedes sin tu Cuenta Canal Puente. Créala ya" onclick="event.preventDefault();document.querySelector('details.scp-crea-canal summary')?.click();window.scrollTo({top:0,behavior:'smooth'});return false">No te quedes sin tu Cuenta Canal Puente. Créala ya.</a></div></div>
@@ -2002,6 +2002,21 @@ html body.lp-prueba-b header.lex-organized-header.scp-header-refined #lp-service
  color:#30433a!important;opacity:1!important;-webkit-text-fill-color:#30433a!important
 }
 </style>
+<div id="scp-nuevo-metodo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="scp-nuevo-metodo-title" style="position:fixed;inset:0;z-index:10000;background:rgba(10,30,20,.82);display:none;align-items:center;justify-content:center;padding:20px;box-sizing:border-box" onclick="if(event.target===this){this.style.display='none';this.hidden=true}">
+  <div style="position:relative;width:min(92vw,560px);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#0b3023,#071f16);color:#fff4df;border:2px solid #c9a66a;border-radius:24px;padding:34px 34px 30px;box-shadow:0 24px 70px rgba(0,0,0,.5);box-sizing:border-box;font-family:Arial,sans-serif">
+    <button class="scp-nuevo-metodo-close" type="button" aria-label="Cerrar" onclick="var m=document.getElementById('scp-nuevo-metodo-modal');m.style.display='none';m.hidden=true" style="position:absolute;top:12px;right:14px;background:transparent;border:0;color:#d4b26d;font-size:30px;line-height:1;cursor:pointer;padding:6px 10px">×</button>
+    <h2 id="scp-nuevo-metodo-title" style="margin:0 40px 20px 0;font-family:Georgia,serif;font-size:clamp(28px,6vw,40px);line-height:1.1;color:#fff4df">El nuevo método</h2>
+    <ol style="margin:0 0 26px;padding-left:26px;font-size:clamp(16px,4vw,19px);line-height:1.55;display:grid;gap:12px">
+      <li>Publicas tu solicitud o tus ofertas.</li>
+      <li>Hacemos match entre solicitudes y especialistas.</li>
+      <li>Te acompañamos de principio a fin.</li>
+      <li>Custodia económica y devolución del dinero si algo falla.</li>
+      <li><strong style="color:#e8c87e">Win Win Win: todos ganamos, de forma sensata y honesta.</strong></li>
+    </ol>
+    <a href="#scp-home-carousel" onclick="event.preventDefault();var m=document.getElementById('scp-nuevo-metodo-modal');m.style.display='none';m.hidden=true;var d=document.querySelector('details.scp-crea-canal');if(d){d.open=true;}window.scrollTo({top:0,behavior:'smooth'});return false" style="display:block;text-align:center;background:linear-gradient(135deg,#701d37,#4f1228);color:#fff4df;border:1px solid #d4b26d;border-radius:999px;padding:16px 22px;font:700 clamp(16px,4.4vw,19px) Arial,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3)">Crear tu Cuenta Canal Puente</a>
+  </div>
+</div>
+<script>document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.getElementById('scp-nuevo-metodo-modal');if(m&&!m.hidden){m.style.display='none';m.hidden=true;}}});</script>
 <div id="scp-logo-completa-modal" hidden style="position:fixed;inset:0;z-index:9999;background:rgba(10,30,20,.82);display:none;align-items:center;justify-content:center;padding:20px" onclick="this.style.display='none';this.hidden=true"><img src="/assets/scp-logo-3d-claro-vista-previa.webp" alt="Logo SCP Servicios Canal Puente con puente por fuera de la moneda" style="display:block;width:min(96vw,1100px);max-height:92vh;object-fit:contain;background:#202020;border:3px solid #c9a66a;border-radius:24px;padding:0;box-shadow:0 24px 70px rgba(0,0,0,.45)"></div><script>document.addEventListener('DOMContentLoaded',function(){var l=document.querySelector('header.lex-organized-header a.logo');if(l){l.addEventListener('click',function(e){e.preventDefault();var m=document.getElementById('scp-logo-completa-modal');m.hidden=false;m.style.display='flex';});}});</script><style id="scp-slide1-vista-previa-aprobada">
 html body #scp-home-carousel .lp-scp-carousel-slide:first-child{position:relative!important;overflow:hidden!important}
 html body #scp-home-carousel img.scp-slide-1-integrated-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
