@@ -2160,4 +2160,23 @@ html body #scp-home-carousel .scp-slide-2-desktop-link{
   }
 }
 </style>
+<style id="scp-slide-2-cara-letra-enteras">
+/* Escenario con la proporcion de la foto (2096x1184) + reserva para puntos:
+   cover sin recorte vertical: cara entera arriba y ultima linea sobre los puntos. */
+html body #scp-home-carousel{--scp-stage-h:min(calc(56.5vw + 52px),calc(100svh - 88px))!important}
+html body #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-image{
+  object-fit:cover!important;object-position:38% 38%!important;
+}
+html body #scp-home-carousel .scp-slide-2-desktop-link{
+  right:22px!important;top:104px!important;bottom:auto!important;z-index:9!important;
+}
+@media(max-width:760px){
+  html body #scp-home-carousel{--scp-stage-h:min(calc(100svh - 132px),128vw)!important}
+  html body #scp-home-carousel .scp-slide-2-restored-art > .scp-slide-2-desktop-image{
+    object-fit:cover!important;object-position:58% 30%!important;
+  }
+  html body #scp-home-carousel .scp-slide-2-mobile{padding-bottom:64px!important}
+  html body #scp-home-carousel .scp-slide-2-desktop-link{right:14px!important;top:88px!important}
+}
+</style>
 </body></html>
