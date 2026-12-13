@@ -2026,4 +2026,12 @@ html body #scp-home-carousel a.scp-slide-2-exacta-link{position:absolute!importa
 html body #scp-home-carousel a.scp-slide-2-exacta-link::before{content:none!important}
 html body #scp-home-carousel a.scp-slide-2-exacta-link:focus-visible{outline:3px solid #e8c877!important;outline-offset:2px!important}
 @media(max-width:760px){html body #scp-home-carousel .scp-slide-2-exacta{height:calc(var(--scp-stage-h) - 62px)!important}html body #scp-home-carousel .scp-slide-2-exacta::before{content:none!important;background:none!important}html body #scp-home-carousel .scp-slide-2-exacta-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important}html body #scp-home-carousel img.scp-slide-2-exacta-image{object-fit:cover!important;object-position:4% center!important}html body #scp-home-carousel a.scp-slide-2-exacta-link{left:4.4%!important;width:60.8%!important}}
-</style></body></html>
+</style>
+<style id="scp-slide-2-logo-texto-visible">
+/* Diapositiva 2: compacta visualmente el logo completo para dejar libre el titular integrado en la imagen. */
+html body:has(#scp-home-carousel .lp-scp-carousel-stage > [data-scp-slide]:nth-child(2).is-active) header.lex-organized-header.scp-header-refined a.logo{
+  transform:scale(.4)!important;
+  transform-origin:top left!important;
+}
+</style>
+</body></html>
