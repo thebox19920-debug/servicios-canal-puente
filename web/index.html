@@ -1147,6 +1147,8 @@ html body.lp-prueba-b header.lex-organized-header.scp-header-refined a.logo img.
       </nav>
     </details>
     <style>
+#cp-repetir{position:absolute!important;z-index:1450!important;display:grid!important;place-items:center;width:32px!important;height:32px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:1px solid #ffda8b80!important;border-radius:50%!important;background:#002e2e!important;color:#ffda8b!important;font:21px/1 Arial!important;cursor:pointer;pointer-events:auto!important}
+#cp-repetir:hover,#cp-repetir:focus-visible{outline:2px solid #ffda8b}
 #cp-orbital{display:block;width:100%;height:100%;overflow:visible}
 #cp-orbital .nombre{stroke:#fff9e9;stroke-width:.7}
 #cp-orbital .texto{stroke:#fff9e9;stroke-width:1.6}
@@ -1162,8 +1164,11 @@ html body.lp-prueba-b header.lex-organized-header.scp-header-refined a.logo img.
 const logo=document.getElementById('cp-orbital'),$=s=>logo.querySelector(s),media=matchMedia('(max-width:540px)'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 function layout(){logo.classList.toggle('mini',media.matches);logo.setAttribute('viewBox',media.matches?'0 0 860 196':'0 0 860 255')}
 layout();media.addEventListener('change',layout);
+let runs=[];
 function play(){
-function run(el,frames,duration,delay){el.animate(frames,{duration,delay,fill:'backwards',easing:'ease-in-out'})}
+runs.forEach(a=>a.cancel());runs=[];
+$('.half')?.remove();
+function run(el,frames,duration,delay){runs.push(el.animate(frames,{duration,delay,fill:'backwards',easing:'ease-in-out'}))}
 const fade=[{opacity:0},{opacity:1}]
 logo.querySelectorAll('circle').forEach(el=>run(el,fade,320,0))
 run($('.puente path'),fade,850,300)
@@ -1172,13 +1177,32 @@ run($('.planeta'),[{opacity:0,transform:'rotate(-115deg)'},{opacity:1,transform:
 run($('.texto'),fade,800,1100)
 }
 
-function start(){
-if(document.hidden||motion.matches||!logo.animate)return;
-const key='cp.orbital.day',day=new Date().toDateString();
-try{if(localStorage.getItem(key)===day)return;localStorage.setItem(key,day)}catch{return}
-play()
+
+const replay=document.createElement('button');
+replay.type='button';replay.id='cp-repetir';replay.title='Repetir animación del logo';replay.setAttribute('aria-label',replay.title);replay.textContent='↻';
+const link=logo.parentElement;
+link.after(replay);
+function position(){
+ const r=link.getBoundingClientRect(),p=replay.offsetParent?.getBoundingClientRect();if(!p)return;
+ replay.style.left=Math.min(innerWidth-36,r.right+1)-p.left+'px';
+ replay.style.top=r.top+r.height/2-16-p.top+'px';
 }
-if(document.hidden)document.addEventListener('visibilitychange',start,{once:true});else start();
+position();new ResizeObserver(position).observe(link);window.addEventListener('resize',position);
+const key='cp.orbital.day',day=new Date().toDateString();
+let manual=new URLSearchParams(location.search).get('animacion')==='logo',timer,seen=false,visible=false;
+function trigger(){
+clearTimeout(timer);
+if(seen||document.hidden||!visible||!logo.animate||motion.matches)return;
+try{if(!manual&&localStorage.getItem(key)===day)return}catch{}
+timer=setTimeout(()=>{
+ if(document.hidden||!visible||seen||motion.matches)return;
+ seen=true;play();
+ Promise.all(runs.map(a=>a.finished)).then(()=>{if(!document.hidden&&visible)try{localStorage.setItem(key,day)}catch{}}).catch(()=>{});
+},650);
+}
+replay.addEventListener('click',()=>{clearTimeout(timer);seen=true;play()});
+new IntersectionObserver(entries=>{visible=entries[0].intersectionRatio>=.65;trigger()},{threshold:[.65]}).observe(logo);
+document.addEventListener('visibilitychange',trigger);window.addEventListener('load',position);
 })();
 </script>
     <form class="lp-service-search" id="lp-service-search" role="search"><div class="lp-search-field"><label for="lp-service-need">¿Qué servicio necesitas?</label><input id="lp-service-need" name="need" type="search" maxlength="240" autocomplete="off" placeholder="¿Qué servicio necesitas?"><details class="scp-header-picker scp-header-picker--service" id="scp-service-picker"><summary aria-label="Mostrar sectores y servicios" title="Mostrar sectores y servicios">Todas las categorías <span aria-hidden="true">⌄</span></summary><div class="scp-header-picker__panel" id="scp-service-picker-options"></div></details></div><div class="lp-search-field lp-search-field--location"><label for="lp-service-location">¿Dónde?</label><input id="lp-service-location" name="location" type="text" maxlength="160" autocomplete="off" placeholder="¿Dónde?"><details class="scp-header-picker scp-header-picker--location" id="scp-location-picker"><summary aria-label="Mostrar países, regiones y ciudades" title="Mostrar países, regiones y ciudades">▾</summary><div class="scp-header-picker__panel" id="scp-location-picker-options"></div></details></div><button type="submit">BUSCAR <span aria-hidden="true">→</span></button><datalist id="scp-service-suggestions"><option value="Abogado"><option value="Trámite de extranjería"><option value="Nacionalidad y residencia"><option value="Homologación de títulos"><option value="Gestión documental"><option value="Limpieza dental"><option value="Odontología general"><option value="Ortodoncia"><option value="Fisioterapia"><option value="Cuidados a domicilio"><option value="Alquiler de vivienda"><option value="Revisión de contratos"><option value="Tasación"><option value="Reformas y mantenimiento"><option value="Clases de idiomas"><option value="Refuerzo escolar"><option value="Preparación de exámenes"><option value="Formación digital"><option value="Atención psicológica"><option value="Nutrición"><option value="Acompañamiento personal"><option value="Asesoría general"><option value="Diseño web y comunicación"><option value="Servicios a medida"></datalist><datalist id="scp-location-suggestions"><option value="Barcelona"><option value="Madrid"><option value="Valencia"><option value="Sevilla"><option value="Málaga"><option value="Bilbao"><option value="Zaragoza"><option value="Online / Internacional"><option value="París"><option value="Lisboa"><option value="Londres"><option value="Buenos Aires"><option value="Bogotá"><option value="Ciudad de México"></datalist></form>
