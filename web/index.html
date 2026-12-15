@@ -1172,13 +1172,23 @@ const logo=document.getElementById('cp-orbital'),$=s=>logo.querySelector(s),medi
 function layout(){logo.classList.toggle('mini',media.matches);logo.setAttribute('viewBox',media.matches?'0 0 860 196':'0 0 860 255')}
 const original=logo.cloneNode(true);layout();media.addEventListener('change',layout);
 
-function animate(logo){
+function stopOrbital(node){
+node.getAnimations({subtree:true}).filter(a=>a.id==='cp-orbit').forEach(a=>a.cancel())
+}
+function animate(logo,repeat=false){
 const $=s=>logo.querySelector(s);
-let runs=[];
-function play(){
-runs.forEach(a=>a.cancel());runs=[];
+stopOrbital(logo);
 $('.half')?.remove();
-function run(el,frames,duration,delay){runs.push(el.animate(frames,{duration,delay,fill:'backwards',easing:'ease-in-out'}))}
+function run(el,frames,duration,delay){
+const opts={id:'cp-orbit',duration,delay,fill:'backwards',easing:'ease-in-out'};
+if(!repeat){el.animate(frames,opts);return}
+const first=frames[0],last=frames[1];
+const seq=[{...first,offset:0}];
+if(delay)seq.push({...first,offset:delay/30000});
+seq[seq.length-1].easing='ease-in-out';
+seq.push({...last,offset:(delay+duration)/30000},{...last,offset:1});
+el.animate(seq,{id:'cp-orbit',duration:30000,iterations:Infinity,delay:650,fill:'backwards'});
+}
 const fade=[{opacity:0},{opacity:1}]
 logo.querySelectorAll('circle').forEach(el=>run(el,fade,320,0))
 run($('.puente path'),fade,850,300)
@@ -1189,22 +1199,19 @@ run($('.texto'),fade,800,1100)
 
 
 
-play()
-}
 document.addEventListener('DOMContentLoaded',()=>{
 const link=logo.parentElement,dialog=document.getElementById('cp-view'),pause=dialog.querySelector('button'),menu=document.getElementById('cp-menulogo');
 function copy(){const n=original.cloneNode(true);n.removeAttribute('id');n.classList.add('cp-copy');return n}
 menu.append(copy());
 const large=copy();dialog.prepend(large);
-let paused=false,timer,visible=false;
+let paused=false,visible=false;
 try{paused=localStorage.getItem('cp.pause')==='yes'}catch{}
 function schedule(){
-clearTimeout(timer);
+stopOrbital(logo);
 pause.hidden=motion.matches;
 pause.textContent=paused?'Activar animación':'Pausar animación';
 if(paused||motion.matches||document.hidden||!visible||dialog.open||!logo.animate)return;
-function cycle(){if(document.hidden||!visible||paused||motion.matches||dialog.open)return;animate(logo);timer=setTimeout(cycle,30000)}
-timer=setTimeout(cycle,650);
+animate(logo,true);
 }
 pause.onclick=()=>{paused=!paused;try{localStorage.setItem('cp.pause',paused?'yes':'no')}catch{};schedule();if(paused)large.getAnimations({subtree:true}).forEach(a=>a.finish());else animate(large)};
 link.addEventListener('click',e=>{e.preventDefault();dialog.showModal();schedule();if(!paused&&!motion.matches&&large.animate)animate(large)});
