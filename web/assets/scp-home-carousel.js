@@ -81,8 +81,10 @@ const f=document.createElement('iframe');f.title='Publicaciones de servicios · 
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==f.contentWindow)return
 if(e.data==='cpads-dialog'){const y=f.getBoundingClientRect().top;if(y>120)f.scrollIntoView({block:'start',behavior:'instant'});f.contentWindow.postMessage({cpTop:Math.max(10,110-f.getBoundingClientRect().top),cpHeight:Math.max(180,innerHeight-135)},location.origin)}
 if(Number.isFinite(e.data?.adsHeight)){const h=Math.ceil(e.data.adsHeight);if(h>0&&h!==f.offsetHeight)f.style.height=h+'px'}})
-f.src='/publicaciones.html?v=estable2';hero.after(f)
+f.src='/publicaciones.html?v=cuenta1';hero.after(f)
 new IntersectionObserver(es=>{for(const e of es)window.dispatchEvent(new CustomEvent('scp-publicaciones-visible',{detail:e.isIntersecting}))},{threshold:0}).observe(f)
 const clearActions=()=>document.getElementById('scp-home-under-carousel-actions')?.style.setProperty('display','none','important');clearActions();new MutationObserver(clearActions).observe(hero.parentElement,{childList:true})
 if(location.hash==='#publicaciones')f.scrollIntoView()
 })();
+;(()=>{function connect(){const r=document.getElementById('cp-aina')?.shadowRoot,b=r?.querySelector('.signup');if(b)b.onclick=()=>location.assign('/cuenta-titular-demo.html')}
+connect();window.addEventListener('DOMContentLoaded',connect);window.addEventListener('load',connect)})();
