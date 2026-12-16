@@ -11,7 +11,7 @@ $('art').innerHTML=Array.from({length:25},(_,j)=>'<path d="M5 59 C78 '+(j*5)+' 1
 let code='',photo='',d={},page=0,end=0
 const fields={first:'Sofía',last:'Sánchez',second:'Rodríguez',email:'sofia@example.com',dni:'DEMO-SOFIA-01'}
 function input(k,t,v='',type='text'){return '<label>'+t+'<input autocomplete="off" required type="'+type+'" '+(type==='number'?'min="0" max="9999999" step="0.01"':'maxlength="100"')+' name="'+k+'" value="'+esc(v)+'"></label>'}
-async function check(action){let r=await fetch('/api/cp-titular-prueba',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,action})});if(r.status===403)throw Error('Código incorrecto. Revisa el código de prueba de Sofía.');if(!r.ok)throw Error('No se pudo comprobar el acceso. Inténtalo de nuevo.');let j=await r.json();if(j.scope!=='private-preview'||!j.ok)throw Error('Acceso no autorizado.');return j}
+async function check(action){let r=await fetch('/api/supabase-config?cpPreview=titular',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,action})});if(r.status===403)throw Error('Código incorrecto. Revisa el código de prueba de Sofía.');if(!r.ok)throw Error('No se pudo comprobar el acceso. Inténtalo de nuevo.');let j=await r.json();if(j.scope!=='private-preview'||!j.ok)throw Error('Acceso no autorizado.');return j}
 function show(i){
 page=i
 $('steps').innerHTML=['Datos','Código','Foto','Solicitud','Revisión'].map((x,k)=>'<div class="step '+(k+1===i?'active':k+1<i?'done':'')+'"><span class=num>'+(k+1<i?'✓':k+1)+'</span>'+x+'</div>').join('')
