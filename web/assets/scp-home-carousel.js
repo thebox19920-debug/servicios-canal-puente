@@ -71,8 +71,11 @@
   schedule();
 })();
 ;(()=>{
-const hero=document.querySelector('#scp-home-carousel')?.closest('section')
+const hero=document.querySelector('#scp-home-carousel')
 if(!hero||document.getElementById('publicaciones'))return
+const cleanup=document.createElement('style')
+cleanup.textContent='html body #scp-publication-promos,html body #scp-demo-marketplace,html body .lp-scp-hero .lp-scp-entry-choices{display:none!important}html body #scp-home-carousel{margin-bottom:0!important}html body #publicaciones{grid-column:1/-1;min-width:0;max-width:100%;margin:0!important}'
+document.head.append(cleanup)
 const f=document.createElement('iframe');f.title='Publicaciones de servicios · Demostración';f.id='publicaciones';f.style.cssText='display:block;width:100%;height:900px;border:0;scroll-margin-top:94px'
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==f.contentWindow)return
 if(e.data==='cpads-dialog'){const y=f.getBoundingClientRect().top;if(y>120)f.scrollIntoView({block:'start',behavior:'instant'});f.contentWindow.postMessage({cpTop:Math.max(10,110-f.getBoundingClientRect().top),cpHeight:Math.max(180,innerHeight-135)},location.origin)}
