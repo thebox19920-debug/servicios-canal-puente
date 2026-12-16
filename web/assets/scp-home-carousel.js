@@ -74,7 +74,7 @@
 const hero=document.querySelector('#scp-home-carousel')
 if(!hero||document.getElementById('publicaciones'))return
 const cleanup=document.createElement('style')
-cleanup.textContent='html body #scp-publication-promos,html body #scp-demo-marketplace,html body .lp-scp-hero .lp-scp-entry-choices{display:none!important}html body #scp-home-carousel{margin-bottom:0!important}html body #publicaciones{grid-column:1/-1;min-width:0;max-width:100%;margin:0!important}'
+cleanup.textContent='html body .lp-scp-hero .lp-scp-signin-hint,html body .scp-prueba-b-promise,html body .scp-prueba-b-roles,html body .scp-prueba-b-areas,html body #scp-publication-promos,html body #scp-demo-marketplace,html body .lp-scp-hero .lp-scp-entry-choices{display:none!important}html body .lp-scp-hero:has(#publicaciones),html body .lp-scp-hero-inner:has(#publicaciones),html body #scp-home-carousel{padding-bottom:0!important;margin-bottom:0!important}html body .lp-scp-hero-inner #publicaciones~nav{display:none!important}html body .lp-home-hero{margin-top:0!important}html body #publicaciones{grid-column:1/-1;min-width:0;max-width:100%;margin:0!important}'
 document.head.append(cleanup)
 const f=document.createElement('iframe');f.title='Publicaciones de servicios · Demostración';f.id='publicaciones';f.style.cssText='display:block;width:100%;height:900px;border:0;scroll-margin-top:94px'
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==f.contentWindow)return
