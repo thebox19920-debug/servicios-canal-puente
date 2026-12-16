@@ -70,3 +70,13 @@
   document.addEventListener('visibilitychange',()=>document.hidden?pause('hidden'):resume('hidden'));
   schedule();
 })();
+;(()=>{
+const hero=document.querySelector('#scp-home-carousel')?.closest('section')
+if(!hero||document.getElementById('publicaciones'))return
+const f=document.createElement('iframe');f.title='Publicaciones de servicios · Demostración';f.id='publicaciones';f.style.cssText='display:block;width:100%;height:900px;border:0;scroll-margin-top:94px'
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==f.contentWindow)return
+if(e.data==='cpads-dialog'){const y=f.getBoundingClientRect().top;if(y>120)f.scrollIntoView({block:'start',behavior:'instant'});f.contentWindow.postMessage({cpTop:Math.max(10,110-f.getBoundingClientRect().top),cpHeight:Math.max(180,innerHeight-135)},location.origin)}
+if(Number.isFinite(e.data?.adsHeight))f.style.height=Math.ceil(e.data.adsHeight)+'px'})
+f.src='/publicaciones.html';hero.after(f)
+if(location.hash==='#publicaciones')f.scrollIntoView()
+})();
