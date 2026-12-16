@@ -35,7 +35,7 @@ el('filters').innerHTML=['Todos','Solicitudes','Ofertas'].map((t,i)=>'<button cl
 let a=data.filter(d=>(!filter||d.r===filter-1)&&(!el('area').selectedIndex||d.a===el('area').value))
 el('count').textContent=a.length+' anuncios · Perfiles ficticios'
 let out='',solo=[]
-for(let d of a){let mate=d.id<10&&a.find(x=>x.id=== (d.id^1));if(!mate)solo.push(d);else if(!d.r)out+='<div class=pair>'+card(d)+'<div class=mid><div class=orbit><small>Posible</small><b>Match</b></div><small>Coincidís en</small><span>'+d.service+' · '+d.city+'</span><span>'+d.day+' · '+d.lang+'</span></div>'+card(mate)+'</div>'}
+for(let d of a){let mate=d.id<10&&a.find(x=>x.id=== (d.id^1));if(!mate)solo.push(d);else if(!d.r)out+='<div class=pair>'+card(d)+'<div class=mid><div class=orbit><small>Todavía sin</small><b>Match</b></div><small>Coinciden en</small><span>'+d.service+' · '+d.city+'</span><span>'+d.day+' · '+d.lang+'</span><span>Tienen 24 horas para elegirse</span></div>'+card(mate)+'</div>'}
 el('list').innerHTML=(solo.length?'<div class="pair solo">'+solo.map(card).join('')+'</div>':'')+out
 el('note').innerHTML=(!a.length?'<p>No hay anuncios activos con estos filtros.</p>':'')+'Demostración · Sin contratación ni pagos reales. '+(!data.some(d=>d.id<10)?'<button onclick="start();render()">Reiniciar ejemplos</button>':'')
 tick()}
