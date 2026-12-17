@@ -86,5 +86,3 @@ new IntersectionObserver(es=>{for(const e of es)window.dispatchEvent(new CustomE
 const clearActions=()=>document.getElementById('scp-home-under-carousel-actions')?.style.setProperty('display','none','important');clearActions();new MutationObserver(clearActions).observe(hero.parentElement,{childList:true})
 if(location.hash==='#publicaciones')f.scrollIntoView()
 })();
-;(()=>{function connect(){const r=document.getElementById('cp-aina')?.shadowRoot,b=r?.querySelector('.signup');if(b)b.onclick=()=>location.assign('/cuenta-titular-demo.html')}
-connect();window.addEventListener('DOMContentLoaded',connect);window.addEventListener('load',connect)})();
