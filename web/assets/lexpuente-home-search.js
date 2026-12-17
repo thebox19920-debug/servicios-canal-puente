@@ -356,7 +356,7 @@ card.append(top,title,specialty,location,price,summary,button);return card
 }
 function openDetails(item,type){
 const area=areaById(item.areaId),service=serviceById(item.serviceId);dialogTitle.textContent=type==='demand'?item.title:item.name;dialogCopy.textContent=area.label+' · '+service.label+' · '+item.ubicacion+'. '+(type==='demand'?item.description:'Tarifa orientativa: '+item.tarifa+'. La disponibilidad se confirma con el especialista.');
-dialogCta.textContent=type==='demand'?'Registrar solicitud':'Presentar servicio';dialogCta.href=type==='demand'?'/registro.html?tipo=titular&solicitud=servicio':'/registro.html?tipo=especialista';if(typeof dialog.showModal==='function')dialog.showModal()
+dialogCta.textContent=type==='demand'?'Registrar solicitud':'Presentar servicio';dialogCta.href=type==='demand'?'/cuenta-titular-demo.html':'/registro.html?tipo=especialista';if(typeof dialog.showModal==='function')dialog.showModal()
 }
 function render(){
 const state=queryState(),location=normalize(locationInput.value);renderAreaOptions(state);renderServiceOptions(state);
