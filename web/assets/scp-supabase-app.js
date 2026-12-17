@@ -58,6 +58,23 @@ async function registrationPage(){
   if(!user){auth.hidden=false;const area=$('registration-auth');const anchor=$('registration-signin');if(anchor){anchor.addEventListener('click',e=>e.preventDefault(),{once:true});anchor.hidden=true}if(!area.querySelector('.lp-supabase-auth'))loginForm(area,{mode:'signup',role,redirect:false});safe(status,'Crea una cuenta con correo y contraseña para continuar con el registro SCP.');return}
   await finishRegistration(t,user);
 }
+function cpCheckId(type,raw){
+if(type!=='DNI'&&type!=='NIE')return null;
+const id=String(raw||'').trim().toUpperCase();
+if(!(type==='DNI'?/^[0-9]{8}[A-Z]$/:/^[XYZ][0-9]{7}[A-Z]$/).test(id))return false;
+const n=Number(id.slice(0,8).replace(/^[XYZ]/,c=>String('XYZ'.indexOf(c))));
+return 'TRWAGMYFPDXBNJZSQVHLCKE'[n%23]===id[8];
+}
+function cpIdNotice(form){
+if(!form||form.querySelector('[data-cp-id-note]'))return;
+const note=make('p','portal-note','La comprobación oficial de identidad aún no está conectada. Confirmar el correo no acredita tu identidad. No adjuntes una copia del DNI por iniciativa propia.');
+note.dataset.cpIdNote='yes';note.setAttribute('role','status');
+const id=form.elements.identityNumber,kind=form.elements.identityType;
+if(!id||!kind){form.prepend(note);return}
+id.closest('label').after(note);
+const check=()=>{let ok=cpCheckId(kind.value,id.value);id.setCustomValidity(ok===false&&id.value?'Revisa el formato y la letra de control de tu documento.':'');note.textContent=(ok===true?'Formato y letra correctos. ':ok===false&&id.value?'Revisa el número y la letra. ':'')+'Identidad sin verificar. La comprobación oficial aún no está conectada. No adjuntes una copia del DNI por iniciativa propia.'}
+id.addEventListener('input',check);kind.addEventListener('change',check);check()
+}
 async function finishRegistration(t,user=null){
   const status=$('registration-status'),auth=$('registration-auth'),holder=$('holder-flow'),specialist=$('specialist-flow'),role=roleFor(t);
   user=user||await currentUser();if(!user){auth.hidden=false;return}
@@ -70,7 +87,7 @@ async function finishRegistration(t,user=null){
   if(profile.approval_status==='APPROVED'&&(t==='titular'||profile.is_verified)){
     form.hidden=true;showResult(result,'Tu perfil ya está activo','Ya puedes acceder a las funciones disponibles para tu cuenta.','Ir a Mi cuenta SCP','/mi-cuenta.html');return;
   }
-  if(form){form.hidden=false;if(form.dataset.supabaseHandler!=='ready'){form.addEventListener('submit',t==='titular'?submitHolder:submitSpecialist);form.dataset.supabaseHandler='ready'}}
+  if(form){cpIdNotice(form);form.hidden=false;if(form.dataset.supabaseHandler!=='ready'){form.addEventListener('submit',t==='titular'?submitHolder:submitSpecialist);form.dataset.supabaseHandler='ready'}}
   safe(status,profile.approval_status==='PENDING'?'Tu solicitud está pendiente de revisión. Puedes completar los datos y documentos.':'Completa los datos para enviar o actualizar tu solicitud.');
 }
 function values(form){const out={};for(const [k,v]of new FormData(form).entries())if(typeof v==='string')out[k]=v.trim();return out}
@@ -82,7 +99,7 @@ async function submitHolder(e){e.preventDefault();const form=e.currentTarget,but
   form.hidden=true;showResult($('holder-result'),'Solicitud guardada en Supabase','Tu perfil queda pendiente de revisión. La solicitud inicial de servicio se guardó como borrador; no se ha contratado ni cobrado ningún servicio.','Consultar mi cuenta SCP','/mi-cuenta.html');setStatus('Solicitud de Usuario Titular guardada.');
  }catch(err){setStatus(err.message)}finally{button.disabled=false}}
 async function submitSpecialist(e){e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]');button.disabled=true;setStatus('Guardando el perfil y los documentos privados en Supabase…');try{const user=await currentUser();
-  const v=values(form);v.registrationRequired=form.elements.registrationRequired.checked;v.requiresLicense=form.elements.requiresLicense.checked;
+  const v=values(form);if(cpCheckId(v.identityType,v.identityNumber)===false)throw Error('Revisa el número y la letra de control.');v.registrationRequired=form.elements.registrationRequired.checked;v.requiresLicense=form.elements.requiresLicense.checked;
   const fileSpec=[['qualificationFile','qualification',true],['authorizationFile','authorization',true],['insuranceFile','insurance',true],['licenseFile','license',!!v.requiresLicense],['identityFile','identity',false],['businessFile','business',false]],uploads=[];
   for(const [field,kind,required]of fileSpec){const file=form.elements[field]?.files?.[0];if(!file){if(required)throw Error('Adjunta el título/acreditación, la autorización o justificante y el seguro profesional.');continue}if(file.type!=='application/pdf'||file.size>8388608||await file.slice(0,5).text()!=='%PDF-')throw Error('Cada documento debe ser un PDF válido de hasta 8 MB.');uploads.push({file,kind})}
   const display=v.name||v.businessName||user.email;
