@@ -21,6 +21,18 @@
 .ad .end{margin:14px 0;color:#b9d8d5;font-size:15px}.ad time{font-size:20px;font-weight:bold;color:#91efdf}
 .ad .acciones{display:flex;gap:10px;flex-wrap:wrap}.ad .acciones .btn{flex:1;min-width:170px;text-align:center}
 .ad .estado{color:#91efca}
+/* Anuncio desactivado: se ve desactivado a simple vista, apagado y como de fondo.
+   El texto sigue legible y el botón «Activar anuncio» queda nítido y en dorado.
+   Al activarlo (data-estado="activado") la tarjeta vuelve nítida al momento. */
+.ad{transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+.ad>.row,.ad>.person,.ad>h3,.ad>.desc,.ad>.meta,.ad>.details,.ad>.end{transition:opacity .35s ease,filter .35s ease}
+.ad[data-estado="desactivado"]{background:linear-gradient(135deg,#2b3537f2,#1c2527f5 72%);border:1px dashed #8a9a9c;box-shadow:inset 0 0 0 4px #232d2f,inset 0 0 0 5px #8a9a9c33}
+.ad[data-estado="desactivado"]>.row,.ad[data-estado="desactivado"]>.person,.ad[data-estado="desactivado"]>h3,.ad[data-estado="desactivado"]>.desc,.ad[data-estado="desactivado"]>.meta,.ad[data-estado="desactivado"]>.details,.ad[data-estado="desactivado"]>.end{opacity:.68;filter:saturate(.22)}
+.ad[data-estado="desactivado"] .pic{filter:grayscale(1);opacity:.62;outline-color:#8a9a9c}
+.ad[data-estado="desactivado"] .status{color:#d8c690}
+.ad[data-estado="desactivado"] .compatibles{filter:saturate(.55)}
+.ad[data-estado="desactivado"] .acciones .btn{opacity:.85;filter:saturate(.45)}
+.ad[data-estado="desactivado"] .acciones [data-alternar]{opacity:1;filter:none;background:linear-gradient(135deg,#ffda8b,#e8b95a);color:#002e2e;border:3px solid #fff9e9;font-weight:900;box-shadow:0 6px 18px #00000055}
 .chatbox{background:#032228;border:1px solid #5a968f;border-radius:22px;padding:18px}
 .chatbox .quien{display:flex;align-items:center;gap:14px;border-bottom:1px solid #72afa74a;padding-bottom:14px;margin-bottom:14px;color:#fff9e9}
 .chatbox .quien .pic{width:72px;height:72px;border-radius:50%;outline:2px solid #ffda8b;outline-offset:2px;background-size:cover;background-position:center;flex:none}
