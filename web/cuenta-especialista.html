@@ -54,19 +54,21 @@
 
 <section class="panel" id="caja"><h2>Caja Canal Puente</h2>
 <div class="grid">
-<div class="card"><p>En custodia, aún no liberado</p><p class="grande">750 €</p><p>Implante de 1.050 € ya pagado dentro: se libera fase a fase.</p></div>
+<div class="card"><p>En custodia, aún no liberado</p><p class="grande">1.050 €</p><p>Implante ya pagado dentro: no cobras nada hasta terminar el servicio completo y su garantía.</p></div>
 <div class="card"><p>Liberado este mes</p><p class="grande">1.800 €</p><p>Ya es tuyo.</p></div>
 <div class="card"><p>Comisión Canal Puente</p><p class="grande">10 %</p><p>Solo cuando vendes. Sin suscripción al principio.</p></div>
+<div class="card"><p>Tu fianza de especialista</p><p class="grande">Retenida</p><p>Pactada en tu contrato. La pierdes si cazas clientes fuera de Canal Puente.</p></div>
 </div>
 <div class="card"><h3>Liquidación mensual</h3>
 <p>Ventas liberadas: 1.800 € · Canal Puente 10 %: 180 € · <strong>Te ingresamos: 1.620 €</strong> el día 1 de cada mes, con todo desglosado para necesitar mucho menos gestor.</p>
 <button class="btn" data-accion="estado-caja" data-mensaje="Informe de liquidación preparado con cada venta, su custodia y su 10 %.">Ver mi liquidación</button>
 <p class="estado" id="estado-caja"></p></div>
-<h3>Presupuesto por fases: el tratamiento fuerte ya está pagado dentro</h3>
+<h3>Presupuesto en custodia hasta el final: el tratamiento fuerte ya está pagado dentro</h3>
+<p><strong>No se libera nada hasta terminar primero el servicio completo y luego la garantía de ese servicio.</strong> En un implante: ni un euro hasta terminar todas las etapas del tratamiento y pasar mínimo 1 mes probando el diente, sin infección ni caída.</p>
 <div class="fases">
-<div class="fase hecha"><p>✅ Fase 1 · Estudio y cirugía</p><p class="importe">300 €</p><p>Liberado al completar la fase.</p></div>
-<div class="fase custodia"><p>🔒 Fase 2 · Corona y ajuste</p><p class="importe">450 €</p><p>En custodia hasta terminar la fase.</p></div>
-<div class="fase custodia"><p>🔒 Fase 3 · Garantía</p><p class="importe">300 €</p><p>En custodia hasta terminar todo y pasar 1 mes probando el diente.</p></div>
+<div class="fase custodia"><p>🔒 Estudio y cirugía</p><p class="importe">En custodia</p><p>Sin liberar: el servicio aún no está terminado.</p></div>
+<div class="fase custodia"><p>🔒 Corona y ajuste</p><p class="importe">En custodia</p><p>Sin liberar: tampoco al terminar esta etapa.</p></div>
+<div class="fase custodia"><p>🔒 Garantía</p><p class="importe">1.050 €</p><p>Todo en custodia. Se libera solo al terminar el servicio completo y pasar mínimo 1 mes probando el diente.</p></div>
 </div>
 <div class="card"><h3>🥈 Tu nivel de ventas dentro: Plata</h3>
 <p>Ventas acumuladas dentro de Canal Puente: <strong>6.400 €</strong>. Cuanto más vendes dentro, más barato te sale todo dentro:</p>
@@ -103,7 +105,7 @@
 <section class="panel" id="ofertas"><h2>Mis ofertas</h2>
 <div class="regla"><h3>⛔ Regla de la primera oferta</h3>
 <p style="font-size:20px">Ningún especialista publica una <strong>primera visita</strong> como primera oferta. Tu primera oferta debe ser un <strong>tratamiento de más de 1.000 €</strong>: un implante en odontología, y el coste mínimo equivalente en derecho y medicina.</p>
-<p>Solo después de tu primera venta dentro de Canal Puente se desbloquea publicar visitas. Así el cliente que te presentamos no se regala por 50 €: el tratamiento fuerte nace dentro, pagado en custodia por fases.</p></div>
+<p>Solo después de tu primera venta dentro de Canal Puente se desbloquea publicar visitas. Así el cliente que te presentamos no se regala por 50 €: el tratamiento fuerte nace dentro, pagado en custodia y liberado solo al terminar el servicio completo y su garantía.</p></div>
 <p><strong>Simulador de especialista nuevo</strong> — prueba la regla:</p>
 <form id="oferta-form">
 <label>Sector<select id="oferta-sector"><option>Odontología · Puente Dental</option><option>Derecho · Puente Jurídico</option><option>Medicina privada · Puente Salud</option></select></label>
@@ -121,7 +123,7 @@
 <p>Comentarios verificados de clientes reales. Con más estrellas y menos reclamaciones, mejor sitio en Canal Puente. La reputación no se vende, se gana.</p>
 <div class="card"><p>«Presupuesto claro y garantía cumplida.»</p><p>«Resuelto con garantía cuando tuve una duda.»</p></div>
 <h3>Tu contrato con Canal Puente</h3>
-<p>Firmado digitalmente al registrarte: identidad y colegiación comprobadas, 10 % solo al vender, primera oferta de más de 1.000 €, compromiso de 12 meses dentro, penalización si te llevas un cliente fuera, y escudo para el especialista honesto: tu reputación, tu fama y tu marca protegidas.</p>
+<p>Firmado digitalmente al registrarte: identidad y colegiación comprobadas, 10 % solo al vender, primera oferta de más de 1.000 €, compromiso de 12 meses dentro, penalización y pérdida de tu fianza retenida si cazas un cliente fuera, paridad de precios dentro y fuera, desaparición del buscador si intentas la fuga, y escudo para el especialista honesto: tu reputación, tu fama y tu marca protegidas.</p>
 <button class="btn" data-accion="estado-contrato" data-mensaje="Tu contrato firmado está guardado en tu cuenta.">Ver mi contrato</button>
 <p class="estado" id="estado-contrato"></p></section>
 <section class="panel" id="normas"><h2>Normas de la casa</h2>
@@ -129,7 +131,10 @@
 <ul>
 <li><strong>Primera oferta seria:</strong> nunca una primera visita. La primera oferta debe superar 1.000 € —implante en odontología, coste mínimo equivalente en derecho y medicina—. Las visitas se desbloquean tras tu primera venta dentro.</li>
 <li><strong>Compromiso de 12 meses:</strong> todo cliente que llega por Canal Puente se atiende dentro durante 12 meses.</li>
-<li><strong>Tratamiento pagado dentro por fases:</strong> presupuesto cerrado en custodia, liberado fase a fase al cumplirse cada fase.</li>
+<li><strong>Custodia hasta el final:</strong> no se libera nada hasta terminar primero el servicio completo y luego la garantía de ese servicio. En un implante, ni un euro hasta terminar todas las etapas del tratamiento y pasar mínimo 1 mes probando el diente.</li>
+<li><strong>Paridad de precios:</strong> no puedes ofrecer fuera de Canal Puente un precio más barato que dentro para el mismo servicio a un cliente venido de Canal Puente. Fuera no sale más barato.</li>
+<li><strong>Quien intenta la fuga desaparece del buscador:</strong> si intentas sacar clientes fuera, dejas de mostrarte en el buscador y en las coincidencias de Canal Puente.</li>
+<li><strong>Tu fianza retenida:</strong> dejas una fianza retenida, pactada en tu contrato, que pierdes si cazas clientes fuera de Canal Puente. El cliente de esta plataforma no se lleva a ningún lado, ni pagando.</li>
 <li><strong>Historia con tarjeta:</strong> la historia del cliente solo se abre dentro, con su Tarjeta Canal Puente o su código en cada visita.</li>
 <li><strong>Chat vigilado:</strong> no se comparten teléfonos, correos ni WhatsApp. Fuera no hay custodia, ni escudo, ni estrellas.</li>
 <li><strong>Contrato con penalización:</strong> llevarse un cliente fuera incumple tu contrato: penalización pactada y posible pérdida de cuenta, reputación y nivel.</li>
@@ -165,7 +170,7 @@ document.getElementById('oferta-form').addEventListener('submit',function(ev){
     document.getElementById('oferta-publicada').classList.add('oculto');return;
   }
   decir('estado-oferta','✅ Primera oferta aceptada: tratamiento serio, dentro del puente.');
-  document.getElementById('oferta-resumen').textContent=sector+' · '+titulo+' · '+importe.toLocaleString('es-ES')+' € · presupuesto cerrado por fases, pagado en custodia.';
+  document.getElementById('oferta-resumen').textContent=sector+' · '+titulo+' · '+importe.toLocaleString('es-ES')+' € · presupuesto cerrado en custodia, liberado solo al terminar el servicio completo y su garantía.';
   document.getElementById('oferta-publicada').classList.remove('oculto');
 });
 // Herramienta bloqueada por nivel de ventas
