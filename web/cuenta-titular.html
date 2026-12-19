@@ -1,74 +1,204 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Mi Cuenta Canal Puente Titular</title>
-<link rel="stylesheet" href="/assets/cp-cuenta.css"></head><body>
+<link rel="stylesheet" href="/assets/cp-cuenta.css">
+<style>
+/* Tarjeta de anuncio: mismo formato que las publicaciones de fuera */
+.ad{border-radius:26px;background:linear-gradient(135deg,#16494bfa,#05252cf7 72%);box-shadow:inset 0 0 0 4px #06282b,inset 0 0 0 5px #67d7c638,0 12px 30px #00141838;border:1px solid #66b2ac;padding:clamp(20px,2.1vw,34px);display:flex;flex-direction:column;color:#fffbef;margin:16px 0}
+.ad .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ad .status{color:#91efca;font-size:16px;font-weight:700}.ad .pending{color:#ffda8b}
+.ad .muted{color:#b4d2ce;font-size:15px}
+.ad small{color:#ffda8b;font-size:12px;letter-spacing:1.55px;font-weight:bold;text-transform:uppercase}
+.ad .person{display:flex;align-items:center;gap:16px;margin:18px 0 10px;border-top:1px solid #72afa74a;padding-top:18px}
+.ad .pic{flex:none;width:120px;height:120px;border-radius:50%;outline:1px solid #ffda8b;outline-offset:3px;margin:4px;background-color:#16595a;background-size:cover;background-position:center;display:grid;place-items:center;font:32px Georgia;color:#fff9e9}
+.ad .person strong{font-size:21px;color:#fff9e9}
+.ad .trust{font-size:14px;color:#abd2ce;margin-top:3px}
+.ad h3{font:normal clamp(25px,2.6vw,34px)/1.15 Georgia;margin:8px 0;color:#fff9e9}
+.ad .desc{color:#d0e3e1;font-size:18px}
+.ad .meta{margin:6px 0 14px;color:#ffdfaa;font-size:17px}
+.ad .details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:16px;border-block:1px solid #81b9b345;padding:15px 0;color:#fff9e9}
+.ad .details small{display:block;font-size:11px;margin-bottom:5px}
+.ad .end{margin:14px 0;color:#b9d8d5;font-size:15px}.ad time{font-size:20px;font-weight:bold;color:#91efdf}
+.ad .acciones{display:flex;gap:10px;flex-wrap:wrap}.ad .acciones .btn{flex:1;min-width:170px;text-align:center}
+.ad .estado{color:#91efca}
+.chatbox{background:#032228;border:1px solid #5a968f;border-radius:22px;padding:18px}
+.chatbox .quien{display:flex;align-items:center;gap:14px;border-bottom:1px solid #72afa74a;padding-bottom:14px;margin-bottom:14px;color:#fff9e9}
+.chatbox .quien .pic{width:72px;height:72px;border-radius:50%;outline:2px solid #ffda8b;outline-offset:2px;background-size:cover;background-position:center;flex:none}
+.msg{max-width:82%;border-radius:18px;padding:12px 16px;margin:10px 0;font-size:18px;line-height:1.45}
+.msg .nombre{display:block;font-size:13px;font-weight:800;letter-spacing:.6px;margin-bottom:4px}
+.msg.ella{background:#0b373c;color:#fff9e9;border:1px solid #538380}
+.msg.ella .nombre{color:#ffda8b}
+.msg.yo{background:#ffda8b;color:#002e2e;margin-left:auto;font-weight:600}
+.msg.yo .nombre{color:#701d37}
+.cita{border-radius:26px;overflow:hidden;border:1px solid #66b2ac;background:#05252c;color:#fff9e9;margin:16px 0;box-shadow:0 12px 30px #00141838}
+.cita img{width:100%;height:220px;object-fit:cover;display:block}
+.cita .cuerpo{padding:22px}
+.cita h3{font:normal clamp(24px,3vw,32px) Georgia;margin:4px 0;color:#fff9e9}
+.movil{max-width:340px;margin:16px auto;background:#00181c;border:3px solid #ffda8b;border-radius:34px;padding:18px;color:#fff9e9;box-shadow:0 18px 45px #0008}
+.movil .noti{background:#0b373c;border:1px solid #538380;border-radius:18px;padding:14px;font-size:16px}
+.movil .noti strong{color:#ffda8b}
+.escudo-publi{border-radius:26px;overflow:hidden;border:2px solid #ffda8b;background:#002e2e;color:#fff9e9;margin:16px 0}
+.escudo-publi img{width:100%;height:240px;object-fit:cover;display:block}
+.escudo-publi .cuerpo{padding:24px}
+.escudo-publi h3{font:normal clamp(26px,3.4vw,38px) Georgia;margin:6px 0;color:#fff9e9}
+.escudo-publi .precio{font-size:40px;font-weight:900;color:#ffda8b}
+.estado-escudo{font-size:20px;font-weight:900}
+.oculto{display:none!important}
+@media(max-width:640px){.ad .pic{width:92px;height:92px}.msg{max-width:94%}}
+</style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
 <p class="eyebrow">CUENTA DE PRUEBA · TITULAR</p>
 <h1>Hola, Titular. Esta es tu cuenta por dentro</h1>
 <p>Aquí mandas tú: tu precio, tu disponibilidad y tus normas. Toca cada botón y entra en su material.</p>
 <nav class="menu" aria-label="Secciones de tu cuenta">
-<button data-panel="anuncio" aria-pressed="true">📣 Mi anuncio</button>
+<button data-panel="anuncios" aria-pressed="true">📣 Mis anuncios</button>
 <button data-panel="coincidencias" aria-pressed="false">💛 Coincidencias 24 h</button>
 <button data-panel="espacio" aria-pressed="false">🤝 Espacio compartido</button>
 <button data-panel="dinero" aria-pressed="false">🛡️ Mi dinero y mi escudo</button>
-<button data-panel="historia" aria-pressed="false">🗂️ Mi historia, solo mía</button>
+<button data-panel="historia" aria-pressed="false">🗂️ Mi historia</button>
 <button data-panel="avisos" aria-pressed="false">🔔 Avisos y estrellas</button>
 </nav>
 
-<section class="panel activo" id="anuncio"><h2>Mi anuncio de solicitud</h2>
-<div class="card"><h3>Implante dental · Puente Dental</h3>
-<p><strong>Mi precio:</strong> entre 700 € y 1.100 € · <strong>Mi disponibilidad:</strong> tardes, de lunes a jueves · <strong>Mis normas:</strong> presupuesto cerrado antes de empezar y garantía por escrito.</p>
-<p class="dorado">Estado: publicado y esperando elegirse.</p>
-<button class="btn" data-accion="estado-anuncio" data-mensaje="Anuncio guardado. Puedes cambiar precio, disponibilidad y normas cuando quieras.">Editar mi anuncio</button>
-<p class="estado" id="estado-anuncio"></p></div>
-<h3>Mis anuncios inactivos</h3>
-<div class="card"><p><strong>Revisión jurídica de un contrato</strong> · Puente Jurídico · quedó inactivo al pasar 24 horas sin elección. No se ha borrado.</p>
-<button class="btn granate" data-accion="estado-inactivo" data-mensaje="Anuncio reactivado sin reescribirlo. Vuelve a estar visible 24 horas.">Reactivar con un botón</button>
-<p class="estado" id="estado-inactivo"></p></div>
-<button class="btn" data-accion="estado-nuevo" data-mensaje="Nuevo anuncio empezado: elige sector, marca tu precio, tu disponibilidad y tus normas.">Publicar otro anuncio</button>
+<section class="panel activo" id="anuncios"><h2>Mis anuncios</h2>
+<p>Puedes publicar las solicitudes que quieras, una por cada servicio que busques. Tus anuncios se ven igual dentro que fuera, para que reconozcas siempre tu tarjeta.</p>
+
+<article class="ad" id="ad-dental">
+<div class="row"><span class="status">● Esperando elegirse</span><span class="muted">Anuncio de prueba</span></div>
+<div class="row"><small>Solicitud de servicio</small><span class="muted">Odontología · Puente Dental</span></div>
+<div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div>
+<div><strong>Titular de prueba</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>
+<h3>Busco implante dental</h3>
+<p class="desc">Quiero un implante con presupuesto cerrado antes de empezar y garantía por escrito. En mi anuncio marco yo el precio, la disponibilidad y las normas de la cita.</p>
+<p class="meta">Presencial · Presupuesto: <strong data-campo="precio">700–1.100 €</strong></p>
+<div class="details"><div><small>Ubicación</small>Barcelona</div><div><small>Mi disponibilidad</small><span data-campo="disponibilidad">Lunes a jueves · tardes</span></div><div><small>Cita que quiero</small><span data-campo="cita">Primera visita con radiografía, sin prisas</span></div><div><small>Idioma</small>Castellano</div></div>
+<div class="end">El anuncio caduca en <time data-end="23">23 h</time> si nadie se elige; quedará inactivo y podrás reactivarlo sin reescribirlo.</div>
+<div class="acciones"><button class="btn" data-editar="ad-dental">Editar mi anuncio</button>
+<button class="btn granate" data-accion="estado-dental" data-mensaje="Coincidencias de este anuncio: mira la pestaña Coincidencias 24 h, ahí salen los perfiles que encajan contigo.">Ver coincidencias</button></div>
+<form class="oculto" data-form="ad-dental">
+<label>Mi precio<input name="precio" value="700–1.100 €"></label>
+<label>Mi disponibilidad<input name="disponibilidad" value="Lunes a jueves · tardes"></label>
+<label>Características de la cita que quiero<input name="cita" value="Primera visita con radiografía, sin prisas"></label>
+<button class="btn" type="submit">Guardar cambios</button></form>
+<p class="estado" id="estado-dental"></p></article>
+
+<article class="ad" id="ad-juridico">
+<div class="row"><span class="status pending">● Inactivo · reactivable</span><span class="muted">Anuncio de prueba</span></div>
+<div class="row"><small>Solicitud de servicio</small><span class="muted">Derecho · Puente Jurídico</span></div>
+<div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:100% 100%"></div>
+<div><strong>Titular de prueba</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>
+<h3>Quiero revisar un contrato antes de firmar</h3>
+<p class="desc">Busco un abogado que revise mi contrato y me explique cada cláusula en lenguaje claro antes de firmar nada.</p>
+<p class="meta">Presencial · Presupuesto: <strong data-campo="precio">80–150 €</strong></p>
+<div class="details"><div><small>Ubicación</small>Badalona</div><div><small>Mi disponibilidad</small><span data-campo="disponibilidad">Martes y jueves · 17:00–19:00</span></div><div><small>Cita que quiero</small><span data-campo="cita">Reunión tranquila con el contrato impreso</span></div><div><small>Idioma</small>Castellano</div></div>
+<div class="end">Quedó inactivo al pasar 24 horas sin elección. No se ha borrado.</div>
+<div class="acciones"><button class="btn granate" data-reactivar="ad-juridico">Reactivar con un botón</button>
+<button class="btn" data-editar="ad-juridico">Editar mi anuncio</button></div>
+<form class="oculto" data-form="ad-juridico">
+<label>Mi precio<input name="precio" value="80–150 €"></label>
+<label>Mi disponibilidad<input name="disponibilidad" value="Martes y jueves · 17:00–19:00"></label>
+<label>Características de la cita que quiero<input name="cita" value="Reunión tranquila con el contrato impreso"></label>
+<button class="btn" type="submit">Guardar cambios</button></form>
+<p class="estado" id="estado-juridico"></p></article>
+
+<button class="btn" id="btn-nuevo">Publicar otro anuncio</button>
+<form class="oculto" id="form-nuevo">
+<label>¿Qué servicio buscas?<input id="nuevo-titulo" required placeholder="Ej.: busco limpieza dental"></label>
+<label>Sector<select id="nuevo-sector"><option>Odontología · Puente Dental</option><option>Derecho · Puente Jurídico</option><option>Medicina privada · Puente Salud</option></select></label>
+<label>Tu precio<input id="nuevo-precio" required placeholder="Ej.: 40–70 €"></label>
+<label>Tu disponibilidad<input id="nuevo-dispo" required placeholder="Ej.: viernes · mañanas"></label>
+<button class="btn granate" type="submit">Publicar mi anuncio</button></form>
 <p class="estado" id="estado-nuevo"></p></section>
 
 <section class="panel" id="coincidencias"><h2>Coincidencias para elegiros</h2>
 <p class="grande" id="contador-24h">24 h para elegiros</p>
-<p>El match solo existe si ambas partes se eligen. Nada de posibles match.</p>
-<div class="grid">
-<div class="card"><h3>Clínica dental verificada</h3><p>Encaja porque acepta tu precio, tus tardes y presupuesto cerrado. Colegiación visible e identidad comprobada.</p>
-<button class="btn" data-accion="estado-match" data-mensaje="La has elegido. Si ella también te elige antes de que acabe el contador, habrá match y se abrirá vuestro espacio compartido.">Elegirla</button></div>
-<div class="card"><h3>Especialista en implantes verificado</h3><p>Encaja por precio y disponibilidad. Garantía de 1 a 2 años por escrito.</p>
-<button class="btn" data-accion="estado-match" data-mensaje="Lo has elegido. Si él también te elige antes de que acabe el contador, habrá match.">Elegirlo</button></div>
-</div><p class="estado" id="estado-match"></p></section>
+<p>Estos perfiles encajan con tu anuncio dental. El match solo existe si ambas partes se eligen. Nada de posibles match.</p>
+
+<article class="ad">
+<div class="row"><span class="status">● Esperando elegirse</span><span class="muted">Anuncio de prueba</span></div>
+<div class="row"><small>Oferta de servicio</small><span class="muted">Odontología · Puente Dental</span></div>
+<div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:33% 0%"></div>
+<div><strong>Dra. Isabel Soler</strong><div class="muted">Cuenta Especialista · Dentista · Implantes</div><div class="trust">Identidad comprobada · Colegiación visible · ★ 4,9 (38 comentarios verificados)</div></div></div>
+<h3>Ofrezco implantes con garantía por escrito</h3>
+<p class="desc">Acepto tu precio y tus tardes. Presupuesto cerrado antes de empezar y garantía de 1 a 2 años por escrito.</p>
+<p class="meta">Presencial · Tarifa 1ª visita: <strong>30 €</strong> · Precio cerrado antes de empezar</p>
+<div class="details"><div><small>Ubicación</small>Barcelona</div><div><small>Disponibilidad</small>Lunes a jueves · tardes</div><div><small>Idioma</small>Castellano y catalán</div></div>
+<div class="end">Tenéis <time>23 h</time> para elegiros.</div>
+<div class="acciones"><button class="btn" data-accion="estado-match" data-mensaje="Perfil de la Dra. Isabel Soler: dentista de implantes, colegiación visible, 4,9 estrellas con comentarios verificados. Su oferta acepta tu precio y tus tardes.">Ver perfil</button>
+<button class="btn granate" data-elegir="la Dra. Isabel Soler">Elegirla</button></div></article>
+
+<article class="ad">
+<div class="row"><span class="status">● Esperando elegirse</span><span class="muted">Anuncio de prueba</span></div>
+<div class="row"><small>Oferta de servicio</small><span class="muted">Odontología · Puente Dental</span></div>
+<div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:66% 100%"></div>
+<div><strong>Dr. Daniel Costa</strong><div class="muted">Cuenta Especialista · Dentista · Implantes</div><div class="trust">Identidad comprobada · Colegiación visible · ★ 4,8 (21 comentarios verificados)</div></div></div>
+<h3>Valoración de implantes sin compromiso</h3>
+<p class="desc">Revisamos tu caso en consulta y te explico las alternativas, los plazos y el presupuesto cerrado.</p>
+<p class="meta">Presencial · Tarifa 1ª visita: <strong>40 €</strong> · Precio cerrado antes de empezar</p>
+<div class="details"><div><small>Ubicación</small>Terrassa</div><div><small>Disponibilidad</small>Lunes · 09:00–11:00</div><div><small>Idioma</small>Castellano</div></div>
+<div class="end">Tenéis <time>23 h</time> para elegiros.</div>
+<div class="acciones"><button class="btn" data-accion="estado-match" data-mensaje="Perfil del Dr. Daniel Costa: dentista de implantes, colegiación visible, 4,8 estrellas con comentarios verificados.">Ver perfil</button>
+<button class="btn granate" data-elegir="al Dr. Daniel Costa">Elegirlo</button></div></article>
+<p class="estado" id="estado-match"></p></section>
 
 <section class="panel" id="espacio"><h2>Espacio compartido</h2>
 <p>Privado entre tú y tu especialista tras el match: chat, citas, documentos y presupuesto cerrado antes de empezar.</p>
 <h3>Chat Canal Puente</h3>
-<div class="chat" id="chat-caja"><p><strong>Especialista:</strong> Hola, he visto tu anuncio y acepto tu precio y tus tardes.</p><p class="yo">Tú: Perfecto, quiero el presupuesto cerrado antes de empezar.</p></div>
-<form id="chat-form"><label>Escribe tu mensaje<input id="chat-texto" placeholder="Escribe aquí…"></label>
-<button class="btn" type="submit">Enviar mensaje</button></form>
-<h3>Citas</h3><ul id="lista-citas"><li>Primera visita y radiografía — jueves, 17:30</li></ul>
-<form id="cita-form"><label>¿Qué cita?<input id="cita-que" required placeholder="Ej.: revisión del implante"></label>
-<label>¿Cuándo?<input id="cita-cuando" required placeholder="Ej.: lunes, 18:00"></label>
-<button class="btn" type="submit">Añadir cita</button><p class="estado" id="estado-cita"></p></form>
+<div class="chatbox">
+<div class="quien"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:33% 0%"></div>
+<div><strong style="font-size:21px">Dra. Isabel Soler</strong><br><span style="color:#b4d2ce">Tu especialista · Dentista de implantes · Puente Dental</span><br><span style="color:#91efca;font-weight:700">● Ya hicisteis match</span></div></div>
+<div id="chat-caja">
+<p class="msg ella"><span class="nombre">Dra. Isabel Soler</span>Hola, he visto tu anuncio y acepto tu precio y tus tardes. Te preparo el presupuesto cerrado antes de empezar.</p>
+<p class="msg yo"><span class="nombre">Tú</span>Perfecto, quiero el presupuesto cerrado y la garantía por escrito.</p>
+<p class="msg ella"><span class="nombre">Dra. Isabel Soler</span>Hecho: 950 € cerrado, con garantía de 1 a 2 años. Te propongo la primera visita el jueves a las 17:30, ¿te va bien?</p>
+</div>
+<form id="chat-form-titular"><label style="color:#fff9e9">Escribe a la Dra. Isabel Soler<input id="chat-texto" placeholder="Escribe aquí tu mensaje…"></label>
+<button class="btn" type="submit">Enviar mensaje a la Dra. Isabel Soler</button></form>
+</div>
+
+<h3>Tu cita</h3>
+<p>La cita la confirma tu especialista según la disponibilidad que marcaste en tu anuncio. Si necesitas cambiarla, se lo pides por el chat, como en la vida real.</p>
+<div class="cita"><img src="/assets/cp-foto-encuentro.webp" alt="Encuentro en el puente de Canal Puente">
+<div class="cuerpo"><small style="color:#ffda8b;font-weight:bold;letter-spacing:1.5px">CITA CONFIRMADA POR LA DRA. ISABEL SOLER</small>
+<h3>Primera visita y radiografía</h3>
+<p style="font-size:20px">📅 Jueves · 🕠 17:30 · 📍 Clínica en Barcelona</p>
+<p style="color:#b4d2ce">Según tu disponibilidad: lunes a jueves, tardes. Primera visita con radiografía, sin prisas, como pediste en tu anuncio.</p>
+<button class="btn" id="btn-cambiar-cita">Pedir otro día por el chat</button>
+<p class="estado" id="estado-cita" style="color:#91efca"></p></div></div>
+
+<h3>Tu recordatorio en el móvil</h3>
+<p>Antes de la cita te llega un aviso a tu móvil, para que no se te pase:</p>
+<div class="movil"><p style="text-align:center;color:#b4d2ce;margin:0 0 12px">📱 Tu móvil</p>
+<div class="noti"><strong>Canal Puente · ahora</strong><br>🔔 Mañana jueves a las 17:30 tienes tu primera visita con la Dra. Isabel Soler. Lleva tu documento de identidad.</div>
+<div class="noti" style="margin-top:10px"><strong>Canal Puente · 3 horas antes</strong><br>🔔 Hoy a las 17:30, tu cita en Barcelona. Tu dinero sigue en custodia, protegido.</div></div>
+
 <h3>Documentos y presupuesto</h3>
 <div class="card"><p>📄 Presupuesto cerrado: <strong>950 €</strong> · 📄 Consentimiento informado · 📄 Garantía por escrito</p>
 <button class="btn" data-accion="estado-doc" data-mensaje="Documentos guardados en vuestro espacio compartido, con versiones conservadas.">Ver y firmar documentos</button>
 <p class="estado" id="estado-doc"></p></div></section>
 
-<section class="panel" id="dinero"><h2>Mi dinero, claro</h2>
+<section class="panel" id="dinero"><h2>Mi dinero y mi escudo</h2>
 <div class="grid">
 <div class="card"><p>En custodia</p><p class="grande">950 €</p><p>No se libera hasta terminar todas las fases y pasar mínimo 1 mes probando el diente.</p></div>
 <div class="card"><p>Liberado</p><p class="grande">0 €</p><p>Ni un euro antes de tiempo.</p></div>
 <div class="card"><p>Devuelto</p><p class="grande">0 €</p><p>Con tu escudo, devolución del 100 % si hay incidencia verificada.</p></div>
 </div>
-<div class="aviso"><strong>Tu escudo Canal Puente: activo · 7 €/mes.</strong> Sirve para todos los sectores. Sin escudo, como mucho el 90 % y puede no haber devolución.</div>
+<p class="estado-escudo" id="estado-suscripcion">🛡️ Tu escudo Canal Puente: todavía NO estás suscrito.</p>
+<div class="escudo-publi" id="publi-escudo"><img src="/assets/cp-aina-escudo.webp" alt="Aina, fundadora, protegiendo a una clienta con su escudo dorado">
+<div class="cuerpo"><small style="color:#ffda8b;font-weight:bold;letter-spacing:1.5px">ESCUDO CANAL PUENTE</small>
+<h3>Devolución del 100 % si algo sale mal</h3>
+<p style="font-size:19px;color:#d0e3e1">Con tu escudo, si hay una incidencia verificada te devolvemos el 100 % de tu dinero. Sin escudo, como mucho el 90 % y puede no haber devolución. Una sola suscripción sirve para todos los sectores: dental, jurídico y salud.</p>
+<p class="precio">7 €/mes</p>
+<button class="btn granate" id="btn-suscribir">Quiero mi escudo · 7 €/mes</button>
+<p class="estado" id="estado-escudo" style="color:#91efca"></p></div></div>
 <h3>¿Algo ha ido mal?</h3>
 <form id="incidencia-form"><label>Cuéntanos la incidencia<textarea required placeholder="Qué ha pasado, con calma y detalle…"></textarea></label>
 <button class="btn granate" type="submit">Abrir incidencia</button>
 <p class="estado" id="estado-incidencia"></p></form>
 <p>Al abrirla, el dinero queda retenido en custodia hasta revisarla: corrección, cambio de especialista o devolución.</p></section>
 
-<section class="panel" id="historia"><h2>Mi historia, solo mía</h2>
-<p>Como en La Meva Salut: tú ves solo lo tuyo, con máxima confidencialidad.</p>
+<section class="panel" id="historia"><h2>Mi historia</h2>
+<p class="grande" style="font-size:24px">Tú ves solo lo tuyo, con máxima confidencialidad.</p>
 <div class="card"><p>🦷 Historia dental: radiografías, tratamientos y garantías.</p>
 <p>⚖️ Expedientes jurídicos: documentos y plazos.</p>
 <p>🏥 Historia de salud: informes y citas.</p>
@@ -76,11 +206,110 @@
 <p class="estado" id="estado-historia"></p></div></section>
 
 <section class="panel" id="avisos"><h2>Avisos y estrellas</h2>
-<div class="card"><p>🔔 Tu anuncio tiene 2 coincidencias nuevas.</p><p>🔔 Recuerda tu cita del jueves a las 17:30.</p><p>🔔 Tu escudo se renueva el día 1: 7 €.</p></div>
+<div class="card"><p>🔔 Tus anuncios tienen coincidencias nuevas: mira Coincidencias 24 h.</p><p>📱 Recordatorio en tu móvil: tu cita del jueves a las 17:30 con la Dra. Isabel Soler.</p><p id="aviso-escudo">🛡️ Aún no tienes tu escudo: actívalo por 7 €/mes en Mi dinero y mi escudo.</p></div>
 <h3>Valora a tu especialista</h3>
 <div class="estrellas"><button aria-label="1 estrella">★</button><button aria-label="2 estrellas">★</button><button aria-label="3 estrellas">★</button><button aria-label="4 estrellas">★</button><button aria-label="5 estrellas">★</button></div>
 <p class="estado" id="estado-estrellas"></p>
 <p>Estrellas y comentarios verificados: la reputación se gana, no se vende.</p></section>
 </main>
 <footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html">Salir y entrar con otra cuenta</a></footer>
-<script src="/assets/cp-cuenta.js"></script></body></html>
+<script src="/assets/cp-cuenta.js"></script>
+<script>
+(function(){
+function decir(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
+// Editar anuncio: abre su formulario y guarda en la propia tarjeta
+document.querySelectorAll('[data-editar]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var f=document.querySelector('[data-form="'+b.dataset.editar+'"]');
+    if(f){f.classList.toggle('oculto');f.scrollIntoView({behavior:'smooth',block:'center'});}
+  });
+});
+document.querySelectorAll('[data-form]').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var card=document.getElementById(f.dataset.form);
+    ['precio','disponibilidad','cita'].forEach(function(k){
+      var inp=f.querySelector('[name="'+k+'"]'),out=card.querySelector('[data-campo="'+k+'"]');
+      if(inp&&out&&inp.value.trim())out.textContent=inp.value.trim();
+    });
+    f.classList.add('oculto');
+    decir('estado-'+f.dataset.form.replace('ad-',''),'Anuncio actualizado: tu precio, tu disponibilidad y tu cita, como tú mandas.');
+  });
+});
+// Reactivar inactivo
+document.querySelectorAll('[data-reactivar]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var card=document.getElementById(b.dataset.reactivar);
+    var st=card.querySelector('.status');
+    st.textContent='● Esperando elegirse';st.classList.remove('pending');
+    b.textContent='Ya está activo 24 horas';b.disabled=true;
+    decir('estado-juridico','Anuncio reactivado sin reescribirlo. Vuelve a estar visible 24 horas.');
+  });
+});
+// Publicar otro anuncio: crea una tarjeta con el mismo formato de fuera
+var btnNuevo=document.getElementById('btn-nuevo'),formNuevo=document.getElementById('form-nuevo');
+btnNuevo.addEventListener('click',function(){formNuevo.classList.toggle('oculto');});
+formNuevo.addEventListener('submit',function(e){
+  e.preventDefault();
+  var titulo=document.getElementById('nuevo-titulo').value.trim(),
+      sector=document.getElementById('nuevo-sector').value,
+      precio=document.getElementById('nuevo-precio').value.trim(),
+      dispo=document.getElementById('nuevo-dispo').value.trim();
+  var art=document.createElement('article');art.className='ad';
+  art.innerHTML='<div class="row"><span class="status">● Esperando elegirse</span><span class="muted">Anuncio de prueba</span></div>'
+    +'<div class="row"><small>Solicitud de servicio</small><span class="muted"></span></div>'
+    +'<div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div>'
+    +'<div><strong>Titular de prueba</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>'
+    +'<h3></h3><p class="desc">Anuncio recién publicado desde tu cuenta. Tú marcas tu precio, tu disponibilidad y tus normas.</p>'
+    +'<p class="meta">Presencial · Presupuesto: <strong></strong></p>'
+    +'<div class="details"><div><small>Mi disponibilidad</small><span></span></div></div>'
+    +'<div class="end">Tenéis <time>24 h</time> para elegiros.</div>';
+  art.querySelector('.row .muted').textContent=sector;
+  art.querySelector('h3').textContent=titulo;
+  art.querySelector('.meta strong').textContent=precio;
+  art.querySelector('.details span').textContent=dispo;
+  formNuevo.parentNode.insertBefore(art,btnNuevo);
+  formNuevo.reset();formNuevo.classList.add('oculto');
+  decir('estado-nuevo','Anuncio publicado. Ya tienes un anuncio más: puedes publicar las solicitudes que quieras.');
+  art.scrollIntoView({behavior:'smooth',block:'center'});
+});
+// Elegir especialista en coincidencias
+document.querySelectorAll('[data-elegir]').forEach(function(b){
+  b.addEventListener('click',function(){
+    b.textContent='✓ Elegida por ti';b.disabled=true;
+    decir('estado-match','Has elegido '+b.dataset.elegir+'. Si también te elige antes de que acabe el contador, habrá match y se abrirá vuestro espacio compartido.');
+  });
+});
+// Chat: el mensaje aparece en el hilo, dirigido a la especialista, y ella responde
+var chatForm=document.getElementById('chat-form-titular');
+chatForm.addEventListener('submit',function(e){
+  e.preventDefault();e.stopImmediatePropagation();
+  var t=document.getElementById('chat-texto');if(!t.value.trim())return;
+  var caja=document.getElementById('chat-caja');
+  var p=document.createElement('p');p.className='msg yo';
+  p.innerHTML='<span class="nombre">Tú → Dra. Isabel Soler</span>';
+  p.appendChild(document.createTextNode(t.value.trim()));
+  caja.appendChild(p);t.value='';
+  p.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(function(){
+    var r=document.createElement('p');r.className='msg ella';
+    r.innerHTML='<span class="nombre">Dra. Isabel Soler</span>Recibido, gracias. Te respondo por aquí mismo, en nuestro espacio compartido.';
+    caja.appendChild(r);r.scrollIntoView({behavior:'smooth',block:'center'});
+  },900);
+},true);
+// Pedir cambio de cita por el chat (el Titular no se da cita a sí mismo)
+document.getElementById('btn-cambiar-cita').addEventListener('click',function(){
+  var t=document.getElementById('chat-texto');
+  t.value='Hola, doctora. ¿Podríamos cambiar la cita del jueves a otro día por la tarde?';
+  t.focus();t.scrollIntoView({behavior:'smooth',block:'center'});
+  decir('estado-cita','Mensaje preparado en el chat: revísalo y pulsa Enviar. La nueva cita la confirma tu especialista.');
+});
+// Suscribirse al escudo
+document.getElementById('btn-suscribir').addEventListener('click',function(){
+  decir('estado-suscripcion','🛡️ Tu escudo Canal Puente: ACTIVO · 7 €/mes. Sirve para todos los sectores.');
+  decir('estado-escudo','Escudo activado. Con incidencia verificada, devolución del 100 %.');
+  decir('aviso-escudo','🛡️ Tu escudo está activo: 7 €/mes, se renueva el día 1.');
+  this.textContent='✓ Escudo activo';this.disabled=true;
+});
+})();
+</script></body></html>
