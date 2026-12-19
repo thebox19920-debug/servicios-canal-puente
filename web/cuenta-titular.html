@@ -83,6 +83,20 @@
 .dispo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;border:2px solid #002e2e;border-radius:18px;padding:16px;margin:14px 0}
 .dispo legend{font-weight:900;font-size:20px;padding:0 8px}
 @media(max-width:640px){.perfil-foto{width:140px;height:140px}}
+.cerrar-sesion{display:inline-block;padding:10px 22px;margin:14px 0 4px;border:2px solid #ffda8b;border-radius:999px;background:transparent;color:#fff9e9;font:700 17px Arial;cursor:pointer}
+.cerrar-sesion:hover,.cerrar-sesion:focus{background:#701d37}
+.ad .acciones .btn{flex:1 1 200px;min-height:58px;display:flex;align-items:center;justify-content:center}
+.compatibles{margin:16px 0 4px;border:2px solid #ffda8b;border-radius:20px;background:#fff9e9;color:#002e2e;padding:20px}
+.compatibles h4{margin:0 0 6px;font:normal 24px Georgia;color:#002e2e}
+.compatibles .nota{font-size:17px;color:#334f4d;margin:0 0 8px}
+.compatible{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-top:1px solid #002e2e33;padding:16px 0}
+.compatible .pic{flex:none;width:84px;height:84px;border-radius:50%;outline:2px solid #701d37;outline-offset:2px;background-color:#16595a;background-size:cover;background-position:center}
+.compatible .datos{flex:1;min-width:220px}
+.compatible strong{font-size:21px}
+.compatible .confianza{color:#334f4d;font-size:16px}
+.compatible .oferta{font-size:18px;margin-top:4px}
+.compatible .oferta b{color:#701d37}
+.dispo .ayuda{font-size:16px;font-weight:400;color:#334f4d;margin:4px 0 0}
 .expulsion{border:3px solid #ffda8b;border-radius:22px;background:#701d37;color:#fff9e9;padding:20px 22px;margin:16px 0;font-size:21px;line-height:1.5}
 </style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
@@ -108,7 +122,7 @@
 <button type="button" data-fondo="linear-gradient(160deg,#3a2a05,#7a5a10)" aria-pressed="false" style="background:linear-gradient(160deg,#3a2a05,#7a5a10)">Dorado oscuro</button>
 </div>
 <p class="estado" id="estado-fondo"></p>
-<button type="button" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'" style="display:block;width:100%;max-width:520px;padding:20px;margin:18px 0;border:3px solid #ffda8b;border-radius:999px;background:#701d37;color:#fff9e9;font:900 22px Arial;cursor:pointer">🚪 Cerrar sesión</button>
+<button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'">Cerrar sesión</button>
 
 <nav class="menu" aria-label="Secciones de tu cuenta">
 <button data-panel="anuncios" aria-pressed="true">📣 Mis anuncios</button>
@@ -126,20 +140,34 @@
 <p>Puedes publicar las solicitudes que quieras, una por cada servicio que busques. Tus anuncios se ven igual dentro que fuera, para que reconozcas siempre tu tarjeta.</p>
 
 <article class="ad" id="ad-dental">
-<div class="row"><span class="status">● Esperando elegirse</span><span class="muted">Anuncio verificado</span></div>
+<div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio verificado</span></div>
 <div class="row"><small>Solicitud de servicio</small><span class="muted">Odontología · Puente Dental</span></div>
 <div class="person"><div class="pic foto-propia" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div>
 <div><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>
 <h3>Busco implante dental</h3>
 <p class="desc">Quiero un implante con presupuesto cerrado antes de empezar y garantía por escrito. En mi anuncio marco yo el precio, la disponibilidad y las normas de la cita.</p>
 <p class="meta">Presencial · Presupuesto: <strong data-campo="precio">700–1.100 €</strong></p>
-<div class="details"><div><small>Ubicación</small>Barcelona</div><div><small>Mi disponibilidad</small><span data-campo="disponibilidad">Lunes a jueves · 16:00–20:00</span></div><div><small>Cita que quiero</small><span data-campo="cita">Primera visita con radiografía, sin prisas</span></div><div><small>Idioma</small>Castellano</div></div>
+<div class="details"><div><small>Ubicación</small>Barcelona</div><div><small>Día y hora preferentes</small><span data-campo="disponibilidad">Lunes a jueves · 16:00–20:00</span></div><div><small>Cita que quiero</small><span data-campo="cita">Primera visita con radiografía, sin prisas</span></div><div><small>Idioma</small>Castellano</div></div>
 <div class="end">El anuncio caduca en <time data-end="23">23 h</time> si nadie se elige; quedará inactivo y podrás reactivarlo sin reescribirlo.</div>
 <div class="acciones"><button class="btn" data-editar="ad-dental">Editar mi anuncio</button>
-<button class="btn granate" data-accion="estado-dental" data-mensaje="Especialistas compatibles con este anuncio: mira la pestaña Especialistas compatibles, ahí salen los perfiles que encajan con tu oferta.">Ver especialistas compatibles</button></div>
+<button class="btn granate" data-compatibles="compatibles-dental" aria-expanded="false">Ver especialistas compatibles</button>
+<button class="btn" data-reactivar="ad-dental">Reactivar anuncio</button></div>
+<div class="compatibles oculto" id="compatibles-dental" aria-live="polite">
+<h4>Especialistas compatibles con este anuncio</h4>
+<p class="nota">Encajan con tu precio, tu día y hora preferentes y tus normas. El match solo existe si ambas partes se eligen en 24 horas.</p>
+<div class="compatible"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:33% 0%"></div>
+<div class="datos"><strong>Dra. Isabel Soler</strong><div class="confianza">Dentista · Implantes · Colegiación visible · ★ 4,9 (38 comentarios verificados) · Barcelona</div>
+<p class="oferta">Primera oferta: <b>implante completo 1.050 €</b>, dentro de tu presupuesto. Acepta lunes a jueves por la tarde.</p></div>
+<button class="btn granate" data-elegir="la Dra. Isabel Soler">Elegirla</button></div>
+<div class="compatible"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:66% 100%"></div>
+<div class="datos"><strong>Dr. Daniel Costa</strong><div class="confianza">Dentista · Implantes · Colegiación visible · ★ 4,8 (21 comentarios verificados) · Terrassa</div>
+<p class="oferta">Primera oferta: <b>implante completo 1.090 €</b>, dentro de tu presupuesto. Presupuesto cerrado y garantía por escrito.</p></div>
+<button class="btn granate" data-elegir="al Dr. Daniel Costa">Elegirlo</button></div>
+</div>
+
 <form class="oculto" data-form="ad-dental">
 <label>Mi precio<input name="precio" value="700–1.100 €"></label>
-<fieldset class="dispo"><legend>Mi disponibilidad: día y hora</legend><label>Día<select name="disponibilidad-dia"><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option><option selected>Lunes a jueves</option><option>Lunes a viernes</option><option>Martes y jueves</option><option>Fines de semana</option></select></label><label>Desde la hora<input type="time" name="disponibilidad-desde" value="16:00"></label><label>Hasta la hora<input type="time" name="disponibilidad-hasta" value="20:00"></label></fieldset>
+<fieldset class="dispo"><legend>Mi disponibilidad</legend><label>Día preferente<select name="disponibilidad-dia"><option>Indiferente</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option><option selected>Lunes a jueves</option><option>Lunes a viernes</option><option>Martes y jueves</option><option>Fines de semana</option></select></label><label>Hora preferente, desde (si quieres)<input type="time" name="disponibilidad-desde" value="16:00"></label><label>Hora preferente, hasta (si quieres)<input type="time" name="disponibilidad-hasta" value="20:00"></label><p class="ayuda">El día preferente se rellena, o elige «Indiferente». La hora preferente es opcional: si no la tienes, déjala en blanco.</p></fieldset>
 <label>Características de la cita que quiero<input name="cita" value="Primera visita con radiografía, sin prisas"></label>
 <button class="btn" type="submit">Guardar cambios</button></form>
 <p class="estado" id="estado-dental"></p></article>
@@ -152,13 +180,27 @@
 <h3>Quiero revisar un contrato antes de firmar</h3>
 <p class="desc">Busco un abogado que revise mi contrato y me explique cada cláusula en lenguaje claro antes de firmar nada.</p>
 <p class="meta">Presencial · Presupuesto: <strong data-campo="precio">80–150 €</strong></p>
-<div class="details"><div><small>Ubicación</small>Badalona</div><div><small>Mi disponibilidad</small><span data-campo="disponibilidad">Martes y jueves · 17:00–19:00</span></div><div><small>Cita que quiero</small><span data-campo="cita">Reunión tranquila con el contrato impreso</span></div><div><small>Idioma</small>Castellano</div></div>
+<div class="details"><div><small>Ubicación</small>Badalona</div><div><small>Día y hora preferentes</small><span data-campo="disponibilidad">Martes y jueves · 17:00–19:00</span></div><div><small>Cita que quiero</small><span data-campo="cita">Reunión tranquila con el contrato impreso</span></div><div><small>Idioma</small>Castellano</div></div>
 <div class="end">Quedó inactivo al pasar 24 horas sin elección. No se ha borrado.</div>
-<div class="acciones"><button class="btn granate" data-reactivar="ad-juridico">Reactivar con un botón</button>
-<button class="btn" data-editar="ad-juridico">Editar mi anuncio</button></div>
+<div class="acciones"><button class="btn" data-editar="ad-juridico">Editar mi anuncio</button>
+<button class="btn granate" data-compatibles="compatibles-juridico" aria-expanded="false">Ver especialistas compatibles</button>
+<button class="btn" data-reactivar="ad-juridico">Reactivar anuncio</button></div>
+<div class="compatibles oculto" id="compatibles-juridico" aria-live="polite">
+<h4>Especialistas compatibles con este anuncio</h4>
+<p class="nota">Encajan con tu precio, tu día y hora preferentes y tus normas. Primero reactiva tu anuncio para que puedan elegirte: el match solo existe si ambas partes se eligen en 24 horas.</p>
+<div class="compatible"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:66% 0%"></div>
+<div class="datos"><strong>Lucía Ferrer</strong><div class="confianza">Abogada · Contratos · Colegiación visible · ★ 4,9 (27 comentarios verificados) · Badalona</div>
+<p class="oferta">Oferta: <b>revisión completa de tu contrato 120 €</b>, dentro de tu presupuesto. Te explica cada cláusula en lenguaje claro.</p></div>
+<button class="btn granate" data-elegir="a Lucía Ferrer">Elegirla</button></div>
+<div class="compatible"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:33% 100%"></div>
+<div class="datos"><strong>Marc Vidal</strong><div class="confianza">Abogado · Contratos · Colegiación visible · ★ 4,7 (15 comentarios verificados) · Barcelona</div>
+<p class="oferta">Oferta: <b>revisión completa de tu contrato 140 €</b>, dentro de tu presupuesto. Reunión tranquila con el contrato impreso.</p></div>
+<button class="btn granate" data-elegir="a Marc Vidal">Elegirlo</button></div>
+</div>
+
 <form class="oculto" data-form="ad-juridico">
 <label>Mi precio<input name="precio" value="80–150 €"></label>
-<fieldset class="dispo"><legend>Mi disponibilidad: día y hora</legend><label>Día<select name="disponibilidad-dia"><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a jueves</option><option>Lunes a viernes</option><option selected>Martes y jueves</option><option>Fines de semana</option></select></label><label>Desde la hora<input type="time" name="disponibilidad-desde" value="17:00"></label><label>Hasta la hora<input type="time" name="disponibilidad-hasta" value="19:00"></label></fieldset>
+<fieldset class="dispo"><legend>Mi disponibilidad</legend><label>Día preferente<select name="disponibilidad-dia"><option>Indiferente</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a jueves</option><option>Lunes a viernes</option><option selected>Martes y jueves</option><option>Fines de semana</option></select></label><label>Hora preferente, desde (si quieres)<input type="time" name="disponibilidad-desde" value="17:00"></label><label>Hora preferente, hasta (si quieres)<input type="time" name="disponibilidad-hasta" value="19:00"></label><p class="ayuda">El día preferente se rellena, o elige «Indiferente». La hora preferente es opcional: si no la tienes, déjala en blanco.</p></fieldset>
 <label>Características de la cita que quiero<input name="cita" value="Reunión tranquila con el contrato impreso"></label>
 <button class="btn" type="submit">Guardar cambios</button></form>
 <p class="estado" id="estado-juridico"></p></article>
@@ -168,7 +210,7 @@
 <label>¿Qué servicio buscas?<input id="nuevo-titulo" required placeholder="Ej.: busco limpieza dental"></label>
 <label>Sector<select id="nuevo-sector"><option>Odontología · Puente Dental</option><option>Derecho · Puente Jurídico</option><option>Medicina privada · Puente Salud</option></select></label>
 <label>Tu precio<input id="nuevo-precio" required placeholder="Ej.: 40–70 €"></label>
-<fieldset class="dispo"><legend>Tu disponibilidad: día y hora</legend><label>Día<select id="nuevo-dispo-dia"><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option selected>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a jueves</option><option>Lunes a viernes</option><option>Martes y jueves</option><option>Fines de semana</option></select></label><label>Desde la hora<input type="time" id="nuevo-dispo-desde" value="09:00" required></label><label>Hasta la hora<input type="time" id="nuevo-dispo-hasta" value="13:00" required></label></fieldset>
+<fieldset class="dispo"><legend>Tu disponibilidad</legend><label>Día preferente<select id="nuevo-dispo-dia"><option>Indiferente</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option selected>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a jueves</option><option>Lunes a viernes</option><option>Martes y jueves</option><option>Fines de semana</option></select></label><label>Hora preferente, desde (si quieres)<input type="time" id="nuevo-dispo-desde"></label><label>Hora preferente, hasta (si quieres)<input type="time" id="nuevo-dispo-hasta"></label><p class="ayuda">El día preferente se rellena, o elige «Indiferente». La hora preferente es opcional: si no la tienes, déjala en blanco.</p></fieldset>
 <button class="btn granate" type="submit">Publicar mi anuncio</button></form>
 <p class="estado" id="estado-nuevo"></p></section>
 
@@ -177,27 +219,27 @@
 <p>Estos perfiles encajan con tu anuncio dental. El match solo existe si ambas partes se eligen. Nada de posibles match. <strong>Norma antifuga:</strong> la primera oferta de un especialista nunca puede ser solo una primera visita: debe ser un tratamiento completo de más de 1.000 €. Las visitas se desbloquean después de su primera venta dentro de Canal Puente.</p>
 
 <article class="ad">
-<div class="row"><span class="status">● Esperando elegirse</span><span class="muted">Anuncio verificado</span></div>
+<div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio verificado</span></div>
 <div class="row"><small>Oferta de servicio</small><span class="muted">Odontología · Puente Dental</span></div>
 <div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:33% 0%"></div>
 <div><strong>Dra. Isabel Soler</strong><div class="muted">Cuenta Especialista · Dentista · Implantes</div><div class="trust">Identidad comprobada · Colegiación visible · ★ 4,9 (38 comentarios verificados)</div></div></div>
 <h3>Ofrezco implantes con garantía por escrito</h3>
 <p class="desc">Acepto tu precio y tus tardes. Presupuesto cerrado antes de empezar y garantía de 1 a 2 años por escrito.</p>
 <p class="meta">Presencial · Primera oferta: <strong>implante completo 1.050 €</strong> · Presupuesto cerrado, pagado en custodia y liberado solo al terminar el servicio completo y su garantía</p>
-<div class="details"><div><small>Ubicación</small>Barcelona</div><div><small>Disponibilidad</small>Lunes a jueves · tardes</div><div><small>Idioma</small>Castellano y catalán</div></div>
+<div class="details"><div><small>Ubicación</small>Barcelona</div><div><small>Día y hora preferentes</small>Lunes a jueves · tardes</div><div><small>Idioma</small>Castellano y catalán</div></div>
 <div class="end">Tenéis <time>23 h</time> para elegiros.</div>
 <div class="acciones"><button class="btn" data-accion="estado-match" data-mensaje="Perfil de la Dra. Isabel Soler: dentista de implantes, colegiación visible, 4,9 estrellas con comentarios verificados. Su oferta acepta tu precio y tus tardes.">Ver perfil</button>
 <button class="btn granate" data-elegir="la Dra. Isabel Soler">Elegirla</button></div></article>
 
 <article class="ad">
-<div class="row"><span class="status">● Esperando elegirse</span><span class="muted">Anuncio verificado</span></div>
+<div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio verificado</span></div>
 <div class="row"><small>Oferta de servicio</small><span class="muted">Odontología · Puente Dental</span></div>
 <div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:66% 100%"></div>
 <div><strong>Dr. Daniel Costa</strong><div class="muted">Cuenta Especialista · Dentista · Implantes</div><div class="trust">Identidad comprobada · Colegiación visible · ★ 4,8 (21 comentarios verificados)</div></div></div>
 <h3>Implante completo con garantía por escrito</h3>
 <p class="desc">Revisamos tu caso en consulta y te explico las alternativas, los plazos y el presupuesto cerrado.</p>
 <p class="meta">Presencial · Primera oferta: <strong>implante completo 1.090 €</strong> · Presupuesto cerrado, pagado en custodia y liberado solo al terminar el servicio completo y su garantía</p>
-<div class="details"><div><small>Ubicación</small>Terrassa</div><div><small>Disponibilidad</small>Lunes · 09:00–11:00</div><div><small>Idioma</small>Castellano</div></div>
+<div class="details"><div><small>Ubicación</small>Terrassa</div><div><small>Día y hora preferentes</small>Lunes · 09:00–11:00</div><div><small>Idioma</small>Castellano</div></div>
 <div class="end">Tenéis <time>23 h</time> para elegiros.</div>
 <div class="acciones"><button class="btn" data-accion="estado-match" data-mensaje="Perfil del Dr. Daniel Costa: dentista de implantes, colegiación visible, 4,8 estrellas con comentarios verificados.">Ver perfil</button>
 <button class="btn granate" data-elegir="al Dr. Daniel Costa">Elegirlo</button></div></article>
@@ -401,19 +443,31 @@ document.querySelectorAll('[data-form]').forEach(function(f){
       if(inp&&out&&inp.value.trim())out.textContent=inp.value.trim();
     });
     var dia=f.querySelector('[name="disponibilidad-dia"]'),desde=f.querySelector('[name="disponibilidad-desde"]'),hasta=f.querySelector('[name="disponibilidad-hasta"]'),outD=card.querySelector('[data-campo="disponibilidad"]');
-    if(dia&&desde&&hasta&&outD)outD.textContent=dia.value+' · '+desde.value+'–'+hasta.value;
+    if(dia&&outD)outD.textContent=dia.value+((desde&&desde.value&&hasta&&hasta.value)?' · '+desde.value+'–'+hasta.value:'');
     f.classList.add('oculto');
     decir('estado-'+f.dataset.form.replace('ad-',''),'Anuncio actualizado: tu precio, tu disponibilidad y tu cita, como tú mandas.');
   });
 });
-// Reactivar inactivo
+// Reactivar anuncio: mismo botón en cada tarjeta
 document.querySelectorAll('[data-reactivar]').forEach(function(b){
   b.addEventListener('click',function(){
     var card=document.getElementById(b.dataset.reactivar);
     var st=card.querySelector('.status');
-    st.textContent='● Esperando elegirse';st.classList.remove('pending');
-    b.textContent='Ya está activo 24 horas';b.disabled=true;
-    decir('estado-juridico','Anuncio reactivado sin reescribirlo. Vuelve a estar visible 24 horas.');
+    var yaActivo=!st.classList.contains('pending');
+    st.textContent='● Pendiente de conexión';st.classList.remove('pending');
+    decir('estado-'+b.dataset.reactivar.replace('ad-',''),yaActivo?'Tu anuncio ya está activo: pendiente de conexión durante 24 horas.':'Anuncio reactivado sin reescribirlo. Vuelve a estar visible 24 horas, pendiente de conexión.');
+  });
+});
+// Ver especialistas compatibles: salen debajo de esa misma tarjeta
+document.querySelectorAll('[data-compatibles]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var caja=document.getElementById(b.dataset.compatibles);
+    if(!caja)return;
+    var abrir=caja.classList.contains('oculto');
+    caja.classList.toggle('oculto',!abrir);
+    b.setAttribute('aria-expanded',abrir?'true':'false');
+    b.textContent=abrir?'Ocultar especialistas compatibles':'Ver especialistas compatibles';
+    if(abrir)caja.scrollIntoView({behavior:'smooth',block:'center'});
   });
 });
 // Publicar otro anuncio: crea una tarjeta con el mismo formato de fuera
@@ -424,15 +478,16 @@ formNuevo.addEventListener('submit',function(e){
   var titulo=document.getElementById('nuevo-titulo').value.trim(),
       sector=document.getElementById('nuevo-sector').value,
       precio=document.getElementById('nuevo-precio').value.trim(),
-      dispo=document.getElementById('nuevo-dispo-dia').value+' · '+document.getElementById('nuevo-dispo-desde').value+'–'+document.getElementById('nuevo-dispo-hasta').value;
+      dispoDia=document.getElementById('nuevo-dispo-dia').value,dispoDesde=document.getElementById('nuevo-dispo-desde').value,dispoHasta=document.getElementById('nuevo-dispo-hasta').value,
+      dispo=dispoDia+((dispoDesde&&dispoHasta)?' · '+dispoDesde+'–'+dispoHasta:'');
   var art=document.createElement('article');art.className='ad';
-  art.innerHTML='<div class="row"><span class="status">● Esperando elegirse</span><span class="muted">Anuncio verificado</span></div>'
+  art.innerHTML='<div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio verificado</span></div>'
     +'<div class="row"><small>Solicitud de servicio</small><span class="muted"></span></div>'
     +'<div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div>'
     +'<div><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>'
     +'<h3></h3><p class="desc">Anuncio recién publicado desde tu cuenta. Tú marcas tu precio, tu disponibilidad y tus normas.</p>'
     +'<p class="meta">Presencial · Presupuesto: <strong></strong></p>'
-    +'<div class="details"><div><small>Mi disponibilidad</small><span></span></div></div>'
+    +'<div class="details"><div><small>Día y hora preferentes</small><span></span></div></div>'
     +'<div class="end">Tenéis <time>24 h</time> para elegiros.</div>';
   art.querySelector('.row .muted').textContent=sector;
   art.querySelector('h3').textContent=titulo;
@@ -446,8 +501,11 @@ formNuevo.addEventListener('submit',function(e){
 // Elegir especialista en coincidencias
 document.querySelectorAll('[data-elegir]').forEach(function(b){
   b.addEventListener('click',function(){
-    b.textContent='✓ Elegida por ti';b.disabled=true;
-    decir('estado-match','Has elegido '+b.dataset.elegir+'. Si también te elige antes de que acabe el contador, habrá match y se abrirá vuestro espacio compartido.');
+    b.textContent='✓ Tu elección está hecha';b.disabled=true;
+    var texto='Has elegido '+b.dataset.elegir+'. Si también te elige antes de que acabe el contador de 24 horas, habrá match y se abrirá vuestro espacio compartido.';
+    decir('estado-match',texto);
+    var tarjeta=b.closest('.ad');
+    if(tarjeta){var est=tarjeta.querySelector('.estado');if(est)est.textContent=texto;}
   });
 });
 // Chat vigilado: bloquea datos de contacto fuera de Canal Puente
@@ -548,14 +606,14 @@ document.getElementById('btn-suscribir').addEventListener('click',function(){
 // Blindaje serio: aviso tras la visita, confirmación de presupuesto y denuncia con recompensa
 document.getElementById('btn-tras-visita').addEventListener('click',function(){
   var art=document.createElement('article');art.className='ad';
-  art.innerHTML='<div class="row"><span class="status">● Esperando elegirse</span><span class="muted">Anuncio verificado</span></div>'
+  art.innerHTML='<div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio verificado</span></div>'
     +'<div class="row"><small>Solicitud de servicio</small><span class="muted">Odontología · Puente Dental</span></div>'
     +'<div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div>'
     +'<div><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>'
     +'<h3>Tratamiento que me han ofrecido en la visita</h3>'
     +'<p class="desc">Me lo ofrecieron en la clínica y lo publico dentro de Canal Puente en un toque: yo marco mi precio, mi disponibilidad y mis normas, con mi dinero en custodia.</p>'
     +'<p class="meta">Presencial · Presupuesto: <strong>el que yo marque</strong></p>'
-    +'<div class="details"><div><small>Mi disponibilidad</small><span>Lunes a jueves · tardes</span></div></div>'
+    +'<div class="details"><div><small>Día y hora preferentes</small><span>Lunes a jueves · tardes</span></div></div>'
     +'<div class="end">Tenéis <time>24 h</time> para elegiros.</div>';
   var anuncios=document.getElementById('anuncios');
   anuncios.insertBefore(art,document.getElementById('btn-nuevo'));
