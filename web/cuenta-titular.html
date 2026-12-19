@@ -53,8 +53,7 @@
 .tarjeta-digital{border-radius:30px;background:linear-gradient(135deg,#002e2e,#0b4a4a 60%,#701d37);color:#fff9e9;border:3px solid #ffda8b;padding:28px;margin:16px 0;box-shadow:0 22px 50px #0007}
 .tarjeta-digital .marca{letter-spacing:3px;font-weight:900;color:#ffda8b}
 .tarjeta-digital .nivel{font-size:clamp(34px,6vw,54px);font-weight:900;margin:8px 0}
-.qr{width:150px;height:150px;background:#fff9e9;border-radius:16px;padding:12px;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-.qr i{background:#002e2e;border-radius:2px}.qr i:nth-child(3n){background:transparent}.qr i:nth-child(5n){background:#701d37}
+.qr-real{background:#fff;border-radius:16px;padding:10px;line-height:0}.qr-real svg{width:200px;height:200px;display:block}.qr-pie{font-size:17px;text-align:center;margin-top:8px;color:#fff9e9}
 .tarjeta-flex{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .progreso{height:22px;background:#fff9e933;border:2px solid #ffda8b;border-radius:999px;overflow:hidden}.progreso i{display:block;height:100%;background:linear-gradient(90deg,#b87333,#c0c0c0,#ffda8b)}
 .fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
@@ -247,8 +246,8 @@
 <section class="panel" id="historia"><h2>Mi historia</h2>
 <p class="grande" style="font-size:24px">Tú ves solo lo tuyo, con máxima confidencialidad.</p>
 <div class="candado"><h3>🔒 Tu historia solo se abre dentro, con tu Tarjeta Canal Puente</h3>
-<p>En cada visita, el especialista solo puede abrir tu historia si tú presentas tu tarjeta o tu código de visita. Sin pasar por el puente, no ve radiografías, ni tratamientos, ni documentos. Tú controlas quién entra.</p>
-<label>Tu código de visita de la tarjeta<input id="codigo-historia" inputmode="numeric" placeholder="En esta prueba: 4826"></label>
+<p>En cada visita, el especialista solo puede abrir tu historia escaneando el QR de tu Tarjeta Canal Puente o con el código de visita que te llega a tu móvil en esa visita y tú le enseñas. Sin ti presente y sin tu código de esa visita, no se abre: ni radiografías, ni tratamientos, ni documentos. El código cambia cada 60 segundos y caduca, así que una foto vieja no sirve. Tú controlas quién entra.</p><p>🚨 <strong>Urgencia de verdad:</strong> si no puedes estar presente, el especialista puede abrir solo tu resumen vital (alergias y medicación) desde dentro de Canal Puente, escribiendo el motivo. Queda registrado con fecha y hora, te llega un aviso a tu móvil y Canal Puente lo revisa. Nunca tu historia entera sin ti.</p>
+<label>Tu código de visita de ahora (está en tu tarjeta, cambia cada 60 segundos)<input id="codigo-historia" inputmode="numeric" placeholder="6 números"></label>
 <button class="btn granate" id="btn-abrir-historia">Abrir mi historia con mi código</button>
 <p class="estado" id="estado-historia"></p></div>
 <div class="card oculto" id="historia-abierta"><p>🦷 Historia dental: radiografías, tratamientos y garantías.</p>
@@ -270,8 +269,8 @@
 <p class="nivel">🥈 Nivel Plata</p>
 <p style="font-size:20px">Titular de prueba · Antigüedad: <strong>8 meses</strong> · Servicios dentro: <strong>6</strong> · Puntos: <strong>1.240</strong></p>
 <p style="font-size:20px">🛡️ Sin escudo, tu devolución de hoy: <strong style="color:#ffda8b">50 %</strong> · Con escudo: <strong style="color:#ffda8b">100 %</strong></p>
-<p>Código de visita de esta prueba: <strong style="font-size:26px;color:#ffda8b">4826</strong></p>
-</div><div class="qr" aria-label="Código QR de prueba de tu Tarjeta Canal Puente"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<p>Tu código de visita de ahora: <strong id="codigo-visita-actual" style="font-size:34px;color:#ffda8b;letter-spacing:3px">······</strong><br><span id="codigo-caduca">Cambia cada 60 segundos y caduca: una foto vieja no abre nada.</span></p>
+</div><div><div class="qr-real" id="qr-real" role="img" aria-label="Código QR real de tu Tarjeta Canal Puente: el especialista lo escanea en la visita para abrir tu historia solo contigo presente"></div><p class="qr-pie">QR real de tu tarjeta<br>El especialista lo escanea en la visita</p></div></div>
 <p>Progreso a Oro: 1.240 de 2.000 puntos</p><div class="progreso"><i style="width:62%"></i></div></div>
 <div class="niveles">
 <div class="nivel-card"><h3>🥉 Bronce</h3><p>Al entrar: escudo 7 €/mes, garantía estándar y tu historia protegida dentro.</p></div>
@@ -299,7 +298,8 @@
 <li><strong>Paridad de precios:</strong> el especialista no puede ofrecerte fuera de Canal Puente un precio más barato que dentro para el mismo servicio. Fuera no sale más barato.</li>
 <li><strong>Quien intenta la fuga desaparece del buscador:</strong> el especialista que intente sacar clientes fuera deja de mostrarse en el buscador y en las coincidencias de Canal Puente.</li>
 <li><strong>Fianza del especialista:</strong> el especialista deja una fianza retenida, pactada en su contrato, que pierde si caza clientes fuera de Canal Puente. El cliente de esta plataforma no se lleva a ningún lado.</li>
-<li><strong>Tu historia, con tu tarjeta:</strong> solo se abre dentro de Canal Puente presentando tu Tarjeta Canal Puente o tu código en cada visita.</li>
+<li><strong>Tu historia, solo contigo presente:</strong> solo se abre dentro de Canal Puente escaneando el QR de tu Tarjeta Canal Puente o con el código de visita que te llega a tu móvil en esa visita. El código cambia cada 60 segundos y caduca. Sin ti y sin tu código, no se abre.</li>
+<li><strong>Urgencia registrada:</strong> sin ti presente, el especialista solo puede abrir tu resumen vital (alergias y medicación) en una urgencia, escribiendo el motivo dentro de Canal Puente. Queda registrado, te llega aviso a tu móvil y Canal Puente lo revisa.</li>
 <li><strong>Tu antigüedad vale:</strong> puntos y niveles bronce, plata y oro con escudo más barato, prioridad y garantía más larga. Fuera, pierdes antigüedad, puntos y nivel.</li>
 <li><strong>Devolución según tu antigüedad:</strong> si hay un problema verificado y no estás suscrito al escudo, te devolvemos el 50 % en tu primera etapa dentro, el 70 % si ya has hecho más de 10 servicios dentro y el 90 % a partir de 20 servicios, subiendo así con tu categoría en la plataforma. Con tu escudo suscrito, la devolución es del 100 %.</li>
 <li><strong>Quedarse es fácil:</strong> tu siguiente cita, tus documentos, tu presupuesto y tu dinero protegido están aquí, en un toque.</li>
@@ -307,6 +307,8 @@
 </main>
 <footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html">Salir y entrar con otra cuenta</a></footer>
 <script src="/assets/cp-cuenta.js"></script>
+<script src="/assets/cp-qrcode.js"></script>
+<script src="/assets/cp-tarjeta.js"></script>
 <script>
 (function(){
 function decir(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
@@ -431,18 +433,31 @@ document.getElementById('btn-cambiar-cita').addEventListener('click',function(){
   t.focus();t.scrollIntoView({behavior:'smooth',block:'center'});
   decir('estado-cita','Mensaje preparado en el chat: revísalo y pulsa Enviar. La nueva cita la confirma tu especialista.');
 });
-// Tarjeta e historia con código
+// Tarjeta: QR real escaneable y código de visita que rota cada 60 segundos
+function pintarTarjeta(){
+  var qr=qrcode(0,'M');
+  qr.addData(CPTarjeta.contenidoQR());
+  qr.make();
+  document.getElementById('qr-real').innerHTML=qr.createSvgTag(6,12);
+  document.getElementById('codigo-visita-actual').textContent=CPTarjeta.codigoActual();
+}
+function relojTarjeta(){
+  var s=CPTarjeta.segundosRestantes();
+  document.getElementById('codigo-caduca').textContent='Caduca en '+s+' segundos y cambia solo. Una foto vieja no abre nada.';
+  if(s===CPTarjeta.ventanaSegundos)pintarTarjeta();
+}
+pintarTarjeta();relojTarjeta();setInterval(relojTarjeta,1000);
 document.getElementById('btn-codigo-visita').addEventListener('click',function(){
-  decir('estado-tarjeta','Tu código de visita es 4826. Enséñalo en la visita: solo con él se abre tu historia dentro de Canal Puente.');
+  decir('estado-tarjeta','Tu código de visita de ahora es '+CPTarjeta.codigoActual()+'. Enséñalo en la visita o deja que escaneen tu QR: solo así, contigo presente, se abre tu historia. Caduca en '+CPTarjeta.segundosRestantes()+' segundos.');
 });
 document.getElementById('btn-abrir-historia').addEventListener('click',function(){
   var c=document.getElementById('codigo-historia').value.trim();
-  if(c==='4826'){
+  if(CPTarjeta.valido(c)){
     document.getElementById('historia-abierta').classList.remove('oculto');
     decir('estado-historia','✅ Código correcto. Historia abierta solo para esta visita, dentro de Canal Puente.');
   }else{
     document.getElementById('historia-abierta').classList.add('oculto');
-    decir('estado-historia','⛔ Código no válido. Sin tu Tarjeta Canal Puente o tu código, tu historia no se abre.');
+    decir('estado-historia','⛔ Código no válido o caducado. Sin tu QR o tu código de esta visita, tu historia no se abre. Mira el código de ahora en tu tarjeta.');
   }
 });
 // Suscribirse al escudo

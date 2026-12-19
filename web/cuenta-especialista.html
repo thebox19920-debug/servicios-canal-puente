@@ -27,11 +27,16 @@
 
 <section class="panel activo" id="base"><h2>Puente Dental · tu base de datos</h2>
 <p>No es una agenda suelta: fichas, historia y tratamientos con radiografías dentro, planes, documentos y consentimientos.</p>
-<div class="regla"><h3>🔒 La historia solo se abre con la Tarjeta Canal Puente del cliente</h3>
-<p>En cada visita, el cliente presenta su tarjeta o su código. Sin ese código no se abre su historia: ni radiografías, ni tratamientos, ni documentos. Así todo queda dentro del puente.</p>
-<label>Código de visita del cliente<input id="codigo-cliente" inputmode="numeric" placeholder="En esta prueba: 4826"></label>
+<div class="regla"><h3>🔒 La historia solo se abre con el paciente presente</h3>
+<p>En cada visita, escanea el QR real de la Tarjeta Canal Puente del cliente o escribe el código de visita que le llega a su móvil en esa visita y él te enseña. El código cambia cada 60 segundos y caduca: una foto vieja o un código apuntado no abre nada. Sin el paciente presente y sin su código de esa visita, su historia no se abre: ni radiografías, ni tratamientos, ni documentos. Así todo queda dentro del puente.</p>
+<label>Código de visita del cliente (6 números, o el texto del QR escaneado)<input id="codigo-cliente" inputmode="numeric" placeholder="El que el cliente te enseña ahora"></label>
 <button class="btn granate" id="btn-codigo-cliente">Comprobar código y abrir historia</button>
-<p class="estado" id="estado-codigo-cliente"></p></div>
+<p class="estado" id="estado-codigo-cliente"></p>
+<h3>🚨 Urgencia sin el paciente presente</h3>
+<p>Si es una urgencia de verdad y el paciente no puede estar, puedes abrir solo su resumen vital (alergias y medicación), nunca su historia entera. Escribe el motivo: queda registrado con fecha y hora, al paciente le llega un aviso a su móvil y Canal Puente lo revisa.</p>
+<label>Motivo de la urgencia<input id="motivo-urgencia" placeholder="Ej.: reacción alérgica en el sillón"></label>
+<button class="btn" id="btn-urgencia">Abrir solo el resumen vital por urgencia</button>
+<p class="estado" id="estado-urgencia"></p></div>
 <table><tr><th>Cliente</th><th>Tratamiento</th><th>Estado</th><th></th></tr>
 <tr><td>Cliente A</td><td>Implante, fase 2</td><td>En garantía, probando el diente</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: historia, radiografías, plan, presupuesto y documentos del Cliente A.">Abrir ficha</button></td></tr>
 <tr><td>Cliente B</td><td>Higiene y revisión</td><td>Terminado, liberar a las 48 h</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: historia y plan del Cliente B.">Abrir ficha</button></td></tr>
@@ -135,7 +140,8 @@
 <li><strong>Paridad de precios:</strong> no puedes ofrecer fuera de Canal Puente un precio más barato que dentro para el mismo servicio a un cliente venido de Canal Puente. Fuera no sale más barato.</li>
 <li><strong>Quien intenta la fuga desaparece del buscador:</strong> si intentas sacar clientes fuera, dejas de mostrarte en el buscador y en las coincidencias de Canal Puente.</li>
 <li><strong>Tu fianza retenida:</strong> dejas una fianza retenida, pactada en tu contrato, que pierdes si cazas clientes fuera de Canal Puente. El cliente de esta plataforma no se lleva a ningún lado, ni pagando.</li>
-<li><strong>Historia con tarjeta:</strong> la historia del cliente solo se abre dentro, con su Tarjeta Canal Puente o su código en cada visita.</li>
+<li><strong>Historia solo con el paciente presente:</strong> se abre dentro escaneando el QR de su Tarjeta Canal Puente o con el código de visita que le llega a su móvil en esa visita. El código cambia cada 60 segundos y caduca. Sin paciente y sin su código, no se abre.</li>
+<li><strong>Urgencia registrada:</strong> sin el paciente, solo su resumen vital (alergias y medicación) y solo en urgencia, con el motivo escrito dentro de Canal Puente. Queda registrado, el paciente recibe aviso en su móvil y Canal Puente lo revisa.</li>
 <li><strong>Chat vigilado:</strong> no se comparten teléfonos, correos ni WhatsApp. Fuera no hay custodia, ni escudo, ni estrellas.</li>
 <li><strong>Contrato con penalización:</strong> llevarse un cliente fuera incumple tu contrato: penalización pactada y posible pérdida de cuenta, reputación y nivel.</li>
 <li><strong>Vender dentro sale más barato:</strong> liquidación, reputación, tienda y herramientas mejoran por niveles bronce, plata y oro según tus ventas dentro. La publicidad en vídeo se desbloquea en Oro.</li>
@@ -144,15 +150,23 @@
 </main>
 <footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html">Salir y entrar con otra cuenta</a></footer>
 <script src="/assets/cp-cuenta.js"></script>
+<script src="/assets/cp-tarjeta.js"></script>
 <script>
 (function(){
 function decir(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
-// Historia solo con código de la tarjeta del cliente
+// Historia solo con el paciente presente: QR escaneado o código que rota
 document.getElementById('btn-codigo-cliente').addEventListener('click',function(){
   var c=document.getElementById('codigo-cliente').value.trim();
-  decir('estado-codigo-cliente', c==='4826'
-    ? '✅ Código correcto. Historia del cliente abierta solo para esta visita, dentro de Canal Puente.'
-    : '⛔ Código no válido. Sin la Tarjeta Canal Puente del cliente, su historia no se abre.');
+  decir('estado-codigo-cliente', CPTarjeta.valido(c)
+    ? '✅ Código correcto y vigente. Historia del cliente abierta solo para esta visita, dentro de Canal Puente. Al terminar, se cierra.'
+    : '⛔ Código no válido o caducado. Sin el paciente presente y su código de esta visita, su historia no se abre. Pídele el código de ahora de su tarjeta.');
+});
+// Urgencia: solo resumen vital, con motivo, registrado y con aviso al paciente
+document.getElementById('btn-urgencia').addEventListener('click',function(){
+  var m=document.getElementById('motivo-urgencia').value.trim();
+  if(!m){decir('estado-urgencia','⛔ Escribe primero el motivo de la urgencia. Sin motivo registrado, no se abre ni el resumen vital.');return;}
+  var ahora=new Date().toLocaleString('es-ES');
+  decir('estado-urgencia','🚨 Resumen vital abierto por urgencia el '+ahora+'. Motivo registrado: «'+m+'». Aviso enviado al móvil del paciente y revisión de Canal Puente en marcha. Su historia entera sigue cerrada sin él presente.');
 });
 // Regla primera oferta > 1.000 €, nunca primera visita
 document.getElementById('oferta-form').addEventListener('submit',function(ev){
