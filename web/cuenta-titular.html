@@ -61,6 +61,14 @@
 .fase{border:2px solid #002e2e;border-radius:20px;padding:18px;background:#fff}.fase.hecha{border-color:#147a4d}.fase.custodia{border-color:#b8860b;background:#fff8df}.fase .importe{font-size:32px;font-weight:900}
 .candado{border:3px dashed #701d37;border-radius:22px;padding:22px;background:#fff3f5;margin:16px 0}
 .niveles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.nivel-card{border-radius:20px;padding:18px;border:2px solid #002e2e;background:#fff}.nivel-card.actual{border-color:#ffda8b;background:#002e2e;color:#fff9e9}
+.escala{border:3px solid #ffda8b;border-radius:26px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0}
+.escala h3{font:normal clamp(26px,3.4vw,38px) Georgia;margin:4px 0 10px;color:#fff9e9}
+.escala .tramos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}
+.escala .tramo{border:2px solid #66b2ac;border-radius:20px;padding:18px;background:#ffffff12}
+.escala .tramo.actual{border-color:#ffda8b;background:#ffda8b;color:#002e2e}
+.escala .porcentaje{font-size:44px;font-weight:900;line-height:1;color:#ffda8b}
+.escala .tramo.actual .porcentaje{color:#701d37}
+.escala .hoy{font-size:21px;line-height:1.5;background:#fff9e9;color:#002e2e;border-radius:18px;padding:18px;font-weight:700}
 @media(max-width:640px){.ad .pic{width:92px;height:92px}.msg{max-width:94%}}
 </style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
@@ -209,13 +217,24 @@
 <div class="grid">
 <div class="card"><p>Pagado dentro, en total</p><p class="grande">1.050 €</p><p>Todo el tratamiento, desde el principio, dentro del puente.</p></div>
 <div class="card"><p>Aún en custodia</p><p class="grande">750 €</p><p>Protegido hasta cumplir cada fase.</p></div>
-<div class="card"><p>Devuelto</p><p class="grande">0 €</p><p>Con tu escudo, devolución del 100 % si hay incidencia verificada.</p></div>
+<div class="card"><p>Devuelto</p><p class="grande">0 €</p><p>Hoy, sin escudo, tu devolución sería del <strong>50 %</strong> por tu antigüedad dentro. Con escudo, del <strong>100 %</strong> si hay incidencia verificada.</p></div>
 </div>
 <p class="estado-escudo" id="estado-suscripcion">🛡️ Tu escudo Canal Puente: todavía NO estás suscrito.</p>
+<div class="escala" aria-label="Escala de devolución según tu antigüedad dentro de Canal Puente">
+<h3>Tu devolución crece con tu antigüedad dentro</h3>
+<p style="font-size:19px">Si hay un problema verificado con tu servicio y <strong>no estás suscrito al escudo</strong>, te devolvemos según los servicios que ya has hecho dentro de Canal Puente:</p>
+<div class="tramos">
+<div class="tramo actual"><p class="porcentaje">50 %</p><p><strong>Al empezar</strong><br>Tu primera etapa dentro, hasta 10 servicios.</p><p><strong>👉 Tú estás aquí</strong></p></div>
+<div class="tramo"><p class="porcentaje">70 %</p><p><strong>Más de 10 servicios</strong><br>Hechos dentro de Canal Puente.</p></div>
+<div class="tramo"><p class="porcentaje">90 %</p><p><strong>A partir de 20 servicios</strong><br>Y sigue subiendo con tu antigüedad y tu categoría dentro.</p></div>
+<div class="tramo"><p class="porcentaje">100 %</p><p><strong>Con tu escudo suscrito</strong><br>Devolución completa si hay incidencia verificada.</p></div>
+</div>
+<p class="hoy" id="hoy-devolucion">📍 <strong>Hoy tú:</strong> nivel Plata · 8 meses de antigüedad · 6 servicios dentro · todavía sin escudo.<br>Si hoy hubiera una incidencia verificada, te devolveríamos el <strong>50 % de los 750 € que siguen en custodia = 375 €</strong>.<br>Con tu escudo activo serían <strong>750 €, el 100 %</strong>.</p>
+</div>
 <div class="escudo-publi" id="publi-escudo"><img src="/assets/cp-aina-escudo.webp" alt="Aina, fundadora, protegiendo a una clienta con su escudo dorado">
 <div class="cuerpo"><small style="color:#ffda8b;font-weight:bold;letter-spacing:1.5px">ESCUDO CANAL PUENTE</small>
 <h3>Devolución del 100 % si algo sale mal</h3>
-<p style="font-size:19px;color:#d0e3e1">Con tu escudo, si hay una incidencia verificada te devolvemos el 100 % de tu dinero. Sin escudo, como mucho el 90 % y puede no haber devolución. Una sola suscripción sirve para todos los sectores: dental, jurídico y salud.</p>
+<p style="font-size:19px;color:#d0e3e1">Con tu escudo, si hay una incidencia verificada te devolvemos el 100 % de tu dinero. Sin escudo, tu devolución depende de tu antigüedad dentro: 50 % al empezar, 70 % con más de 10 servicios y 90 % a partir de 20 servicios, subiendo con tu categoría. Una sola suscripción sirve para todos los sectores: dental, jurídico y salud.</p>
 <p class="precio">5,50 €/mes <small style="font-size:19px">con tu nivel Plata · antes 7 €/mes</small></p>
 <button class="btn granate" id="btn-suscribir">Quiero mi escudo · 5,50 €/mes con mi nivel Plata</button>
 <p class="estado" id="estado-escudo" style="color:#91efca"></p></div></div>
@@ -249,7 +268,8 @@
 <div class="tarjeta-digital"><div class="tarjeta-flex"><div>
 <p class="marca">CANAL PUENTE · TARJETA DIGITAL</p>
 <p class="nivel">🥈 Nivel Plata</p>
-<p style="font-size:20px">Titular de prueba · Antigüedad: <strong>8 meses</strong> · Puntos: <strong>1.240</strong></p>
+<p style="font-size:20px">Titular de prueba · Antigüedad: <strong>8 meses</strong> · Servicios dentro: <strong>6</strong> · Puntos: <strong>1.240</strong></p>
+<p style="font-size:20px">🛡️ Sin escudo, tu devolución de hoy: <strong style="color:#ffda8b">50 %</strong> · Con escudo: <strong style="color:#ffda8b">100 %</strong></p>
 <p>Código de visita de esta prueba: <strong style="font-size:26px;color:#ffda8b">4826</strong></p>
 </div><div class="qr" aria-label="Código QR de prueba de tu Tarjeta Canal Puente"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <p>Progreso a Oro: 1.240 de 2.000 puntos</p><div class="progreso"><i style="width:62%"></i></div></div>
@@ -257,6 +277,11 @@
 <div class="nivel-card"><h3>🥉 Bronce</h3><p>Al entrar: escudo 7 €/mes, garantía estándar y tu historia protegida dentro.</p></div>
 <div class="nivel-card actual"><h3>🥈 Plata · tú estás aquí</h3><p>Escudo más barato: <strong>5,50 €/mes</strong>, prioridad en coincidencias y garantía más larga.</p></div>
 <div class="nivel-card"><h3>🥇 Oro</h3><p>Escudo <strong>4 €/mes</strong>, máxima prioridad, garantía más larga y ventajas en cada sector.</p></div>
+</div>
+<div class="escala">
+<h3>Lo que tu antigüedad te devuelve</h3>
+<p style="font-size:19px">Sin suscripción al escudo, si hay un problema verificado: <strong>50 %</strong> en tu primera etapa dentro, <strong>70 %</strong> con más de 10 servicios y <strong>90 %</strong> a partir de 20 servicios, subiendo así con tu categoría. Con el escudo suscrito: <strong>100 %</strong>.</p>
+<p class="hoy">📍 Hoy, con 6 servicios dentro y sin escudo, estás en el <strong>50 %</strong>: de los 750 € en custodia te devolveríamos <strong>375 €</strong>. Al pasar de 10 servicios subirías al 70 % y, a partir de 20, al 90 %.</p>
 </div>
 <p class="aviso-chat">⚠️ Si te vas fuera de Canal Puente, pierdes tu antigüedad, tus puntos y tu nivel. Dentro, cada visita suma.</p>
 <button class="btn granate" id="btn-codigo-visita">Mostrar mi código de visita</button>
@@ -273,6 +298,7 @@
 <li><strong>Tratamiento pagado dentro por fases:</strong> el presupuesto fuerte se paga en custodia y se libera fase a fase, solo al cumplirse cada fase.</li>
 <li><strong>Tu historia, con tu tarjeta:</strong> solo se abre dentro de Canal Puente presentando tu Tarjeta Canal Puente o tu código en cada visita.</li>
 <li><strong>Tu antigüedad vale:</strong> puntos y niveles bronce, plata y oro con escudo más barato, prioridad y garantía más larga. Fuera, pierdes antigüedad, puntos y nivel.</li>
+<li><strong>Devolución según tu antigüedad:</strong> si hay un problema verificado y no estás suscrito al escudo, te devolvemos el 50 % en tu primera etapa dentro, el 70 % si ya has hecho más de 10 servicios dentro y el 90 % a partir de 20 servicios, subiendo así con tu categoría en la plataforma. Con tu escudo suscrito, la devolución es del 100 %.</li>
 <li><strong>Quedarse es fácil:</strong> tu siguiente cita, tus documentos, tu presupuesto y tu dinero protegido están aquí, en un toque.</li>
 </ul></div></section>
 </main>
@@ -421,6 +447,8 @@ document.getElementById('btn-suscribir').addEventListener('click',function(){
   decir('estado-suscripcion','🛡️ Tu escudo Canal Puente: ACTIVO · 5,50 €/mes con tu nivel Plata. Sirve para todos los sectores.');
   decir('estado-escudo','Escudo activado. Con incidencia verificada, devolución del 100 %.');
   decir('aviso-escudo','🛡️ Tu escudo está activo: 5,50 €/mes con tu nivel Plata, se renueva el día 1.');
+  var hoy=document.getElementById('hoy-devolucion');
+  if(hoy)hoy.innerHTML='📍 <strong>Hoy tú:</strong> nivel Plata · 8 meses de antigüedad · 6 servicios dentro · escudo ACTIVO.<br>Si hoy hubiera una incidencia verificada, te devolveríamos el <strong>100 % de los 750 € que siguen en custodia = 750 €</strong>.';
   this.textContent='✓ Escudo activo';this.disabled=true;
 });
 })();
