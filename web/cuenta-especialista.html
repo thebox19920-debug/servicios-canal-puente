@@ -26,6 +26,8 @@
 <p class="eyebrow">CUENTA DE PRUEBA · ESPECIALISTA</p>
 <h1>Hola, Especialista. Esta es tu cuenta por dentro</h1>
 <p>Tu base de datos seria en un solo puente: fichas, historia, agenda, planes, caja, tienda y reputación. Sin suscripción al principio: comisión solo cuando vendes, el 20 % en tus primeras 10 ventas dentro y bajando por tramos hasta el 10 % cuanto más vendes dentro.</p>
+<button type="button" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'" style="display:block;width:100%;max-width:520px;padding:20px;margin:18px 0;border:3px solid #ffda8b;border-radius:999px;background:#701d37;color:#fff9e9;font:900 22px Arial;cursor:pointer">🚪 Salir de esta cuenta y cambiar</button>
+
 <nav class="menu" aria-label="Secciones de tu cuenta">
 <button data-panel="base" aria-pressed="true">🗂️ Mi base de datos</button>
 <button data-panel="agenda" aria-pressed="false">📅 Agenda y recordatorios</button>
@@ -188,7 +190,7 @@
 <p class="estado" id="estado-firma-especialista"></p>
 </form></section>
 </main>
-<footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html">Salir y entrar con otra cuenta</a></footer>
+<footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html?cambiar=1" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}">Salir y entrar con otra cuenta</a></footer>
 <script src="/assets/cp-cuenta.js"></script>
 <script src="/assets/cp-tarjeta.js"></script>
 <script>
