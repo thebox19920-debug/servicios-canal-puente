@@ -83,6 +83,7 @@
 <button data-panel="historia" aria-pressed="false">🗂️ Mi historia</button>
 <button data-panel="avisos" aria-pressed="false">🔔 Avisos y estrellas</button>
 <button data-panel="tarjeta" aria-pressed="false">💳 Mi Tarjeta Canal Puente</button>
+<button data-panel="trasvisita" aria-pressed="false">🛡️ Después de tu visita</button>
 <button data-panel="normas" aria-pressed="false">🏠 Normas de la casa</button>
 </nav>
 
@@ -286,6 +287,37 @@
 <button class="btn granate" id="btn-codigo-visita">Mostrar mi código de visita</button>
 <p class="estado" id="estado-tarjeta"></p></section>
 
+<section class="panel" id="trasvisita"><h2>Después de tu visita</h2>
+<p style="font-size:20px">Al salir de cada visita te llega este aviso a tu móvil. Tú estás en la clínica y tú nos cuentas: así la venta nueva nace dentro del puente, protegida.</p>
+<div class="movil"><p style="text-align:center;color:#b4d2ce;margin:0 0 12px">📱 Tu móvil · al salir de la visita</p>
+<div class="noti"><strong>Canal Puente · ahora</strong><br>🛡️ <strong>¿Te han ofrecido más tratamiento?</strong><br>Publícalo dentro en un toque: tú marcas tu precio, tu disponibilidad y tus normas, y los especialistas ofertan dentro, con tu dinero en custodia.</div></div>
+<button class="btn granate" id="btn-tras-visita">Sí, me han ofrecido más tratamiento: publicar mi solicitud en un toque</button>
+<button class="btn" id="btn-tras-visita-no">No, no me han ofrecido nada más</button>
+<p class="estado" id="estado-tras-visita"></p>
+
+<div class="escala"><h3>Confirma el presupuesto que te dieron</h3>
+<p style="font-size:19px">Por protocolo, en la visita te dicen todo lo que tienes —aunque hayas ido por un blanqueamiento— y te hacen presupuesto. El especialista está <strong>obligado a subir ese presupuesto a Canal Puente</strong>. Este es el que ha subido de tu visita:</p>
+<p class="hoy">📄 Presupuesto subido por la Dra. Isabel Soler:<br>· 1 caries: 60 €<br>· Limpieza: 50 €<br><strong>Total: 110 €</strong></p>
+<p style="font-size:21px"><strong>¿Es este todo el presupuesto que te dieron?</strong></p>
+<button class="btn" id="btn-presupuesto-si">✅ Sí, es todo el presupuesto que me dieron</button>
+<button class="btn granate" id="btn-presupuesto-no">⛔ No: me dieron otro presupuesto mayor fuera</button>
+<p class="estado" id="estado-presupuesto" style="color:#91efca"></p></div>
+
+<div class="normas"><h3 style="color:#ffda8b;font-size:26px">🏆 Denunciar te sale más rentable que picar</h3>
+<p style="font-size:19px">Si en la clínica te ofrecen un descuento por hacerlo fuera de Canal Puente, no piques: fuera pierdes tu custodia, tu escudo y tu devolución. Denúncialo aquí con el presupuesto que te dieron y ganas:</p>
+<ul>
+<li><strong>+500 puntos</strong> en tu Tarjeta Canal Puente.</li>
+<li><strong>Subida de nivel</strong> más cerca: escudo más barato y más prioridad.</li>
+<li><strong>Escudo gratis durante 3 meses</strong>, con devolución del 100 % si hay incidencia verificada.</li>
+</ul>
+<form id="denuncia-form">
+<label style="color:#fff9e9">¿Qué te ofrecieron fuera y por cuánto?<textarea id="denuncia-texto" required placeholder="Ej.: 4 implantes con 20 % de descuento si lo hacía fuera de Canal Puente"></textarea></label>
+<label style="color:#fff9e9">Importe del presupuesto que te dieron fuera (€)<input id="denuncia-importe" type="number" min="1" required placeholder="Ej.: 4200"></label>
+<button class="btn granate" type="submit">Denunciar la oferta de fuera y ganar mi recompensa</button>
+<p class="estado" id="estado-denuncia" style="color:#91efca"></p></form>
+<p style="font-size:17px">Tu denuncia es confidencial. Canal Puente revisa el presupuesto, sanciona al especialista si se confirma —penalización, fianza, desaparición del buscador y posible pérdida de cuenta— y tu recompensa queda registrada en tu tarjeta.</p></div>
+</section>
+
 <section class="panel" id="normas"><h2>Normas de la casa</h2>
 <div class="normas"><p style="font-size:20px">En Canal Puente nos cuidamos dentro del puente. Estas normas protegen tu dinero, tu garantía y la reputación del especialista honesto.</p>
 <ul>
@@ -302,6 +334,11 @@
 <li><strong>Urgencia registrada:</strong> sin ti presente, el especialista solo puede abrir tu resumen vital (alergias y medicación) en una urgencia, escribiendo el motivo dentro de Canal Puente. Queda registrado, te llega aviso a tu móvil y Canal Puente lo revisa.</li>
 <li><strong>Tu antigüedad vale:</strong> puntos y niveles bronce, plata y oro con escudo más barato, prioridad y garantía más larga. Fuera, pierdes antigüedad, puntos y nivel.</li>
 <li><strong>Devolución según tu antigüedad:</strong> si hay un problema verificado y no estás suscrito al escudo, te devolvemos el 50 % en tu primera etapa dentro, el 70 % si ya has hecho más de 10 servicios dentro y el 90 % a partir de 20 servicios, subiendo así con tu categoría en la plataforma. Con tu escudo suscrito, la devolución es del 100 %.</li>
+<li><strong>Aviso tras cada visita:</strong> al salir te preguntamos en tu móvil «¿Te han ofrecido más tratamiento?». Con un toque publicas tu solicitud dentro, con tu precio y tus normas, y la venta nueva nace protegida en el puente.</li>
+<li><strong>Presupuesto obligatorio y confirmado por ti:</strong> el especialista debe subir a Canal Puente todo presupuesto que te dé en la visita, porque por protocolo te dice todo lo que tienes. Tú confirmas en tu móvil si es todo el presupuesto que te dieron. Si te dieron otro mayor fuera, lo denuncias: eso es doble presupuesto y se sanciona.</li>
+<li><strong>Denunciar paga más que picar:</strong> si te ofrecen un descuento por hacerlo fuera y lo denuncias con el presupuesto, ganas +500 puntos, subida de nivel más cerca y escudo gratis durante 3 meses.</li>
+<li><strong>Paciente misterioso:</strong> Canal Puente hace auditorías con paciente misterioso, como las grandes marcas. El especialista sabe que cualquier visita puede ser una auditoría.</li>
+<li><strong>Comisión que baja vendiendo dentro:</strong> el especialista paga el 20 % en sus primeras 10 ventas dentro y su comisión baja por tramos hasta el 10 % cuanto más vende dentro. Robarte un cliente le sale cada vez menos rentable.</li>
 <li><strong>Quedarse es fácil:</strong> tu siguiente cita, tus documentos, tu presupuesto y tu dinero protegido están aquí, en un toque.</li>
 </ul></div></section>
 </main>
@@ -468,6 +505,41 @@ document.getElementById('btn-suscribir').addEventListener('click',function(){
   var hoy=document.getElementById('hoy-devolucion');
   if(hoy)hoy.innerHTML='📍 <strong>Hoy tú:</strong> nivel Plata · 8 meses de antigüedad · 6 servicios dentro · escudo ACTIVO.<br>Si hoy hubiera una incidencia verificada, te devolveríamos el <strong>100 % de los 1.050 € que siguen en custodia = 1.050 €</strong>.';
   this.textContent='✓ Escudo activo';this.disabled=true;
+});
+
+// Blindaje serio: aviso tras la visita, confirmación de presupuesto y denuncia con recompensa
+document.getElementById('btn-tras-visita').addEventListener('click',function(){
+  var art=document.createElement('article');art.className='ad';
+  art.innerHTML='<div class="row"><span class="status">● Esperando elegirse</span><span class="muted">Anuncio de prueba</span></div>'
+    +'<div class="row"><small>Solicitud de servicio</small><span class="muted">Odontología · Puente Dental</span></div>'
+    +'<div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div>'
+    +'<div><strong>Titular de prueba</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>'
+    +'<h3>Tratamiento que me han ofrecido en la visita</h3>'
+    +'<p class="desc">Me lo ofrecieron en la clínica y lo publico dentro de Canal Puente en un toque: yo marco mi precio, mi disponibilidad y mis normas, con mi dinero en custodia.</p>'
+    +'<p class="meta">Presencial · Presupuesto: <strong>el que yo marque</strong></p>'
+    +'<div class="details"><div><small>Mi disponibilidad</small><span>Lunes a jueves · tardes</span></div></div>'
+    +'<div class="end">Tenéis <time>24 h</time> para elegiros.</div>';
+  var anuncios=document.getElementById('anuncios');
+  anuncios.insertBefore(art,document.getElementById('btn-nuevo'));
+  this.disabled=true;this.textContent='✓ Solicitud publicada dentro en un toque';
+  decir('estado-tras-visita','✅ Tu solicitud ya está publicada dentro, en Mis anuncios, con tu precio y tus normas. Los especialistas ofertan dentro del puente, con tu garantía. La venta nueva ha nacido dentro.');
+});
+document.getElementById('btn-tras-visita-no').addEventListener('click',function(){
+  decir('estado-tras-visita','Perfecto, queda registrado que no te ofrecieron nada más. Si otro día te ofrecen tratamiento, publícalo dentro en un toque y sigue protegido.');
+});
+document.getElementById('btn-presupuesto-si').addEventListener('click',function(){
+  decir('estado-presupuesto','✅ Confirmado por ti: es todo el presupuesto que te dieron. Queda registrado con fecha y hora. Si quieres hacerlo, se contrata dentro, en custodia hasta terminar el servicio completo y su garantía.');
+});
+document.getElementById('btn-presupuesto-no').addEventListener('click',function(){
+  decir('estado-presupuesto','⛔ Denuncia de doble presupuesto registrada: te dieron otro mayor fuera. Sube ese presupuesto en el formulario de denuncia de abajo y ganas +500 puntos, nivel más cerca y escudo gratis 3 meses. Canal Puente lo revisa y sanciona si se confirma.');
+  document.getElementById('denuncia-texto').focus();
+  document.getElementById('denuncia-form').scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('denuncia-form').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var importe=document.getElementById('denuncia-importe').value;
+  decir('estado-denuncia','🏆 Denuncia registrada con el presupuesto de fuera ('+Number(importe).toLocaleString('es-ES')+' €). Recompensa tuya: +500 puntos en tu tarjeta (pasas de 1.240 a 1.740, más cerca de Oro) y escudo gratis durante 3 meses. Canal Puente revisa y sanciona al especialista si se confirma. Denunciar te ha salido más rentable que picar.');
+  this.reset();
 });
 })();
 </script></body></html>

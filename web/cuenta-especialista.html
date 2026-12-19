@@ -2,6 +2,13 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Mi Cuenta Canal Puente Especialista</title>
 <link rel="stylesheet" href="/assets/cp-cuenta.css"><style>
+.escala{border:3px solid #ffda8b;border-radius:26px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0}
+.escala h3{font:normal clamp(26px,3.4vw,38px) Georgia;margin:4px 0 10px;color:#fff9e9}
+.escala .tramos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}
+.escala .tramo{border:2px solid #66b2ac;border-radius:20px;padding:18px;background:#ffffff12}
+.escala .tramo.actual{border-color:#ffda8b;background:#ffda8b;color:#002e2e}
+.escala .porcentaje{font-size:44px;font-weight:900;line-height:1;color:#ffda8b}
+.escala .tramo.actual .porcentaje{color:#701d37}
 .normas{border:2px solid #ffda8b;border-radius:26px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0}.normas li{font-size:19px;line-height:1.55;margin:12px 0}.normas strong{color:#ffda8b}
 .regla{border:3px solid #701d37;border-radius:22px;background:#fff3f5;padding:22px;margin:16px 0}
 .bloqueada{border:3px dashed #701d37;border-radius:22px;background:#f3e8ec;padding:22px;margin:16px 0;opacity:.96}
@@ -13,7 +20,7 @@
 <main>
 <p class="eyebrow">CUENTA DE PRUEBA · ESPECIALISTA</p>
 <h1>Hola, Especialista. Esta es tu cuenta por dentro</h1>
-<p>Tu base de datos seria en un solo puente: fichas, historia, agenda, planes, caja, tienda y reputación. Sin suscripción al principio: solo el 10 % cuando vendes.</p>
+<p>Tu base de datos seria en un solo puente: fichas, historia, agenda, planes, caja, tienda y reputación. Sin suscripción al principio: comisión solo cuando vendes, el 20 % en tus primeras 10 ventas dentro y bajando por tramos hasta el 10 % cuanto más vendes dentro.</p>
 <nav class="menu" aria-label="Secciones de tu cuenta">
 <button data-panel="base" aria-pressed="true">🗂️ Mi base de datos</button>
 <button data-panel="agenda" aria-pressed="false">📅 Agenda y recordatorios</button>
@@ -48,6 +55,15 @@
 <div class="card"><h3>Documentos</h3><p>Consentimientos, garantías y Laboratorios Puente conectados.</p>
 <button class="btn" data-accion="estado-docs" data-mensaje="Documentos y pedidos a laboratorio guardados en cada ficha.">Ver documentos</button><p class="estado" id="estado-docs"></p></div>
 </div>
+<div class="regla"><h3>📄 Presupuesto obligatorio tras cada visita</h3>
+<p style="font-size:20px">Por protocolo le dices al paciente todo lo que tiene —aunque haya venido por un blanqueamiento: caries, puente, brackets y derivaciones— y le haces presupuesto. <strong>Ese presupuesto lo subes obligatoriamente a Canal Puente</strong>, entero, antes de tratar nada nuevo.</p>
+<p>El paciente confirma en su móvil si es todo el presupuesto que le diste. Si le diste otro mayor fuera, puede denunciarlo y gana recompensa: eso es doble presupuesto. <strong>Sin subir el presupuesto, sanción</strong> según tu contrato: penalización, fianza en riesgo, desaparición del buscador y posible pérdida de cuenta y reputación. Además, Canal Puente hace auditorías con paciente misterioso: cualquier visita puede ser una auditoría.</p>
+<form id="presupuesto-form">
+<label>Cliente de Canal Puente<input id="presupuesto-cliente" required placeholder="Ej.: Cliente A"></label>
+<label>Todo lo que tiene y le has presupuestado<textarea id="presupuesto-detalle" required placeholder="Ej.: 4 caries, 1 puente, revisión de brackets"></textarea></label>
+<label>Importe total del presupuesto (€)<input id="presupuesto-importe" type="number" min="1" required placeholder="Ej.: 1850"></label>
+<button class="btn granate" type="submit">Subir el presupuesto completo a Canal Puente</button>
+<p class="estado" id="estado-presupuesto"></p></form></div>
 <p>También tienes Puente Jurídico y Puente Salud con la misma estructura completa por sector.</p></section>
 
 <section class="panel" id="agenda"><h2>Agenda por sillón y profesional</h2>
@@ -61,13 +77,22 @@
 <div class="grid">
 <div class="card"><p>En custodia, aún no liberado</p><p class="grande">1.050 €</p><p>Implante ya pagado dentro: no cobras nada hasta terminar el servicio completo y su garantía.</p></div>
 <div class="card"><p>Liberado este mes</p><p class="grande">1.800 €</p><p>Ya es tuyo.</p></div>
-<div class="card"><p>Comisión Canal Puente</p><p class="grande">10 %</p><p>Solo cuando vendes. Sin suscripción al principio.</p></div>
+<div class="card"><p>Comisión Canal Puente hoy</p><p class="grande">20 %</p><p>Estás en tus primeras 10 ventas dentro. Solo cuando vendes, sin suscripción al principio, y baja por tramos hasta el 10 %.</p></div>
 <div class="card"><p>Tu fianza de especialista</p><p class="grande">Retenida</p><p>Pactada en tu contrato. La pierdes si cazas clientes fuera de Canal Puente.</p></div>
 </div>
 <div class="card"><h3>Liquidación mensual</h3>
-<p>Ventas liberadas: 1.800 € · Canal Puente 10 %: 180 € · <strong>Te ingresamos: 1.620 €</strong> el día 1 de cada mes, con todo desglosado para necesitar mucho menos gestor.</p>
-<button class="btn" data-accion="estado-caja" data-mensaje="Informe de liquidación preparado con cada venta, su custodia y su 10 %.">Ver mi liquidación</button>
+<p>Ventas liberadas: 1.800 € · Canal Puente 20 % (primeras 10 ventas): 360 € · <strong>Te ingresamos: 1.440 €</strong> el día 1 de cada mes, con todo desglosado para necesitar mucho menos gestor. Al bajar tu tramo, de la misma venta te quedaría más.</p>
+<button class="btn" data-accion="estado-caja" data-mensaje="Informe de liquidación preparado con cada venta, su custodia y su comisión según tu tramo.">Ver mi liquidación</button>
 <p class="estado" id="estado-caja"></p></div>
+<div class="escala"><h3>Tu comisión baja cuanto más vendes dentro</h3>
+<p style="font-size:19px">Sin suscripción al principio. Solo pagas cuando vendes dentro, y cada tramo te deja más dinero en tu bolsillo:</p>
+<div class="tramos">
+<div class="tramo actual"><p class="porcentaje">20 %</p><p><strong>Tus primeras 10 ventas</strong><br>dentro de Canal Puente.</p><p><strong>👉 Tú estás aquí</strong></p></div>
+<div class="tramo"><p class="porcentaje">15 %</p><p><strong>Ventas 11 a 25</strong><br>dentro de Canal Puente.</p></div>
+<div class="tramo"><p class="porcentaje">12 %</p><p><strong>Ventas 26 a 50</strong><br>dentro de Canal Puente.</p></div>
+<div class="tramo"><p class="porcentaje">10 %</p><p><strong>Desde la venta 51</strong><br>Tu comisión mínima, vendiendo dentro.</p></div>
+</div>
+<p style="font-size:19px">Cada venta fuera no baja tu tramo: te deja en el 20 % y te encarece tienda, herramientas y reputación. Vender dentro es lo que te abarata todo.</p></div>
 <h3>Presupuesto en custodia hasta el final: el tratamiento fuerte ya está pagado dentro</h3>
 <p><strong>No se libera nada hasta terminar primero el servicio completo y luego la garantía de ese servicio.</strong> En un implante: ni un euro hasta terminar todas las etapas del tratamiento y pasar mínimo 1 mes probando el diente, sin infección ni caída.</p>
 <div class="fases">
@@ -128,7 +153,7 @@
 <p>Comentarios verificados de clientes reales. Con más estrellas y menos reclamaciones, mejor sitio en Canal Puente. La reputación no se vende, se gana.</p>
 <div class="card"><p>«Presupuesto claro y garantía cumplida.»</p><p>«Resuelto con garantía cuando tuve una duda.»</p></div>
 <h3>Tu contrato con Canal Puente</h3>
-<p>Firmado digitalmente al registrarte: identidad y colegiación comprobadas, 10 % solo al vender, primera oferta de más de 1.000 €, compromiso de 12 meses dentro, penalización y pérdida de tu fianza retenida si cazas un cliente fuera, paridad de precios dentro y fuera, desaparición del buscador si intentas la fuga, y escudo para el especialista honesto: tu reputación, tu fama y tu marca protegidas.</p>
+<p>Firmado digitalmente al registrarte: identidad y colegiación comprobadas, comisión solo al vender dentro (20 % en tus primeras 10 ventas, bajando por tramos hasta el 10 %), primera oferta de más de 1.000 €, compromiso de 12 meses dentro, presupuesto obligatorio subido a Canal Puente tras cada visita y confirmado por el paciente en su móvil, auditorías con paciente misterioso, penalización y pérdida de tu fianza retenida si cazas un cliente fuera o no subes un presupuesto, paridad de precios dentro y fuera, desaparición del buscador si intentas la fuga, y escudo para el especialista honesto: tu reputación, tu fama y tu marca protegidas.</p>
 <button class="btn" data-accion="estado-contrato" data-mensaje="Tu contrato firmado está guardado en tu cuenta.">Ver mi contrato</button>
 <p class="estado" id="estado-contrato"></p></section>
 <section class="panel" id="normas"><h2>Normas de la casa</h2>
@@ -144,6 +169,11 @@
 <li><strong>Urgencia registrada:</strong> sin el paciente, solo su resumen vital (alergias y medicación) y solo en urgencia, con el motivo escrito dentro de Canal Puente. Queda registrado, el paciente recibe aviso en su móvil y Canal Puente lo revisa.</li>
 <li><strong>Chat vigilado:</strong> no se comparten teléfonos, correos ni WhatsApp. Fuera no hay custodia, ni escudo, ni estrellas.</li>
 <li><strong>Contrato con penalización:</strong> llevarse un cliente fuera incumple tu contrato: penalización pactada y posible pérdida de cuenta, reputación y nivel.</li>
+<li><strong>Presupuesto obligatorio tras cada visita:</strong> por protocolo le dices al paciente todo lo que tiene y le haces presupuesto; ese presupuesto, entero, lo subes obligatoriamente a Canal Puente antes de tratar nada nuevo. Sin subirlo, sanción según tu contrato.</li>
+<li><strong>Contra el doble presupuesto:</strong> el paciente confirma en su móvil si el presupuesto subido es todo el que le diste. Si le diste otro mayor fuera, puede denunciarlo con recompensa: +500 puntos, nivel y escudo gratis. Denunciar le sale más rentable que picar.</li>
+<li><strong>Aviso al paciente tras cada visita:</strong> al salir le preguntamos «¿Te han ofrecido más tratamiento?» y puede publicar su solicitud dentro en un toque. La venta nueva nace dentro del puente.</li>
+<li><strong>Paciente misterioso:</strong> Canal Puente hace auditorías con paciente misterioso, como las grandes marcas. Cualquier visita puede ser una auditoría.</li>
+<li><strong>Comisión decreciente:</strong> 20 % en tus primeras 10 ventas dentro, 15 % de la 11 a la 25, 12 % de la 26 a la 50 y 10 % desde la 51. Solo cuando vendes dentro y sin suscripción al principio. Cada venta fuera no baja tu tramo.</li>
 <li><strong>Vender dentro sale más barato:</strong> liquidación, reputación, tienda y herramientas mejoran por niveles bronce, plata y oro según tus ventas dentro. La publicidad en vídeo se desbloquea en Oro.</li>
 <li><strong>Devolución del cliente según su antigüedad:</strong> si hay un problema verificado y el cliente no está suscrito al escudo, Canal Puente le devuelve el 50 % en su primera etapa dentro, el 70 % si ya ha hecho más de 10 servicios dentro y el 90 % a partir de 20 servicios, subiendo así con su categoría en la plataforma. Con su escudo suscrito, la devolución es del 100 %. Fuera del puente no hay esta protección.</li>
 </ul></div></section>
@@ -206,5 +236,15 @@ f.addEventListener('submit',function(ev){
     document.getElementById('chat-caja').appendChild(p);t.value='';
   }
 },true);
+
+// Presupuesto obligatorio tras cada visita
+document.getElementById('presupuesto-form').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var cliente=document.getElementById('presupuesto-cliente').value.trim(),
+      detalle=document.getElementById('presupuesto-detalle').value.trim(),
+      importe=Number(document.getElementById('presupuesto-importe').value);
+  decir('estado-presupuesto','✅ Presupuesto completo subido a Canal Puente: '+cliente+' · '+detalle+' · '+importe.toLocaleString('es-ES')+' €. El paciente lo confirma en su móvil: «¿Es este todo el presupuesto que te dieron?». Si se contrata, nace dentro, en custodia hasta terminar el servicio completo y su garantía.');
+  this.reset();
+});
 })();
 </script></body></html>
