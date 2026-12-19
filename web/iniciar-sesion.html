@@ -58,7 +58,14 @@ function elegir(r){rol=r;bt.setAttribute('aria-pressed',r==='titular');be.setAtt
 bt.onclick=()=>elegir('titular');be.onclick=()=>elegir('especialista');
 document.getElementById('acceso').addEventListener('submit',async e=>{
  e.preventDefault();
- const correo=document.getElementById('correo').value.trim(),clave=document.getElementById('clave').value;
+ const correo=document.getElementById('correo').value.trim().toLowerCase(),clave=document.getElementById('clave').value;
+ // Cuentas de prueba creadas por Canal Puente para revisar la estructura por dentro.
+ const prueba={'titular@canalpuente.es':['Titular2026','/cuenta-titular.html'],'especialista@canalpuente.es':['Especialista2026','/cuenta-especialista.html']};
+ if(prueba[correo]){
+   if(clave===prueba[correo][0]){estado.textContent='Cuenta de prueba reconocida. Abriendo tu panel…';location.href=prueba[correo][1];}
+   else{estado.textContent='Contraseña de la cuenta de prueba no reconocida. Revisa la contraseña.';}
+   return;
+ }
  estado.textContent='Comprobando tu cuenta…';
  try{
   const cfg=window.SCP_SUPABASE_CONFIG;

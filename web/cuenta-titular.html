@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Mi Cuenta Canal Puente Titular</title>
+<link rel="stylesheet" href="/assets/cp-cuenta.css"></head><body>
+<header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
+<main>
+<p class="eyebrow">CUENTA DE PRUEBA · TITULAR</p>
+<h1>Hola, Titular. Esta es tu cuenta por dentro</h1>
+<p>Aquí mandas tú: tu precio, tu disponibilidad y tus normas. Toca cada botón y entra en su material.</p>
+<nav class="menu" aria-label="Secciones de tu cuenta">
+<button data-panel="anuncio" aria-pressed="true">📣 Mi anuncio</button>
+<button data-panel="coincidencias" aria-pressed="false">💛 Coincidencias 24 h</button>
+<button data-panel="espacio" aria-pressed="false">🤝 Espacio compartido</button>
+<button data-panel="dinero" aria-pressed="false">🛡️ Mi dinero y mi escudo</button>
+<button data-panel="historia" aria-pressed="false">🗂️ Mi historia, solo mía</button>
+<button data-panel="avisos" aria-pressed="false">🔔 Avisos y estrellas</button>
+</nav>
+
+<section class="panel activo" id="anuncio"><h2>Mi anuncio de solicitud</h2>
+<div class="card"><h3>Implante dental · Puente Dental</h3>
+<p><strong>Mi precio:</strong> entre 700 € y 1.100 € · <strong>Mi disponibilidad:</strong> tardes, de lunes a jueves · <strong>Mis normas:</strong> presupuesto cerrado antes de empezar y garantía por escrito.</p>
+<p class="dorado">Estado: publicado y esperando elegirse.</p>
+<button class="btn" data-accion="estado-anuncio" data-mensaje="Anuncio guardado. Puedes cambiar precio, disponibilidad y normas cuando quieras.">Editar mi anuncio</button>
+<p class="estado" id="estado-anuncio"></p></div>
+<h3>Mis anuncios inactivos</h3>
+<div class="card"><p><strong>Revisión jurídica de un contrato</strong> · Puente Jurídico · quedó inactivo al pasar 24 horas sin elección. No se ha borrado.</p>
+<button class="btn granate" data-accion="estado-inactivo" data-mensaje="Anuncio reactivado sin reescribirlo. Vuelve a estar visible 24 horas.">Reactivar con un botón</button>
+<p class="estado" id="estado-inactivo"></p></div>
+<button class="btn" data-accion="estado-nuevo" data-mensaje="Nuevo anuncio empezado: elige sector, marca tu precio, tu disponibilidad y tus normas.">Publicar otro anuncio</button>
+<p class="estado" id="estado-nuevo"></p></section>
+
+<section class="panel" id="coincidencias"><h2>Coincidencias para elegiros</h2>
+<p class="grande" id="contador-24h">24 h para elegiros</p>
+<p>El match solo existe si ambas partes se eligen. Nada de posibles match.</p>
+<div class="grid">
+<div class="card"><h3>Clínica dental verificada</h3><p>Encaja porque acepta tu precio, tus tardes y presupuesto cerrado. Colegiación visible e identidad comprobada.</p>
+<button class="btn" data-accion="estado-match" data-mensaje="La has elegido. Si ella también te elige antes de que acabe el contador, habrá match y se abrirá vuestro espacio compartido.">Elegirla</button></div>
+<div class="card"><h3>Especialista en implantes verificado</h3><p>Encaja por precio y disponibilidad. Garantía de 1 a 2 años por escrito.</p>
+<button class="btn" data-accion="estado-match" data-mensaje="Lo has elegido. Si él también te elige antes de que acabe el contador, habrá match.">Elegirlo</button></div>
+</div><p class="estado" id="estado-match"></p></section>
+
+<section class="panel" id="espacio"><h2>Espacio compartido</h2>
+<p>Privado entre tú y tu especialista tras el match: chat, citas, documentos y presupuesto cerrado antes de empezar.</p>
+<h3>Chat Canal Puente</h3>
+<div class="chat" id="chat-caja"><p><strong>Especialista:</strong> Hola, he visto tu anuncio y acepto tu precio y tus tardes.</p><p class="yo">Tú: Perfecto, quiero el presupuesto cerrado antes de empezar.</p></div>
+<form id="chat-form"><label>Escribe tu mensaje<input id="chat-texto" placeholder="Escribe aquí…"></label>
+<button class="btn" type="submit">Enviar mensaje</button></form>
+<h3>Citas</h3><ul id="lista-citas"><li>Primera visita y radiografía — jueves, 17:30</li></ul>
+<form id="cita-form"><label>¿Qué cita?<input id="cita-que" required placeholder="Ej.: revisión del implante"></label>
+<label>¿Cuándo?<input id="cita-cuando" required placeholder="Ej.: lunes, 18:00"></label>
+<button class="btn" type="submit">Añadir cita</button><p class="estado" id="estado-cita"></p></form>
+<h3>Documentos y presupuesto</h3>
+<div class="card"><p>📄 Presupuesto cerrado: <strong>950 €</strong> · 📄 Consentimiento informado · 📄 Garantía por escrito</p>
+<button class="btn" data-accion="estado-doc" data-mensaje="Documentos guardados en vuestro espacio compartido, con versiones conservadas.">Ver y firmar documentos</button>
+<p class="estado" id="estado-doc"></p></div></section>
+
+<section class="panel" id="dinero"><h2>Mi dinero, claro</h2>
+<div class="grid">
+<div class="card"><p>En custodia</p><p class="grande">950 €</p><p>No se libera hasta terminar todas las fases y pasar mínimo 1 mes probando el diente.</p></div>
+<div class="card"><p>Liberado</p><p class="grande">0 €</p><p>Ni un euro antes de tiempo.</p></div>
+<div class="card"><p>Devuelto</p><p class="grande">0 €</p><p>Con tu escudo, devolución del 100 % si hay incidencia verificada.</p></div>
+</div>
+<div class="aviso"><strong>Tu escudo Canal Puente: activo · 7 €/mes.</strong> Sirve para todos los sectores. Sin escudo, como mucho el 90 % y puede no haber devolución.</div>
+<h3>¿Algo ha ido mal?</h3>
+<form id="incidencia-form"><label>Cuéntanos la incidencia<textarea required placeholder="Qué ha pasado, con calma y detalle…"></textarea></label>
+<button class="btn granate" type="submit">Abrir incidencia</button>
+<p class="estado" id="estado-incidencia"></p></form>
+<p>Al abrirla, el dinero queda retenido en custodia hasta revisarla: corrección, cambio de especialista o devolución.</p></section>
+
+<section class="panel" id="historia"><h2>Mi historia, solo mía</h2>
+<p>Como en La Meva Salut: tú ves solo lo tuyo, con máxima confidencialidad.</p>
+<div class="card"><p>🦷 Historia dental: radiografías, tratamientos y garantías.</p>
+<p>⚖️ Expedientes jurídicos: documentos y plazos.</p>
+<p>🏥 Historia de salud: informes y citas.</p>
+<button class="btn" data-accion="estado-historia" data-mensaje="Tu historia está guardada cifrada. Nadie la ve sin tu permiso.">Abrir mi historia</button>
+<p class="estado" id="estado-historia"></p></div></section>
+
+<section class="panel" id="avisos"><h2>Avisos y estrellas</h2>
+<div class="card"><p>🔔 Tu anuncio tiene 2 coincidencias nuevas.</p><p>🔔 Recuerda tu cita del jueves a las 17:30.</p><p>🔔 Tu escudo se renueva el día 1: 7 €.</p></div>
+<h3>Valora a tu especialista</h3>
+<div class="estrellas"><button aria-label="1 estrella">★</button><button aria-label="2 estrellas">★</button><button aria-label="3 estrellas">★</button><button aria-label="4 estrellas">★</button><button aria-label="5 estrellas">★</button></div>
+<p class="estado" id="estado-estrellas"></p>
+<p>Estrellas y comentarios verificados: la reputación se gana, no se vende.</p></section>
+</main>
+<footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html">Salir y entrar con otra cuenta</a></footer>
+<script src="/assets/cp-cuenta.js"></script></body></html>

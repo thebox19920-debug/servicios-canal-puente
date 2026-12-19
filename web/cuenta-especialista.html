@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Mi Cuenta Canal Puente Especialista</title>
+<link rel="stylesheet" href="/assets/cp-cuenta.css"></head><body>
+<header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
+<main>
+<p class="eyebrow">CUENTA DE PRUEBA · ESPECIALISTA</p>
+<h1>Hola, Especialista. Esta es tu cuenta por dentro</h1>
+<p>Tu base de datos seria en un solo puente: fichas, historia, agenda, planes, caja, tienda y reputación. Sin suscripción al principio: solo el 10 % cuando vendes.</p>
+<nav class="menu" aria-label="Secciones de tu cuenta">
+<button data-panel="base" aria-pressed="true">🗂️ Mi base de datos</button>
+<button data-panel="agenda" aria-pressed="false">📅 Agenda y recordatorios</button>
+<button data-panel="caja" aria-pressed="false">💶 Caja Canal Puente</button>
+<button data-panel="tienda" aria-pressed="false">🛒 Tienda Dental Puente</button>
+<button data-panel="espacio" aria-pressed="false">🤝 Espacio compartido</button>
+<button data-panel="reputacion" aria-pressed="false">⭐ Mi reputación</button>
+</nav>
+
+<section class="panel activo" id="base"><h2>Puente Dental · tu base de datos</h2>
+<p>No es una agenda suelta: fichas, historia y tratamientos con radiografías dentro, planes, documentos y consentimientos.</p>
+<table><tr><th>Cliente</th><th>Tratamiento</th><th>Estado</th><th></th></tr>
+<tr><td>Cliente A</td><td>Implante, fase 2</td><td>En garantía, probando el diente</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: historia, radiografías, plan, presupuesto y documentos del Cliente A.">Abrir ficha</button></td></tr>
+<tr><td>Cliente B</td><td>Higiene y revisión</td><td>Terminado, liberar a las 48 h</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: historia y plan del Cliente B.">Abrir ficha</button></td></tr>
+<tr><td>Cliente C</td><td>Ortodoncia, plan mensual</td><td>Plan en curso</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: plan y pagos del Cliente C.">Abrir ficha</button></td></tr></table>
+<p class="estado" id="estado-ficha"></p>
+<div class="grid">
+<div class="card"><h3>Planes y presupuestos</h3><p>Presupuesto cerrado antes de empezar, con versiones conservadas.</p>
+<button class="btn" data-accion="estado-plan" data-mensaje="Nuevo plan creado y listo para compartir en el espacio compartido.">Crear plan</button><p class="estado" id="estado-plan"></p></div>
+<div class="card"><h3>Documentos</h3><p>Consentimientos, garantías y Laboratorios Puente conectados.</p>
+<button class="btn" data-accion="estado-docs" data-mensaje="Documentos y pedidos a laboratorio guardados en cada ficha.">Ver documentos</button><p class="estado" id="estado-docs"></p></div>
+</div>
+<p>También tienes Puente Jurídico y Puente Salud con la misma estructura completa por sector.</p></section>
+
+<section class="panel" id="agenda"><h2>Agenda por sillón y profesional</h2>
+<ul id="lista-citas"><li>Jueves 17:30 — Primera visita y radiografía · Sillón 1</li><li>Viernes 10:00 — Revisión de implante · Sillón 2</li></ul>
+<form id="cita-form"><label>¿Qué cita?<input id="cita-que" required placeholder="Ej.: higiene dental"></label>
+<label>¿Cuándo?<input id="cita-cuando" required placeholder="Ej.: lunes, 11:00"></label>
+<button class="btn" type="submit">Añadir cita</button><p class="estado" id="estado-cita"></p></form>
+<div class="aviso">Recordatorios automáticos a tus clientes para que no falten. Si cancelas tarde, pierdes reputación y compensas al cliente: de tu trabajo no se ríe nadie.</div></section>
+
+<section class="panel" id="caja"><h2>Caja Canal Puente</h2>
+<div class="grid">
+<div class="card"><p>En custodia, aún no liberado</p><p class="grande">950 €</p><p>Implante: se libera al terminar y pasar 1 mes de garantía.</p></div>
+<div class="card"><p>Liberado este mes</p><p class="grande">1.800 €</p><p>Ya es tuyo.</p></div>
+<div class="card"><p>Comisión Canal Puente</p><p class="grande">10 %</p><p>Solo cuando vendes. Sin suscripción al principio.</p></div>
+</div>
+<div class="card"><h3>Liquidación mensual</h3>
+<p>Ventas liberadas: 1.800 € · Canal Puente 10 %: 180 € · <strong>Te ingresamos: 1.620 €</strong> el día 1 de cada mes, con todo desglosado para necesitar mucho menos gestor.</p>
+<button class="btn" data-accion="estado-caja" data-mensaje="Informe de liquidación preparado con cada venta, su custodia y su 10 %.">Ver mi liquidación</button>
+<p class="estado" id="estado-caja"></p></div></section>
+
+<section class="panel" id="tienda"><h2>Tienda Dental Puente</h2>
+<p>Material sin ir proveedor por proveedor. El proveedor envía directo y tú no almacenas nada.</p>
+<div class="grid">
+<div class="card"><h3>Guantes y material de clínica</h3><p>Precio de tienda Canal Puente.</p><button class="btn" data-accion="estado-tienda" data-mensaje="Añadido a tu pedido. Lo envía el proveedor directamente a tu clínica.">Añadir al pedido</button></div>
+<div class="card"><h3>Material de implantes</h3><p>Conectado con Laboratorios Puente.</p><button class="btn" data-accion="estado-tienda" data-mensaje="Añadido a tu pedido de material de implantes.">Añadir al pedido</button></div>
+<div class="card"><h3>Tienda Jurídica Puente y Tienda Salud Puente</h3><p>Cada sector entra completo: herramientas, tienda y caja.</p><button class="btn" data-accion="estado-tienda" data-mensaje="Las tiendas de cada sector viven dentro de tu cuenta.">Ver tiendas</button></div>
+</div><p class="estado" id="estado-tienda"></p></section>
+
+<section class="panel" id="espacio"><h2>Espacio compartido tras el match</h2>
+<p>Chat solo después del match, con documentos, agenda y presupuesto en el mismo sitio.</p>
+<h3>Chat Canal Puente</h3>
+<div class="chat" id="chat-caja"><p><strong>Titular:</strong> Quiero el presupuesto cerrado antes de empezar.</p><p class="yo">Tú: Claro, te lo dejo aquí firmado y con garantía.</p></div>
+<form id="chat-form"><label>Escribe tu mensaje<input id="chat-texto" placeholder="Escribe aquí…"></label>
+<button class="btn" type="submit">Enviar mensaje</button></form>
+<p class="grande" id="contador-24h">24 h para elegiros</p>
+<button class="btn granate" data-accion="estado-match" data-mensaje="Has elegido a esta titular. Si ella también te elige, habrá match.">Elegir a esta titular</button>
+<p class="estado" id="estado-match"></p></section>
+
+<section class="panel" id="reputacion"><h2>Mi reputación</h2>
+<p class="grande">⭐⭐⭐⭐⭐ 4,9</p>
+<p>Comentarios verificados de clientes reales. Con más estrellas y menos reclamaciones, mejor sitio en Canal Puente. La reputación no se vende, se gana.</p>
+<div class="card"><p>«Presupuesto claro y garantía cumplida.»</p><p>«Resuelto con garantía cuando tuve una duda.»</p></div>
+<h3>Tu contrato con Canal Puente</h3>
+<p>Firmado digitalmente al registrarte: identidad y colegiación comprobadas, 10 % solo al vender y escudo para el especialista honesto: tu reputación, tu fama y tu marca protegidas.</p>
+<button class="btn" data-accion="estado-contrato" data-mensaje="Tu contrato firmado está guardado en tu cuenta.">Ver mi contrato</button>
+<p class="estado" id="estado-contrato"></p></section>
+</main>
+<footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html">Salir y entrar con otra cuenta</a></footer>
+<script src="/assets/cp-cuenta.js"></script></body></html>
