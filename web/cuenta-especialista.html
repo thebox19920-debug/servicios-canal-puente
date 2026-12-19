@@ -19,6 +19,12 @@
 .firma-normas label{display:flex;gap:14px;align-items:flex-start;font-size:21px;font-weight:800;line-height:1.45;cursor:pointer}
 .firma-normas input[type=checkbox]{width:34px;height:34px;flex:none;margin-top:2px;accent-color:#701d37}
 .firma-normas .estado{font-size:19px;font-weight:800}
+.solicitud-match{border:3px solid #ffda8b;border-radius:26px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0;font-size:20px;line-height:1.55}
+.solicitud-match h3{margin:0 0 10px;font:normal clamp(26px,3.4vw,36px) Georgia;color:#ffda8b}
+.solicitud-match ol{margin:10px 0;padding-left:28px}.solicitud-match li{margin:8px 0}
+.solicitud-match .paso-ok{color:#91efca;font-weight:800}.solicitud-match .paso-espera{color:#ffda8b;font-weight:800}
+.solicitud-match .btn{font-size:21px;padding:16px 26px;margin:8px 10px 0 0;min-height:60px}
+.reiniciar-match{background:none;border:none;color:#b4d2ce;text-decoration:underline;font:600 16px Arial;cursor:pointer;padding:8px 0}
 .expulsion{border:3px solid #ffda8b;border-radius:22px;background:#701d37;color:#fff9e9;padding:20px 22px;margin:16px 0;font-size:21px;line-height:1.5}
 </style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
@@ -129,14 +135,15 @@
 <p class="estado" id="estado-tienda"></p></section>
 
 <section class="panel" id="espacio"><h2>Espacio compartido tras el match</h2>
-<p>Chat solo después del match, con documentos, agenda y presupuesto en el mismo sitio.</p>
+<p>El circuito es así: el titular solicita match a un solo especialista; a ti te llega la solicitud y haces <strong>OK o no OK</strong>; si haces OK, <strong>antes de pasarse ningún dato, el titular paga en custodia</strong>; solo con el pago hecho se abre el espacio compartido. Sin pago, no hay datos ni espacio. Si haces no OK, el titular queda libre para solicitar a otro.</p>
+<div class="solicitud-match" id="solicitud-match" aria-live="polite"></div>
+<h3>Chat de un match ya pagado</h3>
+<p>Chat solo después del OK y del pago en custodia, con documentos, agenda y presupuesto en el mismo sitio.</p>
 <h3>Chat Canal Puente</h3>
 <div class="chat" id="chat-caja"><p><strong>Titular:</strong> Quiero el presupuesto cerrado antes de empezar.</p><p class="yo">Tú: Claro, te lo dejo aquí firmado y con garantía.</p></div>
 <p class="aviso">🛡️ Chat vigilado: no compartas teléfonos, correos ni WhatsApp. Fuera de Canal Puente tu cliente pierde su garantía y tú tu reputación.</p>
 <form id="chat-form"><label>Escribe tu mensaje<input id="chat-texto" placeholder="Escribe aquí…"></label>
 <button class="btn" type="submit">Enviar mensaje</button></form>
-<p class="grande" id="contador-24h">24 h para elegiros</p>
-<button class="btn granate" data-accion="estado-match" data-mensaje="Has elegido a esta titular. Si ella también te elige, habrá match.">Elegir a esta titular</button>
 <p class="estado" id="estado-match"></p></section>
 
 <section class="panel" id="ofertas"><h2>Mis ofertas</h2>
@@ -160,13 +167,14 @@
 <p>Comentarios verificados de clientes reales. Con más estrellas y menos reclamaciones, mejor sitio en Canal Puente. La reputación no se vende, se gana.</p>
 <div class="card"><p>«Presupuesto claro y garantía cumplida.»</p><p>«Resuelto con garantía cuando tuve una duda.»</p></div>
 <h3>Tu contrato con Canal Puente</h3>
-<p>Firmado digitalmente al registrarte: identidad y colegiación comprobadas, comisión solo al vender dentro (20 % en tus primeras 10 ventas, bajando por tramos hasta el 10 %), primera oferta de más de 1.000 €, compromiso de 12 meses dentro, presupuesto obligatorio subido a Canal Puente tras cada visita y confirmado por el paciente en su móvil, auditorías con paciente misterioso, penalización y pérdida de tu fianza retenida si cazas un cliente fuera o no subes un presupuesto, paridad de precios dentro y fuera, desaparición del buscador si intentas la fuga, y escudo para el especialista honesto: tu reputación, tu fama y tu marca protegidas.</p>
+<p>Firmado digitalmente al registrarte: identidad y colegiación comprobadas, comisión solo al vender dentro (20 % en tus primeras 10 ventas, bajando por tramos hasta el 10 %), primera oferta de más de 1.000 €, circuito de match con tu OK o no OK y pago en custodia del titular antes de pasarse ningún dato, compromiso de 12 meses dentro, presupuesto obligatorio subido a Canal Puente tras cada visita y confirmado por el paciente en su móvil, auditorías con paciente misterioso, penalización y pérdida de tu fianza retenida si cazas un cliente fuera o no subes un presupuesto, paridad de precios dentro y fuera, desaparición del buscador si intentas la fuga, y escudo para el especialista honesto: tu reputación, tu fama y tu marca protegidas.</p>
 <button class="btn" data-accion="estado-contrato" data-mensaje="Tu contrato firmado está guardado en tu cuenta.">Ver mi contrato</button>
 <p class="estado" id="estado-contrato"></p></section>
 <section class="panel" id="normas"><h2>Normas de la casa · Especialista</h2>
 <div class="normas"><p style="font-size:20px">Estas son <strong>tus normas como Especialista</strong>: las que te corresponden a ti. Las lees y las firmas antes de registrarte. Protegen al especialista honesto, su reputación, su fama y su marca, y blindan el puente por todos lados.</p>
 <ul>
 <li><strong>Primera oferta seria:</strong> nunca una primera visita. Tu primera oferta debe superar 1.000 € —implante en odontología, coste mínimo equivalente en derecho y medicina—. Las visitas se desbloquean tras tu primera venta dentro.</li>
+<li><strong>El circuito del match:</strong> el titular te solicita match solo a ti; tú haces OK o no OK. Si haces OK, antes de pasarse ningún dato el titular paga en custodia; sin pago no hay datos ni espacio compartido. Si haces no OK, el titular queda libre para solicitar a otro.</li>
 <li><strong>Compromiso de 12 meses:</strong> todo cliente que llega por Canal Puente se atiende dentro de Canal Puente durante 12 meses. El cliente de esta plataforma no se lleva a ningún lado, ni pagando.</li>
 <li><strong>Presupuesto obligatorio tras cada visita:</strong> por protocolo le dices al paciente todo lo que tiene y le haces presupuesto; ese presupuesto, entero, lo subes obligatoriamente a Canal Puente antes de tratar nada nuevo. El paciente confirma en su móvil si es todo el que le diste. Sin subirlo, o con doble presupuesto, sanción.</li>
 <li><strong>Comisión decreciente, solo al vender dentro:</strong> 20 % en tus primeras 10 ventas dentro, 15 % de la 11 a la 25, 12 % de la 26 a la 50 y 10 % desde la 51. Sin suscripción al principio. Es como un juego: cada rango que sumas vendiendo dentro baja tu comisión y suma ventajas.</li>
@@ -267,5 +275,63 @@ document.getElementById('firma-normas-especialista').addEventListener('submit',f
   }
   decir('estado-firma-especialista','✅ Normas de la casa del Especialista firmadas antes de registrarte. Queda registrado: fraude confirmado = expulsión inmediata de Canal Puente y de todo su ecosistema, con pérdida de fianza y penalización.');
 });
+
+// Circuito de match: solicitud entrante del titular -> tu OK / No OK -> pago en custodia -> espacio compartido
+// Lee el mismo estado que guarda la cuenta Titular en este navegador.
+var CLAVE_MATCH='cp-match-circuito';
+function leerMatch(){try{return JSON.parse(localStorage.getItem(CLAVE_MATCH)||'null');}catch(e){return null;}}
+function guardarMatch(m){try{if(m)localStorage.setItem(CLAVE_MATCH,JSON.stringify(m));else localStorage.removeItem(CLAVE_MATCH);}catch(e){}}
+function importeTxt(n){return Number(n).toLocaleString('es-ES')+' €';}
+function solicitudActual(){
+  var m=leerMatch();
+  if(m)return m;
+  // Solicitud entrante de la cuenta Titular para poder probar el circuito
+  return {grupo:'dental',especialista:'Dra. Isabel Soler',importe:1050,estado:'pendiente',titular:'María García López',deEjemplo:true};
+}
+var firmaMatchEsp=null;
+function pintarSolicitud(){
+  var caja=document.getElementById('solicitud-match');if(!caja)return;
+  var m=solicitudActual();
+  var firma=JSON.stringify(m);
+  if(firma===firmaMatchEsp)return;
+  firmaMatchEsp=firma;
+  var cabecera='<h3>💛 Solicitud de match entrante</h3>'
+    +'<p><strong>'+(m.titular||'Una titular')+'</strong> ha solicitado match a <strong>'+m.especialista+'</strong>, solo a esa persona, por <strong>'+importeTxt(m.importe)+'</strong> en custodia. Todavía no se ha pasado ningún dato: ni teléfono, ni correo, ni dirección.</p>';
+  var cuerpo='';
+  if(m.estado==='pendiente'){
+    cuerpo='<ol><li class="paso-ok">✅ La titular ha solicitado match solo a ti; los demás especialistas le quedan bloqueados.</li>'
+      +'<li class="paso-espera">⏳ Match pendiente de aprobar: ahora decides tú, OK o no OK.</li>'
+      +'<li>Si haces OK, antes de pasarse ningún dato la titular paga '+importeTxt(m.importe)+' en custodia.</li>'
+      +'<li>Solo con el pago hecho se abre vuestro espacio compartido. Sin pago, no hay datos ni espacio.</li></ol>'
+      +'<button class="btn granate" data-match-ok>✅ OK, acepto el match</button>'
+      +'<button class="btn" data-match-no-ok>⛔ No OK, no acepto</button>';
+  }else if(m.estado==='ok'){
+    cuerpo='<ol><li class="paso-ok">✅ Has hecho OK.</li>'
+      +'<li class="paso-espera">💶 Esperando el pago en custodia de la titular: '+importeTxt(m.importe)+'. Antes de pasarse ningún dato, tiene que pagar.</li>'
+      +'<li>Sin pago no hay datos ni espacio compartido. Cuando pague, se abre vuestro espacio y su dinero queda protegido hasta terminar el servicio completo y su garantía.</li></ol>'
+      +'<p>Para probarlo: vuelve a la cuenta Titular y toca «Pagar en custodia».</p>';
+  }else if(m.estado==='pagado'){
+    cuerpo='<ol><li class="paso-ok">✅ Has hecho OK.</li>'
+      +'<li class="paso-ok">✅ Pago de '+importeTxt(m.importe)+' recibido en custodia, antes de pasarse ningún dato.</li>'
+      +'<li class="paso-ok">✅ Match confirmado: vuestro espacio compartido ya está abierto. Cobrarás al terminar el servicio completo y su garantía.</li></ol>';
+  }else if(m.estado==='no-ok'){
+    cuerpo='<ol><li class="paso-espera">⛔ Has hecho no OK. No se ha pasado ningún dato ni ningún pago.</li>'
+      +'<li>La titular queda libre para solicitar match a otro especialista.</li></ol>';
+  }
+  caja.innerHTML=cabecera+cuerpo
+    +'<br><button class="reiniciar-match" data-reiniciar-match>↩ Reiniciar el circuito para probarlo otra vez</button>';
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('[data-match-ok]')){
+    var m=solicitudActual();delete m.deEjemplo;m.estado='ok';guardarMatch(m);pintarSolicitud();return;
+  }
+  if(e.target.closest('[data-match-no-ok]')){
+    var m2=solicitudActual();delete m2.deEjemplo;m2.estado='no-ok';guardarMatch(m2);pintarSolicitud();return;
+  }
+  if(e.target.closest('[data-reiniciar-match]')){guardarMatch(null);pintarSolicitud();}
+});
+pintarSolicitud();
+setInterval(pintarSolicitud,2000);
+window.addEventListener('focus',pintarSolicitud);
 })();
 </script></body></html>
