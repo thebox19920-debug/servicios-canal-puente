@@ -1,7 +1,14 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Mi Cuenta Canal Puente Especialista</title>
-<link rel="stylesheet" href="/assets/cp-cuenta.css"></head><body>
+<link rel="stylesheet" href="/assets/cp-cuenta.css"><style>
+.normas{border:2px solid #ffda8b;border-radius:26px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0}.normas li{font-size:19px;line-height:1.55;margin:12px 0}.normas strong{color:#ffda8b}
+.regla{border:3px solid #701d37;border-radius:22px;background:#fff3f5;padding:22px;margin:16px 0}
+.bloqueada{border:3px dashed #701d37;border-radius:22px;background:#f3e8ec;padding:22px;margin:16px 0;opacity:.96}
+.progreso{height:22px;background:#002e2e22;border:2px solid #002e2e;border-radius:999px;overflow:hidden}.progreso i{display:block;height:100%;background:linear-gradient(90deg,#b87333,#c0c0c0,#ffda8b)}
+.fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.fase{border:2px solid #002e2e;border-radius:20px;padding:18px;background:#fff}.fase.hecha{border-color:#147a4d}.fase.custodia{border-color:#b8860b;background:#fff8df}.fase .importe{font-size:32px;font-weight:900}
+.oculto{display:none!important}
+</style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
 <p class="eyebrow">CUENTA DE PRUEBA · ESPECIALISTA</p>
@@ -13,11 +20,18 @@
 <button data-panel="caja" aria-pressed="false">💶 Caja Canal Puente</button>
 <button data-panel="tienda" aria-pressed="false">🛒 Tienda Dental Puente</button>
 <button data-panel="espacio" aria-pressed="false">🤝 Espacio compartido</button>
+<button data-panel="ofertas" aria-pressed="false">📣 Mis ofertas</button>
 <button data-panel="reputacion" aria-pressed="false">⭐ Mi reputación</button>
+<button data-panel="normas" aria-pressed="false">🏠 Normas de la casa</button>
 </nav>
 
 <section class="panel activo" id="base"><h2>Puente Dental · tu base de datos</h2>
 <p>No es una agenda suelta: fichas, historia y tratamientos con radiografías dentro, planes, documentos y consentimientos.</p>
+<div class="regla"><h3>🔒 La historia solo se abre con la Tarjeta Canal Puente del cliente</h3>
+<p>En cada visita, el cliente presenta su tarjeta o su código. Sin ese código no se abre su historia: ni radiografías, ni tratamientos, ni documentos. Así todo queda dentro del puente.</p>
+<label>Código de visita del cliente<input id="codigo-cliente" inputmode="numeric" placeholder="En esta prueba: 4826"></label>
+<button class="btn granate" id="btn-codigo-cliente">Comprobar código y abrir historia</button>
+<p class="estado" id="estado-codigo-cliente"></p></div>
 <table><tr><th>Cliente</th><th>Tratamiento</th><th>Estado</th><th></th></tr>
 <tr><td>Cliente A</td><td>Implante, fase 2</td><td>En garantía, probando el diente</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: historia, radiografías, plan, presupuesto y documentos del Cliente A.">Abrir ficha</button></td></tr>
 <tr><td>Cliente B</td><td>Higiene y revisión</td><td>Terminado, liberar a las 48 h</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: historia y plan del Cliente B.">Abrir ficha</button></td></tr>
@@ -40,41 +54,137 @@
 
 <section class="panel" id="caja"><h2>Caja Canal Puente</h2>
 <div class="grid">
-<div class="card"><p>En custodia, aún no liberado</p><p class="grande">950 €</p><p>Implante: se libera al terminar y pasar 1 mes de garantía.</p></div>
+<div class="card"><p>En custodia, aún no liberado</p><p class="grande">750 €</p><p>Implante de 1.050 € ya pagado dentro: se libera fase a fase.</p></div>
 <div class="card"><p>Liberado este mes</p><p class="grande">1.800 €</p><p>Ya es tuyo.</p></div>
 <div class="card"><p>Comisión Canal Puente</p><p class="grande">10 %</p><p>Solo cuando vendes. Sin suscripción al principio.</p></div>
 </div>
 <div class="card"><h3>Liquidación mensual</h3>
 <p>Ventas liberadas: 1.800 € · Canal Puente 10 %: 180 € · <strong>Te ingresamos: 1.620 €</strong> el día 1 de cada mes, con todo desglosado para necesitar mucho menos gestor.</p>
 <button class="btn" data-accion="estado-caja" data-mensaje="Informe de liquidación preparado con cada venta, su custodia y su 10 %.">Ver mi liquidación</button>
-<p class="estado" id="estado-caja"></p></div></section>
+<p class="estado" id="estado-caja"></p></div>
+<h3>Presupuesto por fases: el tratamiento fuerte ya está pagado dentro</h3>
+<div class="fases">
+<div class="fase hecha"><p>✅ Fase 1 · Estudio y cirugía</p><p class="importe">300 €</p><p>Liberado al completar la fase.</p></div>
+<div class="fase custodia"><p>🔒 Fase 2 · Corona y ajuste</p><p class="importe">450 €</p><p>En custodia hasta terminar la fase.</p></div>
+<div class="fase custodia"><p>🔒 Fase 3 · Garantía</p><p class="importe">300 €</p><p>En custodia hasta terminar todo y pasar 1 mes probando el diente.</p></div>
+</div>
+<div class="card"><h3>🥈 Tu nivel de ventas dentro: Plata</h3>
+<p>Ventas acumuladas dentro de Canal Puente: <strong>6.400 €</strong>. Cuanto más vendes dentro, más barato te sale todo dentro:</p>
+<ul><li><strong>Bronce</strong> (al entrar): tienda y herramientas a precio normal.</li>
+<li><strong>Plata</strong> (desde 5.000 € vendidos dentro): tienda −10 %, herramientas −15 % y liquidación prioritaria el día 1.</li>
+<li><strong>Oro</strong> (desde 20.000 € vendidos dentro): tienda −20 %, herramientas −30 %, máxima reputación visible y publicidad en vídeo desbloqueada.</li></ul>
+<p>Progreso a Oro: 6.400 de 20.000 €</p><div class="progreso"><i style="width:32%"></i></div>
+<p>Tu liquidación, tu reputación, tu tienda y tus herramientas viven dentro. Cada venta fuera no suma nivel: te encarece todo lo demás.</p></div></section>
 
 <section class="panel" id="tienda"><h2>Tienda Dental Puente</h2>
-<p>Material sin ir proveedor por proveedor. El proveedor envía directo y tú no almacenas nada.</p>
+<p>Material sin ir proveedor por proveedor. El proveedor envía directo y tú no almacenas nada. <strong>Con tu nivel Plata: −10 % en tienda</strong> por vender dentro; con Oro, −20 %.</p>
 <div class="grid">
 <div class="card"><h3>Guantes y material de clínica</h3><p>Precio de tienda Canal Puente.</p><button class="btn" data-accion="estado-tienda" data-mensaje="Añadido a tu pedido. Lo envía el proveedor directamente a tu clínica.">Añadir al pedido</button></div>
 <div class="card"><h3>Material de implantes</h3><p>Conectado con Laboratorios Puente.</p><button class="btn" data-accion="estado-tienda" data-mensaje="Añadido a tu pedido de material de implantes.">Añadir al pedido</button></div>
 <div class="card"><h3>Tienda Jurídica Puente y Tienda Salud Puente</h3><p>Cada sector entra completo: herramientas, tienda y caja.</p><button class="btn" data-accion="estado-tienda" data-mensaje="Las tiendas de cada sector viven dentro de tu cuenta.">Ver tiendas</button></div>
-</div><p class="estado" id="estado-tienda"></p></section>
+</div>
+<div class="bloqueada"><h3>🔒 Publicidad en vídeo dentro de Canal Puente</h3>
+<p>Herramienta avanzada <strong>bloqueada</strong>. Se desbloquea al llegar a <strong>nivel Oro: 20.000 € vendidos dentro</strong> de Canal Puente. Tu vídeo te presenta a clientes que ya están dentro, con tu reputación y tus estrellas.</p>
+<button class="btn" id="btn-video-bloqueado">Ver qué me falta para desbloquearla</button>
+<p class="estado" id="estado-video"></p></div>
+<p class="estado" id="estado-tienda"></p></section>
 
 <section class="panel" id="espacio"><h2>Espacio compartido tras el match</h2>
 <p>Chat solo después del match, con documentos, agenda y presupuesto en el mismo sitio.</p>
 <h3>Chat Canal Puente</h3>
 <div class="chat" id="chat-caja"><p><strong>Titular:</strong> Quiero el presupuesto cerrado antes de empezar.</p><p class="yo">Tú: Claro, te lo dejo aquí firmado y con garantía.</p></div>
+<p class="aviso">🛡️ Chat vigilado: no compartas teléfonos, correos ni WhatsApp. Fuera de Canal Puente tu cliente pierde su garantía y tú tu reputación.</p>
 <form id="chat-form"><label>Escribe tu mensaje<input id="chat-texto" placeholder="Escribe aquí…"></label>
 <button class="btn" type="submit">Enviar mensaje</button></form>
 <p class="grande" id="contador-24h">24 h para elegiros</p>
 <button class="btn granate" data-accion="estado-match" data-mensaje="Has elegido a esta titular. Si ella también te elige, habrá match.">Elegir a esta titular</button>
 <p class="estado" id="estado-match"></p></section>
 
+<section class="panel" id="ofertas"><h2>Mis ofertas</h2>
+<div class="regla"><h3>⛔ Regla de la primera oferta</h3>
+<p style="font-size:20px">Ningún especialista publica una <strong>primera visita</strong> como primera oferta. Tu primera oferta debe ser un <strong>tratamiento de más de 1.000 €</strong>: un implante en odontología, y el coste mínimo equivalente en derecho y medicina.</p>
+<p>Solo después de tu primera venta dentro de Canal Puente se desbloquea publicar visitas. Así el cliente que te presentamos no se regala por 50 €: el tratamiento fuerte nace dentro, pagado en custodia por fases.</p></div>
+<p><strong>Simulador de especialista nuevo</strong> — prueba la regla:</p>
+<form id="oferta-form">
+<label>Sector<select id="oferta-sector"><option>Odontología · Puente Dental</option><option>Derecho · Puente Jurídico</option><option>Medicina privada · Puente Salud</option></select></label>
+<label>Tipo de oferta<select id="oferta-tipo"><option value="visita">Primera visita</option><option value="tratamiento">Tratamiento completo</option></select></label>
+<label>Título de tu oferta<input id="oferta-titulo" required placeholder="Ej.: implante completo con garantía"></label>
+<label>Importe (€)<input id="oferta-importe" type="number" min="1" required placeholder="Ej.: 1050"></label>
+<button class="btn granate" type="submit">Publicar mi primera oferta</button>
+<p class="estado" id="estado-oferta"></p></form>
+<div class="card oculto" id="oferta-publicada"><h3>✅ Tu primera oferta está publicada</h3><p id="oferta-resumen"></p>
+<p>Al completar esta primera venta dentro, se desbloquea publicar visitas y sumas nivel de ventas, reputación y tienda más barata.</p></div>
+</section>
+
 <section class="panel" id="reputacion"><h2>Mi reputación</h2>
 <p class="grande">⭐⭐⭐⭐⭐ 4,9</p>
 <p>Comentarios verificados de clientes reales. Con más estrellas y menos reclamaciones, mejor sitio en Canal Puente. La reputación no se vende, se gana.</p>
 <div class="card"><p>«Presupuesto claro y garantía cumplida.»</p><p>«Resuelto con garantía cuando tuve una duda.»</p></div>
 <h3>Tu contrato con Canal Puente</h3>
-<p>Firmado digitalmente al registrarte: identidad y colegiación comprobadas, 10 % solo al vender y escudo para el especialista honesto: tu reputación, tu fama y tu marca protegidas.</p>
+<p>Firmado digitalmente al registrarte: identidad y colegiación comprobadas, 10 % solo al vender, primera oferta de más de 1.000 €, compromiso de 12 meses dentro, penalización si te llevas un cliente fuera, y escudo para el especialista honesto: tu reputación, tu fama y tu marca protegidas.</p>
 <button class="btn" data-accion="estado-contrato" data-mensaje="Tu contrato firmado está guardado en tu cuenta.">Ver mi contrato</button>
 <p class="estado" id="estado-contrato"></p></section>
+<section class="panel" id="normas"><h2>Normas de la casa</h2>
+<div class="normas"><p style="font-size:20px">En Canal Puente nos blindamos por todos lados, con sensatez y protegiendo al especialista honesto.</p>
+<ul>
+<li><strong>Primera oferta seria:</strong> nunca una primera visita. La primera oferta debe superar 1.000 € —implante en odontología, coste mínimo equivalente en derecho y medicina—. Las visitas se desbloquean tras tu primera venta dentro.</li>
+<li><strong>Compromiso de 12 meses:</strong> todo cliente que llega por Canal Puente se atiende dentro durante 12 meses.</li>
+<li><strong>Tratamiento pagado dentro por fases:</strong> presupuesto cerrado en custodia, liberado fase a fase al cumplirse cada fase.</li>
+<li><strong>Historia con tarjeta:</strong> la historia del cliente solo se abre dentro, con su Tarjeta Canal Puente o su código en cada visita.</li>
+<li><strong>Chat vigilado:</strong> no se comparten teléfonos, correos ni WhatsApp. Fuera no hay custodia, ni escudo, ni estrellas.</li>
+<li><strong>Contrato con penalización:</strong> llevarse un cliente fuera incumple tu contrato: penalización pactada y posible pérdida de cuenta, reputación y nivel.</li>
+<li><strong>Vender dentro sale más barato:</strong> liquidación, reputación, tienda y herramientas mejoran por niveles bronce, plata y oro según tus ventas dentro. La publicidad en vídeo se desbloquea en Oro.</li>
+</ul></div></section>
 </main>
 <footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html">Salir y entrar con otra cuenta</a></footer>
-<script src="/assets/cp-cuenta.js"></script></body></html>
+<script src="/assets/cp-cuenta.js"></script>
+<script>
+(function(){
+function decir(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
+// Historia solo con código de la tarjeta del cliente
+document.getElementById('btn-codigo-cliente').addEventListener('click',function(){
+  var c=document.getElementById('codigo-cliente').value.trim();
+  decir('estado-codigo-cliente', c==='4826'
+    ? '✅ Código correcto. Historia del cliente abierta solo para esta visita, dentro de Canal Puente.'
+    : '⛔ Código no válido. Sin la Tarjeta Canal Puente del cliente, su historia no se abre.');
+});
+// Regla primera oferta > 1.000 €, nunca primera visita
+document.getElementById('oferta-form').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var tipo=document.getElementById('oferta-tipo').value,
+      importe=Number(document.getElementById('oferta-importe').value),
+      titulo=document.getElementById('oferta-titulo').value.trim(),
+      sector=document.getElementById('oferta-sector').value;
+  if(tipo==='visita'){
+    decir('estado-oferta','⛔ Bloqueado: una primera visita no puede ser tu primera oferta. Publica primero un tratamiento de más de 1.000 €; las visitas se desbloquean tras tu primera venta dentro.');
+    document.getElementById('oferta-publicada').classList.add('oculto');return;
+  }
+  if(!importe||importe<=1000){
+    decir('estado-oferta','⛔ Bloqueado: tu primera oferta debe superar 1.000 €. Has puesto '+importe+' €.');
+    document.getElementById('oferta-publicada').classList.add('oculto');return;
+  }
+  decir('estado-oferta','✅ Primera oferta aceptada: tratamiento serio, dentro del puente.');
+  document.getElementById('oferta-resumen').textContent=sector+' · '+titulo+' · '+importe.toLocaleString('es-ES')+' € · presupuesto cerrado por fases, pagado en custodia.';
+  document.getElementById('oferta-publicada').classList.remove('oculto');
+});
+// Herramienta bloqueada por nivel de ventas
+document.getElementById('btn-video-bloqueado').addEventListener('click',function(){
+  decir('estado-video','🔒 Te faltan 13.600 € vendidos dentro para el nivel Oro (llevas 6.400 de 20.000 €). Al llegar, se desbloquea tu publicidad en vídeo.');
+});
+// Chat vigilado también para el especialista
+var f=document.getElementById('chat-form');
+f.addEventListener('submit',function(ev){
+  var t=document.getElementById('chat-texto'),v=t.value;
+  var limpio=v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  var prohibido=/(whatsapp|wasap|telegram|llamame|mi numero|mi telefono|mi movil|por fuera)/.test(limpio)
+    ||/[a-z0-9._%+-]+\s*(?:@|\sarroba\s)\s*[a-z0-9.-]+\s*(?:\.|\spunto\s)\s*[a-z]{2,}/.test(limpio)
+    ||v.replace(/\D/g,'').length>=9;
+  if(prohibido){
+    ev.preventDefault();ev.stopImmediatePropagation();
+    var p=document.createElement('p');
+    p.textContent='⛔ Canal Puente · Chat vigilado: mensaje bloqueado. Fuera pierdes tu reputación y tu cliente su garantía.';
+    document.getElementById('chat-caja').appendChild(p);t.value='';
+  }
+},true);
+})();
+</script></body></html>

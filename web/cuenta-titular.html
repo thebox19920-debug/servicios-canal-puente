@@ -50,6 +50,17 @@
 .normas li{font-size:19px;line-height:1.55;margin:12px 0}
 .normas strong{color:#ffda8b}
 .oculto{display:none!important}
+.tarjeta-digital{border-radius:30px;background:linear-gradient(135deg,#002e2e,#0b4a4a 60%,#701d37);color:#fff9e9;border:3px solid #ffda8b;padding:28px;margin:16px 0;box-shadow:0 22px 50px #0007}
+.tarjeta-digital .marca{letter-spacing:3px;font-weight:900;color:#ffda8b}
+.tarjeta-digital .nivel{font-size:clamp(34px,6vw,54px);font-weight:900;margin:8px 0}
+.qr{width:150px;height:150px;background:#fff9e9;border-radius:16px;padding:12px;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.qr i{background:#002e2e;border-radius:2px}.qr i:nth-child(3n){background:transparent}.qr i:nth-child(5n){background:#701d37}
+.tarjeta-flex{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.progreso{height:22px;background:#fff9e933;border:2px solid #ffda8b;border-radius:999px;overflow:hidden}.progreso i{display:block;height:100%;background:linear-gradient(90deg,#b87333,#c0c0c0,#ffda8b)}
+.fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.fase{border:2px solid #002e2e;border-radius:20px;padding:18px;background:#fff}.fase.hecha{border-color:#147a4d}.fase.custodia{border-color:#b8860b;background:#fff8df}.fase .importe{font-size:32px;font-weight:900}
+.candado{border:3px dashed #701d37;border-radius:22px;padding:22px;background:#fff3f5;margin:16px 0}
+.niveles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.nivel-card{border-radius:20px;padding:18px;border:2px solid #002e2e;background:#fff}.nivel-card.actual{border-color:#ffda8b;background:#002e2e;color:#fff9e9}
 @media(max-width:640px){.ad .pic{width:92px;height:92px}.msg{max-width:94%}}
 </style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
@@ -64,6 +75,7 @@
 <button data-panel="dinero" aria-pressed="false">🛡️ Mi dinero y mi escudo</button>
 <button data-panel="historia" aria-pressed="false">🗂️ Mi historia</button>
 <button data-panel="avisos" aria-pressed="false">🔔 Avisos y estrellas</button>
+<button data-panel="tarjeta" aria-pressed="false">💳 Mi Tarjeta Canal Puente</button>
 <button data-panel="normas" aria-pressed="false">🏠 Normas de la casa</button>
 </nav>
 
@@ -119,7 +131,7 @@
 
 <section class="panel" id="coincidencias"><h2>Coincidencias para elegiros</h2>
 <p class="grande" id="contador-24h">24 h para elegiros</p>
-<p>Estos perfiles encajan con tu anuncio dental. El match solo existe si ambas partes se eligen. Nada de posibles match.</p>
+<p>Estos perfiles encajan con tu anuncio dental. El match solo existe si ambas partes se eligen. Nada de posibles match. <strong>Norma antifuga:</strong> la primera oferta de un especialista nunca puede ser solo una primera visita: debe ser un tratamiento completo de más de 1.000 €. Las visitas se desbloquean después de su primera venta dentro de Canal Puente.</p>
 
 <article class="ad">
 <div class="row"><span class="status">● Esperando elegirse</span><span class="muted">Anuncio de prueba</span></div>
@@ -128,7 +140,7 @@
 <div><strong>Dra. Isabel Soler</strong><div class="muted">Cuenta Especialista · Dentista · Implantes</div><div class="trust">Identidad comprobada · Colegiación visible · ★ 4,9 (38 comentarios verificados)</div></div></div>
 <h3>Ofrezco implantes con garantía por escrito</h3>
 <p class="desc">Acepto tu precio y tus tardes. Presupuesto cerrado antes de empezar y garantía de 1 a 2 años por escrito.</p>
-<p class="meta">Presencial · Tarifa 1ª visita: <strong>30 €</strong> · Precio cerrado antes de empezar</p>
+<p class="meta">Presencial · Primera oferta: <strong>implante completo 1.050 €</strong> · Presupuesto cerrado por fases, pagado en custodia</p>
 <div class="details"><div><small>Ubicación</small>Barcelona</div><div><small>Disponibilidad</small>Lunes a jueves · tardes</div><div><small>Idioma</small>Castellano y catalán</div></div>
 <div class="end">Tenéis <time>23 h</time> para elegiros.</div>
 <div class="acciones"><button class="btn" data-accion="estado-match" data-mensaje="Perfil de la Dra. Isabel Soler: dentista de implantes, colegiación visible, 4,9 estrellas con comentarios verificados. Su oferta acepta tu precio y tus tardes.">Ver perfil</button>
@@ -139,9 +151,9 @@
 <div class="row"><small>Oferta de servicio</small><span class="muted">Odontología · Puente Dental</span></div>
 <div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:66% 100%"></div>
 <div><strong>Dr. Daniel Costa</strong><div class="muted">Cuenta Especialista · Dentista · Implantes</div><div class="trust">Identidad comprobada · Colegiación visible · ★ 4,8 (21 comentarios verificados)</div></div></div>
-<h3>Valoración de implantes sin compromiso</h3>
+<h3>Implante completo con garantía por escrito</h3>
 <p class="desc">Revisamos tu caso en consulta y te explico las alternativas, los plazos y el presupuesto cerrado.</p>
-<p class="meta">Presencial · Tarifa 1ª visita: <strong>40 €</strong> · Precio cerrado antes de empezar</p>
+<p class="meta">Presencial · Primera oferta: <strong>implante completo 1.090 €</strong> · Presupuesto cerrado por fases, pagado en custodia</p>
 <div class="details"><div><small>Ubicación</small>Terrassa</div><div><small>Disponibilidad</small>Lunes · 09:00–11:00</div><div><small>Idioma</small>Castellano</div></div>
 <div class="end">Tenéis <time>23 h</time> para elegiros.</div>
 <div class="acciones"><button class="btn" data-accion="estado-match" data-mensaje="Perfil del Dr. Daniel Costa: dentista de implantes, colegiación visible, 4,8 estrellas con comentarios verificados.">Ver perfil</button>
@@ -157,7 +169,7 @@
 <div id="chat-caja">
 <p class="msg ella"><span class="nombre">Dra. Isabel Soler</span>Hola, he visto tu anuncio y acepto tu precio y tus tardes. Te preparo el presupuesto cerrado antes de empezar.</p>
 <p class="msg yo"><span class="nombre">Tú</span>Perfecto, quiero el presupuesto cerrado y la garantía por escrito.</p>
-<p class="msg ella"><span class="nombre">Dra. Isabel Soler</span>Hecho: 950 € cerrado, con garantía de 1 a 2 años. Te propongo la primera visita el jueves a las 17:30, ¿te va bien?</p>
+<p class="msg ella"><span class="nombre">Dra. Isabel Soler</span>Hecho: 1.050 € cerrado por fases, con garantía de 1 a 2 años. Te propongo la primera visita el jueves a las 17:30, ¿te va bien?</p>
 </div>
 <form id="chat-form-titular"><label style="color:#fff9e9">Escribe a la Dra. Isabel Soler<input id="chat-texto" placeholder="Escribe aquí tu mensaje…"></label>
 <button class="btn" type="submit">Enviar mensaje a la Dra. Isabel Soler</button></form>
@@ -183,14 +195,20 @@
 <div class="noti" style="margin-top:10px"><strong>Canal Puente · 3 horas antes</strong><br>🔔 Hoy a las 17:30, tu cita en Barcelona. Tu dinero sigue en custodia, protegido.</div></div>
 
 <h3>Documentos y presupuesto</h3>
-<div class="card"><p>📄 Presupuesto cerrado: <strong>950 €</strong> · 📄 Consentimiento informado · 📄 Garantía por escrito</p>
+<div class="card"><p>📄 Presupuesto cerrado: <strong>1.050 €</strong> · 📄 Consentimiento informado · 📄 Garantía por escrito</p>
 <button class="btn" data-accion="estado-doc" data-mensaje="Documentos guardados en vuestro espacio compartido, con versiones conservadas.">Ver y firmar documentos</button>
 <p class="estado" id="estado-doc"></p></div></section>
 
 <section class="panel" id="dinero"><h2>Mi dinero y mi escudo</h2>
+<p><strong>Tu tratamiento fuerte ya está pagado dentro:</strong> presupuesto cerrado de 1.050 € en custodia, liberándose fase a fase solo cuando cada fase se cumple. Así no hay nada que sacar fuera.</p>
+<div class="fases">
+<div class="fase hecha"><p>✅ Fase 1 · Estudio y cirugía</p><p class="importe">300 €</p><p><strong>Liberado</strong> al completar la fase y confirmarla tú.</p></div>
+<div class="fase custodia"><p>🔒 Fase 2 · Corona y ajuste</p><p class="importe">450 €</p><p><strong>En custodia.</strong> Se libera al terminar esta fase.</p></div>
+<div class="fase custodia"><p>🔒 Fase 3 · Garantía</p><p class="importe">300 €</p><p><strong>En custodia.</strong> Ni un euro hasta terminar todo y pasar mínimo 1 mes probando el diente.</p></div>
+</div>
 <div class="grid">
-<div class="card"><p>En custodia</p><p class="grande">950 €</p><p>No se libera hasta terminar todas las fases y pasar mínimo 1 mes probando el diente.</p></div>
-<div class="card"><p>Liberado</p><p class="grande">0 €</p><p>Ni un euro antes de tiempo.</p></div>
+<div class="card"><p>Pagado dentro, en total</p><p class="grande">1.050 €</p><p>Todo el tratamiento, desde el principio, dentro del puente.</p></div>
+<div class="card"><p>Aún en custodia</p><p class="grande">750 €</p><p>Protegido hasta cumplir cada fase.</p></div>
 <div class="card"><p>Devuelto</p><p class="grande">0 €</p><p>Con tu escudo, devolución del 100 % si hay incidencia verificada.</p></div>
 </div>
 <p class="estado-escudo" id="estado-suscripcion">🛡️ Tu escudo Canal Puente: todavía NO estás suscrito.</p>
@@ -198,8 +216,8 @@
 <div class="cuerpo"><small style="color:#ffda8b;font-weight:bold;letter-spacing:1.5px">ESCUDO CANAL PUENTE</small>
 <h3>Devolución del 100 % si algo sale mal</h3>
 <p style="font-size:19px;color:#d0e3e1">Con tu escudo, si hay una incidencia verificada te devolvemos el 100 % de tu dinero. Sin escudo, como mucho el 90 % y puede no haber devolución. Una sola suscripción sirve para todos los sectores: dental, jurídico y salud.</p>
-<p class="precio">7 €/mes</p>
-<button class="btn granate" id="btn-suscribir">Quiero mi escudo · 7 €/mes</button>
+<p class="precio">5,50 €/mes <small style="font-size:19px">con tu nivel Plata · antes 7 €/mes</small></p>
+<button class="btn granate" id="btn-suscribir">Quiero mi escudo · 5,50 €/mes con mi nivel Plata</button>
 <p class="estado" id="estado-escudo" style="color:#91efca"></p></div></div>
 <h3>¿Algo ha ido mal?</h3>
 <form id="incidencia-form"><label>Cuéntanos la incidencia<textarea required placeholder="Qué ha pasado, con calma y detalle…"></textarea></label>
@@ -209,18 +227,40 @@
 
 <section class="panel" id="historia"><h2>Mi historia</h2>
 <p class="grande" style="font-size:24px">Tú ves solo lo tuyo, con máxima confidencialidad.</p>
-<div class="card"><p>🦷 Historia dental: radiografías, tratamientos y garantías.</p>
+<div class="candado"><h3>🔒 Tu historia solo se abre dentro, con tu Tarjeta Canal Puente</h3>
+<p>En cada visita, el especialista solo puede abrir tu historia si tú presentas tu tarjeta o tu código de visita. Sin pasar por el puente, no ve radiografías, ni tratamientos, ni documentos. Tú controlas quién entra.</p>
+<label>Tu código de visita de la tarjeta<input id="codigo-historia" inputmode="numeric" placeholder="En esta prueba: 4826"></label>
+<button class="btn granate" id="btn-abrir-historia">Abrir mi historia con mi código</button>
+<p class="estado" id="estado-historia"></p></div>
+<div class="card oculto" id="historia-abierta"><p>🦷 Historia dental: radiografías, tratamientos y garantías.</p>
 <p>⚖️ Expedientes jurídicos: documentos y plazos.</p>
 <p>🏥 Historia de salud: informes y citas.</p>
-<button class="btn" data-accion="estado-historia" data-mensaje="Tu historia está guardada cifrada. Nadie la ve sin tu permiso.">Abrir mi historia</button>
-<p class="estado" id="estado-historia"></p></div></section>
+<p><strong>Historia abierta solo para esta visita.</strong> Al terminar, se vuelve a cerrar.</p></div></section>
 
 <section class="panel" id="avisos"><h2>Avisos y estrellas</h2>
-<div class="card"><p>🔔 Tus anuncios tienen coincidencias nuevas: mira Coincidencias 24 h.</p><p>📱 Recordatorio en tu móvil: tu cita del jueves a las 17:30 con la Dra. Isabel Soler.</p><p id="aviso-escudo">🛡️ Aún no tienes tu escudo: actívalo por 7 €/mes en Mi dinero y mi escudo.</p></div>
+<div class="card"><p>🔔 Tus anuncios tienen coincidencias nuevas: mira Coincidencias 24 h.</p><p>📱 Recordatorio en tu móvil: tu cita del jueves a las 17:30 con la Dra. Isabel Soler.</p><p id="aviso-escudo">🛡️ Aún no tienes tu escudo: actívalo por 5,50 €/mes con tu nivel Plata en Mi dinero y mi escudo.</p></div>
 <h3>Valora a tu especialista</h3>
 <div class="estrellas"><button aria-label="1 estrella">★</button><button aria-label="2 estrellas">★</button><button aria-label="3 estrellas">★</button><button aria-label="4 estrellas">★</button><button aria-label="5 estrellas">★</button></div>
 <p class="estado" id="estado-estrellas"></p>
 <p>Estrellas y comentarios verificados: la reputación se gana, no se vende.</p></section>
+
+<section class="panel" id="tarjeta"><h2>Mi Tarjeta Canal Puente</h2>
+<p>Tu tarjeta digital, como una tarjeta sanitaria pero privada y tuya: vive en tu móvil, sin gastar en plástico. Si quieres la física con chip, se pide aparte y, si se pierde, se bloquea y se duplica con código nuevo.</p>
+<div class="tarjeta-digital"><div class="tarjeta-flex"><div>
+<p class="marca">CANAL PUENTE · TARJETA DIGITAL</p>
+<p class="nivel">🥈 Nivel Plata</p>
+<p style="font-size:20px">Titular de prueba · Antigüedad: <strong>8 meses</strong> · Puntos: <strong>1.240</strong></p>
+<p>Código de visita de esta prueba: <strong style="font-size:26px;color:#ffda8b">4826</strong></p>
+</div><div class="qr" aria-label="Código QR de prueba de tu Tarjeta Canal Puente"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<p>Progreso a Oro: 1.240 de 2.000 puntos</p><div class="progreso"><i style="width:62%"></i></div></div>
+<div class="niveles">
+<div class="nivel-card"><h3>🥉 Bronce</h3><p>Al entrar: escudo 7 €/mes, garantía estándar y tu historia protegida dentro.</p></div>
+<div class="nivel-card actual"><h3>🥈 Plata · tú estás aquí</h3><p>Escudo más barato: <strong>5,50 €/mes</strong>, prioridad en coincidencias y garantía más larga.</p></div>
+<div class="nivel-card"><h3>🥇 Oro</h3><p>Escudo <strong>4 €/mes</strong>, máxima prioridad, garantía más larga y ventajas en cada sector.</p></div>
+</div>
+<p class="aviso-chat">⚠️ Si te vas fuera de Canal Puente, pierdes tu antigüedad, tus puntos y tu nivel. Dentro, cada visita suma.</p>
+<button class="btn granate" id="btn-codigo-visita">Mostrar mi código de visita</button>
+<p class="estado" id="estado-tarjeta"></p></section>
 
 <section class="panel" id="normas"><h2>Normas de la casa</h2>
 <div class="normas"><p style="font-size:20px">En Canal Puente nos cuidamos dentro del puente. Estas normas protegen tu dinero, tu garantía y la reputación del especialista honesto.</p>
@@ -229,6 +269,10 @@
 <li><strong>Fuera pierdes tu garantía:</strong> fuera de Canal Puente no hay custodia, no hay escudo, no hay devolución protegida ni estrellas verificadas.</li>
 <li><strong>Chat vigilado:</strong> no se comparten teléfonos, correos ni WhatsApp. Si alguien intenta sacar la conversación fuera, el mensaje se bloquea.</li>
 <li><strong>Contrato con penalización:</strong> si el especialista se lleva un cliente fuera, incumple su contrato, paga la penalización pactada y puede perder su cuenta y su reputación en Canal Puente.</li>
+<li><strong>Primera oferta seria:</strong> ningún especialista publica una primera visita como primera oferta. Su primera oferta debe ser un tratamiento de más de 1.000 € —un implante en odontología y el coste mínimo equivalente en derecho y medicina—. Solo después de vender dentro puede publicar visitas.</li>
+<li><strong>Tratamiento pagado dentro por fases:</strong> el presupuesto fuerte se paga en custodia y se libera fase a fase, solo al cumplirse cada fase.</li>
+<li><strong>Tu historia, con tu tarjeta:</strong> solo se abre dentro de Canal Puente presentando tu Tarjeta Canal Puente o tu código en cada visita.</li>
+<li><strong>Tu antigüedad vale:</strong> puntos y niveles bronce, plata y oro con escudo más barato, prioridad y garantía más larga. Fuera, pierdes antigüedad, puntos y nivel.</li>
 <li><strong>Quedarse es fácil:</strong> tu siguiente cita, tus documentos, tu presupuesto y tu dinero protegido están aquí, en un toque.</li>
 </ul></div></section>
 </main>
@@ -358,11 +402,25 @@ document.getElementById('btn-cambiar-cita').addEventListener('click',function(){
   t.focus();t.scrollIntoView({behavior:'smooth',block:'center'});
   decir('estado-cita','Mensaje preparado en el chat: revísalo y pulsa Enviar. La nueva cita la confirma tu especialista.');
 });
+// Tarjeta e historia con código
+document.getElementById('btn-codigo-visita').addEventListener('click',function(){
+  decir('estado-tarjeta','Tu código de visita es 4826. Enséñalo en la visita: solo con él se abre tu historia dentro de Canal Puente.');
+});
+document.getElementById('btn-abrir-historia').addEventListener('click',function(){
+  var c=document.getElementById('codigo-historia').value.trim();
+  if(c==='4826'){
+    document.getElementById('historia-abierta').classList.remove('oculto');
+    decir('estado-historia','✅ Código correcto. Historia abierta solo para esta visita, dentro de Canal Puente.');
+  }else{
+    document.getElementById('historia-abierta').classList.add('oculto');
+    decir('estado-historia','⛔ Código no válido. Sin tu Tarjeta Canal Puente o tu código, tu historia no se abre.');
+  }
+});
 // Suscribirse al escudo
 document.getElementById('btn-suscribir').addEventListener('click',function(){
-  decir('estado-suscripcion','🛡️ Tu escudo Canal Puente: ACTIVO · 7 €/mes. Sirve para todos los sectores.');
+  decir('estado-suscripcion','🛡️ Tu escudo Canal Puente: ACTIVO · 5,50 €/mes con tu nivel Plata. Sirve para todos los sectores.');
   decir('estado-escudo','Escudo activado. Con incidencia verificada, devolución del 100 %.');
-  decir('aviso-escudo','🛡️ Tu escudo está activo: 7 €/mes, se renueva el día 1.');
+  decir('aviso-escudo','🛡️ Tu escudo está activo: 5,50 €/mes con tu nivel Plata, se renueva el día 1.');
   this.textContent='✓ Escudo activo';this.disabled=true;
 });
 })();
