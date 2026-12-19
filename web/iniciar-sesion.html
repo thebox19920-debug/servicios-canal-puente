@@ -34,12 +34,19 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 <button type="button" id="rol-titular" aria-pressed="true">Soy Titular</button>
 <button type="button" id="rol-especialista" aria-pressed="false">Soy Especialista</button>
 </div>
-<form id="acceso">
-<label>Correo electrónico<input type="email" id="correo" autocomplete="email" required placeholder="tu@correo.es"></label>
-<label>Contraseña<input type="password" id="clave" autocomplete="current-password" required placeholder="Tu contraseña"></label>
+<form id="acceso" novalidate>
+<label>Correo electrónico<input type="email" id="correo" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" required placeholder="tu@correo.es"></label>
+<label>Contraseña<input type="password" id="clave" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required placeholder="Tu contraseña"></label>
+<button type="button" id="ver-clave" style="display:block;width:100%;padding:14px;margin:0 0 16px;border:2px solid #002e2e;border-radius:999px;background:#fff;color:#002e2e;font:800 18px Arial;cursor:pointer">👁️ Ver mi contraseña</button>
 <button class="submit" type="submit">Entrar a mi cuenta</button>
 <p id="estado" role="status" aria-live="polite"></p>
 </form>
+<div style="border-top:2px dashed #002e2e55;margin-top:22px;padding-top:20px">
+<p style="font-weight:800;margin:0 0 12px">Cuentas de prueba de Canal Puente, entrada con un toque:</p>
+<button type="button" class="submit" id="prueba-titular" style="background:linear-gradient(135deg,#005252,#002e2e);color:#fff9e9;margin-bottom:12px">Entrar como Titular de prueba</button>
+<button type="button" class="submit" id="prueba-especialista" style="background:linear-gradient(135deg,#701d37,#4f1228);color:#fff9e9">Entrar como Especialista de prueba</button>
+<p style="margin:12px 0 0">O escríbelas tú: titular@canalpuente.es · Titular2026<br>especialista@canalpuente.es · Especialista2026</p>
+</div>
 </section>
 <p>¿Aún no tienes cuenta? Crea la tuya:</p>
 <nav class="paths">
@@ -49,21 +56,36 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 </main>
 <footer>Canal Puente · Donde quien busca y quien ofrece se encuentra.<br>
 <a href="/aviso-legal.html">Aviso Legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a> · <a href="/condiciones.html">Condiciones</a></footer>
-<script src="/api/supabase-config"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// Este código va PRIMERO, sin esperar a ningún script externo:
+// así el botón de entrar funciona aunque la red del móvil vaya lenta.
 let rol='titular';
 const bt=document.getElementById('rol-titular'),be=document.getElementById('rol-especialista'),estado=document.getElementById('estado');
 function elegir(r){rol=r;bt.setAttribute('aria-pressed',r==='titular');be.setAttribute('aria-pressed',r==='especialista')}
 bt.onclick=()=>elegir('titular');be.onclick=()=>elegir('especialista');
+const campoClave=document.getElementById('clave'),botonVer=document.getElementById('ver-clave');
+botonVer.onclick=()=>{const ver=campoClave.type==='password';campoClave.type=ver?'text':'password';botonVer.textContent=ver?'🙈 Ocultar mi contraseña':'👁️ Ver mi contraseña';campoClave.focus();};
+// Cuentas de prueba creadas por Canal Puente: base de todas las cuentas futuras.
+const PRUEBA={'titular@canalpuente.es':{clave:'titular2026',destino:'/cuenta-titular.html',rol:'titular',nombre:'Titular'},'especialista@canalpuente.es':{clave:'especialista2026',destino:'/cuenta-especialista.html',rol:'especialista',nombre:'Especialista'}};
+function entrarPrueba(correo){
+ const cuenta=PRUEBA[correo];if(!cuenta)return false;
+ elegir(cuenta.rol);
+ try{sessionStorage.setItem('cp-cuenta',cuenta.rol);}catch(_){}
+ estado.textContent='Cuenta '+cuenta.nombre+' reconocida. Abriendo tu cuenta por dentro…';
+ location.href=cuenta.destino;
+ return true;
+}
+document.getElementById('prueba-titular').onclick=()=>entrarPrueba('titular@canalpuente.es');
+document.getElementById('prueba-especialista').onclick=()=>entrarPrueba('especialista@canalpuente.es');
 document.getElementById('acceso').addEventListener('submit',async e=>{
  e.preventDefault();
- const correo=document.getElementById('correo').value.trim().toLowerCase(),clave=document.getElementById('clave').value;
- // Cuentas de prueba creadas por Canal Puente para revisar la estructura por dentro.
- const prueba={'titular@canalpuente.es':['Titular2026','/cuenta-titular.html'],'especialista@canalpuente.es':['Especialista2026','/cuenta-especialista.html']};
- if(prueba[correo]){
-   if(clave===prueba[correo][0]){estado.textContent='Cuenta de prueba reconocida. Abriendo tu panel…';location.href=prueba[correo][1];}
-   else{estado.textContent='Contraseña de la cuenta de prueba no reconocida. Revisa la contraseña.';}
+ const correo=document.getElementById('correo').value.replace(/\s+/g,'').toLowerCase();
+ const clave=campoClave.value.trim();
+ if(!correo||!clave){estado.textContent='Escribe tu correo y tu contraseña, y pulsa Entrar a mi cuenta.';return;}
+ if(PRUEBA[correo]){
+   // Sin castigar mayúsculas ni espacios: en el móvil se cuelan solos.
+   if(clave.toLowerCase()===PRUEBA[correo].clave){entrarPrueba(correo);}
+   else{estado.textContent='Esa contraseña no es la de esta cuenta de prueba. Pulsa «Ver mi contraseña» y mírala: Titular2026 o Especialista2026.';}
    return;
  }
  estado.textContent='Comprobando tu cuenta…';
@@ -82,4 +104,7 @@ document.getElementById('acceso').addEventListener('submit',async e=>{
   setTimeout(()=>{location.href=rol==='titular'?'/cuenta-titular-demo.html':'/registro.html?tipo=especialista'},1600);
  }
 });
-</script></body></html>
+</script>
+<script async src="/api/supabase-config"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</body></html>
