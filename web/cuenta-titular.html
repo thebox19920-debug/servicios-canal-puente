@@ -43,6 +43,12 @@
 .escudo-publi h3{font:normal clamp(26px,3.4vw,38px) Georgia;margin:6px 0;color:#fff9e9}
 .escudo-publi .precio{font-size:40px;font-weight:900;color:#ffda8b}
 .estado-escudo{font-size:20px;font-weight:900}
+.msg.sistema{background:#701d37;color:#fff9e9;border:2px solid #ffda8b;font-weight:700;max-width:96%}
+.msg.sistema .nombre{color:#ffda8b}
+.aviso-chat{background:#701d37;color:#fff9e9;border:2px solid #ffda8b;border-radius:18px;padding:16px 18px;font-size:19px;font-weight:800;line-height:1.45;margin:14px 0}
+.normas{border:2px solid #ffda8b;border-radius:26px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0}
+.normas li{font-size:19px;line-height:1.55;margin:12px 0}
+.normas strong{color:#ffda8b}
 .oculto{display:none!important}
 @media(max-width:640px){.ad .pic{width:92px;height:92px}.msg{max-width:94%}}
 </style></head><body>
@@ -58,6 +64,7 @@
 <button data-panel="dinero" aria-pressed="false">🛡️ Mi dinero y mi escudo</button>
 <button data-panel="historia" aria-pressed="false">🗂️ Mi historia</button>
 <button data-panel="avisos" aria-pressed="false">🔔 Avisos y estrellas</button>
+<button data-panel="normas" aria-pressed="false">🏠 Normas de la casa</button>
 </nav>
 
 <section class="panel activo" id="anuncios"><h2>Mis anuncios</h2>
@@ -154,6 +161,8 @@
 </div>
 <form id="chat-form-titular"><label style="color:#fff9e9">Escribe a la Dra. Isabel Soler<input id="chat-texto" placeholder="Escribe aquí tu mensaje…"></label>
 <button class="btn" type="submit">Enviar mensaje a la Dra. Isabel Soler</button></form>
+<p class="aviso-chat oculto" id="aviso-chat" role="alert" aria-live="assertive"></p>
+<p style="color:#b4d2ce;font-size:16px">🛡️ Chat vigilado por Canal Puente: por tu seguridad no compartas teléfonos, correos ni WhatsApp. Todo queda dentro, con tu garantía.</p>
 </div>
 
 <h3>Tu cita</h3>
@@ -163,6 +172,7 @@
 <h3>Primera visita y radiografía</h3>
 <p style="font-size:20px">📅 Jueves · 🕠 17:30 · 📍 Clínica en Barcelona</p>
 <p style="color:#b4d2ce">Según tu disponibilidad: lunes a jueves, tardes. Primera visita con radiografía, sin prisas, como pediste en tu anuncio.</p>
+<button class="btn granate" id="btn-siguiente-cita">📅 Pedir mi siguiente cita en un toque</button>
 <button class="btn" id="btn-cambiar-cita">Pedir otro día por el chat</button>
 <p class="estado" id="estado-cita" style="color:#91efca"></p></div></div>
 
@@ -211,6 +221,16 @@
 <div class="estrellas"><button aria-label="1 estrella">★</button><button aria-label="2 estrellas">★</button><button aria-label="3 estrellas">★</button><button aria-label="4 estrellas">★</button><button aria-label="5 estrellas">★</button></div>
 <p class="estado" id="estado-estrellas"></p>
 <p>Estrellas y comentarios verificados: la reputación se gana, no se vende.</p></section>
+
+<section class="panel" id="normas"><h2>Normas de la casa</h2>
+<div class="normas"><p style="font-size:20px">En Canal Puente nos cuidamos dentro del puente. Estas normas protegen tu dinero, tu garantía y la reputación del especialista honesto.</p>
+<ul>
+<li><strong>Compromiso de 12 meses:</strong> el especialista firma que todo cliente que llega por Canal Puente se atiende dentro de Canal Puente durante 12 meses.</li>
+<li><strong>Fuera pierdes tu garantía:</strong> fuera de Canal Puente no hay custodia, no hay escudo, no hay devolución protegida ni estrellas verificadas.</li>
+<li><strong>Chat vigilado:</strong> no se comparten teléfonos, correos ni WhatsApp. Si alguien intenta sacar la conversación fuera, el mensaje se bloquea.</li>
+<li><strong>Contrato con penalización:</strong> si el especialista se lleva un cliente fuera, incumple su contrato, paga la penalización pactada y puede perder su cuenta y su reputación en Canal Puente.</li>
+<li><strong>Quedarse es fácil:</strong> tu siguiente cita, tus documentos, tu presupuesto y tu dinero protegido están aquí, en un toque.</li>
+</ul></div></section>
 </main>
 <footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html">Salir y entrar con otra cuenta</a></footer>
 <script src="/assets/cp-cuenta.js"></script>
@@ -280,11 +300,31 @@ document.querySelectorAll('[data-elegir]').forEach(function(b){
     decir('estado-match','Has elegido '+b.dataset.elegir+'. Si también te elige antes de que acabe el contador, habrá match y se abrirá vuestro espacio compartido.');
   });
 });
+// Chat vigilado: bloquea datos de contacto fuera de Canal Puente
+function mensajeProhibido(texto){
+  var limpio=texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  var correo=/[a-z0-9._%+-]+\s*(?:@|\(arroba\)|\[arroba\]|\sarroba\s)\s*[a-z0-9.-]+\s*(?:\.|\spunto\s)\s*[a-z]{2,}/.test(limpio);
+  var palabras=/(whatsapp|wasap|watsap|telegram|llamame|llama me|escribeme al|mi numero|mi telefono|mi movil|fuera de canal puente|por fuera)/.test(limpio);
+  var soloDigitos=texto.replace(/\D/g,'');
+  var telefono=/(?:\+?34[\s.-]?)?(?:[6789]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|\d{3}[\s.-]\d{3}[\s.-]\d{3})/.test(texto)||soloDigitos.length>=9;
+  return correo||palabras||telefono;
+}
+function bloquearChat(){
+  var aviso=document.getElementById('aviso-chat');
+  aviso.textContent='⛔ Mensaje bloqueado. Fuera de Canal Puente pierdes tu garantía: sin custodia, sin escudo y sin estrellas. Habla aquí dentro, donde estás protegido.';
+  aviso.classList.remove('oculto');
+  var caja=document.getElementById('chat-caja');
+  var p=document.createElement('p');p.className='msg sistema';
+  p.innerHTML='<span class="nombre">Canal Puente · Chat vigilado</span>Mensaje bloqueado. Fuera de Canal Puente pierdes tu garantía.';
+  caja.appendChild(p);aviso.scrollIntoView({behavior:'smooth',block:'center'});
+}
 // Chat: el mensaje aparece en el hilo, dirigido a la especialista, y ella responde
 var chatForm=document.getElementById('chat-form-titular');
 chatForm.addEventListener('submit',function(e){
   e.preventDefault();e.stopImmediatePropagation();
   var t=document.getElementById('chat-texto');if(!t.value.trim())return;
+  if(mensajeProhibido(t.value)){bloquearChat();t.value='';t.focus();return;}
+  document.getElementById('aviso-chat').classList.add('oculto');
   var caja=document.getElementById('chat-caja');
   var p=document.createElement('p');p.className='msg yo';
   p.innerHTML='<span class="nombre">Tú → Dra. Isabel Soler</span>';
@@ -297,6 +337,20 @@ chatForm.addEventListener('submit',function(e){
     caja.appendChild(r);r.scrollIntoView({behavior:'smooth',block:'center'});
   },900);
 },true);
+// Siguiente cita dentro, en un toque: se pide aquí y la especialista confirma aquí
+document.getElementById('btn-siguiente-cita').addEventListener('click',function(){
+  this.disabled=true;this.textContent='✓ Siguiente cita pedida dentro de Canal Puente';
+  decir('estado-cita','Siguiente cita pedida en un toque, dentro de Canal Puente y con tu garantía. La Dra. Isabel Soler te la confirma aquí mismo y te llegará el recordatorio al móvil.');
+  var caja=document.getElementById('chat-caja');
+  var p=document.createElement('p');p.className='msg yo';
+  p.innerHTML='<span class="nombre">Tú → Dra. Isabel Soler</span>Quiero pedir mi siguiente cita dentro de Canal Puente, en mi horario de tardes.';
+  caja.appendChild(p);
+  setTimeout(function(){
+    var r=document.createElement('p');r.className='msg ella';
+    r.innerHTML='<span class="nombre">Dra. Isabel Soler</span>Perfecto, te propongo el jueves siguiente a las 17:30. Queda en nuestro espacio compartido, con tu dinero protegido.';
+    caja.appendChild(r);
+  },900);
+});
 // Pedir cambio de cita por el chat (el Titular no se da cita a sí mismo)
 document.getElementById('btn-cambiar-cita').addEventListener('click',function(){
   var t=document.getElementById('chat-texto');
