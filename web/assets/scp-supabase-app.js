@@ -15,12 +15,12 @@ function labelInput(text,name,type='text',required=true){const l=make('label',''
 function showResult(target,title,copy,linkText,href){if(!target)return;target.replaceChildren();target.append(make('h3','',title),make('p','',copy));if(linkText&&href){const a=make('a','lp-entry-button',linkText);a.href=href;target.append(a)}target.hidden=false}
 function loginForm(parent,{mode='login',role=null,redirect=true}={}){
   const wrap=make('section','lp-supabase-auth');
-  const heading=make('h2','',mode==='signup'?'Crea tu cuenta SCP':'Inicia sesión en SCP');
+  const heading=make('h2','',mode==='signup'?'Crea tu cuenta SCP':'Entra a tu Cuenta Canal Puente');
   const form=make('form','lp-form-grid');
   const email=labelInput('Correo electrónico','email','email');email.querySelector('input').autocomplete='email';
   const password=labelInput('Contraseña','password','password');password.querySelector('input').minLength=8;
   const confirm=labelInput('Repite la contraseña','confirmPassword','password');confirm.querySelector('input').minLength=8;
-  const button=make('button','lp-entry-button lp-submit-button',mode==='signup'?'Crear cuenta y continuar':'Iniciar sesión');button.type='submit';
+  const button=make('button','lp-entry-button lp-submit-button',mode==='signup'?'Crear cuenta y continuar':'Entrar a mi cuenta');button.type='submit';
   const helper=make('p','lp-privacy-note','Esta es la cuenta SCP de correo y contraseña. SCP no ve ni almacena tu contraseña.');
   const feedback=make('p','lp-form-status');feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
   const toggle=make('button','lp-back-link',mode==='signup'?'Ya tengo cuenta · Iniciar sesión':'Crear una cuenta SCP');toggle.type='button';
