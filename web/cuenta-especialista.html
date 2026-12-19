@@ -15,6 +15,11 @@
 .progreso{height:22px;background:#002e2e22;border:2px solid #002e2e;border-radius:999px;overflow:hidden}.progreso i{display:block;height:100%;background:linear-gradient(90deg,#b87333,#c0c0c0,#ffda8b)}
 .fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.fase{border:2px solid #002e2e;border-radius:20px;padding:18px;background:#fff}.fase.hecha{border-color:#147a4d}.fase.custodia{border-color:#b8860b;background:#fff8df}.fase .importe{font-size:32px;font-weight:900}
 .oculto{display:none!important}
+.firma-normas{border:3px solid #ffda8b;border-radius:26px;background:#fff9e9;color:#002e2e;padding:24px;margin:16px 0}
+.firma-normas label{display:flex;gap:14px;align-items:flex-start;font-size:21px;font-weight:800;line-height:1.45;cursor:pointer}
+.firma-normas input[type=checkbox]{width:34px;height:34px;flex:none;margin-top:2px;accent-color:#701d37}
+.firma-normas .estado{font-size:19px;font-weight:800}
+.expulsion{border:3px solid #ffda8b;border-radius:22px;background:#701d37;color:#fff9e9;padding:20px 22px;margin:16px 0;font-size:21px;line-height:1.5}
 </style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
@@ -156,27 +161,32 @@
 <p>Firmado digitalmente al registrarte: identidad y colegiación comprobadas, comisión solo al vender dentro (20 % en tus primeras 10 ventas, bajando por tramos hasta el 10 %), primera oferta de más de 1.000 €, compromiso de 12 meses dentro, presupuesto obligatorio subido a Canal Puente tras cada visita y confirmado por el paciente en su móvil, auditorías con paciente misterioso, penalización y pérdida de tu fianza retenida si cazas un cliente fuera o no subes un presupuesto, paridad de precios dentro y fuera, desaparición del buscador si intentas la fuga, y escudo para el especialista honesto: tu reputación, tu fama y tu marca protegidas.</p>
 <button class="btn" data-accion="estado-contrato" data-mensaje="Tu contrato firmado está guardado en tu cuenta.">Ver mi contrato</button>
 <p class="estado" id="estado-contrato"></p></section>
-<section class="panel" id="normas"><h2>Normas de la casa</h2>
-<div class="normas"><p style="font-size:20px">En Canal Puente nos blindamos por todos lados, con sensatez y protegiendo al especialista honesto.</p>
+<section class="panel" id="normas"><h2>Normas de la casa · Especialista</h2>
+<div class="normas"><p style="font-size:20px">Estas son <strong>tus normas como Especialista</strong>: las que te corresponden a ti. Las lees y las firmas antes de registrarte. Protegen al especialista honesto, su reputación, su fama y su marca, y blindan el puente por todos lados.</p>
 <ul>
-<li><strong>Primera oferta seria:</strong> nunca una primera visita. La primera oferta debe superar 1.000 € —implante en odontología, coste mínimo equivalente en derecho y medicina—. Las visitas se desbloquean tras tu primera venta dentro.</li>
-<li><strong>Compromiso de 12 meses:</strong> todo cliente que llega por Canal Puente se atiende dentro durante 12 meses.</li>
-<li><strong>Custodia hasta el final:</strong> no se libera nada hasta terminar primero el servicio completo y luego la garantía de ese servicio. En un implante, ni un euro hasta terminar todas las etapas del tratamiento y pasar mínimo 1 mes probando el diente.</li>
+<li><strong>Primera oferta seria:</strong> nunca una primera visita. Tu primera oferta debe superar 1.000 € —implante en odontología, coste mínimo equivalente en derecho y medicina—. Las visitas se desbloquean tras tu primera venta dentro.</li>
+<li><strong>Compromiso de 12 meses:</strong> todo cliente que llega por Canal Puente se atiende dentro de Canal Puente durante 12 meses. El cliente de esta plataforma no se lleva a ningún lado, ni pagando.</li>
+<li><strong>Presupuesto obligatorio tras cada visita:</strong> por protocolo le dices al paciente todo lo que tiene y le haces presupuesto; ese presupuesto, entero, lo subes obligatoriamente a Canal Puente antes de tratar nada nuevo. El paciente confirma en su móvil si es todo el que le diste. Sin subirlo, o con doble presupuesto, sanción.</li>
+<li><strong>Comisión decreciente, solo al vender dentro:</strong> 20 % en tus primeras 10 ventas dentro, 15 % de la 11 a la 25, 12 % de la 26 a la 50 y 10 % desde la 51. Sin suscripción al principio. Es como un juego: cada rango que sumas vendiendo dentro baja tu comisión y suma ventajas.</li>
+<li><strong>Tu fianza retenida:</strong> dejas una fianza retenida, pactada en tu contrato, que pierdes si cazas clientes fuera de Canal Puente o incumples estas normas.</li>
 <li><strong>Paridad de precios:</strong> no puedes ofrecer fuera de Canal Puente un precio más barato que dentro para el mismo servicio a un cliente venido de Canal Puente. Fuera no sale más barato.</li>
 <li><strong>Quien intenta la fuga desaparece del buscador:</strong> si intentas sacar clientes fuera, dejas de mostrarte en el buscador y en las coincidencias de Canal Puente.</li>
-<li><strong>Tu fianza retenida:</strong> dejas una fianza retenida, pactada en tu contrato, que pierdes si cazas clientes fuera de Canal Puente. El cliente de esta plataforma no se lleva a ningún lado, ni pagando.</li>
-<li><strong>Historia solo con el paciente presente:</strong> se abre dentro escaneando el QR de su Tarjeta Canal Puente o con el código de visita que le llega a su móvil en esa visita. El código cambia cada 60 segundos y caduca. Sin paciente y sin su código, no se abre.</li>
-<li><strong>Urgencia registrada:</strong> sin el paciente, solo su resumen vital (alergias y medicación) y solo en urgencia, con el motivo escrito dentro de Canal Puente. Queda registrado, el paciente recibe aviso en su móvil y Canal Puente lo revisa.</li>
-<li><strong>Chat vigilado:</strong> no se comparten teléfonos, correos ni WhatsApp. Fuera no hay custodia, ni escudo, ni estrellas.</li>
-<li><strong>Contrato con penalización:</strong> llevarse un cliente fuera incumple tu contrato: penalización pactada y posible pérdida de cuenta, reputación y nivel.</li>
-<li><strong>Presupuesto obligatorio tras cada visita:</strong> por protocolo le dices al paciente todo lo que tiene y le haces presupuesto; ese presupuesto, entero, lo subes obligatoriamente a Canal Puente antes de tratar nada nuevo. Sin subirlo, sanción según tu contrato.</li>
-<li><strong>Contra el doble presupuesto:</strong> el paciente confirma en su móvil si el presupuesto subido es todo el que le diste. Si le diste otro mayor fuera, puede denunciarlo con recompensa: +500 puntos, nivel y escudo gratis. Denunciar le sale más rentable que picar.</li>
-<li><strong>Aviso al paciente tras cada visita:</strong> al salir le preguntamos «¿Te han ofrecido más tratamiento?» y puede publicar su solicitud dentro en un toque. La venta nueva nace dentro del puente.</li>
 <li><strong>Paciente misterioso:</strong> Canal Puente hace auditorías con paciente misterioso, como las grandes marcas. Cualquier visita puede ser una auditoría.</li>
-<li><strong>Comisión decreciente:</strong> 20 % en tus primeras 10 ventas dentro, 15 % de la 11 a la 25, 12 % de la 26 a la 50 y 10 % desde la 51. Solo cuando vendes dentro y sin suscripción al principio. Cada venta fuera no baja tu tramo.</li>
+<li><strong>Aviso al paciente tras cada visita:</strong> al salir le preguntamos «¿Te han ofrecido más tratamiento?» y puede publicar su solicitud dentro en un toque. La venta nueva nace dentro del puente, y denunciar una oferta de fuera le paga más que picar.</li>
+<li><strong>Custodia hasta el final:</strong> no se libera nada hasta terminar primero el servicio completo y luego la garantía de ese servicio. En un implante, ni un euro hasta terminar todas las etapas del tratamiento y pasar mínimo 1 mes probando el diente.</li>
+<li><strong>Historia solo con el paciente presente:</strong> se abre dentro escaneando el QR de su Tarjeta Canal Puente o con el código de visita que le llega a su móvil en esa visita. El código cambia cada 60 segundos y caduca. Sin paciente y sin su código, no se abre. En urgencia, solo su resumen vital, con motivo registrado y aviso a su móvil.</li>
+<li><strong>Chat vigilado:</strong> no se comparten teléfonos, correos ni WhatsApp. Fuera no hay custodia, ni escudo, ni estrellas.</li>
 <li><strong>Vender dentro sale más barato:</strong> liquidación, reputación, tienda y herramientas mejoran por niveles bronce, plata y oro según tus ventas dentro. La publicidad en vídeo se desbloquea en Oro.</li>
-<li><strong>Devolución del cliente según su antigüedad:</strong> si hay un problema verificado y el cliente no está suscrito al escudo, Canal Puente le devuelve el 50 % en su primera etapa dentro, el 70 % si ya ha hecho más de 10 servicios dentro y el 90 % a partir de 20 servicios, subiendo así con su categoría en la plataforma. Con su escudo suscrito, la devolución es del 100 %. Fuera del puente no hay esta protección.</li>
-</ul></div></section>
+</ul>
+<div class="expulsion">⛔ <strong>Fraude confirmado = expulsión inmediata.</strong> Si se confirma que has hecho fraude, doble presupuesto o que has cazado un cliente fuera del puente, quedas expulsado de Canal Puente y de todo su ecosistema: pierdes tu cuenta, tu reputación, tu nivel y tu fianza, y pagas la penalización de tu contrato. Sin vuelta.</div>
+</div>
+<form class="firma-normas" id="firma-normas-especialista">
+<h3 style="font-size:26px;margin:0 0 12px">✍️ Firma antes de registrarte</h3>
+<p style="font-size:19px;line-height:1.5">Sin firmar las normas de la casa no hay registro. Al firmar aceptas tus normas de Especialista y la expulsión inmediata si se confirma fraude.</p>
+<label><input type="checkbox" id="firma-especialista-check" required> Firmo las normas de la casa antes de registrarme</label>
+<p><button class="btn granate" type="submit" style="font-size:20px;padding:16px 26px">Firmar y seguir con mi registro</button></p>
+<p class="estado" id="estado-firma-especialista"></p>
+</form></section>
 </main>
 <footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html">Salir y entrar con otra cuenta</a></footer>
 <script src="/assets/cp-cuenta.js"></script>
@@ -245,6 +255,15 @@ document.getElementById('presupuesto-form').addEventListener('submit',function(e
       importe=Number(document.getElementById('presupuesto-importe').value);
   decir('estado-presupuesto','✅ Presupuesto completo subido a Canal Puente: '+cliente+' · '+detalle+' · '+importe.toLocaleString('es-ES')+' €. El paciente lo confirma en su móvil: «¿Es este todo el presupuesto que te dieron?». Si se contrata, nace dentro, en custodia hasta terminar el servicio completo y su garantía.');
   this.reset();
+});
+
+// Firma de las normas de la casa del Especialista antes del registro
+document.getElementById('firma-normas-especialista').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  if(!document.getElementById('firma-especialista-check').checked){
+    decir('estado-firma-especialista','⛔ Sin firmar las normas de la casa no hay registro. Marca la casilla de firma.');return;
+  }
+  decir('estado-firma-especialista','✅ Normas de la casa del Especialista firmadas antes de registrarte. Queda registrado: fraude confirmado = expulsión inmediata de Canal Puente y de todo su ecosistema, con pérdida de fianza y penalización.');
 });
 })();
 </script></body></html>
