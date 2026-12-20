@@ -22,7 +22,7 @@
     $('receipt').hidden = false;
     const receipt = item.name + ' · ' + Number(capture.amount.value).toFixed(2) + ' €\nReferencia Sandbox: ' + capture.id;
     $('receipt-text').textContent = receipt;
-    $('followup').href = 'https://wa.me/34673735059?text=' + encodeURIComponent('Hola, he completado una demostración de pago Sandbox en SCP.\n' + receipt);
+    $('followup').href = 'https://wa.me/34673735059?text=' + encodeURIComponent('Hola, he completado una demostración de pago Sandbox en Canal Puente.\n' + receipt);
     status('Demostración Sandbox confirmada. No se ha cobrado dinero real.');
   }
 
@@ -79,7 +79,7 @@
                 amount: { currency_code: 'EUR', value: Number(item.amount).toFixed(2) }
               }],
               application_context: {
-                brand_name: 'Servicios Canal Puente SCP',
+                brand_name: 'Canal Puente: plataforma integral de servicios',
                 shipping_preference: 'NO_SHIPPING',
                 user_action: 'PAY_NOW'
               }

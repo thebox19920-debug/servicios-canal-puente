@@ -38,16 +38,16 @@ const services=[
 {id:'a-medida',area:'otros',label:'Servicios a medida',aliases:['servicios a medida','servicio a medida']}
 ];
 const demands=[
-{code:'SCP-T-41001',title:'Consulta inicial con abogado de extranjería',areaId:'tramites',serviceId:'abogado',ubicacion:'Barcelona, Gràcia',importe:'80–130 €',description:'Orientación inicial para revisar una consulta de extranjería y ordenar la documentación disponible.',keywords:'abogada legal abogado inmigracion'},
-{code:'SCP-T-41002',title:'Trámite de renovación de residencia',areaId:'tramites',serviceId:'extranjeria',ubicacion:'Madrid, Centro',importe:'120–180 €',description:'Apoyo para comprobar los documentos y pasos de una renovación antes de presentar la solicitud.',keywords:'permiso residencia tramite extranjeria renovacion'},
-{code:'SCP-T-41003',title:'Limpieza dental y revisión preventiva',areaId:'salud',serviceId:'limpieza-dental',ubicacion:'Valencia, Extramurs',importe:'80–130 €',description:'Busca una valoración inicial y conocer por escrito el alcance antes de reservar.',keywords:'dentista higiene dental boca'},
-{code:'SCP-T-41004',title:'Cuidados de apoyo a domicilio',areaId:'salud',serviceId:'cuidados',ubicacion:'Barcelona, Sant Andreu',importe:'15–20 €/h',description:'Acompañamiento cotidiano y apoyo personal con horarios que se acordarán previamente.',keywords:'mayores cuidado cuidadora cuidador sad'},
-{code:'SCP-T-41005',title:'Búsqueda de vivienda de alquiler',areaId:'vivienda',serviceId:'alquiler',ubicacion:'Sevilla, Triana',importe:'180–260 €',description:'Apoyo para localizar opciones adecuadas y organizar los documentos del alquiler.',keywords:'piso inmobiliaria alquiler casa'},
-{code:'SCP-T-41006',title:'Clases de idiomas para conversación',areaId:'academia',serviceId:'idiomas',ubicacion:'Online / Internacional',importe:'18–28 €/h',description:'Busca clases prácticas con objetivos personalizados y disponibilidad por acordar.',keywords:'idiomas inglés francés formación'},
-{code:'SCP-T-41007',title:'Primera consulta de atención psicológica',areaId:'bienestar',serviceId:'psicologia',ubicacion:'Madrid, Retiro · Online',importe:'45–65 €/sesión',description:'Busca conocer opciones de atención y las condiciones del acompañamiento profesional.',keywords:'salud mental psicologo psicologa terapia'},
-{code:'SCP-T-41008',title:'Orientación nutricional personalizada',areaId:'bienestar',serviceId:'nutricion',ubicacion:'París, Francia · Online',importe:'40–70 €/consulta',description:'Consulta orientativa sobre hábitos y planificación alimentaria individual.',keywords:'nutricionista alimentación dieta'},
-{code:'SCP-T-41009',title:'Diseño web para pequeño negocio',areaId:'otros',serviceId:'web-comunicacion',ubicacion:'Bogotá, Colombia · Online',importe:'400–700 €',description:'Página sencilla para presentar la actividad, servicios y vías de contacto.',keywords:'diseño digital internet comunicación'},
-{code:'SCP-T-41010',title:'Asesoría general para una gestión personal',areaId:'otros',serviceId:'asesoria-general',ubicacion:'Lisboa, Portugal · Online',importe:'60–100 €',description:'Orientación inicial para identificar opciones y ordenar los siguientes pasos.',keywords:'asesoría orientación servicios a medida'}
+{code:'CP-T-41001',title:'Consulta inicial con abogado de extranjería',areaId:'tramites',serviceId:'abogado',ubicacion:'Barcelona, Gràcia',importe:'80–130 €',description:'Orientación inicial para revisar una consulta de extranjería y ordenar la documentación disponible.',keywords:'abogada legal abogado inmigracion'},
+{code:'CP-T-41002',title:'Trámite de renovación de residencia',areaId:'tramites',serviceId:'extranjeria',ubicacion:'Madrid, Centro',importe:'120–180 €',description:'Apoyo para comprobar los documentos y pasos de una renovación antes de presentar la solicitud.',keywords:'permiso residencia tramite extranjeria renovacion'},
+{code:'CP-T-41003',title:'Limpieza dental y revisión preventiva',areaId:'salud',serviceId:'limpieza-dental',ubicacion:'Valencia, Extramurs',importe:'80–130 €',description:'Busca una valoración inicial y conocer por escrito el alcance antes de reservar.',keywords:'dentista higiene dental boca'},
+{code:'CP-T-41004',title:'Cuidados de apoyo a domicilio',areaId:'salud',serviceId:'cuidados',ubicacion:'Barcelona, Sant Andreu',importe:'15–20 €/h',description:'Acompañamiento cotidiano y apoyo personal con horarios que se acordarán previamente.',keywords:'mayores cuidado cuidadora cuidador sad'},
+{code:'CP-T-41005',title:'Búsqueda de vivienda de alquiler',areaId:'vivienda',serviceId:'alquiler',ubicacion:'Sevilla, Triana',importe:'180–260 €',description:'Apoyo para localizar opciones adecuadas y organizar los documentos del alquiler.',keywords:'piso inmobiliaria alquiler casa'},
+{code:'CP-T-41006',title:'Clases de idiomas para conversación',areaId:'academia',serviceId:'idiomas',ubicacion:'Online / Internacional',importe:'18–28 €/h',description:'Busca clases prácticas con objetivos personalizados y disponibilidad por acordar.',keywords:'idiomas inglés francés formación'},
+{code:'CP-T-41007',title:'Primera consulta de atención psicológica',areaId:'bienestar',serviceId:'psicologia',ubicacion:'Madrid, Retiro · Online',importe:'45–65 €/sesión',description:'Busca conocer opciones de atención y las condiciones del acompañamiento profesional.',keywords:'salud mental psicologo psicologa terapia'},
+{code:'CP-T-41008',title:'Orientación nutricional personalizada',areaId:'bienestar',serviceId:'nutricion',ubicacion:'París, Francia · Online',importe:'40–70 €/consulta',description:'Consulta orientativa sobre hábitos y planificación alimentaria individual.',keywords:'nutricionista alimentación dieta'},
+{code:'CP-T-41009',title:'Diseño web para pequeño negocio',areaId:'otros',serviceId:'web-comunicacion',ubicacion:'Bogotá, Colombia · Online',importe:'400–700 €',description:'Página sencilla para presentar la actividad, servicios y vías de contacto.',keywords:'diseño digital internet comunicación'},
+{code:'CP-T-41010',title:'Asesoría general para una gestión personal',areaId:'otros',serviceId:'asesoria-general',ubicacion:'Lisboa, Portugal · Online',importe:'60–100 €',description:'Orientación inicial para identificar opciones y ordenar los siguientes pasos.',keywords:'asesoría orientación servicios a medida'}
 ];
 const specialists=[
 {name:'Gabinete Puente Legal',areaId:'tramites',serviceId:'abogado',ubicacion:'Barcelona, Gràcia',tarifa:'110 € (orientativa)',keywords:'abogada abogado extranjeria residencia inmigracion'},
@@ -59,7 +59,7 @@ const specialists=[
 {name:'Centro Serena',areaId:'bienestar',serviceId:'psicologia',ubicacion:'Madrid, Retiro · Online',tarifa:'55 €/sesión (orientativa)',keywords:'psicologia psicologo atencion salud emocional'},
 {name:'Nutrición Horizonte',areaId:'bienestar',serviceId:'nutricion',ubicacion:'París, Francia · Online',tarifa:'58 €/consulta (orientativa)',keywords:'nutrición nutricionista alimentación bienestar'},
 {name:'Estudio Lumen Digital',areaId:'otros',serviceId:'web-comunicacion',ubicacion:'Bogotá, Colombia · Online',tarifa:'560 € (orientativa)',keywords:'diseño web comunicación digital internet'},
-{name:'Orientación Cercana SCP',areaId:'otros',serviceId:'asesoria-general',ubicacion:'Lisboa, Portugal · Online',tarifa:'85 € (orientativa)',keywords:'asesoría general orientación acompañamiento'}
+{name:'Orientación Cercana Canal Puente',areaId:'otros',serviceId:'asesoria-general',ubicacion:'Lisboa, Portugal · Online',tarifa:'85 € (orientativa)',keywords:'asesoría general orientación acompañamiento'}
 ];
 const normalize=value=>String(value||'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\/-]/g,' ').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
 const SCP_WORLD_DATA_REV='ab77d11f438f439e3f7ed2680463cbd1f861ec15';
@@ -363,7 +363,7 @@ const state=queryState(),location=normalize(locationInput.value);renderAreaOptio
 const ds=demands.filter(item=>cardMatches(item,state,location)),ss=specialists.filter(item=>cardMatches(item,state,location));
 demandsRoot.replaceChildren(...ds.map(item=>createCard(item,'demand')));offersRoot.replaceChildren(...ss.map(item=>createCard(item,'offer')));
 demandCount.textContent='('+ds.length+')';offerCount.textContent='('+ss.length+')';const total=ds.length+ss.length;
-status.textContent='Mostrando '+total+' solicitudes y servicios de referencia SCP.';empty.hidden=total>0
+status.textContent='Mostrando '+total+' solicitudes y servicios de referencia Canal Puente.';empty.hidden=total>0
 }
 let scrollTimer;const scrollToMarket=()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>market.scrollIntoView({behavior:'smooth',block:'start'}),180)};
 form.addEventListener('submit',event=>{event.preventDefault();servicePickerDetails.open=false;locationPickerDetails.open=false;render();market.scrollIntoView({behavior:'smooth',block:'start'})});

@@ -14,7 +14,7 @@ function showLogin(text=''){
  const existing=main?.querySelector('#'+loginFormId);
  if(existing){if(text)message(text);return}
  if(!main||!db?.auth?.signInWithPassword){
-  message(text||'No se ha podido cargar el formulario automático. Usa «Iniciar sesión en SCP» para continuar.');
+  message(text||'No se ha podido cargar el formulario automático. Usa «Iniciar sesión en Canal Puente» para continuar.');
   return;
  }
  const box=document.createElement('form');box.id=loginFormId;box.className='notice';
@@ -26,7 +26,7 @@ function showLogin(text=''){
  box.append(emailLabel,passLabel,button);main.insertBefore(box,codeForm);
  if(signin)signin.hidden=true;
  box.addEventListener('submit',async event=>{
-  event.preventDefault();button.disabled=true;message('Verificando tu cuenta SCP…');
+  event.preventDefault();button.disabled=true;message('Verificando tu cuenta Canal Puente…');
   try{
    const {error}=await db.auth.signInWithPassword({email:email.value.trim().toLowerCase(),password:pass.value});
    if(error)throw error;
@@ -34,19 +34,19 @@ function showLogin(text=''){
   }catch(error){message(error.message||'No se pudo iniciar sesión.')}
   finally{button.disabled=false}
  });
- if(text)message(text);else message('Inicia sesión con tu cuenta SCP para continuar.');
+ if(text)message(text);else message('Inicia sesión con tu cuenta Canal Puente para continuar.');
 }
 async function verifyAccount(){
  const token=await sessionToken();
  if(!token){showLogin();return}
  const response=await fetch('/api/portal/me?flow=reserved',{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'same-origin'});
  const data=await response.json().catch(()=>({}));
- if(response.status===401){showLogin(data.error||'Inicia sesión con tu cuenta SCP para continuar.');return}
+ if(response.status===401){showLogin(data.error||'Inicia sesión con tu cuenta Canal Puente para continuar.');return}
  if(!response.ok)throw Error(data.error||'No se pudo comprobar la cuenta. Inténtalo de nuevo.');
- if(!data.admin){codeForm.hidden=true;if(signin)signin.hidden=true;message(data.adminIssue||'Esta cuenta no tiene permisos de Administración SCP.');return}
+ if(!data.admin){codeForm.hidden=true;if(signin)signin.hidden=true;message(data.adminIssue||'Esta cuenta no tiene permisos de Administración Canal Puente.');return}
  const login=main?.querySelector('#'+loginFormId);if(login)login.remove();
  if(signin)signin.hidden=true;
- codeForm.hidden=false;message('Cuenta autorizada. Introduce tu código de acceso SCP.');
+ codeForm.hidden=false;message('Cuenta autorizada. Introduce tu código de acceso Canal Puente.');
 }
 verifyAccount().catch(error=>showLogin(error.message||'No se pudo comprobar la cuenta. Usa el enlace para iniciar sesión y vuelve a intentarlo.'));
 codeForm.addEventListener('submit',async event=>{
