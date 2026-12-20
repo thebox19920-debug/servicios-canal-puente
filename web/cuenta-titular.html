@@ -180,6 +180,41 @@ nav.menu button.espacio-apagado{opacity:.55;filter:grayscale(.8);border-style:da
 .estado-espacio{border:2px dashed #ffda8b;border-radius:18px;background:#002e2e;color:#fff9e9;padding:16px 20px;margin:14px 0 4px;font-size:19px;line-height:1.5;font-weight:700}
 .estado-espacio.activo{border-style:solid;border-color:#91efca}
 .estado-espacio strong{color:#ffda8b}
+
+/* ===== Fusion 2026-12-20: lo mejor de cada version =====
+   De la otra version: letra mas grande, botones mas altos, foco visible,
+   ventana de pago clara y textos cortos. De la nuestra: seriedad,
+   elegancia futurista, Mi perfil claro y blindaje completo. */
+main{font-size:20px;line-height:1.55;overflow-wrap:anywhere}
+main *{box-sizing:border-box;min-width:0}
+main p,main li,main label,main .desc,main .details,main .confianza,main .nota,main .custodia,main .estado,main .msg,main .end,main .meta{font-size:clamp(20px,1.35vw,22px);line-height:1.55}
+main small{font-size:15px}
+main button,main .btn,main summary{min-height:62px;height:auto;cursor:pointer;white-space:normal;font-size:21px;padding:14px 22px}
+main .ad .acciones .btn{min-height:66px}
+main .compatible .botones .btn{min-height:66px;font-size:21px}
+main .cerrar-sesion{min-height:54px;font-size:19px;padding:12px 26px}
+main :focus-visible{outline:4px solid #ffda8b;outline-offset:2px;box-shadow:0 0 0 7px #002e2e}
+main input,main textarea,main select{max-width:100%;font-size:20px;padding:12px;border-radius:12px}
+main input[type=checkbox],main input[type=radio]{width:28px;height:28px}
+nav.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:16px 18px;border-radius:16px}
+.compatible .precio-oferta .importe{font-size:44px}
+.compatible .confianza{font-size:19px}
+.compatible .oferta{font-size:20px}
+.perfil-completo{font-size:21px}
+.perfil-completo li{font-size:21px}
+.paso-pago{background:#002e2ed9;backdrop-filter:blur(4px)}
+.paso-pago .caja{border-radius:28px;padding:34px;box-shadow:0 30px 80px #000a,0 0 0 6px #002e2e,0 0 44px #ffda8b55}
+.paso-pago h3{font-size:38px}
+.paso-pago .btn{min-height:70px;font-size:23px;border-radius:16px}
+.mi-perfil-etiqueta{font-size:18px}
+.perfil-figura figcaption{font-size:18px}
+.circuito li{font-size:19px}
+.circuito li small{font-size:16px}
+.secciones-nota{font-size:19px}
+.estado-espacio{font-size:20px}
+@media(max-width:680px){main{padding:10px}.compatible{padding:16px}.compatible .pic-protegida{width:64px;height:64px;font-size:26px}.compatible .botones .btn{flex:1 1 100%}.paso-pago .caja{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){main *{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
@@ -191,7 +226,7 @@ nav.menu button.espacio-apagado{opacity:.55;filter:grayscale(.8);border-style:da
 <h1>María García López</h1>
 <p class="quien">✓ Titular · Identidad comprobada</p>
 <ul class="perfil-resumen"><li><strong>3</strong><span>mis anuncios</span></li><li><strong>Plata</strong><span>nivel de mi tarjeta</span></li><li><strong>6</strong><span>servicios dentro</span></li></ul>
-<label class="btn" for="input-foto-perfil" style="cursor:pointer">📷 Cambiar mi foto de perfil</label>
+<label class="btn" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" for="input-foto-perfil" style="cursor:pointer">📷 Cambiar mi foto de perfil</label>
 <input id="input-foto-perfil" type="file" accept="image/*" class="oculto">
 <p class="estado" id="estado-foto"></p>
 </div>
@@ -212,7 +247,7 @@ nav.menu button.espacio-apagado{opacity:.55;filter:grayscale(.8);border-style:da
 </section>
 
 <section class="circuito" aria-label="Tu circuito, en orden">
-<h2>Tu circuito, en orden</h2>
+<h2>Cómo funciona el match en cinco pasos</h2>
 <p class="circuito-nota">Siempre los mismos cinco pasos, en este orden. Sin saltos.</p>
 <ol>
 <li><span class="paso-num">1</span>Mis anuncios<small>Publicas lo que buscas, con tu precio y tus normas.</small></li>
@@ -261,7 +296,7 @@ nav.menu button.espacio-apagado{opacity:.55;filter:grayscale(.8);border-style:da
 <button class="btn" data-alternar="ad-dental">Desactivar anuncio</button></div>
 <div class="compatibles oculto" id="compatibles-dental" aria-live="polite">
 <h4>Paso 2 · Perfiles sugeridos</h4>
-<div class="nota"><p>Estos son los especialistas que la plataforma te sugiere por compatibilidad con tu anuncio. <strong>Identidad protegida:</strong> sin nombre ni clínica hasta el pago, para que nadie se salte el puente.</p><ol class="pasos-mini"><li><strong>Paso 3:</strong> toca «Solicitar match» en el perfil que elijas.</li><li><strong>Paso 4:</strong> pagas en custodia. Sin pago no hay match ni se pasa ningún dato.</li><li><strong>Paso 5:</strong> solo al pagar se revela la identidad y se abre vuestro espacio compartido. Los demás perfiles se cierran.</li></ol></div>
+<div class="nota"><p><strong>Identidad protegida:</strong> sin nombre ni clínica hasta el pago.</p><ol class="pasos-mini"><li><strong>Solicitar match</strong> entra a pagar en custodia.</li><li><strong>Sin pago</strong> no hay match ni se pasa ningún dato.</li><li><strong>Al pagar</strong> se revela la identidad y se abre el espacio compartido.</li></ol></div>
 <div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
 <div class="datos"><strong data-nombre-protegido="dental-a">Especialista dental verificado · A</strong><br><span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Dentista · Implantes · Zona: Barcelona y alrededores · ★ 4,9 (38 comentarios verificados)</div>
 <p class="oferta">Oferta: <b>implante completo</b>. Presupuesto cerrado antes de empezar, con garantía por escrito.</p><div class="precio-oferta"><span class="importe">1.050 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>
@@ -323,7 +358,7 @@ nav.menu button.espacio-apagado{opacity:.55;filter:grayscale(.8);border-style:da
 <button class="btn" data-alternar="ad-juridico">Activar anuncio</button></div>
 <div class="compatibles oculto" id="compatibles-juridico" aria-live="polite">
 <h4>Paso 2 · Perfiles sugeridos</h4>
-<div class="nota"><p><strong>Primero activa tu anuncio.</strong></p><p>Estos son los especialistas que la plataforma te sugiere por compatibilidad con tu anuncio. <strong>Identidad protegida:</strong> sin nombre ni clínica hasta el pago, para que nadie se salte el puente.</p><ol class="pasos-mini"><li><strong>Paso 3:</strong> toca «Solicitar match» en el perfil que elijas.</li><li><strong>Paso 4:</strong> pagas en custodia. Sin pago no hay match ni se pasa ningún dato.</li><li><strong>Paso 5:</strong> solo al pagar se revela la identidad y se abre vuestro espacio compartido. Los demás perfiles se cierran.</li></ol></div>
+<div class="nota"><p><strong>Primero activa tu anuncio.</strong></p><p><strong>Identidad protegida:</strong> sin nombre ni clínica hasta el pago.</p><ol class="pasos-mini"><li><strong>Solicitar match</strong> entra a pagar en custodia.</li><li><strong>Sin pago</strong> no hay match ni se pasa ningún dato.</li><li><strong>Al pagar</strong> se revela la identidad y se abre el espacio compartido.</li></ol></div>
 <div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
 <div class="datos"><strong data-nombre-protegido="juridico-a">Especialista jurídico verificado · A</strong><br><span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Abogacía · Contratos · Zona: Barcelonès norte · ★ 4,9 (27 comentarios verificados)</div>
 <p class="oferta">Oferta: <b>revisión completa de contrato</b>, en lenguaje claro, antes de firmar nada.</p><div class="precio-oferta"><span class="importe">120 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo</span></div>
@@ -385,7 +420,7 @@ nav.menu button.espacio-apagado{opacity:.55;filter:grayscale(.8);border-style:da
 <button class="btn" data-alternar="ad-salud">Activar anuncio</button></div>
 <div class="compatibles oculto" id="compatibles-salud" aria-live="polite">
 <h4>Paso 2 · Perfiles sugeridos</h4>
-<div class="nota"><p><strong>Primero activa tu anuncio.</strong></p><p>Estos son los especialistas que la plataforma te sugiere por compatibilidad con tu anuncio. <strong>Identidad protegida:</strong> sin nombre ni clínica hasta el pago, para que nadie se salte el puente.</p><ol class="pasos-mini"><li><strong>Paso 3:</strong> toca «Solicitar match» en el perfil que elijas.</li><li><strong>Paso 4:</strong> pagas en custodia. Sin pago no hay match ni se pasa ningún dato.</li><li><strong>Paso 5:</strong> solo al pagar se revela la identidad y se abre vuestro espacio compartido. Los demás perfiles se cierran.</li></ol></div>
+<div class="nota"><p><strong>Primero activa tu anuncio.</strong></p><p><strong>Identidad protegida:</strong> sin nombre ni clínica hasta el pago.</p><ol class="pasos-mini"><li><strong>Solicitar match</strong> entra a pagar en custodia.</li><li><strong>Sin pago</strong> no hay match ni se pasa ningún dato.</li><li><strong>Al pagar</strong> se revela la identidad y se abre el espacio compartido.</li></ol></div>
 <div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
 <div class="datos"><strong data-nombre-protegido="salud-a">Especialista de salud verificado · A</strong><br><span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Medicina privada · Revisión completa · Zona: Barcelona ciudad · ★ 4,9 (31 comentarios verificados)</div>
 <p class="oferta">Oferta: <b>revisión médica completa</b>, con resultados en lenguaje claro.</p><div class="precio-oferta"><span class="importe">130 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo</span></div>
