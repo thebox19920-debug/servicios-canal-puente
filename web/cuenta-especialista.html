@@ -160,6 +160,15 @@
 <p class="estado" id="estado-oferta"></p></form>
 <div class="card oculto" id="oferta-publicada"><h3>✅ Tu primera oferta está publicada</h3><p id="oferta-resumen"></p>
 <p>Al completar esta primera venta dentro, se desbloquea publicar visitas y sumas nivel de ventas, reputación y tienda más barata.</p></div>
+<div class="card" style="margin-top:22px"><h3>💛 Anuncios compatibles: solicita enviar tu oferta</h3>
+<p>Puedes <strong>solicitar enviar tu oferta</strong> a un anuncio compatible, pero <strong>no decides tú: decide el titular, que es quien paga</strong>. Tu solicitud le llega a su bandeja «Match solicitado por especialistas» con tu identidad protegida y tu precio. Solo si él toca «Pagar oferta» se activa el match, se revelan los datos y se abre el espacio compartido. Sin su pago, no hay datos ni match.</p>
+<div style="border-top:1px solid #002e2e33;padding-top:14px">
+<p><strong>«Busco implante dental»</strong> · Odontología · Puente Dental<br>
+Presupuesto del titular: <strong>700–1.100 €</strong> · Zona: Barcelona · Día y hora preferentes: lunes a jueves, 16:00–20:00<br>
+<span>🔒 Identidad del titular protegida hasta el pago: sin nombre ni datos de contacto.</span></p>
+<p>Tu oferta: <b>implante completo, 1.050 €</b>, presupuesto cerrado con garantía por escrito, en custodia hasta terminar el servicio completo y su garantía.</p>
+<button class="btn granate" id="btn-solicitar-oferta">Solicitar enviar mi oferta</button>
+<p class="estado" id="estado-solicitar-oferta" aria-live="polite"></p></div></div>
 </section>
 
 <section class="panel" id="reputacion"><h2>Mi reputación</h2>
@@ -175,6 +184,7 @@
 <ul>
 <li><strong>Primera oferta seria:</strong> nunca una primera visita. Tu primera oferta debe superar 1.000 € —implante en odontología, coste mínimo equivalente en derecho y medicina—. Las visitas se desbloquean tras tu primera venta dentro.</li>
 <li><strong>Identidad protegida hasta el pago:</strong> antes del pago el titular no ve tu nombre completo, tu clínica, tu dirección, tu teléfono, tu correo ni tu colegiación completa: solo tu especialidad, tu zona general, tus estrellas y el precio de tu oferta, en una tarjeta estándar igual para todos. Tu identidad se revela solo tras su pago en custodia. Así nadie puede saltarse el puente.</li>
+<li><strong>Match solicitado por especialistas:</strong> puedes solicitar enviar tu oferta a un anuncio compatible y le llegará a la bandeja del titular con tu identidad protegida y tu precio, pero no decides tú: decide el titular, que es quien paga. Solo su «Pagar oferta» activa el match.</li>
 <li><strong>El pago es el match:</strong> el titular elige tu oferta pagando su precio en custodia, sin esperar solicitud ni aceptación por separado. Al pagar te llega el aviso de match pagado a tu cuenta, se revelan los datos y se abre vuestro espacio compartido; los demás especialistas de ese anuncio se cierran. Sin pago no hay datos ni espacio compartido.</li>
 <li><strong>Compromiso de 12 meses:</strong> todo cliente que llega por Canal Puente se atiende dentro de Canal Puente durante 12 meses. El cliente de esta plataforma no se lleva a ningún lado, ni pagando.</li>
 <li><strong>Presupuesto obligatorio tras cada visita:</strong> por protocolo le dices al paciente todo lo que tiene y le haces presupuesto; ese presupuesto, entero, lo subes obligatoriamente a Canal Puente antes de tratar nada nuevo. El paciente confirma en su móvil si es todo el que le diste. Sin subirlo, o con doble presupuesto, sanción.</li>
@@ -322,10 +332,33 @@ function pintarSolicitud(){
   caja.innerHTML=html+'<br><button class="reiniciar-match" data-reiniciar-match>↩ Reiniciar el circuito para probarlo otra vez</button>';
 }
 document.addEventListener('click',function(e){
-  if(e.target.closest('[data-reiniciar-match]')){guardarEstadoMatch(null);pintarSolicitud();}
+  if(e.target.closest('[data-reiniciar-match]')){guardarEstadoMatch(null);pintarSolicitud();pintarSolicitarOferta();}
 });
 pintarSolicitud();
 setInterval(pintarSolicitud,2000);
+// Solicitar enviar mi oferta: el especialista solicita, decide quien paga
+function pintarSolicitarOferta(){
+  var b=document.getElementById('btn-solicitar-oferta');if(!b)return;
+  var s=leerEstadoMatch().solicitudes;
+  var mia=s.filter(function(x){return x.codigo==='dental-a';})[0];
+  if(mia&&mia.estado==='pagado'){b.disabled=true;b.textContent='✅ Match activado: el titular pagó tu oferta';
+    decir('estado-solicitar-oferta','✅ El titular decidió pagando: match activado, datos revelados y espacio compartido abierto.');}
+  else if(mia&&mia.estado==='cerrada'){b.disabled=true;b.textContent='🔒 Cerrado: el titular pagó otra oferta';
+    decir('estado-solicitar-oferta','El titular pagó otra oferta de ese anuncio. Tu solicitud queda cerrada, sin datos pasados.');}
+  else if(mia&&mia.estado==='solicitado'){b.disabled=true;b.textContent='⏳ Solicitud enviada a su bandeja';
+    decir('estado-solicitar-oferta','⏳ Tu solicitud ya está en su bandeja «Match solicitado por especialistas», con tu identidad protegida y tu precio de 1.050 €. Tú solicitas, él decide pagando.');}
+  else{b.disabled=false;b.textContent='Solicitar enviar mi oferta';}
+}
+var btnSolicitar=document.getElementById('btn-solicitar-oferta');
+if(btnSolicitar)btnSolicitar.addEventListener('click',function(){
+  var estado=leerEstadoMatch();
+  if(estado.solicitudes.some(function(x){return x.codigo==='dental-a';}))return;
+  estado.solicitudes.push({grupo:'dental',codigo:'dental-a',especialista:'Dra. Isabel Soler',importe:1050,estado:'solicitado',titular:'María García López',etiqueta:'Especialista dental verificado · A',anuncio:'Busco implante dental',detalle:'Dentista · Implantes · Zona: Barcelona y alrededores · ★ 4,9 (38 comentarios verificados)',oferta:'implante completo, presupuesto cerrado con garantía por escrito'});
+  guardarEstadoMatch(estado);firmaMatchEsp=null;pintarSolicitarOferta();pintarSolicitud();
+});
+pintarSolicitarOferta();
+setInterval(pintarSolicitarOferta,2000);
+
 window.addEventListener('focus',pintarSolicitud);
 })();
 </script></body></html>

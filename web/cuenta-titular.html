@@ -157,6 +157,7 @@ button[data-pagar-oferta]{font-weight:900}
 
 <nav class="menu" aria-label="Secciones de tu cuenta">
 <button data-panel="anuncios" aria-pressed="true">📣 Mis anuncios</button>
+<button data-panel="bandeja" aria-pressed="false">💛 Match solicitado por especialistas</button>
 <button data-panel="espacio" aria-pressed="false">🤝 Espacio compartido</button>
 <button data-panel="dinero" aria-pressed="false">🛡️ Mi dinero y mi escudo</button>
 <button data-panel="historia" aria-pressed="false">🗂️ Mi historia</button>
@@ -309,6 +310,22 @@ button[data-pagar-oferta]{font-weight:900}
 <fieldset class="dispo"><legend>Tu disponibilidad</legend><label>Día preferente<select id="nuevo-dispo-dia"><option>Indiferente</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option selected>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a jueves</option><option>Lunes a viernes</option><option>Martes y jueves</option><option>Fines de semana</option></select></label><label>Hora preferente, desde (si quieres)<input type="time" id="nuevo-dispo-desde"></label><label>Hora preferente, hasta (si quieres)<input type="time" id="nuevo-dispo-hasta"></label><p class="ayuda">El día preferente se rellena, o elige «Indiferente». La hora preferente es opcional: si no la tienes, déjala en blanco.</p></fieldset>
 <button class="btn granate" type="submit">Publicar mi anuncio</button></form>
 <p class="estado" id="estado-nuevo"></p></section>
+
+<section class="panel" id="bandeja"><h2>Match solicitado por especialistas</h2>
+<p>Un especialista puede <strong>solicitar enviarte su oferta</strong>, pero <strong>no decide él: decides tú, que eres quien paga</strong>. Aquí ves sus solicitudes con la identidad protegida y el precio cerrado. Solo si tocas <strong>«Pagar oferta»</strong> se activa el match: se revela su identidad y se abre vuestro espacio compartido. Si no pagas, no pasa nada y no se pasa ningún dato.</p>
+<div id="bandeja-solicitudes" aria-live="polite"></div>
+<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
+<div class="datos"><strong>Especialista dental verificado · B</strong> <span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Te solicita enviarte su oferta para tu anuncio «Busco implante dental» · Dentista · Implantes · Zona: Vallès Occidental · ★ 4,8 (21 comentarios verificados)</div>
+<p class="oferta">Oferta: <b>implante completo</b>. Presupuesto cerrado antes de empezar, con garantía por escrito.</p><div class="precio-oferta"><span class="importe">1.090 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>
+<p class="confianza">Él solicita, tú decides: solo tu pago en custodia activa el match.</p></div>
+<div class="botones"><button class="btn granate" data-pagar-oferta data-grupo-match="dental" data-codigo="dental-b" data-especialista="Dr. Daniel Costa" data-importe="1090">Pagar oferta · 1.090 €</button></div></div>
+<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
+<div class="datos"><strong>Especialista jurídico verificado · A</strong> <span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Te solicita enviarte su oferta para tu anuncio «Quiero revisar un contrato antes de firmar» · Abogacía · Contratos · Zona: Barcelonès norte · ★ 4,9 (27 comentarios verificados)</div>
+<p class="oferta">Oferta: <b>revisión completa de contrato</b>, en lenguaje claro, antes de firmar nada.</p><div class="precio-oferta"><span class="importe">120 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo</span></div>
+<p class="confianza">Él solicita, tú decides: solo tu pago en custodia activa el match.</p></div>
+<div class="botones"><button class="btn granate" data-pagar-oferta data-grupo-match="juridico" data-codigo="juridico-a" data-especialista="Lucía Ferrer" data-importe="120">Pagar oferta · 120 €</button></div></div>
+<div class="circuito-match oculto" data-circuito="dental" aria-live="polite"></div>
+</section>
 
 <section class="panel" id="espacio"><h2>Espacio compartido</h2>
 <p>Privado entre tú y tu especialista. <strong>Se abre con tu pago en custodia, que es el match:</strong> sin pago no hay datos ni espacio. Dentro: chat, citas, documentos y presupuesto cerrado antes de empezar.</p>
@@ -468,6 +485,7 @@ button[data-pagar-oferta]{font-weight:900}
 <li><strong>Tu dinero en custodia hasta el final:</strong> no se libera nada hasta terminar primero el servicio completo y luego la garantía de ese servicio. En un implante, ni un euro hasta terminar todas las etapas del tratamiento y pasar mínimo 1 mes probando el diente.</li>
 <li><strong>Devolución según tu antigüedad:</strong> si hay un problema verificado y no estás suscrito al escudo, te devolvemos el 50 % en tu primera etapa dentro, el 70 % si ya has hecho más de 10 servicios dentro y el 90 % a partir de 20 servicios, subiendo así con tu categoría en la plataforma. Con tu escudo suscrito, la devolución es del 100 %.</li>
 <li><strong>Identidad protegida hasta el pago:</strong> en las sugerencias y en el perfil completo no verás nombre completo, clínica, dirección, teléfono, correo ni colegiación completa del especialista: solo especialidad, zona general, estrellas, precio de su oferta y por qué encaja contigo. Su identidad se revela solo tras tu pago en custodia. Así nadie puede saltarse el puente ni contratar por fuera antes de pagar.</li>
+<li><strong>Match solicitado por especialistas:</strong> un especialista puede solicitar enviarte su oferta y la verás en tu bandeja con identidad protegida y precio, pero no decide él: decides tú, que eres quien paga. Solo tu «Pagar oferta» activa el match.</li>
 <li><strong>El pago es el match:</strong> eliges la oferta pagando su precio en custodia, sin esperar solicitud ni aceptación por separado. Al pagar se activa tu match, se revela la identidad del especialista y se abre vuestro espacio compartido; los demás especialistas se cierran. Sin pago no hay datos ni espacio.</li>
 <li><strong>Chat vigilado:</strong> dentro del puente no se comparten teléfonos, correos ni WhatsApp. Si alguien intenta sacar la conversación fuera, el mensaje se bloquea, porque fuera quedas desprotegido.</li>
 <li><strong>Aviso tras cada visita:</strong> al salir te preguntamos en tu móvil «¿Te han ofrecido más tratamiento?». Con un toque publicas tu solicitud dentro, con tu precio y tus normas, y la venta nueva nace protegida en el puente.</li>
@@ -640,6 +658,23 @@ function pintarCircuito(){
       +'<button class="btn granate" data-ir-espacio>Entrar en el espacio compartido</button>'
       +'<br><button class="reiniciar-match" data-reiniciar-match>↩ Reiniciar el circuito para probarlo otra vez</button>';
   });
+  pintarBandeja(solicitudes);
+}
+
+// Bandeja: solicitudes que el especialista envia; decide quien paga
+function pintarBandeja(solicitudes){
+  var caja=document.getElementById('bandeja-solicitudes');if(!caja)return;
+  var pedidas=solicitudes.filter(function(x){return x.estado==='solicitado';});
+  if(!pedidas.length){caja.innerHTML='';return;}
+  caja.innerHTML=pedidas.map(function(x){
+    var activada=solicitudes.some(function(y){return y.grupo===x.grupo&&y.estado==='pagado';});
+    return '<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>'
+    +'<div class="datos"><strong>'+(x.etiqueta||'Especialista verificado')+'</strong> <span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span>'
+    +'<div class="confianza">Te solicita enviarte su oferta para tu anuncio «'+(x.anuncio||'')+'» · '+(x.detalle||'')+'</div>'
+    +'<p class="oferta">Oferta: <b>'+(x.oferta||'')+'</b></p><div class="precio-oferta"><span class="importe">'+importeTxt(x.importe)+'</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>'
+    +'<p class="confianza">Él solicita, tú decides: solo tu pago en custodia activa el match.</p></div>'
+    +'<div class="botones"><button class="btn granate" data-pagar-oferta data-grupo-match="'+x.grupo+'" data-codigo="'+x.codigo+'" data-especialista="'+x.especialista+'" data-importe="'+x.importe+'"'+(activada?' disabled':'')+'>'+(activada?'🔒 Cerrado: ya hay un match activado':'Pagar oferta · '+importeTxt(x.importe))+'</button></div></div>';
+  }).join('');
 }
 document.addEventListener('click',function(e){
   var perfil=e.target.closest('[data-ver-perfil]');
@@ -660,8 +695,10 @@ document.addEventListener('click',function(e){
     if(yaActivada)return;
     // Pagar la oferta activa el match en el acto y cierra a los demas del anuncio
     estado.solicitudes=estado.solicitudes.filter(function(x){return x.grupo!==b.dataset.grupoMatch;});
+    var vistos={};
     document.querySelectorAll('[data-pagar-oferta][data-grupo-match="'+b.dataset.grupoMatch+'"]').forEach(function(o){
-      estado.solicitudes.push({grupo:o.dataset.grupoMatch,codigo:o.dataset.codigo,especialista:o.dataset.especialista,importe:Number(o.dataset.importe),estado:o===b?'pagado':'cerrada',titular:'María García López'});
+      if(vistos[o.dataset.codigo])return;vistos[o.dataset.codigo]=1;
+      estado.solicitudes.push({grupo:o.dataset.grupoMatch,codigo:o.dataset.codigo,especialista:o.dataset.especialista,importe:Number(o.dataset.importe),estado:o.dataset.codigo===b.dataset.codigo?'pagado':'cerrada',titular:'María García López'});
     });
     guardarEstadoMatch(estado);pintarCircuito();
     var caja=document.querySelector('[data-circuito="'+b.dataset.grupoMatch+'"]:not(.oculto)');
