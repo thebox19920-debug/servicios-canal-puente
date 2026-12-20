@@ -185,9 +185,9 @@ main *{box-sizing:border-box;min-width:0;scroll-margin-top:1rem}
 main :is(p,label,li,fieldset,button,input,select,textarea,summary,.confianza,.muted,.status,.end,.details,.estado,.msg,small,figcaption,.custodia,.identidad-protegida,.nombre,.perfil-resumen span){font-size:clamp(1.2rem,1.35vw,1.4rem)!important;line-height:1.5!important}
 main :is(input,textarea,select){max-width:100%;width:100%;background:#fff9e9!important;color:#002e2e!important;padding:.7rem;border:2px solid #47716d;border-radius:12px}
 main :is(input[type=checkbox],input[type=radio]){width:24px;height:24px}
-main :is(h1,h2,h3,h4,h5){line-height:1.24;letter-spacing:normal}
-main :is(h3,h4,h5){font-size:1.65rem!important}
-main button,main .btn,main summary{min-height:54px;height:auto!important;cursor:pointer;white-space:normal!important;text-align:left}
+main :is(h1,h2,h3:not(.ad>h3),h4,h5){line-height:1.24;letter-spacing:normal}
+main :is(h3:not(.ad>h3),h4,h5){font-size:1.65rem!important}
+main button:not(.acciones button),main .btn:not(.acciones .btn),main summary{min-height:54px;height:auto!important;cursor:pointer;white-space:normal!important;text-align:left}
 main :focus-visible,dialog :focus-visible{outline:4px solid #ffda8b!important;box-shadow:0 0 0 7px #002e2e!important;outline-offset:1px}
 main :is(.mi-perfil,.circuito,.panel){border-radius:24px;padding:clamp(16px,3vw,36px);margin:1rem 0}
 main .mi-perfil,main .circuito{background:#002e2e!important;color:#fff9e9;border:2px solid #ffda8b}
@@ -195,16 +195,16 @@ main .mi-perfil h1,main .mi-perfil h2,main .circuito summary{color:#ffda8b!impor
 main summary{padding:.75rem;font-weight:700}
 main .circuito ol{display:grid!important;grid-template-columns:1fr!important;gap:.8rem}
 main .menu{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important;gap:12px}
-main nav.menu button,main .ad button,main #bandeja button,main dialog button{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px!important;border-radius:14px;background:#002e2e!important;color:#fff9e9!important;border:2px solid #ffda8b!important}
-main nav.menu button[aria-pressed=true],main #anuncios .acciones [data-compatibles],main #paso-pago-confirmar{background:#ffda8b!important;color:#002e2e!important;border-color:#002e2e!important}
-main .panel :is(.ad,.compatible),main dialog{background:#fff9e9!important;color:#002e2e!important;padding:clamp(16px,2.4vw,32px);border:2px solid #002e2e;border-radius:22px;margin:1.4rem 0}
-main .panel .ad[data-estado=desactivado]{background:#d7e1dc!important;border:3px dashed #41605d;box-shadow:none}
-main .ad[data-estado=desactivado]>:not(.acciones){opacity:1!important;filter:none!important}
-main .ad[data-estado=desactivado] .pic{filter:grayscale(1)!important}
-main .panel .ad :is(.status,.trust,.end,.muted,h3,h4,h5,.meta,.details,.desc,small,.person,.person strong,.row,.estado,.nota,.nota p,form,label,legend,.ayuda,.identidad-protegida),main .compatible :is(.confianza,.importe,strong,h5,.custodia,.identidad-protegida){color:#002e2e!important;background:transparent!important}
-main .panel .ad :is(.details>div,.nota,form,.person,.dispo),main .compatible :is(.precio-oferta,.perfil-completo){background:#fff9e9!important;color:#002e2e!important;border-color:#79968d}
-main .ad .acciones,main .compatible .botones,main .ad .details{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))!important;gap:12px}
-main .ad .acciones button,main .compatible button{width:100%!important;max-width:none;opacity:1!important}
+main nav.menu button,main .ad button:not(.acciones button),main #bandeja button,main dialog button{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px!important;border-radius:14px;background:#002e2e!important;color:#fff9e9!important;border:2px solid #ffda8b!important}
+main nav.menu button[aria-pressed=true],main #paso-pago-confirmar{background:#ffda8b!important;color:#002e2e!important;border-color:#002e2e!important}
+main .panel .compatible,main dialog{background:#fff9e9!important;color:#002e2e!important;padding:clamp(16px,2.4vw,32px);border:2px solid #002e2e;border-radius:22px;margin:1.4rem 0}
+
+
+
+main .panel .ad :is(h4,h5,.nota,.nota p,form,label,legend,.ayuda,.identidad-protegida),main .compatible :is(.confianza,.importe,strong,h5,.custodia,.identidad-protegida){color:#002e2e!important;background:transparent!important}
+main .panel .ad :is(.nota,form,.dispo),main .compatible :is(.precio-oferta,.perfil-completo){background:#fff9e9!important;color:#002e2e!important;border-color:#79968d}
+main .compatible .botones{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))!important;gap:12px}
+main .compatible button{width:100%!important;max-width:none;opacity:1!important}
 main .compatible .importe,main dialog .importe{font-size:2.1rem!important;font-weight:800;color:#002e2e}
 main .compatible .datos{flex:1 1 100%;width:100%}
 main .compatible:has(.perfil-completo:not(.oculto)){border:4px solid #002e2e;box-shadow:0 0 0 4px #ffda8b}
@@ -222,7 +222,7 @@ main .perfil-fondo{margin-top:1rem}
 main .perfil-fondo summary{color:#ffda8b}
 main :is(.secciones-titulo,.secciones-nota){background:#002e2e;color:#fff9e9!important;margin:0;padding:12px}
 main .menu .num,main .seccion-num{display:none}
-@media(max-width:680px){main{width:100%!important;padding:10px!important}main .perfil,main .acciones,main .dispo,main .botones,main .row{display:flex!important;flex-direction:column;align-items:stretch}main .perfil-datos,main .ad,main .dispo label,main .panel,main .compatible,main .perfil-fondo,main .perfil-figura{width:100%!important;min-width:0!important;max-width:100%!important;flex-basis:auto!important}main .perfil-figura{margin:auto}main .ad .compatible{padding:12px}main .compatible .pic-protegida{display:none}}
+@media(max-width:680px){main{width:100%!important;padding:10px!important}main .perfil,main .dispo,main .botones,main .row:not(.ad .row){display:flex!important;flex-direction:column;align-items:stretch}main .perfil-datos,main .ad,main .dispo label,main .panel,main .compatible,main .perfil-fondo,main .perfil-figura{width:100%!important;min-width:0!important;max-width:100%!important;flex-basis:auto!important}main .perfil-figura{margin:auto}main .ad .compatible{padding:12px}main .compatible .pic-protegida{display:none}}
 @media(prefers-reduced-motion:reduce){main *{animation:none!important;transition:none!important}}
 main .panel .ad .resumen-cp[hidden],main .panel .compatible[hidden],main .menu .oculto{display:none!important}
 main .panel .ad .compatible .botones button:disabled{background:#465c59!important}
