@@ -161,7 +161,7 @@
 <div class="card oculto" id="oferta-publicada"><h3>✅ Tu primera oferta está publicada</h3><p id="oferta-resumen"></p>
 <p>Al completar esta primera venta dentro, se desbloquea publicar visitas y sumas nivel de ventas, reputación y tienda más barata.</p></div>
 <div class="card" style="margin-top:22px"><h3>💛 Anuncios compatibles: solicita enviar tu oferta</h3>
-<p>Puedes <strong>solicitar enviar tu oferta</strong> a un anuncio compatible, pero <strong>no decides tú: decide el titular, que es quien paga</strong>. Tu solicitud le llega a su bandeja «Match solicitado por especialistas» con tu identidad protegida y tu precio. Solo si él toca «Pagar oferta» se activa el match, se revelan los datos y se abre el espacio compartido. Sin su pago, no hay datos ni match.</p>
+<p>Puedes <strong>solicitar enviar tu oferta</strong> a un anuncio compatible, pero <strong>no decides tú: decide el titular, que es quien paga</strong>. Tu solicitud le llega a su bandeja «Alguien te ha solicitado match» con tu identidad protegida y tu precio. Solo si él toca «Solicitar match» y paga en custodia se activa el match, se revelan los datos y se abre el espacio compartido. Sin su pago, no hay datos ni match.</p>
 <div style="border-top:1px solid #002e2e33;padding-top:14px">
 <p><strong>«Busco implante dental»</strong> · Odontología · Puente Dental<br>
 Presupuesto del titular: <strong>700–1.100 €</strong> · Zona: Barcelona · Día y hora preferentes: lunes a jueves, 16:00–20:00<br>
@@ -184,7 +184,7 @@ Presupuesto del titular: <strong>700–1.100 €</strong> · Zona: Barcelona · 
 <ul>
 <li><strong>Primera oferta seria:</strong> nunca una primera visita. Tu primera oferta debe superar 1.000 € —implante en odontología, coste mínimo equivalente en derecho y medicina—. Las visitas se desbloquean tras tu primera venta dentro.</li>
 <li><strong>Identidad protegida hasta el pago:</strong> antes del pago el titular no ve tu nombre completo, tu clínica, tu dirección, tu teléfono, tu correo ni tu colegiación completa: solo tu especialidad, tu zona general, tus estrellas y el precio de tu oferta, en una tarjeta estándar igual para todos. Tu identidad se revela solo tras su pago en custodia. Así nadie puede saltarse el puente.</li>
-<li><strong>Match solicitado por especialistas:</strong> puedes solicitar enviar tu oferta a un anuncio compatible y le llegará a la bandeja del titular con tu identidad protegida y tu precio, pero no decides tú: decide el titular, que es quien paga. Solo su «Pagar oferta» activa el match.</li>
+<li><strong>Alguien te ha solicitado match:</strong> puedes solicitar enviar tu oferta a un anuncio compatible y le llegará a esa bandeja del titular con tu identidad protegida y tu precio, pero no decides tú: decide el titular, que es quien paga. Solo si toca «Solicitar match» y paga en custodia se activa el match.</li>
 <li><strong>El pago es el match:</strong> el titular elige tu oferta pagando su precio en custodia, sin esperar solicitud ni aceptación por separado. Al pagar te llega el aviso de match pagado a tu cuenta, se revelan los datos y se abre vuestro espacio compartido; los demás especialistas de ese anuncio se cierran. Sin pago no hay datos ni espacio compartido.</li>
 <li><strong>Compromiso de 12 meses:</strong> todo cliente que llega por Canal Puente se atiende dentro de Canal Puente durante 12 meses. El cliente de esta plataforma no se lleva a ningún lado, ni pagando.</li>
 <li><strong>Presupuesto obligatorio tras cada visita:</strong> por protocolo le dices al paciente todo lo que tiene y le haces presupuesto; ese presupuesto, entero, lo subes obligatoriamente a Canal Puente antes de tratar nada nuevo. El paciente confirma en su móvil si es todo el que le diste. Sin subirlo, o con doble presupuesto, sanción.</li>
@@ -320,7 +320,7 @@ function pintarSolicitud(){
     +'<p><strong>El pago es el match:</strong> el titular elige tu oferta pagando su precio en custodia, sin esperar nada más. Hasta ese pago, identidad protegida y ningún dato: ni teléfono, ni correo, ni dirección.</p>';
   if(!pagadas.length){
     html+='<ol><li class="paso-espera">⏳ Todavía no hay ningún match pagado. Cuando un titular pague tu oferta en custodia, el aviso aparecerá aquí al momento.</li>'
-      +'<li>Para probarlo: entra en la cuenta Titular, en «Ver especialistas compatibles» toca «Pagar oferta» y vuelve aquí.</li></ol>';
+      +'<li>Para probarlo: entra en la cuenta Titular, en «Ver especialistas compatibles» toca «Solicitar match», paga en custodia y vuelve aquí.</li></ol>';
   }
   pagadas.forEach(function(m){
     html+='<div style="border-top:1px solid #ffffff44;padding:14px 0">'
@@ -346,7 +346,7 @@ function pintarSolicitarOferta(){
   else if(mia&&mia.estado==='cerrada'){b.disabled=true;b.textContent='🔒 Cerrado: el titular pagó otra oferta';
     decir('estado-solicitar-oferta','El titular pagó otra oferta de ese anuncio. Tu solicitud queda cerrada, sin datos pasados.');}
   else if(mia&&mia.estado==='solicitado'){b.disabled=true;b.textContent='⏳ Solicitud enviada a su bandeja';
-    decir('estado-solicitar-oferta','⏳ Tu solicitud ya está en su bandeja «Match solicitado por especialistas», con tu identidad protegida y tu precio de 1.050 €. Tú solicitas, él decide pagando.');}
+    decir('estado-solicitar-oferta','⏳ Tu solicitud ya está en su bandeja «Alguien te ha solicitado match», con tu identidad protegida y tu precio de 1.050 €. Tú solicitas, él decide pagando.');}
   else{b.disabled=false;b.textContent='Solicitar enviar mi oferta';}
 }
 var btnSolicitar=document.getElementById('btn-solicitar-oferta');
