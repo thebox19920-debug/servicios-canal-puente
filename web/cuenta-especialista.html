@@ -135,7 +135,7 @@
 <p class="estado" id="estado-tienda"></p></section>
 
 <section class="panel" id="espacio"><h2>Espacio compartido tras el match</h2>
-<p>El circuito es así: el titular solicita match a un solo especialista; a ti te llega la solicitud y haces <strong>OK o no OK</strong>; si haces OK, <strong>antes de pasarse ningún dato, el titular paga en custodia</strong>; solo con el pago hecho se abre el espacio compartido. Sin pago, no hay datos ni espacio. Si haces no OK, el titular queda libre para solicitar a otro.</p>
+<p>El circuito es así: el titular puede solicitar match a varios especialistas, pero <strong>solo uno se activa al final</strong>. Hasta el pago tu identidad va protegida: el titular ve tu especialidad, tu zona general, tus estrellas y tu precio, sin tu nombre ni tu clínica, para que nadie se salte el puente. A ti te llega la solicitud y haces <strong>OK o no OK</strong>; si haces OK, <strong>antes de pasarse ningún dato, el titular paga en custodia</strong>; el primer pago activa ese match, bloquea a los demás, revela los datos y abre el espacio compartido. Sin pago, no hay datos ni espacio.</p>
 <div class="solicitud-match" id="solicitud-match" aria-live="polite"></div>
 <h3>Chat de un match ya pagado</h3>
 <p>Chat solo después del OK y del pago en custodia, con documentos, agenda y presupuesto en el mismo sitio.</p>
@@ -174,7 +174,8 @@
 <div class="normas"><p style="font-size:20px">Estas son <strong>tus normas como Especialista</strong>: las que te corresponden a ti. Las lees y las firmas antes de registrarte. Protegen al especialista honesto, su reputación, su fama y su marca, y blindan el puente por todos lados.</p>
 <ul>
 <li><strong>Primera oferta seria:</strong> nunca una primera visita. Tu primera oferta debe superar 1.000 € —implante en odontología, coste mínimo equivalente en derecho y medicina—. Las visitas se desbloquean tras tu primera venta dentro.</li>
-<li><strong>El circuito del match:</strong> el titular te solicita match solo a ti; tú haces OK o no OK. Si haces OK, antes de pasarse ningún dato el titular paga en custodia; sin pago no hay datos ni espacio compartido. Si haces no OK, el titular queda libre para solicitar a otro.</li>
+<li><strong>Identidad protegida hasta el pago:</strong> antes del pago el titular no ve tu nombre completo, tu clínica, tu dirección, tu teléfono, tu correo ni tu colegiación completa: solo tu especialidad, tu zona general, tus estrellas, el precio de tu oferta y por qué encajas. Tu identidad se revela solo tras tu OK y su pago en custodia. Así nadie puede saltarse el puente.</li>
+<li><strong>El circuito del match:</strong> el titular puede solicitar match a varios especialistas, pero solo uno se activa al final. Tú haces OK o no OK; el primer OK que el titular pague en custodia activa ese match y bloquea a los demás. Antes de pasarse ningún dato, el pago. Sin pago no hay datos ni espacio compartido.</li>
 <li><strong>Compromiso de 12 meses:</strong> todo cliente que llega por Canal Puente se atiende dentro de Canal Puente durante 12 meses. El cliente de esta plataforma no se lleva a ningún lado, ni pagando.</li>
 <li><strong>Presupuesto obligatorio tras cada visita:</strong> por protocolo le dices al paciente todo lo que tiene y le haces presupuesto; ese presupuesto, entero, lo subes obligatoriamente a Canal Puente antes de tratar nada nuevo. El paciente confirma en su móvil si es todo el que le diste. Sin subirlo, o con doble presupuesto, sanción.</li>
 <li><strong>Comisión decreciente, solo al vender dentro:</strong> 20 % en tus primeras 10 ventas dentro, 15 % de la 11 a la 25, 12 % de la 26 a la 50 y 10 % desde la 51. Sin suscripción al principio. Es como un juego: cada rango que sumas vendiendo dentro baja tu comisión y suma ventajas.</li>
@@ -276,59 +277,84 @@ document.getElementById('firma-normas-especialista').addEventListener('submit',f
   decir('estado-firma-especialista','✅ Normas de la casa del Especialista firmadas antes de registrarte. Queda registrado: fraude confirmado = expulsión inmediata de Canal Puente y de todo su ecosistema, con pérdida de fianza y penalización.');
 });
 
-// Circuito de match: solicitud entrante del titular -> tu OK / No OK -> pago en custodia -> espacio compartido
-// Lee el mismo estado que guarda la cuenta Titular en este navegador.
+// Circuito de match anti-saltos: solicitudes entrantes -> tu OK / No OK -> pago en custodia -> espacio compartido
+// Lee el mismo estado que guarda la cuenta Titular en este navegador:
+// {solicitudes:[{grupo,codigo,especialista,importe,estado,titular}]}
+// El titular puede solicitar a varios; solo uno se activa al final, al pagarse.
 var CLAVE_MATCH='cp-match-circuito';
-function leerMatch(){try{return JSON.parse(localStorage.getItem(CLAVE_MATCH)||'null');}catch(e){return null;}}
-function guardarMatch(m){try{if(m)localStorage.setItem(CLAVE_MATCH,JSON.stringify(m));else localStorage.removeItem(CLAVE_MATCH);}catch(e){}}
+function leerEstadoMatch(){
+  try{
+    var m=JSON.parse(localStorage.getItem(CLAVE_MATCH)||'null');
+    if(!m)return{solicitudes:[]};
+    if(Array.isArray(m.solicitudes))return m;
+    if(m.especialista)return{solicitudes:[m]};
+    return{solicitudes:[]};
+  }catch(e){return{solicitudes:[]};}
+}
+function guardarEstadoMatch(m){
+  try{
+    if(m&&m.solicitudes&&m.solicitudes.length)localStorage.setItem(CLAVE_MATCH,JSON.stringify(m));
+    else localStorage.removeItem(CLAVE_MATCH);
+  }catch(e){}
+}
 function importeTxt(n){return Number(n).toLocaleString('es-ES')+' €';}
-function solicitudActual(){
-  var m=leerMatch();
-  if(m)return m;
+function solicitudesVisibles(){
+  var solicitudes=leerEstadoMatch().solicitudes;
+  if(solicitudes.length)return solicitudes;
   // Solicitud entrante de la cuenta Titular para poder probar el circuito
-  return {grupo:'dental',especialista:'Dra. Isabel Soler',importe:1050,estado:'pendiente',titular:'María García López',deEjemplo:true};
+  return [{grupo:'dental',codigo:'dental-a',especialista:'Dra. Isabel Soler',importe:1050,estado:'pendiente',titular:'María García López',deEjemplo:true}];
 }
 var firmaMatchEsp=null;
 function pintarSolicitud(){
   var caja=document.getElementById('solicitud-match');if(!caja)return;
-  var m=solicitudActual();
-  var firma=JSON.stringify(m);
+  var solicitudes=solicitudesVisibles();
+  var firma=JSON.stringify(solicitudes);
   if(firma===firmaMatchEsp)return;
   firmaMatchEsp=firma;
-  var cabecera='<h3>💛 Solicitud de match entrante</h3>'
-    +'<p><strong>'+(m.titular||'Una titular')+'</strong> ha solicitado match a <strong>'+m.especialista+'</strong>, solo a esa persona, por <strong>'+importeTxt(m.importe)+'</strong> en custodia. Todavía no se ha pasado ningún dato: ni teléfono, ni correo, ni dirección.</p>';
-  var cuerpo='';
-  if(m.estado==='pendiente'){
-    cuerpo='<ol><li class="paso-ok">✅ La titular ha solicitado match solo a ti; los demás especialistas le quedan bloqueados.</li>'
-      +'<li class="paso-espera">⏳ Match pendiente de aprobar: ahora decides tú, OK o no OK.</li>'
-      +'<li>Si haces OK, antes de pasarse ningún dato la titular paga '+importeTxt(m.importe)+' en custodia.</li>'
-      +'<li>Solo con el pago hecho se abre vuestro espacio compartido. Sin pago, no hay datos ni espacio.</li></ol>'
-      +'<button class="btn granate" data-match-ok>✅ OK, acepto el match</button>'
-      +'<button class="btn" data-match-no-ok>⛔ No OK, no acepto</button>';
-  }else if(m.estado==='ok'){
-    cuerpo='<ol><li class="paso-ok">✅ Has hecho OK.</li>'
-      +'<li class="paso-espera">💶 Esperando el pago en custodia de la titular: '+importeTxt(m.importe)+'. Antes de pasarse ningún dato, tiene que pagar.</li>'
-      +'<li>Sin pago no hay datos ni espacio compartido. Cuando pague, se abre vuestro espacio y su dinero queda protegido hasta terminar el servicio completo y su garantía.</li></ol>'
-      +'<p>Para probarlo: vuelve a la cuenta Titular y toca «Pagar en custodia».</p>';
-  }else if(m.estado==='pagado'){
-    cuerpo='<ol><li class="paso-ok">✅ Has hecho OK.</li>'
-      +'<li class="paso-ok">✅ Pago de '+importeTxt(m.importe)+' recibido en custodia, antes de pasarse ningún dato.</li>'
-      +'<li class="paso-ok">✅ Match confirmado: vuestro espacio compartido ya está abierto. Cobrarás al terminar el servicio completo y su garantía.</li></ol>';
-  }else if(m.estado==='no-ok'){
-    cuerpo='<ol><li class="paso-espera">⛔ Has hecho no OK. No se ha pasado ningún dato ni ningún pago.</li>'
-      +'<li>La titular queda libre para solicitar match a otro especialista.</li></ol>';
-  }
-  caja.innerHTML=cabecera+cuerpo
-    +'<br><button class="reiniciar-match" data-reiniciar-match>↩ Reiniciar el circuito para probarlo otra vez</button>';
+  var html='<h3>💛 Solicitudes de match entrantes</h3>'
+    +'<p>El titular puede solicitar match a varios especialistas, pero <strong>solo uno se activa al final</strong>: el primer OK que pague en custodia bloquea a los demás. Hasta ese pago, identidad protegida y ningún dato: ni teléfono, ni correo, ni dirección.</p>';
+  solicitudes.forEach(function(m){
+    html+='<div style="border-top:1px solid #ffffff44;padding:14px 0">'
+      +'<p><strong>'+(m.titular||'Una titular')+'</strong> ha solicitado match a <strong>'+m.especialista+'</strong> por <strong>'+importeTxt(m.importe)+'</strong> en custodia.</p>';
+    if(m.estado==='pendiente'){
+      html+='<ol><li class="paso-espera">⏳ Match pendiente de aprobar: ahora decides tú, OK o no OK.</li>'
+        +'<li>Si haces OK, antes de pasarse ningún dato la titular paga '+importeTxt(m.importe)+' en custodia para activar este match.</li>'
+        +'<li>Solo con el pago hecho se revelan los datos y se abre vuestro espacio compartido.</li></ol>'
+        +'<button class="btn granate" data-match-ok data-codigo="'+m.codigo+'">✅ OK, acepto el match</button> '
+        +'<button class="btn" data-match-no-ok data-codigo="'+m.codigo+'">⛔ No OK, no acepto</button>';
+    }else if(m.estado==='ok'){
+      html+='<ol><li class="paso-ok">✅ Has hecho OK.</li>'
+        +'<li class="paso-espera">💶 Esperando el pago en custodia de la titular: '+importeTxt(m.importe)+'. Si paga otro match antes, esta solicitud queda cerrada.</li>'
+        +'<li>Sin pago no hay datos ni espacio compartido.</li></ol>'
+        +'<p>Para probarlo: vuelve a la cuenta Titular y toca «Pagar en custodia».</p>';
+    }else if(m.estado==='pagado'){
+      html+='<ol><li class="paso-ok">✅ Has hecho OK.</li>'
+        +'<li class="paso-ok">✅ Pago de '+importeTxt(m.importe)+' recibido en custodia, antes de pasarse ningún dato. Este es el match activado; los demás quedan bloqueados.</li>'
+        +'<li class="paso-ok">✅ Match confirmado: identidad revelada y espacio compartido abierto. Cobrarás al terminar el servicio completo y su garantía.</li></ol>';
+    }else if(m.estado==='no-ok'){
+      html+='<ol><li class="paso-espera">⛔ Has hecho no OK. No se ha pasado ningún dato ni ningún pago.</li>'
+        +'<li>La titular puede seguir con sus otras solicitudes.</li></ol>';
+    }else if(m.estado==='cerrada'){
+      html+='<ol><li>🔒 Solicitud cerrada: la titular ya activó y pagó otro match en este anuncio.</li></ol>';
+    }
+    html+='</div>';
+  });
+  caja.innerHTML=html+'<br><button class="reiniciar-match" data-reiniciar-match>↩ Reiniciar el circuito para probarlo otra vez</button>';
+}
+function responderSolicitud(codigo,nuevoEstado){
+  var estado=leerEstadoMatch();
+  if(!estado.solicitudes.length)estado.solicitudes=solicitudesVisibles();
+  estado.solicitudes.forEach(function(s){
+    if(s.codigo===codigo&&s.estado==='pendiente'){delete s.deEjemplo;s.estado=nuevoEstado;}
+  });
+  guardarEstadoMatch(estado);pintarSolicitud();
 }
 document.addEventListener('click',function(e){
-  if(e.target.closest('[data-match-ok]')){
-    var m=solicitudActual();delete m.deEjemplo;m.estado='ok';guardarMatch(m);pintarSolicitud();return;
-  }
-  if(e.target.closest('[data-match-no-ok]')){
-    var m2=solicitudActual();delete m2.deEjemplo;m2.estado='no-ok';guardarMatch(m2);pintarSolicitud();return;
-  }
-  if(e.target.closest('[data-reiniciar-match]')){guardarMatch(null);pintarSolicitud();}
+  var ok=e.target.closest('[data-match-ok]');
+  if(ok){responderSolicitud(ok.dataset.codigo,'ok');return;}
+  var noOk=e.target.closest('[data-match-no-ok]');
+  if(noOk){responderSolicitud(noOk.dataset.codigo,'no-ok');return;}
+  if(e.target.closest('[data-reiniciar-match]')){guardarEstadoMatch(null);pintarSolicitud();}
 });
 pintarSolicitud();
 setInterval(pintarSolicitud,2000);
