@@ -226,6 +226,8 @@ main .menu .num,main .seccion-num{display:none}
 @media(prefers-reduced-motion:reduce){main *{animation:none!important;transition:none!important}}
 main .panel .ad .resumen-cp[hidden],main .panel .compatible[hidden],main .menu .oculto{display:none!important}
 main .panel .ad .compatible .botones button:disabled{background:#465c59!important}
+main .panel .ad .resumen-cp details{margin-top:1rem;color:#fff9e9;background:#002e2e}
+main .panel .ad .resumen-cp summary{color:#ffda8b}
 main .panel .ad .resumen-cp{color:#fff9e9!important}
 main .perfil-fondo summary{background:#002e2e;border-radius:12px}
 main .perfil-datos .btn,main .cerrar-sesion{background:#ffda8b!important;color:#002e2e!important}
@@ -241,12 +243,12 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <section class="mi-perfil" aria-label="Mi perfil">
 <p class="mi-perfil-etiqueta">Mi perfil · Titular de prueba</p>
 <div class="perfil">
-<figure class="perfil-figura"><div class="perfil-foto foto-propia" id="foto-perfil" role="img" aria-label="Foto de perfil de María García López" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div><figcaption>Foto de María García López</figcaption></figure>
+<figure class="perfil-figura"><div class="perfil-foto foto-propia" id="foto-perfil" role="img" aria-label="Foto de perfil de María García López" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 100%"></div><figcaption>Foto de María García López</figcaption></figure>
 <div class="perfil-datos">
 <h1>María García López</h1>
 <p class="quien">✓ Titular · Identidad comprobada</p>
 <ul class="perfil-resumen"><li><strong>3</strong><span>mis anuncios</span></li><li><strong>Plata</strong><span>nivel de mi tarjeta</span></li><li><strong>6</strong><span>servicios dentro</span></li></ul>
-<label class="btn" for="input-foto-perfil" style="cursor:pointer">📷 Cambiar mi foto de perfil</label>
+<label class="btn" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" for="input-foto-perfil" style="cursor:pointer">📷 Cambiar mi foto de perfil</label>
 <input id="input-foto-perfil" type="file" accept="image/*" class="oculto">
 <p class="estado" id="estado-foto"></p>
 </div>
@@ -304,7 +306,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <article class="ad" id="ad-dental" data-estado="activado">
 <div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio verificado</span></div>
 <div class="row"><small>Solicitud de servicio</small><span class="muted">Odontología · Puente Dental</span></div>
-<div class="person"><div class="pic foto-propia" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div>
+<div class="person"><div class="pic foto-propia" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 100%"></div>
 <div><small>Publicado por</small><br><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>
 <h3>Busco implante dental</h3>
 <p class="desc">Quiero un implante con presupuesto cerrado antes de empezar y garantía por escrito. En mi anuncio marco yo el precio, la disponibilidad y las normas de la cita.</p>
@@ -322,7 +324,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <div class="precio-oferta"><span class="importe">1.050 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-dental-a" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-a" data-especialista="Dra. Isabel Soler" data-importe="1050">Solicitar match</button></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-a" data-importe="1050">Solicitar match</button></div>
 <div class="perfil-completo oculto" id="perfil-dental-a"><h5>Perfil completo · Especialista dental verificado · A</h5><div class="precio-oferta"><span class="importe">1.050 €</span><span class="custodia">Precio cerrado</span></div>
 <ul><li>Especialidad: implantes dentales, con garantía por escrito de 1 a 2 años.</li><li>Zona general: Barcelona y alrededores.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano y catalán.</li><li>Presupuesto cerrado antes de empezar, pagado en custodia hasta terminar el servicio completo y su garantía.</li>
 <li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
@@ -331,7 +333,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <div class="precio-oferta"><span class="importe">1.090 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-dental-b" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-b" data-especialista="Dr. Daniel Costa" data-importe="1090">Solicitar match</button></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-b" data-importe="1090">Solicitar match</button></div>
 <div class="perfil-completo oculto" id="perfil-dental-b"><h5>Perfil completo · Especialista dental verificado · B</h5><div class="precio-oferta"><span class="importe">1.090 €</span><span class="custodia">Precio cerrado</span></div>
 <ul><li>Especialidad: implantes dentales, con garantía por escrito.</li><li>Zona general: Vallès Occidental.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano.</li><li>Te explica las alternativas, los plazos y el presupuesto cerrado antes de empezar.</li>
 <li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
@@ -340,7 +342,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <div class="precio-oferta"><span class="importe">1.080 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-dental-c" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-c" data-especialista="Dra. Marta Puig" data-importe="1080">Solicitar match</button></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-c" data-importe="1080">Solicitar match</button></div>
 <div class="perfil-completo oculto" id="perfil-dental-c"><h5>Perfil completo · Especialista dental verificado · C</h5><div class="precio-oferta"><span class="importe">1.080 €</span><span class="custodia">Precio cerrado</span></div>
 <ul><li>Especialidad: implantes dentales, con garantía por escrito de 1 a 2 años.</li><li>Zona general: Barcelona ciudad.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano y catalán.</li>
 <li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
@@ -349,7 +351,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <div class="precio-oferta"><span class="importe">1.095 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-dental-d" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-d" data-especialista="Dr. Oriol Serra" data-importe="1095">Solicitar match</button></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-d" data-importe="1095">Solicitar match</button></div>
 <div class="perfil-completo oculto" id="perfil-dental-d"><h5>Perfil completo · Especialista dental verificado · D</h5><div class="precio-oferta"><span class="importe">1.095 €</span><span class="custodia">Precio cerrado</span></div>
 <ul><li>Especialidad: implantes dentales, con garantía por escrito.</li><li>Zona general: Baix Llobregat.</li><li>Disponibilidad general: mañanas y tardes entre semana.</li><li>Idiomas: castellano.</li>
 <li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
@@ -366,7 +368,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <article class="ad" id="ad-juridico" data-estado="desactivado">
 <div class="row"><span class="status pending">● Desactivado · pasaron las 24 horas</span><span class="muted">Anuncio verificado</span></div>
 <div class="row"><small>Solicitud de servicio</small><span class="muted">Derecho · Puente Jurídico</span></div>
-<div class="person"><div class="pic foto-propia" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:100% 100%"></div>
+<div class="person"><div class="pic foto-propia" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 100%"></div>
 <div><small>Publicado por</small><br><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>
 <h3>Quiero revisar un contrato antes de firmar</h3>
 <p class="desc">Busco un abogado que revise mi contrato y me explique cada cláusula en lenguaje claro antes de firmar nada.</p>
@@ -384,7 +386,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <div class="precio-oferta"><span class="importe">120 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-juridico-a" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-a" data-especialista="Lucía Ferrer" data-importe="120">Solicitar match</button></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-a" data-importe="120">Solicitar match</button></div>
 <div class="perfil-completo oculto" id="perfil-juridico-a"><h5>Perfil completo · Especialista jurídico verificado · A</h5><div class="precio-oferta"><span class="importe">120 €</span><span class="custodia">Precio cerrado</span></div>
 <ul><li>Especialidad: revisión de contratos en lenguaje claro, antes de firmar nada.</li><li>Zona general: Barcelonès norte.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano.</li><li>Precio cerrado, pagado en custodia hasta terminar el servicio completo.</li>
 <li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
@@ -393,7 +395,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <div class="precio-oferta"><span class="importe">140 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-juridico-b" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-b" data-especialista="Marc Vidal" data-importe="140">Solicitar match</button></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-b" data-importe="140">Solicitar match</button></div>
 <div class="perfil-completo oculto" id="perfil-juridico-b"><h5>Perfil completo · Especialista jurídico verificado · B</h5><div class="precio-oferta"><span class="importe">140 €</span><span class="custodia">Precio cerrado</span></div>
 <ul><li>Especialidad: contratos, con reunión tranquila y el contrato impreso.</li><li>Zona general: Barcelona ciudad.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano.</li><li>Precio cerrado, pagado en custodia hasta terminar el servicio completo.</li>
 <li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
@@ -402,7 +404,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <div class="precio-oferta"><span class="importe">135 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-juridico-c" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-c" data-especialista="Anna Roig" data-importe="135">Solicitar match</button></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-c" data-importe="135">Solicitar match</button></div>
 <div class="perfil-completo oculto" id="perfil-juridico-c"><h5>Perfil completo · Especialista jurídico verificado · C</h5><div class="precio-oferta"><span class="importe">135 €</span><span class="custodia">Precio cerrado</span></div>
 <ul><li>Especialidad: revisión de contratos en lenguaje claro, antes de firmar nada.</li><li>Zona general: Barcelona y alrededores.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano y catalán.</li>
 <li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
@@ -411,7 +413,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <div class="precio-oferta"><span class="importe">145 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-juridico-d" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-d" data-especialista="Jordi Casals" data-importe="145">Solicitar match</button></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-d" data-importe="145">Solicitar match</button></div>
 <div class="perfil-completo oculto" id="perfil-juridico-d"><h5>Perfil completo · Especialista jurídico verificado · D</h5><div class="precio-oferta"><span class="importe">145 €</span><span class="custodia">Precio cerrado</span></div>
 <ul><li>Especialidad: contratos, con reunión tranquila y el contrato impreso.</li><li>Zona general: Vallès Occidental.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano.</li>
 <li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
@@ -446,7 +448,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <div class="precio-oferta"><span class="importe">130 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-salud-a" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-a" data-especialista="Dra. Carmen Ruiz" data-importe="130">Solicitar match</button></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-a" data-importe="130">Solicitar match</button></div>
 <div class="perfil-completo oculto" id="perfil-salud-a"><h5>Perfil completo · Especialista de salud verificado · A</h5><div class="precio-oferta"><span class="importe">130 €</span><span class="custodia">Precio cerrado</span></div>
 <ul><li>Especialidad: revisión médica privada completa, resultados en lenguaje claro.</li><li>Zona general: Barcelona ciudad.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano.</li><li>Presupuesto cerrado antes de empezar, pagado en custodia.</li>
 <li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
@@ -455,7 +457,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <div class="precio-oferta"><span class="importe">145 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-salud-b" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-b" data-especialista="Dr. Pablo Serra" data-importe="145">Solicitar match</button></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-b" data-importe="145">Solicitar match</button></div>
 <div class="perfil-completo oculto" id="perfil-salud-b"><h5>Perfil completo · Especialista de salud verificado · B</h5><div class="precio-oferta"><span class="importe">145 €</span><span class="custodia">Precio cerrado</span></div>
 <ul><li>Especialidad: revisión médica privada completa, con tiempo para preguntas.</li><li>Zona general: Barcelona y alrededores.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano.</li><li>Presupuesto cerrado antes de empezar, pagado en custodia.</li>
 <li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
@@ -464,7 +466,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <div class="precio-oferta"><span class="importe">140 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-salud-c" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-c" data-especialista="Dra. Laura Font" data-importe="140">Solicitar match</button></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-c" data-importe="140">Solicitar match</button></div>
 <div class="perfil-completo oculto" id="perfil-salud-c"><h5>Perfil completo · Especialista de salud verificado · C</h5><div class="precio-oferta"><span class="importe">140 €</span><span class="custodia">Precio cerrado</span></div>
 <ul><li>Especialidad: revisión médica privada completa, resultados en lenguaje claro.</li><li>Zona general: Barcelonès norte.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano y catalán.</li>
 <li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
@@ -473,7 +475,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <div class="precio-oferta"><span class="importe">150 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-salud-d" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-d" data-especialista="Dr. Enric Vila" data-importe="150">Solicitar match</button></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-d" data-importe="150">Solicitar match</button></div>
 <div class="perfil-completo oculto" id="perfil-salud-d"><h5>Perfil completo · Especialista de salud verificado · D</h5><div class="precio-oferta"><span class="importe">150 €</span><span class="custodia">Precio cerrado</span></div>
 <ul><li>Especialidad: revisión médica privada completa, con tiempo para preguntas.</li><li>Zona general: Baix Llobregat.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano.</li>
 <li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
@@ -713,6 +715,7 @@ main .perfil-fondo:not([open])>*:not(summary),main .circuito:not([open])>*:not(s
 <script>
 (function(){
 function decir(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
+const demoNames={"dental-a":"Dra. Isabel Soler","dental-b":"Dr. Daniel Costa","dental-c":"Dra. Marta Puig","dental-d":"Dr. Oriol Serra","juridico-a":"Lucía Ferrer","juridico-b":"Marc Vidal","juridico-c":"Anna Roig","juridico-d":"Jordi Casals","salud-a":"Dra. Carmen Ruiz","salud-b":"Dr. Pablo Serra","salud-c":"Dra. Laura Font","salud-d":"Dr. Enric Vila"};
 const by=id=>document.getElementById(id),all=(q,r=document)=>Array.from(r.querySelectorAll(q));
 const cards=()=>all('#anuncios article.ad'),groups=['dental','juridico','salud'],templates=cards().map(c=>c.cloneNode(true));
 const key='cp-titular-anuncios-v2',matchKey='cp-match-circuito';
@@ -721,7 +724,7 @@ function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}ca
 function records(){const r=read(matchKey,{});return Array.isArray(r.solicitudes)?r.solicitudes:r.especialista?[r]:[]}
 function paid(g){return records().find(x=>x.grupo===g&&x.estado==='pagado')}
 const group=c=>c.id.slice(3),card=g=>by('ad-'+g),active=c=>c&&c.dataset.estado==='activado';
-const amount=n=>Number(n).toLocaleString('es-ES')+' €';
+const amount=n=>Number(n).toLocaleString('de-DE')+' €';
 function focus(el){el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:'instant'})}
 function storeAds(){
  const data=cards().map(c=>({id:c.id,sector:c.dataset.sector,on:active(c),title:c.querySelector('h3').textContent,fields:Object.fromEntries(new FormData(c.querySelector('form')))}));
@@ -735,7 +738,7 @@ function displayFields(c){
 }
 function newCard(data){
  const c=templates[data.sector].cloneNode(true),base=groups[data.sector],g=data.id.slice(3);
- c.id=data.id;c.dataset.sector=data.sector;
+ c.id=data.id;c.dataset.sector=data.sector;c.querySelector('.foto-propia').style.cssText=by('foto-perfil').style.cssText;
  for(const el of all('*',c))for(const attr of ['id','data-form','data-editar','data-alternar','data-compatibles','data-ver-perfil','data-codigo','data-grupo-match','data-circuito','data-nombre-protegido']){
  if(el.hasAttribute(attr))el.setAttribute(attr,el.getAttribute(attr).replace(base,g));
  }
@@ -763,7 +766,7 @@ const newForm=by('form-nuevo');
 by('btn-nuevo').onclick=()=>{newForm.classList.toggle('oculto');if(!newForm.classList.contains('oculto'))by('nuevo-titulo').focus()};
 newForm.onsubmit=e=>{
  e.preventDefault();const title=by('nuevo-titulo').value.trim(),price=by('nuevo-precio').value.trim();
- if(!title||!price)return;
+ if(!title||!price){decir('estado-nuevo','Escribe el servicio y el precio.');return}
  add(title,by('nuevo-sector').selectedIndex,price,by('nuevo-dispo-dia').value,by('nuevo-dispo-desde').value,by('nuevo-dispo-hasta').value);
  newForm.reset();newForm.classList.add('oculto')
 };
@@ -791,7 +794,7 @@ by('paso-pago-confirmar').onclick=()=>{
  const items=records().filter(x=>x.grupo!==g);
  for(const opt of all('[data-solicitar-match]',c)){
  const chosen=opt.dataset.codigo===codigo;
- items.push({grupo:g,codigo:opt.dataset.codigo,estado:chosen?'pagado':'cerrada',importe:+opt.dataset.importe,...(chosen?{especialista:opt.dataset.especialista,titular:'María García López'}:{})})
+ items.push({grupo:g,codigo:opt.dataset.codigo,estado:chosen?'pagado':'cerrada',importe:+opt.dataset.importe,...(chosen?{especialista:demoNames[groups[+c.dataset.sector]+'-'+codigo.split('-').pop()],titular:'María García López'}:{})})
  }
  if(!write(matchKey,{solicitudes:items}))return;
  selection=g;payment.close();render();focus(c.querySelector('.resumen-cp'))
@@ -803,6 +806,13 @@ function openChat(g){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset,c=b.closest('article.ad');
+ if(d.resetDemo){
+ const g=d.resetDemo,m=paid(g);if(!m)return;
+ if(write(matchKey,{solicitudes:records().filter(x=>x.grupo!==g)})){
+ try{localStorage.removeItem('cp-chat-titular-'+m.codigo)}catch{}
+ render();focus(c.querySelector('h3'))}
+ return;
+ }
  if(d.editar||d.compatibles){
  const edit=!!d.editar,f=c.querySelector('form'),panel=c.querySelector('.compatibles'),el=edit?f:panel;
  const show=el.classList.contains('oculto');
@@ -835,6 +845,13 @@ function render(){
  if(m){
  const msg=document.createElement('strong');msg.textContent=m.especialista+' · '+amount(m.importe)+' en custodia';box.append(msg,document.createElement('br'),on?'Las demás ofertas de este anuncio se han cerrado.':'Chat desactivado. El dinero sigue en custodia.');
  if(on){const b=document.createElement('button');b.className='btn';b.dataset.chat=g;b.textContent='Entrar en el espacio compartido';box.append(document.createElement('br'),b)}
+ }
+ if(m){
+ const reset=document.createElement('details'),caption=document.createElement('summary'),confirm=document.createElement('button');
+ caption.textContent='Reiniciar la prueba de este anuncio';confirm.dataset.resetDemo=g;
+ confirm.textContent='Confirmar reinicio de la prueba';
+ reset.append(caption,'Se quitarán el match, el pago simulado y los mensajes de prueba de este anuncio. El anuncio se conserva.',confirm);
+ box.append(reset)
  }
  const pane=c.querySelector('.compatibles');
  pane.querySelector('.nota').textContent=m?'Solo queda el perfil elegido.':(on?'Identidad protegida hasta el pago.':'Activa el anuncio para solicitar un match.')+' Cuatro perfiles de prueba por compatibilidad.';
