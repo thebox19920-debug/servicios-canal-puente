@@ -175,6 +175,11 @@ section.panel>h2{display:flex;align-items:center;gap:14px;border-bottom:3px soli
 .compatible .botones{flex:1 1 100%}
 .compatible .botones .btn{flex:1;min-width:200px;text-align:center}
 @media(max-width:640px){.mi-perfil{padding:24px 18px}.perfil-figura{margin:0 auto}.perfil-datos{text-align:center}.perfil-resumen{justify-content:center}}
+/* Anuncios <-> espacio compartido: sin match pagado y anuncio activado, candado */
+nav.menu button.espacio-apagado{opacity:.55;filter:grayscale(.8);border-style:dashed!important;cursor:not-allowed}
+.estado-espacio{border:2px dashed #ffda8b;border-radius:18px;background:#002e2e;color:#fff9e9;padding:16px 20px;margin:14px 0 4px;font-size:19px;line-height:1.5;font-weight:700}
+.estado-espacio.activo{border-style:solid;border-color:#91efca}
+.estado-espacio strong{color:#ffda8b}
 </style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
@@ -214,7 +219,7 @@ section.panel>h2{display:flex;align-items:center;gap:14px;border-bottom:3px soli
 <li><span class="paso-num">2</span>Perfiles sugeridos<small>La plataforma te sugiere especialistas compatibles, con identidad protegida.</small></li>
 <li><span class="paso-num">3</span>Solicitar match<small>Tocas «Solicitar match» en el perfil que elijas.</small></li>
 <li><span class="paso-num">4</span>Pago en custodia<small>El pago activa el match. Sin pago no se pasa ningún dato.</small></li>
-<li class="cerrado"><span class="paso-num">5</span>Espacio compartido<small>🔒 Solo tras pagar: se revela la identidad y se abre el chat.</small></li>
+<li class="cerrado" id="paso-espacio"><span class="paso-num">5</span>Espacio compartido<small id="paso-espacio-texto">🔒 Solo tras pagar: se revela la identidad y se abre el chat. Si desactivas el anuncio de tu match, se desactiva solo.</small></li>
 </ol>
 </section>
 
@@ -224,9 +229,10 @@ section.panel>h2{display:flex;align-items:center;gap:14px;border-bottom:3px soli
 <nav class="menu" aria-label="Secciones de tu cuenta">
 <button data-panel="anuncios" aria-pressed="true"><span class="num">1</span>📣 Mis anuncios</button>
 <button data-panel="bandeja" aria-pressed="false"><span class="num">2</span>💛 Alguien te ha solicitado match</button>
-<!-- El espacio compartido (chat) no existe antes del pago: este botón solo
-     aparece arriba después de pagar en custodia y activar el match. -->
-<button data-panel="espacio" aria-pressed="false" class="oculto" id="btn-menu-espacio"><span class="num">3</span>🤝 Espacio compartido</button>
+<!-- El espacio compartido (chat) va ligado a tus anuncios: solo está activo
+     con un match pagado y el anuncio de ese match activado. Sin pago no
+     aparece; si desactivas ese anuncio (o todos), se apaga solo con candado. -->
+<button data-panel="espacio" aria-pressed="false" class="oculto" id="btn-menu-espacio" disabled><span class="num">3</span><span id="btn-menu-espacio-texto">🤝 Espacio compartido</span></button>
 <button data-panel="dinero" aria-pressed="false"><span class="num">4</span>🛡️ Mi dinero y mi escudo</button>
 <button data-panel="historia" aria-pressed="false"><span class="num">5</span>🗂️ Mi historia</button>
 <button data-panel="avisos" aria-pressed="false"><span class="num">6</span>🔔 Avisos y estrellas</button>
@@ -234,9 +240,11 @@ section.panel>h2{display:flex;align-items:center;gap:14px;border-bottom:3px soli
 <button data-panel="trasvisita" aria-pressed="false"><span class="num">8</span>🛡️ Después de tu visita</button>
 <button data-panel="normas" aria-pressed="false"><span class="num">9</span>🏠 Normas de la casa</button>
 </nav>
+<p class="estado-espacio" id="estado-espacio" aria-live="polite">🔒 <strong>Espacio compartido desactivado.</strong> Solo se abre después de pagar en custodia y activar tu match, con el anuncio de ese match activado. Sin pago no hay chat, para que nadie se salte el puente.</p>
 
 <section class="panel activo" id="anuncios"><h2><span class="seccion-num">1</span>Mis anuncios</h2>
 <p>Puedes publicar las solicitudes que quieras, una por cada servicio que busques. Tus anuncios se ven igual dentro que fuera, para que reconozcas siempre tu tarjeta.</p>
+<p><strong>Tus anuncios y tu espacio compartido van juntos:</strong> el espacio compartido solo está activo si tienes un match pagado y el anuncio de ese match está activado. Si desactivas ese anuncio, o todos tus anuncios, el espacio compartido se desactiva automáticamente, con candado. Tu pago sigue en custodia, no se pierde: al volver a activar el anuncio, el espacio vuelve.</p>
 
 <article class="ad" id="ad-dental" data-estado="activado">
 <div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio verificado</span></div>
@@ -450,7 +458,7 @@ section.panel>h2{display:flex;align-items:center;gap:14px;border-bottom:3px soli
 </section>
 
 <section class="panel" id="espacio"><h2><span class="seccion-num">3</span>Espacio compartido</h2>
-<p>Privado entre tú y tu especialista. <strong>Este espacio solo existe después de pagar en custodia y activar el match:</strong> antes del pago no aparece ni hay chat, para que nadie se salte el puente. Dentro: chat, citas, documentos y presupuesto cerrado antes de empezar.</p>
+<p>Privado entre tú y tu especialista. <strong>Este espacio solo existe después de pagar en custodia y activar el match, y solo mientras el anuncio de ese match esté activado:</strong> antes del pago no aparece ni hay chat, y si desactivas ese anuncio, o todos tus anuncios, se desactiva automáticamente. Dentro: chat, citas, documentos y presupuesto cerrado antes de empezar.</p>
 <h3>Chat Canal Puente</h3>
 <div class="chatbox">
 <div class="quien"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:33% 0%"></div>
@@ -609,6 +617,7 @@ section.panel>h2{display:flex;align-items:center;gap:14px;border-bottom:3px soli
 <li><strong>Identidad protegida hasta el pago:</strong> en las sugerencias y en el perfil completo no verás nombre completo, clínica, dirección, teléfono, correo ni colegiación completa del especialista: solo especialidad, zona general, estrellas, precio de su oferta y por qué encaja contigo. Su identidad se revela solo tras tu pago en custodia. Así nadie puede saltarse el puente ni contratar por fuera antes de pagar.</li>
 <li><strong>Alguien te ha solicitado match:</strong> un especialista puede solicitar enviarte su oferta y la verás en tu bandeja con identidad protegida y precio, pero no decide él: decides tú, que eres quien paga. En los perfiles sugeridos y en esta bandeja, «Solicitar match» te lleva a pagar en custodia, y solo ese pago activa el match.</li>
 <li><strong>El pago es el match:</strong> eliges la oferta pagando su precio en custodia, sin esperar solicitud ni aceptación por separado. Al pagar se activa tu match, se revela la identidad del especialista y solo entonces aparece vuestro espacio compartido con su chat; los demás especialistas se cierran. Antes del pago no hay botón de espacio compartido, ni chat, ni datos.</li>
+<li><strong>Tu anuncio manda sobre tu espacio compartido:</strong> el espacio compartido solo está activo con un match pagado vigente y el anuncio de ese match activado. Si desactivas ese anuncio, o todos tus anuncios, el espacio compartido se desactiva automáticamente, con candado, porque sin anuncio no hay especialista con quien hablar dentro. Tu pago sigue en custodia y, al reactivar el anuncio, el espacio vuelve.</li>
 <li><strong>Chat vigilado:</strong> dentro del puente no se comparten teléfonos, correos ni WhatsApp. Si alguien intenta sacar la conversación fuera, el mensaje se bloquea, porque fuera quedas desprotegido.</li>
 <li><strong>Aviso tras cada visita:</strong> al salir te preguntamos en tu móvil «¿Te han ofrecido más tratamiento?». Con un toque publicas tu solicitud dentro, con tu precio y tus normas, y la venta nueva nace protegida en el puente.</li>
 <li><strong>Confirmas tu presupuesto:</strong> el especialista debe subir a Canal Puente todo presupuesto que te dé en la visita. Tú confirmas en tu móvil si es todo el presupuesto que te dieron. Si te dieron otro mayor fuera, lo denuncias: eso es doble presupuesto y se sanciona.</li>
@@ -684,6 +693,19 @@ document.addEventListener('click',function(e){
     b.textContent='Desactivar anuncio';
     decir('estado-'+card.id.replace('ad-',''),'Anuncio activado sin reescribirlo. Vuelve a estar visible 24 horas, pendiente de conexión. Si quieres pararlo antes, toca «Desactivar anuncio».');
   }
+  // Anuncios y espacio compartido van juntos: al desactivar el anuncio de
+  // un match pagado (o todos), el espacio se desactiva solo; al activarlo,
+  // vuelve solo. Se sincroniza en el acto, sin esperar.
+  var grupoCard=Object.keys(ANUNCIO_DE_GRUPO).filter(function(g){return ANUNCIO_DE_GRUPO[g]===card.id;})[0];
+  var solicitudesAhora=leerEstadoMatch().solicitudes;
+  var espacioActivoAhora=sincronizarEspacioCompartido(solicitudesAhora);
+  var matchDeEsteAnuncio=grupoCard&&solicitudesAhora.some(function(x){return x.grupo===grupoCard&&x.estado==='pagado';});
+  if(matchDeEsteAnuncio&&estabaActivado){
+    decir('estado-'+card.id.replace('ad-',''),'Anuncio desactivado. Tu espacio compartido se ha desactivado automáticamente, con candado, porque el anuncio de tu match pagado ya no está activado. Tu pago sigue en custodia, no se pierde: activa este anuncio y el espacio compartido volverá solo.');
+  }else if(matchDeEsteAnuncio&&!estabaActivado&&espacioActivoAhora){
+    decir('estado-'+card.id.replace('ad-',''),'Anuncio activado sin reescribirlo. Y tu espacio compartido vuelve a estar activo automáticamente, porque tu match pagado ya tiene su anuncio activado.');
+  }
+  if(typeof pintarCircuito==='function')pintarCircuito();
 });
 // Ver especialistas compatibles: salen debajo de esa misma tarjeta
 document.querySelectorAll('[data-compatibles]').forEach(function(b){
@@ -725,6 +747,7 @@ formNuevo.addEventListener('submit',function(e){
   formNuevo.parentNode.insertBefore(art,btnNuevo);
   formNuevo.reset();formNuevo.classList.add('oculto');
   decir('estado-nuevo','Anuncio publicado. Ya tienes un anuncio más: puedes publicar las solicitudes que quieras.');
+  pintarCircuito();
   art.scrollIntoView({behavior:'smooth',block:'center'});
 });
 // Solicitar match lleva a pagar en custodia; ese pago activa el match,
@@ -756,20 +779,73 @@ function etiquetaProtegida(codigo){
   return el?el.dataset.etiquetaOriginal||el.textContent:codigo;
 }
 var firmaMatchTitular=null;
-// El espacio compartido (chat) solo existe despues de pagar: sin un match
-// pagado, su boton no aparece en el menu de arriba y su panel no se puede
-// abrir. Al pagar y activar el match, el boton aparece arriba y tambien
-// se entra desde la caja del match activado («Entrar en el espacio
-// compartido»). Si se reinicia el circuito, vuelve a desaparecer.
+// Relacion estrecha anuncios <-> espacio compartido (chat): el espacio
+// solo esta activo si hay un match pagado vigente Y el anuncio de ese
+// match esta activado. Sin ningun pago, su boton no aparece arriba.
+// Si desactiva el anuncio de su match, o todos sus anuncios, el espacio
+// se desactiva automaticamente: boton apagado con candado, panel cerrado
+// y explicacion clara. Al reactivar el anuncio, el espacio vuelve solo.
+// El pago no se pierde: sigue en custodia.
+var ANUNCIO_DE_GRUPO={dental:'ad-dental',juridico:'ad-juridico',salud:'ad-salud'};
+function anuncioDeGrupo(grupo){
+  var id=ANUNCIO_DE_GRUPO[grupo];
+  return id?document.getElementById(id):null;
+}
+function anuncioActivado(grupo){
+  var card=anuncioDeGrupo(grupo);
+  return !!card&&card.dataset.estado!=='desactivado';
+}
+function hayAlgunAnuncioActivado(){
+  return Array.prototype.some.call(document.querySelectorAll('#anuncios .ad'),function(c){
+    return c.dataset.estado!=='desactivado';
+  });
+}
 function hayMatchPagado(solicitudes){
   return solicitudes.some(function(x){return x.estado==='pagado';});
 }
+function matchPagadoVigente(solicitudes){
+  // Match pagado cuyo anuncio sigue activado: solo ese abre el espacio
+  return solicitudes.filter(function(x){
+    return x.estado==='pagado'&&anuncioActivado(x.grupo);
+  })[0]||null;
+}
 function sincronizarEspacioCompartido(solicitudes){
   var pagado=hayMatchPagado(solicitudes);
+  var vigente=matchPagadoVigente(solicitudes);
+  var activo=!!vigente;
   var btn=document.getElementById('btn-menu-espacio');
-  if(btn)btn.classList.toggle('oculto',!pagado);
+  var textoBtn=document.getElementById('btn-menu-espacio-texto');
+  var nota=document.getElementById('estado-espacio');
+  var paso=document.getElementById('paso-espacio');
+  var pasoTexto=document.getElementById('paso-espacio-texto');
+  if(btn){
+    // Sin pago: oculto, como siempre. Con pago pero anuncio desactivado:
+    // visible apagado con candado, para que se vea la desactivacion.
+    btn.classList.toggle('oculto',!pagado);
+    btn.classList.toggle('espacio-apagado',pagado&&!activo);
+    btn.disabled=!activo;
+    btn.setAttribute('aria-disabled',activo?'false':'true');
+    if(!activo)btn.setAttribute('aria-pressed','false');
+  }
+  if(textoBtn)textoBtn.textContent=activo?'🤝 Espacio compartido':(pagado?'🔒 Espacio compartido desactivado':'🤝 Espacio compartido');
+  if(nota){
+    nota.classList.toggle('activo',activo);
+    if(activo){
+      nota.innerHTML='✅ <strong>Espacio compartido activo.</strong> Tienes un match pagado en custodia y el anuncio de ese match está activado: por eso puedes entrar a hablar con tu especialista.';
+    }else if(pagado){
+      nota.innerHTML='🔒 <strong>Espacio compartido desactivado automáticamente.</strong> Tu match está pagado, pero el anuncio de ese match está desactivado'+(hayAlgunAnuncioActivado()?'':' (no tienes ningún anuncio activado)')+': sin anuncio activado no hay especialista con quien acceder al espacio compartido. Tu pago sigue en custodia, no se pierde. Activa ese anuncio en «Mis anuncios» y el espacio compartido volverá solo.';
+    }else{
+      nota.innerHTML='🔒 <strong>Espacio compartido desactivado.</strong> Solo se abre después de pagar en custodia y activar tu match, con el anuncio de ese match activado. Sin pago no hay chat, para que nadie se salte el puente.';
+    }
+  }
+  if(paso)paso.classList.toggle('cerrado',!activo);
+  if(pasoTexto)pasoTexto.textContent=activo
+    ?'✅ Activo: match pagado y anuncio activado. Ya puedes entrar al chat.'
+    :(pagado
+      ?'🔒 Desactivado solo: tu anuncio del match está desactivado. Actívalo y vuelve.'
+      :'🔒 Solo tras pagar: se revela la identidad y se abre el chat. Si desactivas el anuncio de tu match, se desactiva solo.');
   var panel=document.getElementById('espacio');
-  if(!pagado&&panel&&panel.classList.contains('activo')){
+  if(!activo&&panel&&panel.classList.contains('activo')){
     panel.classList.remove('activo');
     var anuncios=document.getElementById('anuncios');
     if(anuncios)anuncios.classList.add('activo');
@@ -777,12 +853,15 @@ function sincronizarEspacioCompartido(solicitudes){
       x.setAttribute('aria-pressed',x.dataset.panel==='anuncios'?'true':'false');
     });
   }
-  return pagado;
+  return activo;
 }
 function pintarCircuito(){
   var estado=leerEstadoMatch(),solicitudes=estado.solicitudes;
   sincronizarEspacioCompartido(solicitudes);
-  var firma=JSON.stringify(estado);
+  var firma=JSON.stringify(estado)+'|'+Array.prototype.map.call(
+    document.querySelectorAll('#anuncios .ad'),
+    function(c){return c.id+':'+c.dataset.estado;}
+  ).join(',');
   if(firma===firmaMatchTitular)return;
   firmaMatchTitular=firma;
   function activadaDe(grupo){
@@ -804,12 +883,17 @@ function pintarCircuito(){
     var activada=activadaDe(caja.dataset.circuito);
     if(!activada){caja.classList.add('oculto');caja.innerHTML='';return;}
     caja.classList.remove('oculto');
+    var anuncioOk=anuncioActivado(caja.dataset.circuito);
     caja.innerHTML='<h4>✅ Match activado con tu pago</h4>'
       +'<p>Has solicitado el match y lo has activado pagando <strong>'+importeTxt(activada.importe)+' en custodia</strong>. Ese pago en custodia es el que activa el match.</p><ol>'
       +'<li class="paso-ok">✅ Match activado con '+activada.especialista+': identidad revelada ahora, tras tu pago.</li>'
-      +'<li class="paso-ok">✅ Vuestro espacio compartido ya existe: su botón aparece ahora arriba, en el menú de tu cuenta. Los demás especialistas de este anuncio quedan cerrados.</li>'
+      +(anuncioOk
+        ?'<li class="paso-ok">✅ Vuestro espacio compartido está activo: su botón aparece arriba, en el menú de tu cuenta, porque este anuncio está activado. Los demás especialistas de este anuncio quedan cerrados.</li>'
+        :'<li class="paso-espera">🔒 Vuestro espacio compartido está desactivado automáticamente: este anuncio está desactivado. Sin anuncio activado no se puede acceder, aunque el match esté pagado. Tu pago sigue en custodia: activa este anuncio y el espacio volverá solo.</li>')
       +'<li>Tu dinero queda en custodia y no se libera hasta terminar el servicio completo y su garantía. Al especialista ya le ha llegado el aviso de match pagado en su cuenta.</li></ol>'
-      +'<button class="btn granate" data-ir-espacio>Entrar en el espacio compartido</button>'
+      +(anuncioOk
+        ?'<button class="btn granate" data-ir-espacio>Entrar en el espacio compartido</button>'
+        :'<button class="btn granate" disabled>🔒 Espacio compartido desactivado: activa este anuncio</button>')
       +'<br><button class="reiniciar-match" data-reiniciar-match>↩ Reiniciar el circuito para probarlo otra vez</button>';
   });
   pintarBandeja(solicitudes);
@@ -882,18 +966,23 @@ document.addEventListener('click',function(e){
     return;
   }
   if(e.target.closest('[data-ir-espacio]')){
-    // Solo se entra desde el match activado, ya pagado en custodia
-    if(!sincronizarEspacioCompartido(leerEstadoMatch().solicitudes))return;
+    // Solo se entra con match pagado Y su anuncio activado
+    if(!sincronizarEspacioCompartido(leerEstadoMatch().solicitudes)){
+      var notaEspacio=document.getElementById('estado-espacio');
+      if(notaEspacio)notaEspacio.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
     var nav=document.querySelector('[data-panel="espacio"]');if(nav)nav.click();
     window.scrollTo({top:0,behavior:'smooth'});return;
   }
   if(e.target.closest('[data-reiniciar-match]')){guardarEstadoMatch(null);pintarCircuito();}
 });
-// Candado del espacio compartido: sin match pagado, su boton del menu esta
-// oculto y, aunque se intentara pulsar, el panel del chat no se abre.
+// Candado del espacio compartido: sin match pagado vigente ligado a un
+// anuncio activado, su boton esta oculto o apagado con candado y, aunque
+// se intentara pulsar, el panel del chat no se abre.
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-panel="espacio"]')&&
-     !hayMatchPagado(leerEstadoMatch().solicitudes)){
+     !matchPagadoVigente(leerEstadoMatch().solicitudes)){
     e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
     sincronizarEspacioCompartido(leerEstadoMatch().solicitudes);
   }
