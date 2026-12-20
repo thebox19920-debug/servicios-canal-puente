@@ -562,6 +562,10 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="precio">5,50 €/mes <small style="font-size:19px">con tu nivel Plata · antes 7 €/mes</small></p>
 <button class="btn granate" id="btn-suscribir">Quiero mi escudo · 5,50 €/mes con mi nivel Plata</button>
 <p class="estado" id="estado-escudo" style="color:#91efca"></p></div></div>
+<div class="escala"><h3>🩺 Segunda opinión gratuita, solo dentro</h3>
+<p style="font-size:20px">Si tu tratamiento se hizo <strong>dentro de Canal Puente</strong> y quieres que otro especialista lo revise, <strong>Canal Puente paga tu segunda opinión</strong>: no pagas tú. Fuera del puente no hay segunda opinión gratuita, porque no hay historia ni garantía que revisar.</p>
+<button class="btn granate" data-accion="estado-segunda-opinion" data-mensaje="✅ Segunda opinión solicitada dentro de Canal Puente. La paga Canal Puente porque tu tratamiento se hizo dentro; te avisamos en tu móvil con el especialista que lo revisa.">Pedir mi segunda opinión gratuita</button>
+<p class="estado" id="estado-segunda-opinion"></p></div>
 <h3>¿Algo ha ido mal?</h3>
 <form id="incidencia-form"><label>Cuéntanos la incidencia<textarea required placeholder="Qué ha pasado, con calma y detalle…"></textarea></label>
 <button class="btn granate" type="submit">Abrir incidencia</button>
@@ -627,6 +631,13 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <button class="btn granate" id="btn-presupuesto-no">⛔ No: me dieron otro presupuesto mayor fuera</button>
 <p class="estado" id="estado-presupuesto" style="color:#91efca"></p></div>
 
+<div class="escala"><h3>✅ Cierre confirmado por ti en tu móvil</h3>
+<p style="font-size:20px">Cuando el servicio termina, el especialista sube a Canal Puente la <strong>prueba del resultado</strong> y a ti te llega el cierre a tu móvil. <strong>El dinero no se libera hasta que tú confirmes el cierre</strong> y pase la garantía de ese servicio: nada de liberar por fases.</p>
+<p class="hoy">📱 Cierre pendiente de tu confirmación:<br>Prueba del resultado subida por tu especialista dentro de Canal Puente.<br><strong>¿El servicio está terminado y conforme?</strong></p>
+<button class="btn" data-accion="estado-cierre" data-mensaje="✅ Cierre confirmado por ti en tu móvil. El dinero sigue en custodia hasta pasar la garantía completa del servicio; solo entonces se libera.">✅ Sí, confirmo el cierre</button>
+<button class="btn granate" data-accion="estado-cierre" data-mensaje="⛔ Cierre no confirmado. Tu dinero sigue retenido en custodia, sin liberar, y Canal Puente revisa la prueba del resultado contigo.">⛔ No, todavía no está conforme</button>
+<p class="estado" id="estado-cierre"></p></div>
+
 <div class="normas"><h3 style="color:#ffda8b;font-size:26px">🏆 Denunciar te sale más rentable que picar</h3>
 <p style="font-size:19px">Si en la clínica te ofrecen un descuento por hacerlo fuera de Canal Puente, no piques: fuera pierdes tu custodia, tu escudo y tu devolución. Denúncialo aquí con el presupuesto que te dieron y ganas:</p>
 <ul>
@@ -659,6 +670,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <li><strong>Denunciar paga más que picar:</strong> si te ofrecen un descuento por hacerlo fuera y lo denuncias con el presupuesto, ganas +500 puntos, subida de nivel más cerca y escudo gratis durante 3 meses. Chivar te sale más rentable que picar.</li>
 <li><strong>Fuera no sale más barato:</strong> el especialista no puede ofrecerte fuera un precio más barato que dentro para el mismo servicio.</li>
 <li><strong>Tu historia, solo contigo presente:</strong> solo se abre dentro escaneando el QR de tu Tarjeta Canal Puente o con el código de visita que te llega a tu móvil en esa visita. El código cambia cada 60 segundos y caduca. Sin ti y sin tu código, no se abre. En una urgencia sin ti, solo tu resumen vital, con motivo registrado y aviso a tu móvil.</li>
+<li><strong>Segunda opinión gratuita, solo dentro:</strong> si tu tratamiento se hizo dentro de Canal Puente, otro especialista puede revisarlo y lo paga Canal Puente. Fuera del puente no hay segunda opinión gratuita.</li>
+<li><strong>Cierre confirmado por ti:</strong> al terminar, el especialista sube la prueba del resultado y tú confirmas el cierre en tu móvil. El dinero no se libera hasta tu confirmación y hasta pasar la garantía completa del servicio; nunca por fases.</li>
+<li><strong>Termómetro de retorno:</strong> si los clientes de un especialista siguen volviendo dentro de Canal Puente, ese especialista sube en el buscador y en tus perfiles sugeridos. Si sus clientes desaparecen, baja poco a poco. Sin acusar ni espiar a nadie: solo cuenta quién vuelve dentro.</li>
 <li><strong>Tu antigüedad vale:</strong> puntos y niveles bronce, plata y oro, con escudo más barato, prioridad y garantía más larga cuanto más tiempo lleves dentro.</li>
 </ul>
 <div class="expulsion">⛔ <strong>Fraude confirmado = expulsión inmediata.</strong> Si se confirma que has hecho fraude o has sacado un servicio fuera del puente a propósito, quedas expulsado de Canal Puente y de todo su ecosistema: pierdes tu cuenta, tu tarjeta, tus puntos, tu nivel y tu escudo. Sin vuelta.</div>
