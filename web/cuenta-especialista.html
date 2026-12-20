@@ -26,26 +26,165 @@
 .solicitud-match .btn{font-size:21px;padding:16px 26px;margin:8px 10px 0 0;min-height:60px}
 .reiniciar-match{background:none;border:none;color:#b4d2ce;text-decoration:underline;font:600 16px Arial;cursor:pointer;padding:8px 0}
 .expulsion{border:3px solid #ffda8b;border-radius:22px;background:#701d37;color:#fff9e9;padding:20px 22px;margin:16px 0;font-size:21px;line-height:1.5}
+
+/* ===== Orden y claridad (2026-12-20), como la cuenta Titular fusionada:
+   Mi perfil claro, circuito numerado, secciones numeradas, letra grande,
+   alto contraste, elegancia futurista creible. Colores de la casa. ===== */
+main{font-size:20px;line-height:1.55;overflow-wrap:anywhere}
+main *{box-sizing:border-box;min-width:0}
+main p,main li,main label,main .estado{font-size:clamp(20px,1.35vw,22px);line-height:1.55}
+main button,main .btn{min-height:62px;height:auto;cursor:pointer;white-space:normal;font-size:21px;padding:14px 22px}
+main :focus-visible{outline:4px solid #ffda8b;outline-offset:2px;box-shadow:0 0 0 7px #002e2e}
+main input,main textarea,main select{max-width:100%;font-size:20px;padding:12px;border-radius:12px}
+main input[type=checkbox]{width:34px;height:34px}
+.mi-perfil{position:relative;border:2px solid #ffda8b;border-radius:30px;padding:30px 28px 24px;margin:6px 0 22px;background:linear-gradient(150deg,#004040 0%,#002e2e 55%,#3d0f20 130%);box-shadow:0 24px 55px #0009,inset 0 1px 0 #fff9e94d;overflow:hidden}
+.mi-perfil::before{content:"";position:absolute;inset:-45% -20% auto auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#ffda8b2e 0%,transparent 65%);pointer-events:none}
+.mi-perfil-etiqueta{position:relative;color:#ffda8b;font-weight:900;letter-spacing:3px;font-size:18px;margin:0 0 18px}
+.perfil{display:flex;gap:24px;align-items:center;flex-wrap:wrap;position:relative;margin:0}
+.perfil-figura{margin:0;text-align:center;flex:none}
+.perfil-figura figcaption{margin-top:12px;font-size:18px;font-weight:800;color:#fff9e9;max-width:200px}
+.perfil-foto{width:170px;height:170px;border-radius:50%;border:5px solid #ffda8b;outline:3px solid #701d37;outline-offset:3px;background-color:#16595a;background-size:cover;background-position:center;flex:none;box-shadow:0 0 0 6px #002e2e,0 0 0 9px #ffda8b,0 0 42px #ffda8b66}
+.perfil-datos{flex:1;min-width:260px}
+.perfil-datos h1{color:#fff9e9;margin:2px 0}
+.perfil .quien{color:#ffda8b;font-weight:800;font-size:20px}
+.perfil-resumen{display:flex;gap:12px;flex-wrap:wrap;list-style:none;margin:16px 0;padding:0}
+.perfil-resumen li{background:#fff9e914;border:1px solid #ffda8b88;border-radius:16px;padding:10px 18px;text-align:center;min-width:110px;font-size:16px}
+.perfil-resumen strong{display:block;font-size:26px;color:#ffda8b;line-height:1.15}
+.perfil-resumen span{font-size:15px;font-weight:700;color:#fff9e9}
+.perfil-fondo{position:relative;border-top:1px solid #ffda8b55;margin-top:22px;padding-top:18px}
+.perfil-fondo h2{font-size:22px;color:#ffda8b;margin:0 0 4px}
+.perfil-fondo p{margin:4px 0 10px}
+.fondos{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.fondos button{width:86px;height:76px;min-height:76px;border-radius:18px;border:3px solid #fff9e9;cursor:pointer;color:#fff9e9;font:800 14px Arial;padding:6px}
+.fondos button[aria-pressed="true"]{border-color:#ffda8b;outline:3px solid #ffda8b;outline-offset:2px}
+.cerrar-sesion{display:inline-block;min-height:54px;padding:12px 26px;margin:14px 0 4px;border:2px solid #ffda8b;border-radius:999px;background:transparent;color:#fff9e9;font:700 19px Arial;cursor:pointer}
+.cerrar-sesion:hover,.cerrar-sesion:focus{background:#701d37}
+.circuito{border:2px solid #ffda8b;border-radius:26px;background:linear-gradient(150deg,#003636,#002e2e);padding:24px 26px;margin:0 0 8px;box-shadow:0 18px 45px #0006}
+.circuito h2{color:#ffda8b;margin:0 0 4px}
+.circuito .circuito-nota{margin:0 0 16px;font-size:19px;color:#e8f2ef}
+.circuito ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.circuito li{background:#fff9e9;color:#002e2e;border-radius:18px;padding:16px 14px 14px;font-size:19px;font-weight:800;line-height:1.35}
+.circuito li .paso-num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#701d37;color:#fff9e9;font-size:20px;font-weight:900;margin-bottom:8px;border:2px solid #ffda8b}
+.circuito li small{display:block;font-weight:600;font-size:16px;color:#334f4d;margin-top:4px}
+.circuito li.cerrado{background:#d9e2e0;color:#334f4d}
+.secciones-titulo{margin:26px 0 0;color:#ffda8b}
+.secciones-nota{margin:4px 0 0;font-size:19px;color:#e8f2ef}
+nav.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+nav.menu button{display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left;padding:16px 18px;border-radius:16px}
+nav.menu .num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#701d37;color:#fff9e9;font-size:17px;font-weight:900;border:2px solid #ffda8b}
+nav.menu button[aria-pressed="true"] .num{background:#002e2e;color:#ffda8b}
+nav.menu button.espacio-apagado{opacity:.62;filter:grayscale(.6);border-style:dashed}
+section.panel>h2{display:flex;align-items:center;gap:14px;border-bottom:3px solid #ffda8b;padding-bottom:14px;margin-bottom:18px}
+.seccion-num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#701d37;color:#fff9e9;font-size:22px;font-weight:900;border:2px solid #ffda8b}
+.estado-espacio{border:2px dashed #ffda8b;border-radius:18px;background:#002e2e;color:#fff9e9;padding:16px 20px;margin:14px 0 4px;font-size:20px;line-height:1.5;font-weight:700}
+.estado-espacio.activo{border-style:solid;border-color:#91efca}
+.estado-espacio strong{color:#ffda8b}
+.candado-chat{border:3px dashed #701d37;border-radius:22px;background:#fff3f5;padding:20px 22px;margin:14px 0;font-size:20px;line-height:1.5}
+.chat-cerrado{filter:blur(5px) grayscale(.7);opacity:.55;pointer-events:none;user-select:none}
+.tabla-scroll{overflow-x:auto}
+table{font-size:19px}
+@media(max-width:680px){main{padding:10px}.mi-perfil{padding:24px 18px}.perfil-figura{margin:0 auto}.perfil-datos{text-align:center}.perfil-resumen{justify-content:center}.perfil-foto{width:140px;height:140px}section.panel{padding:20px 16px}}
+@media(prefers-reduced-motion:reduce){main *{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
-<p class="eyebrow">CUENTA DE PRUEBA · ESPECIALISTA</p>
-<h1>Hola, Especialista. Esta es tu cuenta por dentro</h1>
-<p>Tu base de datos seria en un solo puente: fichas, historia, agenda, planes, caja, tienda y reputación. Sin suscripción al principio: comisión solo cuando vendes, el 20 % en tus primeras 10 ventas dentro y bajando por tramos hasta el 10 % cuanto más vendes dentro.</p>
-<button type="button" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'" style="display:block;width:100%;max-width:520px;padding:20px;margin:18px 0;border:3px solid #ffda8b;border-radius:999px;background:#701d37;color:#fff9e9;font:900 22px Arial;cursor:pointer">🚪 Salir de esta cuenta y cambiar</button>
+<section class="mi-perfil" aria-label="Mi perfil">
+<p class="mi-perfil-etiqueta">✦ MI PERFIL · CUENTA ESPECIALISTA</p>
+<div class="perfil">
+<figure class="perfil-figura"><div class="perfil-foto foto-propia" id="foto-perfil" role="img" aria-label="Foto de perfil de la Dra. Isabel Soler" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:33% 0%"></div><figcaption>Foto de la Dra. Isabel Soler</figcaption></figure>
+<div class="perfil-datos">
+<h1>Dra. Isabel Soler</h1>
+<p class="quien">✓ Especialista verificada · Dentista de implantes · Puente Dental · Colegiación comprobada</p>
+<p>Tu base de datos seria en un solo puente: fichas, historia, agenda, planes, caja, tienda y reputación. Sin suscripción al principio: comisión solo cuando vendes dentro.</p>
+<ul class="perfil-resumen"><li><strong>⭐ 4,9</strong><span>mi reputación</span></li><li><strong>Plata</strong><span>mi nivel de ventas</span></li><li><strong>20 %</strong><span>mi comisión hoy</span></li></ul>
+<label class="btn" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" for="input-foto-perfil" style="cursor:pointer">📷 Cambiar mi foto de perfil</label>
+<input id="input-foto-perfil" type="file" accept="image/*" class="oculto">
+<p class="estado" id="estado-foto"></p>
+</div>
+</div>
+<div class="perfil-fondo">
+<h2>Fondo de mi cuenta</h2>
+<p>Elige el fondo de tu cuenta, como tu casa: ponla a tu gusto.</p>
+<div class="fondos" role="group" aria-label="Cambiar el fondo de mi cuenta">
+<button type="button" data-fondo="linear-gradient(160deg,#002e2e,#004040)" aria-pressed="true" style="background:linear-gradient(160deg,#002e2e,#004040)">Verde petróleo</button>
+<button type="button" data-fondo="linear-gradient(160deg,#701d37,#2b0a16)" aria-pressed="false" style="background:linear-gradient(160deg,#701d37,#2b0a16)">Granate</button>
+<button type="button" data-fondo="linear-gradient(160deg,#0a1e3c,#123a6b)" aria-pressed="false" style="background:linear-gradient(160deg,#0a1e3c,#123a6b)">Azul noche</button>
+<button type="button" data-fondo="linear-gradient(160deg,#123524,#1e5c3a)" aria-pressed="false" style="background:linear-gradient(160deg,#123524,#1e5c3a)">Verde bosque</button>
+<button type="button" data-fondo="linear-gradient(160deg,#3a2a05,#7a5a10)" aria-pressed="false" style="background:linear-gradient(160deg,#3a2a05,#7a5a10)">Dorado oscuro</button>
+</div>
+<p class="estado" id="estado-fondo"></p>
+</div>
+<button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'">Cerrar sesión</button>
+</section>
+
+<section class="circuito" aria-label="Tu circuito, en orden">
+<h2>Cómo funciona tu circuito en cinco pasos</h2>
+<p class="circuito-nota">Siempre los mismos cinco pasos, en este orden. Sin saltos.</p>
+<ol>
+<li><span class="paso-num">1</span>Publica tu oferta<small>La primera, nunca una primera visita: un tratamiento de más de 1.000 €.</small></li>
+<li><span class="paso-num">2</span>Solicita enviar tu oferta<small>Tú solicitas; decide el titular, que es quien paga. Identidad protegida.</small></li>
+<li><span class="paso-num">3</span>El titular paga en custodia<small>El pago es el match. Sin pago no se pasa ningún dato.</small></li>
+<li><span class="paso-num">4</span>Aviso de match pagado<small>Te llega a tu cuenta, se revelan los datos y se cierran los demás.</small></li>
+<li class="cerrado" id="paso-espacio"><span class="paso-num">5</span>Espacio compartido<small id="paso-espacio-texto">🔒 Solo tras el pago: chat, agenda y documentos. Cobras al terminar el servicio completo y su garantía.</small></li>
+</ol>
+</section>
+
+<h2 class="secciones-titulo">Secciones de tu cuenta</h2>
+<p class="secciones-nota">Toca una sección para abrirla. Una cosa cada vez.</p>
 
 <nav class="menu" aria-label="Secciones de tu cuenta">
-<button data-panel="base" aria-pressed="true">🗂️ Mi base de datos</button>
-<button data-panel="agenda" aria-pressed="false">📅 Agenda y recordatorios</button>
-<button data-panel="caja" aria-pressed="false">💶 Caja Canal Puente</button>
-<button data-panel="tienda" aria-pressed="false">🛒 Tienda Dental Puente</button>
-<button data-panel="espacio" aria-pressed="false">🤝 Espacio compartido</button>
-<button data-panel="ofertas" aria-pressed="false">📣 Mis ofertas</button>
-<button data-panel="reputacion" aria-pressed="false">⭐ Mi reputación</button>
-<button data-panel="normas" aria-pressed="false">🏠 Normas de la casa</button>
+<button data-panel="ofertas" aria-pressed="true"><span class="num">1</span>📣 Mis ofertas</button>
+<button data-panel="espacio" aria-pressed="false" id="btn-menu-espacio"><span class="num">2</span>🤝 Match pagado y espacio compartido</button>
+<button data-panel="base" aria-pressed="false"><span class="num">3</span>🗂️ Puente Dental · mi base de datos</button>
+<button data-panel="agenda" aria-pressed="false"><span class="num">4</span>📅 Agenda y recordatorios</button>
+<button data-panel="caja" aria-pressed="false"><span class="num">5</span>💶 Caja Canal Puente</button>
+<button data-panel="tienda" aria-pressed="false"><span class="num">6</span>🛒 Tienda Dental Puente y herramientas</button>
+<button data-panel="reputacion" aria-pressed="false"><span class="num">7</span>⭐ Mi reputación y mi contrato</button>
+<button data-panel="normas" aria-pressed="false"><span class="num">8</span>🏠 Normas de la casa · Especialista</button>
 </nav>
+<p class="estado-espacio" id="estado-espacio" aria-live="polite">🔒 <strong>Espacio compartido cerrado.</strong> Solo se abre cuando un titular pague tu oferta en custodia: el pago es el match. Sin pago no hay chat ni datos, para que nadie se salte el puente.</p>
 
-<section class="panel activo" id="base"><h2>Puente Dental · tu base de datos</h2>
+
+<section class="panel activo" id="ofertas"><h2><span class="seccion-num">1</span>📣 Mis ofertas</h2>
+<div class="regla"><h3>⛔ Regla de la primera oferta</h3>
+<p style="font-size:20px">Ningún especialista publica una <strong>primera visita</strong> como primera oferta. Tu primera oferta debe ser un <strong>tratamiento de más de 1.000 €</strong>: un implante en odontología, y el coste mínimo equivalente en derecho y medicina.</p>
+<p>Solo después de tu primera venta dentro de Canal Puente se desbloquea publicar visitas. Así el cliente que te presentamos no se regala por 50 €: el tratamiento fuerte nace dentro, pagado en custodia y liberado solo al terminar el servicio completo y su garantía.</p></div>
+<p><strong>Publica tu primera oferta</strong> cumpliendo la regla:</p>
+<form id="oferta-form">
+<label>Sector<select id="oferta-sector"><option>Odontología · Puente Dental</option><option>Derecho · Puente Jurídico</option><option>Medicina privada · Puente Salud</option></select></label>
+<label>Tipo de oferta<select id="oferta-tipo"><option value="visita">Primera visita</option><option value="tratamiento">Tratamiento completo</option></select></label>
+<label>Título de tu oferta<input id="oferta-titulo" required placeholder="Ej.: implante completo con garantía"></label>
+<label>Importe (€)<input id="oferta-importe" type="number" min="1" required placeholder="Ej.: 1050"></label>
+<button class="btn granate" type="submit">Publicar mi primera oferta</button>
+<p class="estado" id="estado-oferta"></p></form>
+<div class="card oculto" id="oferta-publicada"><h3>✅ Tu primera oferta está publicada</h3><p id="oferta-resumen"></p>
+<p>Al completar esta primera venta dentro, se desbloquea publicar visitas y sumas nivel de ventas, reputación y tienda más barata.</p></div>
+<div class="card" style="margin-top:22px"><h3>💛 Anuncios compatibles: solicita enviar tu oferta</h3>
+<p>Puedes <strong>solicitar enviar tu oferta</strong> a un anuncio compatible, pero <strong>no decides tú: decide el titular, que es quien paga</strong>. Tu solicitud le llega a su bandeja «Alguien te ha solicitado match» con tu identidad protegida y tu precio. Solo si él toca «Solicitar match» y paga en custodia se activa el match, se revelan los datos y se abre el espacio compartido. Sin su pago, no hay datos ni match.</p>
+<div style="border-top:1px solid #002e2e33;padding-top:14px">
+<p><strong>«Busco implante dental»</strong> · Odontología · Puente Dental<br>
+Presupuesto del titular: <strong>700–1.100 €</strong> · Zona: Barcelona · Día y hora preferentes: lunes a jueves, 16:00–20:00<br>
+<span>🔒 Identidad del titular protegida hasta el pago: sin nombre ni datos de contacto.</span></p>
+<p>Tu oferta: <b>implante completo, 1.050 €</b>, presupuesto cerrado con garantía por escrito, en custodia hasta terminar el servicio completo y su garantía.</p>
+<button class="btn granate" id="btn-solicitar-oferta">Solicitar enviar mi oferta</button>
+<p class="estado" id="estado-solicitar-oferta" aria-live="polite"></p></div></div>
+</section>
+
+<section class="panel" id="espacio"><h2><span class="seccion-num">2</span>🤝 Match pagado y espacio compartido</h2>
+<p>El circuito es así: <strong>el pago es el match</strong>. El titular elige tu oferta pagando su precio en custodia, sin esperar solicitud ni aceptación por separado. Hasta ese pago tu identidad va protegida: el titular ve tu especialidad, tu zona general, tus estrellas y el precio de tu oferta, sin tu nombre ni tu clínica, para que nadie se salte el puente. Cuando paga, te llega aquí el <strong>aviso de match pagado</strong>, se revelan los datos y se abre el espacio compartido. Sin pago, no hay datos ni espacio.</p>
+<div class="solicitud-match" id="solicitud-match" aria-live="polite"></div>
+<h3>Chat Canal Puente · solo tras el pago</h3>
+<p>El chat se abre solo después del pago en custodia que activa el match, con documentos, agenda y presupuesto en el mismo sitio. Sin pago no hay chat ni datos.</p>
+<div class="candado-chat" id="candado-chat">🔒 <strong>Espacio compartido cerrado.</strong> Se abre solo cuando un titular pague tu oferta en custodia y te llegue el aviso de match pagado.</div>
+<div class="chat-cerrado" id="chat-zona" aria-hidden="true">
+<div class="chat" id="chat-caja"><p><strong>Titular:</strong> Quiero el presupuesto cerrado antes de empezar.</p><p class="yo">Tú: Claro, te lo dejo aquí firmado y con garantía.</p></div>
+<p class="aviso">🛡️ Chat vigilado: no compartas teléfonos, correos ni WhatsApp. Fuera de Canal Puente tu cliente pierde su garantía y tú tu reputación.</p>
+<form id="chat-form"><label>Escribe tu mensaje<input id="chat-texto" placeholder="Escribe aquí…"></label>
+<button class="btn" type="submit">Enviar mensaje</button></form>
+</div>
+<p class="estado" id="estado-match"></p></section>
+
+<section class="panel" id="base"><h2><span class="seccion-num">3</span>🗂️ Puente Dental · mi base de datos</h2>
 <p>No es una agenda suelta: fichas, historia y tratamientos con radiografías dentro, planes, documentos y consentimientos.</p>
 <div class="regla"><h3>🔒 La historia solo se abre con el paciente presente</h3>
 <p>En cada visita, escanea el QR real de la Tarjeta Canal Puente del cliente o escribe el código de visita que le llega a su móvil en esa visita y él te enseña. El código cambia cada 60 segundos y caduca: una foto vieja o un código apuntado no abre nada. Sin el paciente presente y sin su código de esa visita, su historia no se abre: ni radiografías, ni tratamientos, ni documentos. Así todo queda dentro del puente.</p>
@@ -57,10 +196,10 @@
 <label>Motivo de la urgencia<input id="motivo-urgencia" placeholder="Ej.: reacción alérgica en el sillón"></label>
 <button class="btn" id="btn-urgencia">Abrir solo el resumen vital por urgencia</button>
 <p class="estado" id="estado-urgencia"></p></div>
-<table><tr><th>Cliente</th><th>Tratamiento</th><th>Estado</th><th></th></tr>
+<div class="tabla-scroll"><table><tr><th>Cliente</th><th>Tratamiento</th><th>Estado</th><th></th></tr>
 <tr><td>Cliente A</td><td>Implante, fase 2</td><td>En garantía, probando el diente</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: historia, radiografías, plan, presupuesto y documentos del Cliente A.">Abrir ficha</button></td></tr>
 <tr><td>Cliente B</td><td>Higiene y revisión</td><td>Terminado, liberar a las 48 h</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: historia y plan del Cliente B.">Abrir ficha</button></td></tr>
-<tr><td>Cliente C</td><td>Ortodoncia, plan mensual</td><td>Plan en curso</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: plan y pagos del Cliente C.">Abrir ficha</button></td></tr></table>
+<tr><td>Cliente C</td><td>Ortodoncia, plan mensual</td><td>Plan en curso</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: plan y pagos del Cliente C.">Abrir ficha</button></td></tr></table></div>
 <p class="estado" id="estado-ficha"></p>
 <div class="grid">
 <div class="card"><h3>Planes y presupuestos</h3><p>Presupuesto cerrado antes de empezar, con versiones conservadas.</p>
@@ -79,14 +218,14 @@
 <p class="estado" id="estado-presupuesto"></p></form></div>
 <p>También tienes Puente Jurídico y Puente Salud con la misma estructura completa por sector.</p></section>
 
-<section class="panel" id="agenda"><h2>Agenda por sillón y profesional</h2>
+<section class="panel" id="agenda"><h2><span class="seccion-num">4</span>📅 Agenda y recordatorios</h2>
 <ul id="lista-citas"><li>Jueves 17:30 — Primera visita y radiografía · Sillón 1</li><li>Viernes 10:00 — Revisión de implante · Sillón 2</li></ul>
 <form id="cita-form"><label>¿Qué cita?<input id="cita-que" required placeholder="Ej.: higiene dental"></label>
 <label>¿Cuándo?<input id="cita-cuando" required placeholder="Ej.: lunes, 11:00"></label>
 <button class="btn" type="submit">Añadir cita</button><p class="estado" id="estado-cita"></p></form>
 <div class="aviso">Recordatorios automáticos a tus clientes para que no falten. Si cancelas tarde, pierdes reputación y compensas al cliente: de tu trabajo no se ríe nadie.</div></section>
 
-<section class="panel" id="caja"><h2>Caja Canal Puente</h2>
+<section class="panel" id="caja"><h2><span class="seccion-num">5</span>💶 Caja Canal Puente</h2>
 <div class="grid">
 <div class="card"><p>En custodia, aún no liberado</p><p class="grande">1.050 €</p><p>Implante ya pagado dentro: no cobras nada hasta terminar el servicio completo y su garantía.</p></div>
 <div class="card"><p>Liberado este mes</p><p class="grande">1.800 €</p><p>Ya es tuyo.</p></div>
@@ -121,7 +260,7 @@
 <p>Progreso a Oro: 6.400 de 20.000 €</p><div class="progreso"><i style="width:32%"></i></div>
 <p>Tu liquidación, tu reputación, tu tienda y tus herramientas viven dentro. Cada venta fuera no suma nivel: te encarece todo lo demás.</p></div></section>
 
-<section class="panel" id="tienda"><h2>Tienda Dental Puente</h2>
+<section class="panel" id="tienda"><h2><span class="seccion-num">6</span>🛒 Tienda Dental Puente y herramientas</h2>
 <p>Material sin ir proveedor por proveedor. El proveedor envía directo y tú no almacenas nada. <strong>Con tu nivel Plata: −10 % en tienda</strong> por vender dentro; con Oro, −20 %.</p>
 <div class="grid">
 <div class="card"><h3>Guantes y material de clínica</h3><p>Precio de tienda Canal Puente.</p><button class="btn" data-accion="estado-tienda" data-mensaje="Añadido a tu pedido. Lo envía el proveedor directamente a tu clínica.">Añadir al pedido</button></div>
@@ -134,44 +273,7 @@
 <p class="estado" id="estado-video"></p></div>
 <p class="estado" id="estado-tienda"></p></section>
 
-<section class="panel" id="espacio"><h2>Espacio compartido tras el match</h2>
-<p>El circuito es así: <strong>el pago es el match</strong>. El titular elige tu oferta pagando su precio en custodia, sin esperar solicitud ni aceptación por separado. Hasta ese pago tu identidad va protegida: el titular ve tu especialidad, tu zona general, tus estrellas y el precio de tu oferta, sin tu nombre ni tu clínica, para que nadie se salte el puente. Cuando paga, te llega aquí el <strong>aviso de match pagado</strong>, se revelan los datos y se abre el espacio compartido. Sin pago, no hay datos ni espacio.</p>
-<div class="solicitud-match" id="solicitud-match" aria-live="polite"></div>
-<h3>Chat de un match ya pagado</h3>
-<p>Chat solo después del pago en custodia que activa el match, con documentos, agenda y presupuesto en el mismo sitio.</p>
-<h3>Chat Canal Puente</h3>
-<div class="chat" id="chat-caja"><p><strong>Titular:</strong> Quiero el presupuesto cerrado antes de empezar.</p><p class="yo">Tú: Claro, te lo dejo aquí firmado y con garantía.</p></div>
-<p class="aviso">🛡️ Chat vigilado: no compartas teléfonos, correos ni WhatsApp. Fuera de Canal Puente tu cliente pierde su garantía y tú tu reputación.</p>
-<form id="chat-form"><label>Escribe tu mensaje<input id="chat-texto" placeholder="Escribe aquí…"></label>
-<button class="btn" type="submit">Enviar mensaje</button></form>
-<p class="estado" id="estado-match"></p></section>
-
-<section class="panel" id="ofertas"><h2>Mis ofertas</h2>
-<div class="regla"><h3>⛔ Regla de la primera oferta</h3>
-<p style="font-size:20px">Ningún especialista publica una <strong>primera visita</strong> como primera oferta. Tu primera oferta debe ser un <strong>tratamiento de más de 1.000 €</strong>: un implante en odontología, y el coste mínimo equivalente en derecho y medicina.</p>
-<p>Solo después de tu primera venta dentro de Canal Puente se desbloquea publicar visitas. Así el cliente que te presentamos no se regala por 50 €: el tratamiento fuerte nace dentro, pagado en custodia y liberado solo al terminar el servicio completo y su garantía.</p></div>
-<p><strong>Simulador de especialista nuevo</strong> — prueba la regla:</p>
-<form id="oferta-form">
-<label>Sector<select id="oferta-sector"><option>Odontología · Puente Dental</option><option>Derecho · Puente Jurídico</option><option>Medicina privada · Puente Salud</option></select></label>
-<label>Tipo de oferta<select id="oferta-tipo"><option value="visita">Primera visita</option><option value="tratamiento">Tratamiento completo</option></select></label>
-<label>Título de tu oferta<input id="oferta-titulo" required placeholder="Ej.: implante completo con garantía"></label>
-<label>Importe (€)<input id="oferta-importe" type="number" min="1" required placeholder="Ej.: 1050"></label>
-<button class="btn granate" type="submit">Publicar mi primera oferta</button>
-<p class="estado" id="estado-oferta"></p></form>
-<div class="card oculto" id="oferta-publicada"><h3>✅ Tu primera oferta está publicada</h3><p id="oferta-resumen"></p>
-<p>Al completar esta primera venta dentro, se desbloquea publicar visitas y sumas nivel de ventas, reputación y tienda más barata.</p></div>
-<div class="card" style="margin-top:22px"><h3>💛 Anuncios compatibles: solicita enviar tu oferta</h3>
-<p>Puedes <strong>solicitar enviar tu oferta</strong> a un anuncio compatible, pero <strong>no decides tú: decide el titular, que es quien paga</strong>. Tu solicitud le llega a su bandeja «Alguien te ha solicitado match» con tu identidad protegida y tu precio. Solo si él toca «Solicitar match» y paga en custodia se activa el match, se revelan los datos y se abre el espacio compartido. Sin su pago, no hay datos ni match.</p>
-<div style="border-top:1px solid #002e2e33;padding-top:14px">
-<p><strong>«Busco implante dental»</strong> · Odontología · Puente Dental<br>
-Presupuesto del titular: <strong>700–1.100 €</strong> · Zona: Barcelona · Día y hora preferentes: lunes a jueves, 16:00–20:00<br>
-<span>🔒 Identidad del titular protegida hasta el pago: sin nombre ni datos de contacto.</span></p>
-<p>Tu oferta: <b>implante completo, 1.050 €</b>, presupuesto cerrado con garantía por escrito, en custodia hasta terminar el servicio completo y su garantía.</p>
-<button class="btn granate" id="btn-solicitar-oferta">Solicitar enviar mi oferta</button>
-<p class="estado" id="estado-solicitar-oferta" aria-live="polite"></p></div></div>
-</section>
-
-<section class="panel" id="reputacion"><h2>Mi reputación</h2>
+<section class="panel" id="reputacion"><h2><span class="seccion-num">7</span>⭐ Mi reputación y mi contrato</h2>
 <p class="grande">⭐⭐⭐⭐⭐ 4,9</p>
 <p>Comentarios verificados de clientes reales. Con más estrellas y menos reclamaciones, mejor sitio en Canal Puente. La reputación no se vende, se gana.</p>
 <div class="card"><p>«Presupuesto claro y garantía cumplida.»</p><p>«Resuelto con garantía cuando tuve una duda.»</p></div>
@@ -179,7 +281,8 @@ Presupuesto del titular: <strong>700–1.100 €</strong> · Zona: Barcelona · 
 <p>Firmado digitalmente al registrarte: identidad y colegiación comprobadas, comisión solo al vender dentro (20 % en tus primeras 10 ventas, bajando por tramos hasta el 10 %), primera oferta de más de 1.000 €, circuito de match donde el pago en custodia del titular es el match, antes de pasarse ningún dato, compromiso de 12 meses dentro, presupuesto obligatorio subido a Canal Puente tras cada visita y confirmado por el paciente en su móvil, auditorías con paciente misterioso, penalización y pérdida de tu fianza retenida si cazas un cliente fuera o no subes un presupuesto, paridad de precios dentro y fuera, desaparición del buscador si intentas la fuga, y escudo para el especialista honesto: tu reputación, tu fama y tu marca protegidas.</p>
 <button class="btn" data-accion="estado-contrato" data-mensaje="Tu contrato firmado está guardado en tu cuenta.">Ver mi contrato</button>
 <p class="estado" id="estado-contrato"></p></section>
-<section class="panel" id="normas"><h2>Normas de la casa · Especialista</h2>
+
+<section class="panel" id="normas"><h2><span class="seccion-num">8</span>🏠 Normas de la casa · Especialista</h2>
 <div class="normas"><p style="font-size:20px">Estas son <strong>tus normas como Especialista</strong>: las que te corresponden a ti. Las lees y las firmas antes de registrarte. Protegen al especialista honesto, su reputación, su fama y su marca, y blindan el puente por todos lados.</p>
 <ul>
 <li><strong>Primera oferta seria:</strong> nunca una primera visita. Tu primera oferta debe superar 1.000 € —implante en odontología, coste mínimo equivalente en derecho y medicina—. Las visitas se desbloquean tras tu primera venta dentro.</li>
@@ -209,7 +312,7 @@ Presupuesto del titular: <strong>700–1.100 €</strong> · Zona: Barcelona · 
 <p class="estado" id="estado-firma-especialista"></p>
 </form></section>
 </main>
-<footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html?cambiar=1" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}">Salir y entrar con otra cuenta</a></footer>
+<footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html?cambiar=1" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}">Cerrar sesión</a></footer>
 <script src="/assets/cp-cuenta.js"></script>
 <script src="/assets/cp-tarjeta.js"></script>
 <script>
@@ -320,7 +423,7 @@ function pintarSolicitud(){
     +'<p><strong>El pago es el match:</strong> el titular elige tu oferta pagando su precio en custodia, sin esperar nada más. Hasta ese pago, identidad protegida y ningún dato: ni teléfono, ni correo, ni dirección.</p>';
   if(!pagadas.length){
     html+='<ol><li class="paso-espera">⏳ Todavía no hay ningún match pagado. Cuando un titular pague tu oferta en custodia, el aviso aparecerá aquí al momento.</li>'
-      +'<li>Para probarlo: entra en la cuenta Titular, en «Ver especialistas compatibles» toca «Solicitar match», paga en custodia y vuelve aquí.</li></ol>';
+      +'<li>Cuando un titular elija tu oferta y la pague en custodia, aquí verás su nombre, el importe en custodia y vuestro espacio compartido abierto.</li></ol>';
   }
   pagadas.forEach(function(m){
     html+='<div style="border-top:1px solid #ffffff44;padding:14px 0">'
@@ -329,7 +432,7 @@ function pintarSolicitud(){
       +'<li class="paso-ok">✅ Identidad revelada y espacio compartido abierto. Los demás especialistas de ese anuncio quedan cerrados.</li>'
       +'<li>Cobrarás al terminar el servicio completo y su garantía: no se libera nada antes.</li></ol></div>';
   });
-  caja.innerHTML=html+'<br><button class="reiniciar-match" data-reiniciar-match>↩ Reiniciar el circuito para probarlo otra vez</button>';
+  caja.innerHTML=html+'<br><button class="reiniciar-match" data-reiniciar-match>↩ Reiniciar el circuito</button>';
 }
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-reiniciar-match]')){guardarEstadoMatch(null);pintarSolicitud();pintarSolicitarOferta();}
@@ -360,5 +463,59 @@ pintarSolicitarOferta();
 setInterval(pintarSolicitarOferta,2000);
 
 window.addEventListener('focus',pintarSolicitud);
+
+// Espacio compartido solo tras el pago: candado visible hasta el match pagado
+function pintarCandadoEspacio(){
+  var pagadas=leerEstadoMatch().solicitudes.filter(function(m){return m.estado==='pagado';});
+  var abierto=pagadas.length>0;
+  var zona=document.getElementById('chat-zona'),candado=document.getElementById('candado-chat'),
+      nota=document.getElementById('estado-espacio'),boton=document.getElementById('btn-menu-espacio'),
+      paso=document.getElementById('paso-espacio'),pasoTexto=document.getElementById('paso-espacio-texto');
+  if(zona){zona.classList.toggle('chat-cerrado',!abierto);zona.setAttribute('aria-hidden',abierto?'false':'true');}
+  if(candado)candado.style.display=abierto?'none':'';
+  var texto=document.getElementById('chat-texto');if(texto)texto.disabled=!abierto;
+  if(boton)boton.classList.toggle('espacio-apagado',!abierto);
+  if(paso)paso.classList.toggle('cerrado',!abierto);
+  if(pasoTexto)pasoTexto.textContent=abierto
+    ? '✅ Match pagado: espacio compartido abierto. Cobras al terminar el servicio completo y su garantía.'
+    : '🔒 Solo tras el pago: chat, agenda y documentos. Cobras al terminar el servicio completo y su garantía.';
+  if(nota){nota.classList.toggle('activo',abierto);
+    nota.innerHTML=abierto
+      ? '✅ <strong>Espacio compartido abierto:</strong> hay un match pagado en custodia. Ábrelo en la sección 2.'
+      : '🔒 <strong>Espacio compartido cerrado.</strong> Solo se abre cuando un titular pague tu oferta en custodia: el pago es el match. Sin pago no hay chat ni datos, para que nadie se salte el puente.';}
+}
+setInterval(pintarCandadoEspacio,2000);pintarCandadoEspacio();
+window.addEventListener('focus',pintarCandadoEspacio);
+
+// Foto de perfil y fondo de la cuenta, guardados en este móvil
+function aplicarFoto(url){
+  document.querySelectorAll('.foto-propia').forEach(function(el){el.style.backgroundImage='url('+url+')';el.style.backgroundSize='cover';el.style.backgroundPosition='center';});
+}
+try{var fotoGuardada=localStorage.getItem('cp-foto-especialista');if(fotoGuardada)aplicarFoto(fotoGuardada);}catch(e){}
+document.getElementById('input-foto-perfil').addEventListener('change',function(){
+  var archivo=this.files&&this.files[0];if(!archivo)return;
+  var lector=new FileReader();
+  lector.onload=function(){
+    aplicarFoto(lector.result);
+    try{localStorage.setItem('cp-foto-especialista',lector.result);}catch(e){}
+    decir('estado-foto','✅ Foto de perfil cambiada. Así te verán en tu cuenta.');
+  };
+  lector.readAsDataURL(archivo);
+});
+function aplicarFondo(fondo,boton){
+  document.body.style.background=fondo;
+  document.querySelectorAll('[data-fondo]').forEach(function(b){b.setAttribute('aria-pressed',b===boton?'true':'false');});
+}
+try{
+  var fondoGuardado=localStorage.getItem('cp-fondo-especialista');
+  if(fondoGuardado){var bg=null;document.querySelectorAll('[data-fondo]').forEach(function(b){if(b.dataset.fondo===fondoGuardado)bg=b;});aplicarFondo(fondoGuardado,bg);}
+}catch(e){}
+document.querySelectorAll('[data-fondo]').forEach(function(b){
+  b.addEventListener('click',function(){
+    aplicarFondo(b.dataset.fondo,b);
+    try{localStorage.setItem('cp-fondo-especialista',b.dataset.fondo);}catch(e){}
+    decir('estado-fondo','✅ Fondo cambiado: '+b.textContent+'. Tu cuenta, a tu gusto.');
+  });
+});
 })();
 </script></body></html>
