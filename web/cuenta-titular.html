@@ -219,9 +219,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
 <section class="mi-perfil" aria-label="Mi perfil">
-<p class="mi-perfil-etiqueta">✦ MI PERFIL · CUENTA TITULAR</p>
+<p class="mi-perfil-etiqueta">Mi perfil · Titular de prueba</p>
 <div class="perfil">
-<figure class="perfil-figura"><div class="perfil-foto foto-propia" id="foto-perfil" role="img" aria-label="Foto de perfil de María García López" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div><figcaption>Foto de María García López</figcaption></figure>
+<figure class="perfil-figura"><div class="perfil-foto foto-propia" id="foto-perfil" role="img" aria-label="Foto de perfil de María García López" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 100%"></div><figcaption>Foto de María García López</figcaption></figure>
 <div class="perfil-datos">
 <h1>María García López</h1>
 <p class="quien">✓ Titular · Identidad comprobada</p>
@@ -231,9 +231,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="estado" id="estado-foto"></p>
 </div>
 </div>
-<div class="perfil-fondo">
-<h2>Fondo de mi cuenta</h2>
-<p>Elige el fondo de tu cuenta, como tu casa: ponla a tu gusto.</p>
+<details class="perfil-fondo">
+<summary>Cambiar el fondo de mi cuenta</summary>
+
 <div class="fondos" role="group" aria-label="Cambiar el fondo de mi cuenta">
 <button type="button" data-fondo="linear-gradient(160deg,#002e2e,#004040)" aria-pressed="true" style="background:linear-gradient(160deg,#002e2e,#004040)">Verde petróleo</button>
 <button type="button" data-fondo="linear-gradient(160deg,#701d37,#2b0a16)" aria-pressed="false" style="background:linear-gradient(160deg,#701d37,#2b0a16)">Granate</button>
@@ -242,7 +242,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <button type="button" data-fondo="linear-gradient(160deg,#3a2a05,#7a5a10)" aria-pressed="false" style="background:linear-gradient(160deg,#3a2a05,#7a5a10)">Dorado oscuro</button>
 </div>
 <p class="estado" id="estado-fondo"></p>
-</div>
+</details>
 <button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'">Cerrar sesión</button>
 </section>
 
@@ -256,10 +256,10 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <li><span class="paso-num">4</span>Pago en custodia<small>El pago activa el match. Sin pago no se pasa ningún dato.</small></li>
 <li class="cerrado" id="paso-espacio"><span class="paso-num">5</span>Espacio compartido<small id="paso-espacio-texto">🔒 Solo tras pagar: se revela la identidad y se abre el chat. Si desactivas el anuncio de tu match, se desactiva solo.</small></li>
 </ol>
-</section>
+</details>
 
 <h2 class="secciones-titulo">Secciones de tu cuenta</h2>
-<p class="secciones-nota">Toca una sección para abrirla. Una cosa cada vez.</p>
+<p class="secciones-nota">Cuenta de prueba. Los anuncios, los pagos y los mensajes se simulan en este navegador.</p>
 
 <nav class="menu" aria-label="Secciones de tu cuenta">
 <button data-panel="anuncios" aria-pressed="true"><span class="num">1</span>📣 Mis anuncios</button>
@@ -275,16 +275,16 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <button data-panel="trasvisita" aria-pressed="false"><span class="num">8</span>🛡️ Después de tu visita</button>
 <button data-panel="normas" aria-pressed="false"><span class="num">9</span>🏠 Normas de la casa</button>
 </nav>
-<p class="estado-espacio" id="estado-espacio" aria-live="polite">🔒 <strong>Espacio compartido desactivado.</strong> Solo se abre después de pagar en custodia y activar tu match, con el anuncio de ese match activado. Sin pago no hay chat, para que nadie se salte el puente.</p>
+
 
 <section class="panel activo" id="anuncios"><h2><span class="seccion-num">1</span>Mis anuncios</h2>
-<p>Puedes publicar las solicitudes que quieras, una por cada servicio que busques. Tus anuncios se ven igual dentro que fuera, para que reconozcas siempre tu tarjeta.</p>
-<p><strong>Tus anuncios y tu espacio compartido van juntos:</strong> el espacio compartido solo está activo si tienes un match pagado y el anuncio de ese match está activado. Si desactivas ese anuncio, o todos tus anuncios, el espacio compartido se desactiva automáticamente, con candado. Tu pago sigue en custodia, no se pierde: al volver a activar el anuncio, el espacio vuelve.</p>
+<p>Elige un anuncio para editarlo o consultar sus cuatro perfiles sugeridos.</p>
+
 
 <article class="ad" id="ad-dental" data-estado="activado">
 <div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio verificado</span></div>
 <div class="row"><small>Solicitud de servicio</small><span class="muted">Odontología · Puente Dental</span></div>
-<div class="person"><div class="pic foto-propia" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div>
+<div class="person"><div class="pic foto-propia" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 100%"></div>
 <div><small>Publicado por</small><br><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>
 <h3>Busco implante dental</h3>
 <p class="desc">Quiero un implante con presupuesto cerrado antes de empezar y garantía por escrito. En mi anuncio marco yo el precio, la disponibilidad y las normas de la cita.</p>
@@ -293,7 +293,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="end">Anuncio activado: caduca en <time data-end="23">23 h</time> si nadie se elige; al pasar las 24 horas quedará desactivado y podrás activarlo sin reescribirlo.</div>
 <div class="acciones"><button class="btn" data-editar="ad-dental">Editar mi anuncio</button>
 <button class="btn granate" data-compatibles="compatibles-dental" aria-expanded="false">Ver especialistas compatibles</button>
-<button class="btn" data-alternar="ad-dental">Desactivar anuncio</button></div>
+<button class="btn" data-alternar="ad-dental">Desactivar anuncio</button></div><div class="resumen-cp" role="status" hidden></div>
 <div class="compatibles oculto" id="compatibles-dental" aria-live="polite">
 <h4>Paso 2 · Perfiles sugeridos</h4>
 <div class="nota"><p><strong>Identidad protegida:</strong> sin nombre ni clínica hasta el pago.</p><ol class="pasos-mini"><li><strong>Solicitar match</strong> entra a pagar en custodia.</li><li><strong>Sin pago</strong> no hay match ni se pasa ningún dato.</li><li><strong>Al pagar</strong> se revela la identidad y se abre el espacio compartido.</li></ol></div>
@@ -302,38 +302,38 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="oferta">Oferta: <b>implante completo</b>. Presupuesto cerrado antes de empezar, con garantía por escrito.</p><div class="precio-oferta"><span class="importe">1.050 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-dental-a" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-a" data-especialista="Dra. Isabel Soler" data-importe="1050">Solicitar match</button></div>
-<div class="perfil-completo oculto" id="perfil-dental-a"><h5>Perfil completo · Especialista dental verificado · A</h5><div class="precio-oferta"><span class="importe">1.050 €</span><span class="custodia">Precio de esta oferta · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<ul><li>Especialidad: implantes dentales, con garantía por escrito de 1 a 2 años.</li><li>Zona general: Barcelona y alrededores. La clínica y la dirección exacta se revelan tras el pago.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano y catalán.</li><li>Presupuesto cerrado antes de empezar, pagado en custodia hasta terminar el servicio completo y su garantía.</li>
-<li>Identidad y colegiación <strong>comprobadas por Canal Puente</strong>. Nombre completo, clínica, dirección, teléfono, correo y colegiación completa se revelan solo tras tu pago en custodia.</li></ul></div></div>
-<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
-<div class="datos"><strong data-nombre-protegido="dental-b">Especialista dental verificado · B</strong><br><span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Dentista · Implantes · Zona: Vallès Occidental · ★ 4,8 (21 comentarios verificados)</div>
-<p class="oferta">Oferta: <b>implante completo</b>. Presupuesto cerrado antes de empezar, con garantía por escrito.</p><div class="precio-oferta"><span class="importe">1.090 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-a" data-importe="1050">Solicitar match</button></div>
+<div class="perfil-completo oculto" id="perfil-dental-a"><h5>Perfil completo · Especialista dental verificado · A</h5><div class="precio-oferta"><span class="importe">1.050 €</span><span class="custodia">Precio cerrado</span></div>
+<ul><li>Especialidad: implantes dentales, con garantía por escrito de 1 a 2 años.</li><li>Zona general: Barcelona y alrededores.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano y catalán.</li><li>Presupuesto cerrado antes de empezar, pagado en custodia hasta terminar el servicio completo y su garantía.</li>
+<li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
+<div class="compatible">
+<div class="datos"><strong data-nombre-protegido="dental-b">Especialista dental verificado · B</strong><br><span class="identidad-protegida">Identidad protegida</span><div class="confianza">Dentista · Implantes · Zona: Vallès Occidental · ★ 4,8</div>
+<div class="precio-oferta"><span class="importe">1.090 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-dental-b" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-b" data-especialista="Dr. Daniel Costa" data-importe="1090">Solicitar match</button></div>
-<div class="perfil-completo oculto" id="perfil-dental-b"><h5>Perfil completo · Especialista dental verificado · B</h5><div class="precio-oferta"><span class="importe">1.090 €</span><span class="custodia">Precio de esta oferta · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<ul><li>Especialidad: implantes dentales, con garantía por escrito.</li><li>Zona general: Vallès Occidental. La clínica y la dirección exacta se revelan tras el pago.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano.</li><li>Te explica las alternativas, los plazos y el presupuesto cerrado antes de empezar.</li>
-<li>Identidad y colegiación <strong>comprobadas por Canal Puente</strong>. Nombre completo, clínica, dirección, teléfono, correo y colegiación completa se revelan solo tras tu pago en custodia.</li></ul></div></div>
-<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
-<div class="datos"><strong data-nombre-protegido="dental-c">Especialista dental verificado · C</strong><br><span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Dentista · Implantes · Zona: Barcelona ciudad · ★ 4,9 (44 comentarios verificados)</div>
-<p class="oferta">Oferta: <b>implante completo</b>. Presupuesto cerrado antes de empezar, con garantía por escrito.</p><div class="precio-oferta"><span class="importe">1.080 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-b" data-importe="1090">Solicitar match</button></div>
+<div class="perfil-completo oculto" id="perfil-dental-b"><h5>Perfil completo · Especialista dental verificado · B</h5><div class="precio-oferta"><span class="importe">1.090 €</span><span class="custodia">Precio cerrado</span></div>
+<ul><li>Especialidad: implantes dentales, con garantía por escrito.</li><li>Zona general: Vallès Occidental.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano.</li><li>Te explica las alternativas, los plazos y el presupuesto cerrado antes de empezar.</li>
+<li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
+<div class="compatible">
+<div class="datos"><strong data-nombre-protegido="dental-c">Especialista dental verificado · C</strong><br><span class="identidad-protegida">Identidad protegida</span><div class="confianza">Dentista · Implantes · Zona: Barcelona ciudad · ★ 4,9</div>
+<div class="precio-oferta"><span class="importe">1.080 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-dental-c" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-c" data-especialista="Dra. Marta Puig" data-importe="1080">Solicitar match</button></div>
-<div class="perfil-completo oculto" id="perfil-dental-c"><h5>Perfil completo · Especialista dental verificado · C</h5><div class="precio-oferta"><span class="importe">1.080 €</span><span class="custodia">Precio de esta oferta · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<ul><li>Especialidad: implantes dentales, con garantía por escrito de 1 a 2 años.</li><li>Zona general: Barcelona ciudad. La clínica y la dirección exacta se revelan tras el pago.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano y catalán.</li>
-<li>Identidad y colegiación <strong>comprobadas por Canal Puente</strong>. Nombre completo, clínica, dirección, teléfono, correo y colegiación completa se revelan solo tras tu pago en custodia.</li></ul></div></div>
-<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
-<div class="datos"><strong data-nombre-protegido="dental-d">Especialista dental verificado · D</strong><br><span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Dentista · Implantes · Zona: Baix Llobregat · ★ 4,7 (18 comentarios verificados)</div>
-<p class="oferta">Oferta: <b>implante completo</b>. Presupuesto cerrado antes de empezar, con garantía por escrito.</p><div class="precio-oferta"><span class="importe">1.095 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-c" data-importe="1080">Solicitar match</button></div>
+<div class="perfil-completo oculto" id="perfil-dental-c"><h5>Perfil completo · Especialista dental verificado · C</h5><div class="precio-oferta"><span class="importe">1.080 €</span><span class="custodia">Precio cerrado</span></div>
+<ul><li>Especialidad: implantes dentales, con garantía por escrito de 1 a 2 años.</li><li>Zona general: Barcelona ciudad.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano y catalán.</li>
+<li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
+<div class="compatible">
+<div class="datos"><strong data-nombre-protegido="dental-d">Especialista dental verificado · D</strong><br><span class="identidad-protegida">Identidad protegida</span><div class="confianza">Dentista · Implantes · Zona: Baix Llobregat · ★ 4,7</div>
+<div class="precio-oferta"><span class="importe">1.095 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-dental-d" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-d" data-especialista="Dr. Oriol Serra" data-importe="1095">Solicitar match</button></div>
-<div class="perfil-completo oculto" id="perfil-dental-d"><h5>Perfil completo · Especialista dental verificado · D</h5><div class="precio-oferta"><span class="importe">1.095 €</span><span class="custodia">Precio de esta oferta · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<ul><li>Especialidad: implantes dentales, con garantía por escrito.</li><li>Zona general: Baix Llobregat. La clínica y la dirección exacta se revelan tras el pago.</li><li>Disponibilidad general: mañanas y tardes entre semana.</li><li>Idiomas: castellano.</li>
-<li>Identidad y colegiación <strong>comprobadas por Canal Puente</strong>. Nombre completo, clínica, dirección, teléfono, correo y colegiación completa se revelan solo tras tu pago en custodia.</li></ul></div></div>
-<div class="circuito-match oculto" data-circuito="dental" aria-live="polite"></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-d" data-importe="1095">Solicitar match</button></div>
+<div class="perfil-completo oculto" id="perfil-dental-d"><h5>Perfil completo · Especialista dental verificado · D</h5><div class="precio-oferta"><span class="importe">1.095 €</span><span class="custodia">Precio cerrado</span></div>
+<ul><li>Especialidad: implantes dentales, con garantía por escrito.</li><li>Zona general: Baix Llobregat.</li><li>Disponibilidad general: mañanas y tardes entre semana.</li><li>Idiomas: castellano.</li>
+<li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
+
 </div>
 
 <form class="oculto" data-form="ad-dental">
@@ -346,7 +346,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <article class="ad" id="ad-juridico" data-estado="desactivado">
 <div class="row"><span class="status pending">● Desactivado · pasaron las 24 horas</span><span class="muted">Anuncio verificado</span></div>
 <div class="row"><small>Solicitud de servicio</small><span class="muted">Derecho · Puente Jurídico</span></div>
-<div class="person"><div class="pic foto-propia" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:100% 100%"></div>
+<div class="person"><div class="pic foto-propia" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 100%"></div>
 <div><small>Publicado por</small><br><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>
 <h3>Quiero revisar un contrato antes de firmar</h3>
 <p class="desc">Busco un abogado que revise mi contrato y me explique cada cláusula en lenguaje claro antes de firmar nada.</p>
@@ -355,7 +355,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="end">Anuncio desactivado: pasaron las 24 horas sin elección. No se ha borrado; actívalo cuando quieras, sin reescribirlo.</div>
 <div class="acciones"><button class="btn" data-editar="ad-juridico">Editar mi anuncio</button>
 <button class="btn granate" data-compatibles="compatibles-juridico" aria-expanded="false">Ver especialistas compatibles</button>
-<button class="btn" data-alternar="ad-juridico">Activar anuncio</button></div>
+<button class="btn" data-alternar="ad-juridico">Activar anuncio</button></div><div class="resumen-cp" role="status" hidden></div>
 <div class="compatibles oculto" id="compatibles-juridico" aria-live="polite">
 <h4>Paso 2 · Perfiles sugeridos</h4>
 <div class="nota"><p><strong>Primero activa tu anuncio.</strong></p><p><strong>Identidad protegida:</strong> sin nombre ni clínica hasta el pago.</p><ol class="pasos-mini"><li><strong>Solicitar match</strong> entra a pagar en custodia.</li><li><strong>Sin pago</strong> no hay match ni se pasa ningún dato.</li><li><strong>Al pagar</strong> se revela la identidad y se abre el espacio compartido.</li></ol></div>
@@ -364,38 +364,38 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="oferta">Oferta: <b>revisión completa de contrato</b>, en lenguaje claro, antes de firmar nada.</p><div class="precio-oferta"><span class="importe">120 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-juridico-a" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-a" data-especialista="Lucía Ferrer" data-importe="120">Solicitar match</button></div>
-<div class="perfil-completo oculto" id="perfil-juridico-a"><h5>Perfil completo · Especialista jurídico verificado · A</h5><div class="precio-oferta"><span class="importe">120 €</span><span class="custodia">Precio de esta oferta · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<ul><li>Especialidad: revisión de contratos en lenguaje claro, antes de firmar nada.</li><li>Zona general: Barcelonès norte. El despacho y la dirección exacta se revelan tras el pago.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano.</li><li>Precio cerrado, pagado en custodia hasta terminar el servicio completo.</li>
-<li>Identidad y colegiación <strong>comprobadas por Canal Puente</strong>. Nombre completo, clínica, dirección, teléfono, correo y colegiación completa se revelan solo tras tu pago en custodia.</li></ul></div></div>
-<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
-<div class="datos"><strong data-nombre-protegido="juridico-b">Especialista jurídico verificado · B</strong><br><span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Abogacía · Contratos · Zona: Barcelona ciudad · ★ 4,7 (15 comentarios verificados)</div>
-<p class="oferta">Oferta: <b>revisión completa de contrato</b>, en lenguaje claro, antes de firmar nada.</p><div class="precio-oferta"><span class="importe">140 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo</span></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-a" data-importe="120">Solicitar match</button></div>
+<div class="perfil-completo oculto" id="perfil-juridico-a"><h5>Perfil completo · Especialista jurídico verificado · A</h5><div class="precio-oferta"><span class="importe">120 €</span><span class="custodia">Precio cerrado</span></div>
+<ul><li>Especialidad: revisión de contratos en lenguaje claro, antes de firmar nada.</li><li>Zona general: Barcelonès norte.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano.</li><li>Precio cerrado, pagado en custodia hasta terminar el servicio completo.</li>
+<li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
+<div class="compatible">
+<div class="datos"><strong data-nombre-protegido="juridico-b">Especialista jurídico verificado · B</strong><br><span class="identidad-protegida">Identidad protegida</span><div class="confianza">Abogacía · Contratos · Zona: Barcelona ciudad · ★ 4,7</div>
+<div class="precio-oferta"><span class="importe">140 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-juridico-b" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-b" data-especialista="Marc Vidal" data-importe="140">Solicitar match</button></div>
-<div class="perfil-completo oculto" id="perfil-juridico-b"><h5>Perfil completo · Especialista jurídico verificado · B</h5><div class="precio-oferta"><span class="importe">140 €</span><span class="custodia">Precio de esta oferta · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<ul><li>Especialidad: contratos, con reunión tranquila y el contrato impreso.</li><li>Zona general: Barcelona ciudad. El despacho y la dirección exacta se revelan tras el pago.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano.</li><li>Precio cerrado, pagado en custodia hasta terminar el servicio completo.</li>
-<li>Identidad y colegiación <strong>comprobadas por Canal Puente</strong>. Nombre completo, clínica, dirección, teléfono, correo y colegiación completa se revelan solo tras tu pago en custodia.</li></ul></div></div>
-<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
-<div class="datos"><strong data-nombre-protegido="juridico-c">Especialista jurídico verificado · C</strong><br><span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Abogacía · Contratos · Zona: Barcelona y alrededores · ★ 4,8 (33 comentarios verificados)</div>
-<p class="oferta">Oferta: <b>revisión completa de contrato</b>. Presupuesto cerrado antes de empezar, con garantía por escrito.</p><div class="precio-oferta"><span class="importe">135 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-b" data-importe="140">Solicitar match</button></div>
+<div class="perfil-completo oculto" id="perfil-juridico-b"><h5>Perfil completo · Especialista jurídico verificado · B</h5><div class="precio-oferta"><span class="importe">140 €</span><span class="custodia">Precio cerrado</span></div>
+<ul><li>Especialidad: contratos, con reunión tranquila y el contrato impreso.</li><li>Zona general: Barcelona ciudad.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano.</li><li>Precio cerrado, pagado en custodia hasta terminar el servicio completo.</li>
+<li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
+<div class="compatible">
+<div class="datos"><strong data-nombre-protegido="juridico-c">Especialista jurídico verificado · C</strong><br><span class="identidad-protegida">Identidad protegida</span><div class="confianza">Abogacía · Contratos · Zona: Barcelona y alrededores · ★ 4,8</div>
+<div class="precio-oferta"><span class="importe">135 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-juridico-c" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-c" data-especialista="Anna Roig" data-importe="135">Solicitar match</button></div>
-<div class="perfil-completo oculto" id="perfil-juridico-c"><h5>Perfil completo · Especialista jurídico verificado · C</h5><div class="precio-oferta"><span class="importe">135 €</span><span class="custodia">Precio de esta oferta · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<ul><li>Especialidad: revisión de contratos en lenguaje claro, antes de firmar nada.</li><li>Zona general: Barcelona y alrededores. El despacho y la dirección exacta se revelan tras el pago.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano y catalán.</li>
-<li>Identidad y colegiación <strong>comprobadas por Canal Puente</strong>. Nombre completo, clínica, dirección, teléfono, correo y colegiación completa se revelan solo tras tu pago en custodia.</li></ul></div></div>
-<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
-<div class="datos"><strong data-nombre-protegido="juridico-d">Especialista jurídico verificado · D</strong><br><span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Abogacía · Contratos · Zona: Vallès Occidental · ★ 4,7 (12 comentarios verificados)</div>
-<p class="oferta">Oferta: <b>revisión completa de contrato</b>. Presupuesto cerrado antes de empezar, con garantía por escrito.</p><div class="precio-oferta"><span class="importe">145 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-c" data-importe="135">Solicitar match</button></div>
+<div class="perfil-completo oculto" id="perfil-juridico-c"><h5>Perfil completo · Especialista jurídico verificado · C</h5><div class="precio-oferta"><span class="importe">135 €</span><span class="custodia">Precio cerrado</span></div>
+<ul><li>Especialidad: revisión de contratos en lenguaje claro, antes de firmar nada.</li><li>Zona general: Barcelona y alrededores.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano y catalán.</li>
+<li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
+<div class="compatible">
+<div class="datos"><strong data-nombre-protegido="juridico-d">Especialista jurídico verificado · D</strong><br><span class="identidad-protegida">Identidad protegida</span><div class="confianza">Abogacía · Contratos · Zona: Vallès Occidental · ★ 4,7</div>
+<div class="precio-oferta"><span class="importe">145 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-juridico-d" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-d" data-especialista="Jordi Casals" data-importe="145">Solicitar match</button></div>
-<div class="perfil-completo oculto" id="perfil-juridico-d"><h5>Perfil completo · Especialista jurídico verificado · D</h5><div class="precio-oferta"><span class="importe">145 €</span><span class="custodia">Precio de esta oferta · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<ul><li>Especialidad: contratos, con reunión tranquila y el contrato impreso.</li><li>Zona general: Vallès Occidental. El despacho y la dirección exacta se revelan tras el pago.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano.</li>
-<li>Identidad y colegiación <strong>comprobadas por Canal Puente</strong>. Nombre completo, clínica, dirección, teléfono, correo y colegiación completa se revelan solo tras tu pago en custodia.</li></ul></div></div>
-<div class="circuito-match oculto" data-circuito="juridico" aria-live="polite"></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-d" data-importe="145">Solicitar match</button></div>
+<div class="perfil-completo oculto" id="perfil-juridico-d"><h5>Perfil completo · Especialista jurídico verificado · D</h5><div class="precio-oferta"><span class="importe">145 €</span><span class="custodia">Precio cerrado</span></div>
+<ul><li>Especialidad: contratos, con reunión tranquila y el contrato impreso.</li><li>Zona general: Vallès Occidental.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano.</li>
+<li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
+
 </div>
 
 <form class="oculto" data-form="ad-juridico">
@@ -417,7 +417,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="end">Anuncio desactivado: pasaron las 24 horas sin elección. No se ha borrado; actívalo cuando quieras, sin reescribirlo.</div>
 <div class="acciones"><button class="btn" data-editar="ad-salud">Editar mi anuncio</button>
 <button class="btn granate" data-compatibles="compatibles-salud" aria-expanded="false">Ver especialistas compatibles</button>
-<button class="btn" data-alternar="ad-salud">Activar anuncio</button></div>
+<button class="btn" data-alternar="ad-salud">Activar anuncio</button></div><div class="resumen-cp" role="status" hidden></div>
 <div class="compatibles oculto" id="compatibles-salud" aria-live="polite">
 <h4>Paso 2 · Perfiles sugeridos</h4>
 <div class="nota"><p><strong>Primero activa tu anuncio.</strong></p><p><strong>Identidad protegida:</strong> sin nombre ni clínica hasta el pago.</p><ol class="pasos-mini"><li><strong>Solicitar match</strong> entra a pagar en custodia.</li><li><strong>Sin pago</strong> no hay match ni se pasa ningún dato.</li><li><strong>Al pagar</strong> se revela la identidad y se abre el espacio compartido.</li></ol></div>
@@ -426,38 +426,38 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="oferta">Oferta: <b>revisión médica completa</b>, con resultados en lenguaje claro.</p><div class="precio-oferta"><span class="importe">130 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-salud-a" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-a" data-especialista="Dra. Carmen Ruiz" data-importe="130">Solicitar match</button></div>
-<div class="perfil-completo oculto" id="perfil-salud-a"><h5>Perfil completo · Especialista de salud verificado · A</h5><div class="precio-oferta"><span class="importe">130 €</span><span class="custodia">Precio de esta oferta · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<ul><li>Especialidad: revisión médica privada completa, resultados en lenguaje claro.</li><li>Zona general: Barcelona ciudad. La clínica y la dirección exacta se revelan tras el pago.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano.</li><li>Presupuesto cerrado antes de empezar, pagado en custodia.</li>
-<li>Identidad y colegiación <strong>comprobadas por Canal Puente</strong>. Nombre completo, clínica, dirección, teléfono, correo y colegiación completa se revelan solo tras tu pago en custodia.</li></ul></div></div>
-<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
-<div class="datos"><strong data-nombre-protegido="salud-b">Especialista de salud verificado · B</strong><br><span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Medicina privada · Revisión completa · Zona: Barcelona y alrededores · ★ 4,8 (19 comentarios verificados)</div>
-<p class="oferta">Oferta: <b>revisión médica completa</b>, con resultados en lenguaje claro.</p><div class="precio-oferta"><span class="importe">145 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo</span></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-a" data-importe="130">Solicitar match</button></div>
+<div class="perfil-completo oculto" id="perfil-salud-a"><h5>Perfil completo · Especialista de salud verificado · A</h5><div class="precio-oferta"><span class="importe">130 €</span><span class="custodia">Precio cerrado</span></div>
+<ul><li>Especialidad: revisión médica privada completa, resultados en lenguaje claro.</li><li>Zona general: Barcelona ciudad.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano.</li><li>Presupuesto cerrado antes de empezar, pagado en custodia.</li>
+<li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
+<div class="compatible">
+<div class="datos"><strong data-nombre-protegido="salud-b">Especialista de salud verificado · B</strong><br><span class="identidad-protegida">Identidad protegida</span><div class="confianza">Medicina privada · Revisión completa · Zona: Barcelona y alrededores · ★ 4,8</div>
+<div class="precio-oferta"><span class="importe">145 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-salud-b" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-b" data-especialista="Dr. Pablo Serra" data-importe="145">Solicitar match</button></div>
-<div class="perfil-completo oculto" id="perfil-salud-b"><h5>Perfil completo · Especialista de salud verificado · B</h5><div class="precio-oferta"><span class="importe">145 €</span><span class="custodia">Precio de esta oferta · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<ul><li>Especialidad: revisión médica privada completa, con tiempo para preguntas.</li><li>Zona general: Barcelona y alrededores. La clínica y la dirección exacta se revelan tras el pago.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano.</li><li>Presupuesto cerrado antes de empezar, pagado en custodia.</li>
-<li>Identidad y colegiación <strong>comprobadas por Canal Puente</strong>. Nombre completo, clínica, dirección, teléfono, correo y colegiación completa se revelan solo tras tu pago en custodia.</li></ul></div></div>
-<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
-<div class="datos"><strong data-nombre-protegido="salud-c">Especialista de salud verificado · C</strong><br><span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Medicina privada · Revisión completa · Zona: Barcelonès norte · ★ 4,9 (26 comentarios verificados)</div>
-<p class="oferta">Oferta: <b>revisión médica completa</b>. Presupuesto cerrado antes de empezar, con garantía por escrito.</p><div class="precio-oferta"><span class="importe">140 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-b" data-importe="145">Solicitar match</button></div>
+<div class="perfil-completo oculto" id="perfil-salud-b"><h5>Perfil completo · Especialista de salud verificado · B</h5><div class="precio-oferta"><span class="importe">145 €</span><span class="custodia">Precio cerrado</span></div>
+<ul><li>Especialidad: revisión médica privada completa, con tiempo para preguntas.</li><li>Zona general: Barcelona y alrededores.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano.</li><li>Presupuesto cerrado antes de empezar, pagado en custodia.</li>
+<li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
+<div class="compatible">
+<div class="datos"><strong data-nombre-protegido="salud-c">Especialista de salud verificado · C</strong><br><span class="identidad-protegida">Identidad protegida</span><div class="confianza">Medicina privada · Revisión completa · Zona: Barcelonès norte · ★ 4,9</div>
+<div class="precio-oferta"><span class="importe">140 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-salud-c" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-c" data-especialista="Dra. Laura Font" data-importe="140">Solicitar match</button></div>
-<div class="perfil-completo oculto" id="perfil-salud-c"><h5>Perfil completo · Especialista de salud verificado · C</h5><div class="precio-oferta"><span class="importe">140 €</span><span class="custodia">Precio de esta oferta · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<ul><li>Especialidad: revisión médica privada completa, resultados en lenguaje claro.</li><li>Zona general: Barcelonès norte. La clínica y la dirección exacta se revelan tras el pago.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano y catalán.</li>
-<li>Identidad y colegiación <strong>comprobadas por Canal Puente</strong>. Nombre completo, clínica, dirección, teléfono, correo y colegiación completa se revelan solo tras tu pago en custodia.</li></ul></div></div>
-<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
-<div class="datos"><strong data-nombre-protegido="salud-d">Especialista de salud verificado · D</strong><br><span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Medicina privada · Revisión completa · Zona: Baix Llobregat · ★ 4,7 (14 comentarios verificados)</div>
-<p class="oferta">Oferta: <b>revisión médica completa</b>. Presupuesto cerrado antes de empezar, con garantía por escrito.</p><div class="precio-oferta"><span class="importe">150 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-c" data-importe="140">Solicitar match</button></div>
+<div class="perfil-completo oculto" id="perfil-salud-c"><h5>Perfil completo · Especialista de salud verificado · C</h5><div class="precio-oferta"><span class="importe">140 €</span><span class="custodia">Precio cerrado</span></div>
+<ul><li>Especialidad: revisión médica privada completa, resultados en lenguaje claro.</li><li>Zona general: Barcelonès norte.</li><li>Disponibilidad general: mañanas entre semana.</li><li>Idiomas: castellano y catalán.</li>
+<li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
+<div class="compatible">
+<div class="datos"><strong data-nombre-protegido="salud-d">Especialista de salud verificado · D</strong><br><span class="identidad-protegida">Identidad protegida</span><div class="confianza">Medicina privada · Revisión completa · Zona: Baix Llobregat · ★ 4,7</div>
+<div class="precio-oferta"><span class="importe">150 €</span><span class="custodia">Precio cerrado</span></div>
 </div>
 <div class="botones"><button class="btn" data-ver-perfil="perfil-salud-d" aria-expanded="false">Ver perfil completo</button>
-<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-d" data-especialista="Dr. Enric Vila" data-importe="150">Solicitar match</button></div>
-<div class="perfil-completo oculto" id="perfil-salud-d"><h5>Perfil completo · Especialista de salud verificado · D</h5><div class="precio-oferta"><span class="importe">150 €</span><span class="custodia">Precio de esta oferta · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<ul><li>Especialidad: revisión médica privada completa, con tiempo para preguntas.</li><li>Zona general: Baix Llobregat. La clínica y la dirección exacta se revelan tras el pago.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano.</li>
-<li>Identidad y colegiación <strong>comprobadas por Canal Puente</strong>. Nombre completo, clínica, dirección, teléfono, correo y colegiación completa se revelan solo tras tu pago en custodia.</li></ul></div></div>
-<div class="circuito-match oculto" data-circuito="salud" aria-live="polite"></div>
+<button class="btn granate" data-solicitar-match data-grupo-match="salud" data-codigo="salud-d" data-importe="150">Solicitar match</button></div>
+<div class="perfil-completo oculto" id="perfil-salud-d"><h5>Perfil completo · Especialista de salud verificado · D</h5><div class="precio-oferta"><span class="importe">150 €</span><span class="custodia">Precio cerrado</span></div>
+<ul><li>Especialidad: revisión médica privada completa, con tiempo para preguntas.</li><li>Zona general: Baix Llobregat.</li><li>Disponibilidad general: tardes entre semana.</li><li>Idiomas: castellano.</li>
+<li>La identidad solo se muestra al confirmar el pago de prueba.</li></ul></div></div>
+
 </div>
 
 <form class="oculto" data-form="ad-salud">
@@ -472,75 +472,75 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <label>¿Qué servicio buscas?<input id="nuevo-titulo" required placeholder="Ej.: busco limpieza dental"></label>
 <label>Sector<select id="nuevo-sector"><option>Odontología · Puente Dental</option><option>Derecho · Puente Jurídico</option><option>Medicina privada · Puente Salud</option></select></label>
 <label>Tu precio<input id="nuevo-precio" required placeholder="Ej.: 40–70 €"></label>
-<fieldset class="dispo"><legend>Tu disponibilidad</legend><label>Día preferente<select id="nuevo-dispo-dia"><option>Indiferente</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option selected>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a jueves</option><option>Lunes a viernes</option><option>Martes y jueves</option><option>Fines de semana</option></select></label><label>Hora preferente, desde (si quieres)<input type="time" id="nuevo-dispo-desde"></label><label>Hora preferente, hasta (si quieres)<input type="time" id="nuevo-dispo-hasta"></label><p class="ayuda">El día preferente se rellena, o elige «Indiferente». La hora preferente es opcional: si no la tienes, déjala en blanco.</p></fieldset>
+<fieldset class="dispo"><legend>Tu disponibilidad</legend><label>Día preferente<select id="nuevo-dispo-dia"><option>Indiferente</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a jueves</option><option>Lunes a viernes</option><option>Martes y jueves</option><option>Fines de semana</option></select></label><label>Hora preferente, desde (si quieres)<input type="time" id="nuevo-dispo-desde"></label><label>Hora preferente, hasta (si quieres)<input type="time" id="nuevo-dispo-hasta"></label><p class="ayuda">El día preferente se rellena, o elige «Indiferente». La hora preferente es opcional: si no la tienes, déjala en blanco.</p></fieldset>
 <button class="btn granate" type="submit">Publicar mi anuncio</button></form>
 <p class="estado" id="estado-nuevo"></p></section>
 
 <section class="panel" id="bandeja"><h2><span class="seccion-num">2</span>Alguien te ha solicitado match</h2>
-<p>Un especialista puede <strong>solicitar enviarte su oferta</strong>, pero <strong>no decide él: decides tú, que eres quien paga</strong>. Aquí ves sus solicitudes con la identidad protegida y el precio cerrado. Toca <strong>«Solicitar match»</strong> y entras a pagar en custodia: solo al pagar se activa el match, se revela su identidad y se abre vuestro espacio compartido. Sin pago no hay match ni se pasa ningún dato.</p>
+<p>Un especialista puede enviarte una propuesta. Solo tú puedes elegirla y confirmar el pago.</p>
 <div id="bandeja-solicitudes" aria-live="polite"></div>
-<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
-<div class="datos"><strong>Especialista dental verificado · B</strong> <span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Te solicita enviarte su oferta para tu anuncio «Busco implante dental» · Dentista · Implantes · Zona: Vallès Occidental · ★ 4,8 (21 comentarios verificados)</div>
-<p class="oferta">Oferta: <b>implante completo</b>. Presupuesto cerrado antes de empezar, con garantía por escrito.</p><div class="precio-oferta"><span class="importe">1.090 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<p class="confianza">Él solicita, tú decides: toca «Solicitar match», entra a pagar en custodia y solo ese pago activa el match.</p></div>
-<div class="botones"><button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-b" data-especialista="Dr. Daniel Costa" data-importe="1090">Solicitar match</button></div></div>
-<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>
-<div class="datos"><strong>Especialista jurídico verificado · A</strong> <span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Te solicita enviarte su oferta para tu anuncio «Quiero revisar un contrato antes de firmar» · Abogacía · Contratos · Zona: Barcelonès norte · ★ 4,9 (27 comentarios verificados)</div>
-<p class="oferta">Oferta: <b>revisión completa de contrato</b>, en lenguaje claro, antes de firmar nada.</p><div class="precio-oferta"><span class="importe">120 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo</span></div>
-<p class="confianza">Él solicita, tú decides: toca «Solicitar match», entra a pagar en custodia y solo ese pago activa el match.</p></div>
-<div class="botones"><button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-a" data-especialista="Lucía Ferrer" data-importe="120">Solicitar match</button></div></div>
-<div class="circuito-match oculto" data-circuito="dental" aria-live="polite"></div>
+
+
+
+
+
+
+
+
+
+
+
 </section>
 
 <section class="panel" id="espacio"><h2><span class="seccion-num">3</span>Espacio compartido</h2>
-<p>Privado entre tú y tu especialista. <strong>Este espacio solo existe después de pagar en custodia y activar el match, y solo mientras el anuncio de ese match esté activado:</strong> antes del pago no aparece ni hay chat, y si desactivas ese anuncio, o todos tus anuncios, se desactiva automáticamente. Dentro: chat, citas, documentos y presupuesto cerrado antes de empezar.</p>
+<label>Elige el anuncio del chat<select id="elegir-chat"></select></label><p id="chat-servicio"></p>
 <h3>Chat Canal Puente</h3>
 <div class="chatbox">
-<div class="quien"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:33% 0%"></div>
-<div><strong style="font-size:21px">Dra. Isabel Soler</strong><br><span style="color:#b4d2ce">Tu especialista · Dentista de implantes · Puente Dental</span><br><span style="color:#91efca;font-weight:700">● Ya hicisteis match</span></div></div>
-<div id="chat-caja">
-<p class="msg ella"><span class="nombre">Dra. Isabel Soler</span>Hola, he visto tu anuncio y acepto tu precio y tus tardes. Te preparo el presupuesto cerrado antes de empezar.</p>
-<p class="msg yo"><span class="nombre">Tú</span>Perfecto, quiero el presupuesto cerrado y la garantía por escrito.</p>
-<p class="msg ella"><span class="nombre">Dra. Isabel Soler</span>Hecho: 1.050 € cerrado, en custodia hasta terminar el tratamiento completo y pasar la garantía de 1 a 2 años. Te propongo la primera visita el jueves a las 17:30, ¿te va bien?</p>
-</div>
-<form id="chat-form-titular"><label style="color:#fff9e9">Escribe a la Dra. Isabel Soler<input id="chat-texto" placeholder="Escribe aquí tu mensaje…"></label>
-<button class="btn" type="submit">Enviar mensaje a la Dra. Isabel Soler</button></form>
+<h3 id="chat-persona"></h3><div id="chat-caja" role="log" aria-live="polite"></div>
+
+
+
+
+
+
+<form id="chat-form-titular"><label style="color:#fff9e9">Tu mensaje<input id="chat-texto" placeholder="Escribe aquí tu mensaje…"></label>
+<button class="btn" type="submit">Enviar mensaje</button></form>
 <p class="aviso-chat oculto" id="aviso-chat" role="alert" aria-live="assertive"></p>
 <p style="color:#b4d2ce;font-size:16px">🛡️ Chat vigilado por Canal Puente: por tu seguridad no compartas teléfonos, correos ni WhatsApp. Todo queda dentro, con tu garantía.</p>
 </div>
 
 <h3>Tu cita</h3>
 <p>La cita la confirma tu especialista según la disponibilidad que marcaste en tu anuncio. Si necesitas cambiarla, se lo pides por el chat, como en la vida real.</p>
-<div class="cita"><img src="/assets/cp-foto-encuentro.webp" alt="Encuentro en el puente de Canal Puente">
-<div class="cuerpo"><small style="color:#ffda8b;font-weight:bold;letter-spacing:1.5px">CITA CONFIRMADA POR LA DRA. ISABEL SOLER</small>
-<h3>Primera visita y radiografía</h3>
-<p style="font-size:20px">📅 Jueves · 🕠 17:30 · 📍 Clínica en Barcelona</p>
-<p style="color:#b4d2ce">Primera visita con radiografía, sin prisas.</p>
+<div><div>
+
+
+
+
 <button class="btn granate" id="btn-siguiente-cita">📅 Pedir mi siguiente cita en un toque</button>
 <button class="btn" id="btn-cambiar-cita">Pedir otro día por el chat</button>
 <p class="estado" id="estado-cita" style="color:#91efca"></p></div></div>
 
 <h3>Tu recordatorio en el móvil</h3>
-<p>Antes de la cita te llega un aviso a tu móvil, para que no se te pase:</p>
-<div class="movil"><p style="text-align:center;color:#b4d2ce;margin:0 0 12px">📱 Tu móvil</p>
-<div class="noti"><strong>Canal Puente · ahora</strong><br>🔔 Mañana jueves a las 17:30 tienes tu primera visita con la Dra. Isabel Soler. Lleva tu documento de identidad.</div>
-<div class="noti" style="margin-top:10px"><strong>Canal Puente · 3 horas antes</strong><br>🔔 Hoy a las 17:30, tu cita en Barcelona. Tu dinero sigue en custodia, protegido.</div></div>
+<p>Cuando acordéis una cita, comprueba los detalles en el chat.</p>
+
+
+
 
 <h3>Documentos y presupuesto</h3>
-<div class="card"><p>📄 Presupuesto cerrado: <strong>1.050 €</strong> · 📄 Consentimiento informado · 📄 Garantía por escrito</p>
+<div class="card"><p>Presupuesto cerrado · <strong id="chat-total"></strong></p><p>El importe queda en custodia hasta que termine el servicio completo y transcurra su garantía.</p>
 <button class="btn" data-accion="estado-doc" data-mensaje="Documentos guardados en vuestro espacio compartido, con versiones conservadas.">Ver y firmar documentos</button>
 <p class="estado" id="estado-doc"></p></div></section>
 
 <section class="panel" id="dinero"><h2><span class="seccion-num">4</span>Mi dinero y mi escudo</h2>
-<p><strong>Tu tratamiento fuerte ya está pagado dentro:</strong> presupuesto cerrado de 1.050 € en custodia. <strong>No se libera nada hasta terminar primero el servicio completo y después la garantía de ese servicio.</strong> En un implante: ni un euro hasta terminar todas las etapas del tratamiento y pasar mínimo 1 mes probando el diente.</p>
-<div class="fases">
-<div class="fase custodia"><p>🔒 Estudio y cirugía</p><p class="importe">En custodia</p><p>Sin liberar: el servicio aún no está terminado.</p></div>
-<div class="fase custodia"><p>🔒 Corona y ajuste</p><p class="importe">En custodia</p><p>Sin liberar: tampoco al terminar esta etapa.</p></div>
-<div class="fase custodia"><p>🔒 Garantía</p><p class="importe">1.050 €</p><p><strong>Todo en custodia.</strong> Se libera solo al terminar el servicio completo y pasar mínimo 1 mes probando el diente, sin infección ni caída.</p></div>
-</div>
-<div class="grid">
-<div class="card"><p>Pagado dentro, en total</p><p class="grande">1.050 €</p><p>Todo el tratamiento, desde el principio, dentro del puente.</p></div>
-<div class="card"><p>En custodia, sin liberar</p><p class="grande">1.050 €</p><p>Protegido hasta terminar el servicio completo y su garantía.</p></div>
+<p>La custodia cubre el servicio completo y su garantía. No hay liberaciones parciales.</p><div id="custodia-actual" class="resumen-cp"></div><div class="grid">
+
+
+
+
+
+
+
+
 <div class="card"><p>Devuelto</p><p class="grande">0 €</p><p>Hoy, sin escudo, tu devolución sería del <strong>50 %</strong> por tu antigüedad dentro. Con escudo, del <strong>100 %</strong> si hay incidencia verificada.</p></div>
 </div>
 <p class="estado-escudo" id="estado-suscripcion">🛡️ Tu escudo Canal Puente: todavía NO estás suscrito.</p>
@@ -553,7 +553,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="tramo"><p class="porcentaje">90 %</p><p><strong>A partir de 20 servicios</strong><br>Y sigue subiendo con tu antigüedad y tu categoría dentro.</p></div>
 <div class="tramo"><p class="porcentaje">100 %</p><p><strong>Con tu escudo suscrito</strong><br>Devolución completa si hay incidencia verificada.</p></div>
 </div>
-<p class="hoy" id="hoy-devolucion">📍 <strong>Hoy tú:</strong> nivel Plata · 8 meses de antigüedad · 6 servicios dentro · todavía sin escudo.<br>Si hoy hubiera una incidencia verificada, te devolveríamos el <strong>50 % de los 1.050 € que siguen en custodia = 525 €</strong>.<br>Con tu escudo activo serían <strong>1.050 €, el 100 %</strong>.</p>
+<p class="hoy" id="hoy-devolucion">Nivel Plata · Seis servicios. Sin escudo, el porcentaje de devolución de prueba es del 50 % si se verifica la incidencia.</p>
 </div>
 <div class="escudo-publi" id="publi-escudo"><img src="/assets/cp-aina-escudo.webp" alt="Aina, fundadora, protegiendo a una clienta con su escudo dorado">
 <div class="cuerpo"><small style="color:#ffda8b;font-weight:bold;letter-spacing:1.5px">ESCUDO CANAL PUENTE</small>
@@ -581,7 +581,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p><strong>Historia abierta solo para esta visita.</strong> Al terminar, se vuelve a cerrar.</p></div></section>
 
 <section class="panel" id="avisos"><h2><span class="seccion-num">6</span>Avisos y estrellas</h2>
-<div class="card"><p>🔔 Tus anuncios tienen especialistas compatibles nuevos: míralos en Mis anuncios, botón «Ver especialistas compatibles».</p><p>📱 Recordatorio en tu móvil: tu cita del jueves a las 17:30 con la Dra. Isabel Soler.</p><p id="aviso-escudo">🛡️ Aún no tienes tu escudo: actívalo por 5,50 €/mes con tu nivel Plata en Mi dinero y mi escudo.</p></div>
+<div class="card"><p>🔔 Tus anuncios tienen especialistas compatibles nuevos: míralos en Mis anuncios, botón «Ver especialistas compatibles».</p><p id="aviso-escudo">🛡️ Aún no tienes tu escudo: actívalo por 5,50 €/mes con tu nivel Plata en Mi dinero y mi escudo.</p></div>
 <h3>Valora a tu especialista</h3>
 <div class="estrellas"><button aria-label="1 estrella">★</button><button aria-label="2 estrellas">★</button><button aria-label="3 estrellas">★</button><button aria-label="4 estrellas">★</button><button aria-label="5 estrellas">★</button></div>
 <p class="estado" id="estado-estrellas"></p>
@@ -605,7 +605,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="escala">
 <h3>Lo que tu antigüedad te devuelve</h3>
 <p style="font-size:19px">Sin suscripción al escudo, si hay un problema verificado: <strong>50 %</strong> en tu primera etapa dentro, <strong>70 %</strong> con más de 10 servicios y <strong>90 %</strong> a partir de 20 servicios, subiendo así con tu categoría. Con el escudo suscrito: <strong>100 %</strong>.</p>
-<p class="hoy">📍 Hoy, con 6 servicios dentro y sin escudo, estás en el <strong>50 %</strong>: de los 1.050 € en custodia te devolveríamos <strong>525 €</strong>. Al pasar de 10 servicios subirías al 70 % y, a partir de 20, al 90 %.</p>
+<p class="hoy">📍 Hoy, con 6 servicios dentro y sin escudo, estás en el <strong>50 %</strong>. Al pasar de 10 servicios subirías al 70 % y, a partir de 20, al 90 %.</p>
 </div>
 <p class="aviso-chat">⚠️ Si te vas fuera de Canal Puente, pierdes tu antigüedad, tus puntos y tu nivel. Dentro, cada visita suma.</p>
 <button class="btn granate" id="btn-codigo-visita">Mostrar mi código de visita</button>
@@ -621,7 +621,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 
 <div class="escala"><h3>Confirma el presupuesto que te dieron</h3>
 <p style="font-size:19px">Por protocolo, en la visita te dicen todo lo que tienes —aunque hayas ido por un blanqueamiento— y te hacen presupuesto. El especialista está <strong>obligado a subir ese presupuesto a Canal Puente</strong>. Este es el que ha subido de tu visita:</p>
-<p class="hoy">📄 Presupuesto subido por la Dra. Isabel Soler:<br>· 1 caries: 60 €<br>· Limpieza: 50 €<br><strong>Total: 110 €</strong></p>
+<p class="hoy">📄 Ejemplo de presupuesto tras una visita:<br>· 1 caries: 60 €<br>· Limpieza: 50 €<br><strong>Total: 110 €</strong></p>
 <p style="font-size:21px"><strong>¿Es este todo el presupuesto que te dieron?</strong></p>
 <button class="btn" id="btn-presupuesto-si">✅ Sí, es todo el presupuesto que me dieron</button>
 <button class="btn granate" id="btn-presupuesto-no">⛔ No: me dieron otro presupuesto mayor fuera</button>
@@ -670,14 +670,21 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p><button class="btn granate" type="submit" style="font-size:20px;padding:16px 26px">Firmar y seguir con mi registro</button></p>
 <p class="estado" id="estado-firma-titular"></p>
 </form></section>
-<div class="paso-pago oculto" id="paso-pago" role="dialog" aria-modal="true" aria-labelledby="paso-pago-titulo">
-<div class="caja"><h3 id="paso-pago-titulo">Pago en custodia</h3>
-<p>Has solicitado match con <strong id="paso-pago-quien">este especialista</strong>. Su identidad sigue protegida.</p>
+<dialog id="paso-pago" aria-labelledby="paso-pago-titulo">
+<h2 id="paso-pago-titulo" tabindex="-1">Pago en custodia · Prueba</h2>
+<p id="pago-anuncio"></p><strong id="paso-pago-quien"></strong>
 <p class="importe" id="paso-pago-importe"></p>
-<p>Precio cerrado, guardado en custodia. <strong>Sin pago no hay match ni se pasa ningún dato.</strong> Al pagar se activa el match, se revela su identidad y se abre vuestro espacio compartido. Tu dinero no se libera hasta terminar el servicio completo y su garantía.</p>
-<button class="btn granate" id="paso-pago-confirmar">Pagar en custodia y activar el match</button>
-<button class="btn" id="paso-pago-volver">Volver sin pagar</button>
-</div></div>
+<p>No se hará ningún cargo real. Al confirmar, solo este perfil tendrá match. Se cerrarán las otras opciones del anuncio y se abrirá el chat.</p>
+<p>El importe se mantiene íntegro en custodia hasta finalizar el servicio y su garantía.</p>
+<button type="button" id="paso-pago-confirmar">Simular pago en custodia y activar match</button>
+<button type="button" id="paso-pago-volver">Volver sin pagar</button></dialog>
+
+
+
+
+
+
+
 </main>
 <footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html?cambiar=1" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}">Cerrar sesión</a></footer>
 <script src="/assets/cp-cuenta.js"></script>
@@ -686,345 +693,530 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <script>
 (function(){
 function decir(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
-// Editar anuncio: abre su formulario y guarda en la propia tarjeta
-document.querySelectorAll('[data-editar]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var f=document.querySelector('[data-form="'+b.dataset.editar+'"]');
-    if(f){f.classList.toggle('oculto');f.scrollIntoView({behavior:'smooth',block:'center'});}
-  });
+const demoNames={"dental-a":"Dra. Isabel Soler","dental-b":"Dr. Daniel Costa","dental-c":"Dra. Marta Puig","dental-d":"Dr. Oriol Serra","juridico-a":"Lucía Ferrer","juridico-b":"Marc Vidal","juridico-c":"Anna Roig","juridico-d":"Jordi Casals","salud-a":"Dra. Carmen Ruiz","salud-b":"Dr. Pablo Serra","salud-c":"Dra. Laura Font","salud-d":"Dr. Enric Vila"};
+const by=id=>document.getElementById(id),all=(q,r=document)=>Array.from(r.querySelectorAll(q));
+const cards=()=>all('#anuncios article.ad'),groups=['dental','juridico','salud'],templates=cards().map(c=>c.cloneNode(true));
+const key='cp-titular-anuncios-v2',matchKey='cp-match-circuito';
+function read(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{alert('No se pudo guardar en este navegador. Comprueba el espacio disponible.');return false}}
+function records(){const r=read(matchKey,{});return Array.isArray(r.solicitudes)?r.solicitudes:r.especialista?[r]:[]}
+function paid(g){return records().find(x=>x.grupo===g&&x.estado==='pagado')}
+const group=c=>c.id.slice(3),card=g=>by('ad-'+g),active=c=>c&&c.dataset.estado==='activado';
+const amount=n=>Number(n).toLocaleString('de-DE')+' €';
+function focus(el){el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:'instant'})}
+function storeAds(){
+ const data=cards().map(c=>({id:c.id,sector:c.dataset.sector,on:active(c),title:c.querySelector('h3').textContent,fields:Object.fromEntries(new FormData(c.querySelector('form')))}));
+ write(key,data);
+}
+function displayFields(c){
+ const f=c.querySelector('form'),v=k=>f.elements.namedItem(k).value;
+ const start=v('disponibilidad-desde'),end=v('disponibilidad-hasta');
+ for(const k of ['precio','cita'])c.querySelector('[data-campo="'+k+'"]').textContent=v(k)||'Sin especificar';
+ c.querySelector('[data-campo="disponibilidad"]').textContent=v('disponibilidad-dia')+(start?' · Desde las '+start:'')+(end?' · Hasta las '+end:'');
+}
+function newCard(data){
+ const c=templates[data.sector].cloneNode(true),base=groups[data.sector],g=data.id.slice(3);
+ c.id=data.id;c.dataset.sector=data.sector;c.querySelector('.foto-propia').style.cssText=by('foto-perfil').style.cssText;
+ for(const el of all('*',c))for(const attr of ['id','data-form','data-editar','data-alternar','data-compatibles','data-ver-perfil','data-codigo','data-grupo-match','data-circuito','data-nombre-protegido']){
+ if(el.hasAttribute(attr))el.setAttribute(attr,el.getAttribute(attr).replace(base,g));
+ }
+ c.querySelector('h3').textContent=data.title;
+ c.querySelector('.desc').textContent='Solicitud creada en tu cuenta de prueba.';
+ c.querySelector('.end').textContent='Anuncio activado.';
+ c.querySelector('.details').querySelector('div').remove();
+ c.querySelector('.details').lastElementChild.remove();
+ by('anuncios').insertBefore(c,by('btn-nuevo'));
+ return c;
+}
+cards().forEach((c,i)=>c.dataset.sector=i);
+function restore(d){
+ if(!/^ad-(dental|juridico|salud|nuevo[0-9]+)$/.test(d.id)||!templates[d.sector])return;
+ const c=by(d.id)||newCard(d);c.dataset.estado=d.on?'activado':'desactivado';
+ for(const [k,v] of Object.entries(d.fields)){const input=c.querySelector('form').elements.namedItem(k);if(input)input.value=v}
+ displayFields(c)
+}
+read(key,[]).forEach(restore);
+function add(title,sector,price,day,start,end){
+ const d={id:'ad-nuevo'+Date.now(),sector:String(sector),title,on:true,fields:{precio:price,cita:'','disponibilidad-dia':day,'disponibilidad-desde':start,'disponibilidad-hasta':end}};
+ restore(d);storeAds();render();focus(by(d.id).querySelector('h3'))
+}
+const newForm=by('form-nuevo');
+by('btn-nuevo').onclick=()=>{newForm.classList.toggle('oculto');if(!newForm.classList.contains('oculto'))by('nuevo-titulo').focus()};
+newForm.onsubmit=e=>{
+ e.preventDefault();const title=by('nuevo-titulo').value.trim(),price=by('nuevo-precio').value.trim();
+ if(!title||!price){decir('estado-nuevo','Escribe el servicio y el precio.');return}
+ add(title,by('nuevo-sector').selectedIndex,price,by('nuevo-dispo-dia').value,by('nuevo-dispo-desde').value,by('nuevo-dispo-hasta').value);
+ newForm.reset();newForm.classList.add('oculto')
+};
+by('anuncios').addEventListener('submit',e=>{
+ const f=e.target;if(!f.matches('[data-form]'))return;e.preventDefault();
+ const c=f.closest('article');displayFields(c);storeAds();f.classList.add('oculto');c.querySelector('[data-editar]').setAttribute('aria-expanded','false');
+ c.querySelector('.estado').textContent='Cambios guardados en este dispositivo.';focus(c.querySelector('.details'))
 });
-document.querySelectorAll('[data-form]').forEach(function(f){
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var card=document.getElementById(f.dataset.form);
-    ['precio','cita'].forEach(function(k){
-      var inp=f.querySelector('[name="'+k+'"]'),out=card.querySelector('[data-campo="'+k+'"]');
-      if(inp&&out&&inp.value.trim())out.textContent=inp.value.trim();
-    });
-    var dia=f.querySelector('[name="disponibilidad-dia"]'),desde=f.querySelector('[name="disponibilidad-desde"]'),hasta=f.querySelector('[name="disponibilidad-hasta"]'),outD=card.querySelector('[data-campo="disponibilidad"]');
-    if(dia&&outD)outD.textContent=dia.value+((desde&&desde.value&&hasta&&hasta.value)?' · '+desde.value+'–'+hasta.value:'');
-    f.classList.add('oculto');
-    decir('estado-'+f.dataset.form.replace('ad-',''),'Anuncio actualizado: tu precio, tu disponibilidad y tu cita, como tú mandas.');
-  });
-});
-// Activar / Desactivar anuncio: el botón cambia según el estado de cada tarjeta
-document.addEventListener('click',function(e){
-  var b=e.target.closest('[data-alternar]');
-  if(!b)return;
-  var card=document.getElementById(b.dataset.alternar)||b.closest('.ad');
-  if(!card)return;
-  var st=card.querySelector('.status'),fin=card.querySelector('.end');
-  var estabaActivado=card.dataset.estado!=='desactivado';
-  if(estabaActivado){
-    card.dataset.estado='desactivado';
-    if(st){st.textContent='● Desactivado';st.classList.add('pending');}
-    if(fin)fin.textContent='Anuncio desactivado por ti. No se ha borrado; actívalo cuando quieras, sin reescribirlo.';
-    b.textContent='Activar anuncio';
-    decir('estado-'+card.id.replace('ad-',''),'Anuncio desactivado. Queda guardado en Mis anuncios: cuando quieras, toca «Activar anuncio» y vuelve a estar visible 24 horas, sin reescribirlo.');
-  }else{
-    card.dataset.estado='activado';
-    if(st){st.textContent='● Pendiente de conexión';st.classList.remove('pending');}
-    if(fin)fin.innerHTML='Anuncio activado: tenéis 24 horas para elegiros. Si nadie se elige, quedará desactivado y podrás activarlo sin reescribirlo.';
-    b.textContent='Desactivar anuncio';
-    decir('estado-'+card.id.replace('ad-',''),'Anuncio activado sin reescribirlo. Vuelve a estar visible 24 horas, pendiente de conexión. Si quieres pararlo antes, toca «Desactivar anuncio».');
-  }
-  // Anuncios y espacio compartido van juntos: al desactivar el anuncio de
-  // un match pagado (o todos), el espacio se desactiva solo; al activarlo,
-  // vuelve solo. Se sincroniza en el acto, sin esperar.
-  var grupoCard=Object.keys(ANUNCIO_DE_GRUPO).filter(function(g){return ANUNCIO_DE_GRUPO[g]===card.id;})[0];
-  var solicitudesAhora=leerEstadoMatch().solicitudes;
-  var espacioActivoAhora=sincronizarEspacioCompartido(solicitudesAhora);
-  var matchDeEsteAnuncio=grupoCard&&solicitudesAhora.some(function(x){return x.grupo===grupoCard&&x.estado==='pagado';});
-  if(matchDeEsteAnuncio&&estabaActivado){
-    decir('estado-'+card.id.replace('ad-',''),'Anuncio desactivado. Tu espacio compartido se ha desactivado automáticamente, con candado, porque el anuncio de tu match pagado ya no está activado. Tu pago sigue en custodia, no se pierde: activa este anuncio y el espacio compartido volverá solo.');
-  }else if(matchDeEsteAnuncio&&!estabaActivado&&espacioActivoAhora){
-    decir('estado-'+card.id.replace('ad-',''),'Anuncio activado sin reescribirlo. Y tu espacio compartido vuelve a estar activo automáticamente, porque tu match pagado ya tiene su anuncio activado.');
-  }
-  if(typeof pintarCircuito==='function')pintarCircuito();
-});
-// Ver especialistas compatibles: salen debajo de esa misma tarjeta
-document.querySelectorAll('[data-compatibles]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var caja=document.getElementById(b.dataset.compatibles);
-    if(!caja)return;
-    var abrir=caja.classList.contains('oculto');
-    caja.classList.toggle('oculto',!abrir);
-    b.setAttribute('aria-expanded',abrir?'true':'false');
-    b.textContent=abrir?'Ocultar especialistas compatibles':'Ver especialistas compatibles';
-    if(abrir)caja.scrollIntoView({behavior:'smooth',block:'center'});
-  });
-});
-// Publicar otro anuncio: crea una tarjeta con el mismo formato de fuera
-var btnNuevo=document.getElementById('btn-nuevo'),formNuevo=document.getElementById('form-nuevo');
-btnNuevo.addEventListener('click',function(){formNuevo.classList.toggle('oculto');});
-formNuevo.addEventListener('submit',function(e){
-  e.preventDefault();
-  var titulo=document.getElementById('nuevo-titulo').value.trim(),
-      sector=document.getElementById('nuevo-sector').value,
-      precio=document.getElementById('nuevo-precio').value.trim(),
-      dispoDia=document.getElementById('nuevo-dispo-dia').value,dispoDesde=document.getElementById('nuevo-dispo-desde').value,dispoHasta=document.getElementById('nuevo-dispo-hasta').value,
-      dispo=dispoDia+((dispoDesde&&dispoHasta)?' · '+dispoDesde+'–'+dispoHasta:'');
-  var art=document.createElement('article');art.className='ad';art.id='ad-'+Date.now();art.dataset.estado='activado';
-  art.innerHTML='<div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio verificado</span></div>'
-    +'<div class="row"><small>Solicitud de servicio</small><span class="muted"></span></div>'
-    +'<div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div>'
-    +'<div><small>Publicado por</small><br><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>'
-    +'<h3></h3><p class="desc">Anuncio recién publicado desde tu cuenta. Tú marcas tu precio, tu disponibilidad y tus normas.</p>'
-    +'<p class="meta">Presencial · Presupuesto: <strong></strong></p>'
-    +'<div class="details"><div><small>Día y hora preferentes</small><span></span></div></div>'
-    +'<div class="end">Anuncio activado: tenéis <time>24 h</time> para elegiros. Si nadie se elige, quedará desactivado y podrás activarlo sin reescribirlo.</div>'
-    +'<div class="acciones"><button class="btn" data-alternar="'+art.id+'">Desactivar anuncio</button></div>'
-    +'<p class="estado" id="estado-'+art.id.replace('ad-','')+'"></p>';
-  art.querySelector('.row .muted').textContent=sector;
-  art.querySelector('h3').textContent=titulo;
-  art.querySelector('.meta strong').textContent=precio;
-  art.querySelector('.details span').textContent=dispo;
-  formNuevo.parentNode.insertBefore(art,btnNuevo);
-  formNuevo.reset();formNuevo.classList.add('oculto');
-  decir('estado-nuevo','Anuncio publicado. Ya tienes un anuncio más: puedes publicar las solicitudes que quieras.');
-  pintarCircuito();
-  art.scrollIntoView({behavior:'smooth',block:'center'});
-});
-// Solicitar match lleva a pagar en custodia; ese pago activa el match,
-// sin esperar solicitud ni aceptacion por separado. Al pagar se activa el
-// match, se revela la identidad, se abre el espacio compartido y los demas
-// especialistas de ese anuncio se cierran. Identidad protegida hasta el pago.
-// Estado compartido con la cuenta Especialista en este navegador:
-// {solicitudes:[{grupo,codigo,especialista,importe,estado,titular}]}
-// estado 'pagado' = match activado; 'cerrada' = otro pago gano en ese anuncio.
-var CLAVE_MATCH='cp-match-circuito';
-function leerEstadoMatch(){
-  try{
-    var m=JSON.parse(localStorage.getItem(CLAVE_MATCH)||'null');
-    if(!m)return{solicitudes:[]};
-    if(Array.isArray(m.solicitudes))return m;
-    if(m.especialista)return{solicitudes:[m]};
-    return{solicitudes:[]};
-  }catch(e){return{solicitudes:[]};}
+const payment=by('paso-pago');let pending=null,selection='',chatKey='';
+function source(g,code){return card(g)&&all('[data-solicitar-match]',card(g)).find(b=>b.dataset.codigo===code)}
+function request(b){
+ const {grupoMatch:g,codigo}=b.dataset,original=source(g,codigo);
+ if(!original||!active(card(g))||paid(g)){render();return}
+ pending={g,codigo};by('paso-pago-quien').textContent=original.closest('.compatible').querySelector('[data-nombre-protegido]').textContent;
+ by('pago-anuncio').textContent=card(g).querySelector('h3').textContent;
+ by('paso-pago-importe').textContent=amount(original.dataset.importe);
+ payment.showModal();by('paso-pago-titulo').focus()
 }
-function guardarEstadoMatch(m){
-  try{
-    if(m&&m.solicitudes&&m.solicitudes.length)localStorage.setItem(CLAVE_MATCH,JSON.stringify(m));
-    else localStorage.removeItem(CLAVE_MATCH);
-  }catch(e){}
+by('paso-pago-volver').onclick=()=>payment.close();
+payment.onclose=()=>pending=null;
+by('paso-pago-confirmar').onclick=()=>{
+ if(!payment.open||!pending)return;
+ const {g,codigo}=pending,c=card(g),b=source(g,codigo);
+ if(!b||!active(c)||paid(g)){payment.close();render();return}
+ const items=records().filter(x=>x.grupo!==g);
+ for(const opt of all('[data-solicitar-match]',c)){
+ const chosen=opt.dataset.codigo===codigo;
+ items.push({grupo:g,codigo:opt.dataset.codigo,estado:chosen?'pagado':'cerrada',importe:+opt.dataset.importe,...(chosen?{especialista:demoNames[groups[+c.dataset.sector]+'-'+codigo.split('-').pop()],titular:'María García López'}:{})})
+ }
+ if(!write(matchKey,{solicitudes:items}))return;
+ selection=g;payment.close();render();focus(c.querySelector('.resumen-cp'))
+};
+function openChat(g){
+ if(!paid(g)||!active(card(g)))return;
+ selection=g;render();by('btn-menu-espacio').click();focus(by('espacio').querySelector('h2'))
 }
-function importeTxt(n){return Number(n).toLocaleString('es-ES')+' €';}
-function etiquetaProtegida(codigo){
-  var el=document.querySelector('[data-nombre-protegido="'+codigo+'"]');
-  return el?el.dataset.etiquetaOriginal||el.textContent:codigo;
-}
-var firmaMatchTitular=null;
-// Relacion estrecha anuncios <-> espacio compartido (chat): el espacio
-// solo esta activo si hay un match pagado vigente Y el anuncio de ese
-// match esta activado. Sin ningun pago, su boton no aparece arriba.
-// Si desactiva el anuncio de su match, o todos sus anuncios, el espacio
-// se desactiva automaticamente: boton apagado con candado, panel cerrado
-// y explicacion clara. Al reactivar el anuncio, el espacio vuelve solo.
-// El pago no se pierde: sigue en custodia.
-var ANUNCIO_DE_GRUPO={dental:'ad-dental',juridico:'ad-juridico',salud:'ad-salud'};
-function anuncioDeGrupo(grupo){
-  var id=ANUNCIO_DE_GRUPO[grupo];
-  return id?document.getElementById(id):null;
-}
-function anuncioActivado(grupo){
-  var card=anuncioDeGrupo(grupo);
-  return !!card&&card.dataset.estado!=='desactivado';
-}
-function hayAlgunAnuncioActivado(){
-  return Array.prototype.some.call(document.querySelectorAll('#anuncios .ad'),function(c){
-    return c.dataset.estado!=='desactivado';
-  });
-}
-function hayMatchPagado(solicitudes){
-  return solicitudes.some(function(x){return x.estado==='pagado';});
-}
-function matchPagadoVigente(solicitudes){
-  // Match pagado cuyo anuncio sigue activado: solo ese abre el espacio
-  return solicitudes.filter(function(x){
-    return x.estado==='pagado'&&anuncioActivado(x.grupo);
-  })[0]||null;
-}
-function sincronizarEspacioCompartido(solicitudes){
-  var pagado=hayMatchPagado(solicitudes);
-  var vigente=matchPagadoVigente(solicitudes);
-  var activo=!!vigente;
-  var btn=document.getElementById('btn-menu-espacio');
-  var textoBtn=document.getElementById('btn-menu-espacio-texto');
-  var nota=document.getElementById('estado-espacio');
-  var paso=document.getElementById('paso-espacio');
-  var pasoTexto=document.getElementById('paso-espacio-texto');
-  if(btn){
-    // Sin pago: oculto, como siempre. Con pago pero anuncio desactivado:
-    // visible apagado con candado, para que se vea la desactivacion.
-    btn.classList.toggle('oculto',!pagado);
-    btn.classList.toggle('espacio-apagado',pagado&&!activo);
-    btn.disabled=!activo;
-    btn.setAttribute('aria-disabled',activo?'false':'true');
-    if(!activo)btn.setAttribute('aria-pressed','false');
-  }
-  if(textoBtn)textoBtn.textContent=activo?'🤝 Espacio compartido':(pagado?'🔒 Espacio compartido desactivado':'🤝 Espacio compartido');
-  if(nota){
-    nota.classList.toggle('activo',activo);
-    if(activo){
-      nota.innerHTML='✅ <strong>Espacio compartido activo.</strong> Tienes un match pagado en custodia y el anuncio de ese match está activado: por eso puedes entrar a hablar con tu especialista.';
-    }else if(pagado){
-      nota.innerHTML='🔒 <strong>Espacio compartido desactivado automáticamente.</strong> Tu match está pagado, pero el anuncio de ese match está desactivado'+(hayAlgunAnuncioActivado()?'':' (no tienes ningún anuncio activado)')+': sin anuncio activado no hay especialista con quien acceder al espacio compartido. Tu pago sigue en custodia, no se pierde. Activa ese anuncio en «Mis anuncios» y el espacio compartido volverá solo.';
-    }else{
-      nota.innerHTML='🔒 <strong>Espacio compartido desactivado.</strong> Solo se abre después de pagar en custodia y activar tu match, con el anuncio de ese match activado. Sin pago no hay chat, para que nadie se salte el puente.';
-    }
-  }
-  if(paso)paso.classList.toggle('cerrado',!activo);
-  if(pasoTexto)pasoTexto.textContent=activo
-    ?'✅ Activo: match pagado y anuncio activado. Ya puedes entrar al chat.'
-    :(pagado
-      ?'🔒 Desactivado solo: tu anuncio del match está desactivado. Actívalo y vuelve.'
-      :'🔒 Solo tras pagar: se revela la identidad y se abre el chat. Si desactivas el anuncio de tu match, se desactiva solo.');
-  var panel=document.getElementById('espacio');
-  if(!activo&&panel&&panel.classList.contains('activo')){
-    panel.classList.remove('activo');
-    var anuncios=document.getElementById('anuncios');
-    if(anuncios)anuncios.classList.add('activo');
-    document.querySelectorAll('nav.menu button').forEach(function(x){
-      x.setAttribute('aria-pressed',x.dataset.panel==='anuncios'?'true':'false');
-    });
-  }
-  return activo;
-}
-function pintarCircuito(){
-  var estado=leerEstadoMatch(),solicitudes=estado.solicitudes;
-  sincronizarEspacioCompartido(solicitudes);
-  var firma=JSON.stringify(estado)+'|'+Array.prototype.map.call(
-    document.querySelectorAll('#anuncios .ad'),
-    function(c){return c.id+':'+c.dataset.estado;}
-  ).join(',');
-  if(firma===firmaMatchTitular)return;
-  firmaMatchTitular=firma;
-  function activadaDe(grupo){
-    return solicitudes.filter(function(x){return x.grupo===grupo&&x.estado==='pagado';})[0]||null;
-  }
-  document.querySelectorAll('[data-solicitar-match]').forEach(function(b){
-    var activada=activadaDe(b.dataset.grupoMatch);
-    if(activada&&activada.codigo===b.dataset.codigo){b.disabled=true;b.textContent='✅ Match activado · '+importeTxt(b.dataset.importe)+' en custodia';}
-    else if(activada){b.disabled=true;b.textContent='🔒 Cerrado: ya hay un match activado';}
-    else{b.disabled=false;b.textContent='Solicitar match';}
-  });
-  // La identidad solo se revela en pantalla tras el pago en custodia
-  document.querySelectorAll('[data-nombre-protegido]').forEach(function(el){
-    if(!el.dataset.etiquetaOriginal)el.dataset.etiquetaOriginal=el.textContent;
-    var activada=solicitudes.filter(function(x){return x.codigo===el.dataset.nombreProtegido&&x.estado==='pagado';})[0];
-    el.textContent=activada?activada.especialista+' · identidad revelada tras tu pago':el.dataset.etiquetaOriginal;
-  });
-  document.querySelectorAll('[data-circuito]').forEach(function(caja){
-    var activada=activadaDe(caja.dataset.circuito);
-    if(!activada){caja.classList.add('oculto');caja.innerHTML='';return;}
-    caja.classList.remove('oculto');
-    var anuncioOk=anuncioActivado(caja.dataset.circuito);
-    caja.innerHTML='<h4>✅ Match activado con tu pago</h4>'
-      +'<p>Has solicitado el match y lo has activado pagando <strong>'+importeTxt(activada.importe)+' en custodia</strong>. Ese pago en custodia es el que activa el match.</p><ol>'
-      +'<li class="paso-ok">✅ Match activado con '+activada.especialista+': identidad revelada ahora, tras tu pago.</li>'
-      +(anuncioOk
-        ?'<li class="paso-ok">✅ Vuestro espacio compartido está activo: su botón aparece arriba, en el menú de tu cuenta, porque este anuncio está activado. Los demás especialistas de este anuncio quedan cerrados.</li>'
-        :'<li class="paso-espera">🔒 Vuestro espacio compartido está desactivado automáticamente: este anuncio está desactivado. Sin anuncio activado no se puede acceder, aunque el match esté pagado. Tu pago sigue en custodia: activa este anuncio y el espacio volverá solo.</li>')
-      +'<li>Tu dinero queda en custodia y no se libera hasta terminar el servicio completo y su garantía. Al especialista ya le ha llegado el aviso de match pagado en su cuenta.</li></ol>'
-      +(anuncioOk
-        ?'<button class="btn granate" data-ir-espacio>Entrar en el espacio compartido</button>'
-        :'<button class="btn granate" disabled>🔒 Espacio compartido desactivado: activa este anuncio</button>')
-      +'<br><button class="reiniciar-match" data-reiniciar-match>↩ Reiniciar el circuito para probarlo otra vez</button>';
-  });
-  pintarBandeja(solicitudes);
-}
-
-// Bandeja: solicitudes que el especialista envia; decide quien paga
-function pintarBandeja(solicitudes){
-  var caja=document.getElementById('bandeja-solicitudes');if(!caja)return;
-  var pedidas=solicitudes.filter(function(x){return x.estado==='solicitado';});
-  if(!pedidas.length){caja.innerHTML='';return;}
-  caja.innerHTML=pedidas.map(function(x){
-    var activada=solicitudes.some(function(y){return y.grupo===x.grupo&&y.estado==='pagado';});
-    return '<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>'
-    +'<div class="datos"><strong>'+(x.etiqueta||'Especialista verificado')+'</strong> <span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span>'
-    +'<div class="confianza">Te solicita enviarte su oferta para tu anuncio «'+(x.anuncio||'')+'» · '+(x.detalle||'')+'</div>'
-    +'<p class="oferta">Oferta: <b>'+(x.oferta||'')+'</b></p><div class="precio-oferta"><span class="importe">'+importeTxt(x.importe)+'</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>'
-    +'<p class="confianza">Él solicita, tú decides: toca «Solicitar match», entra a pagar en custodia y solo ese pago activa el match.</p></div>'
-    +'<div class="botones"><button class="btn granate" data-solicitar-match data-grupo-match="'+x.grupo+'" data-codigo="'+x.codigo+'" data-especialista="'+x.especialista+'" data-importe="'+x.importe+'"'+(activada?' disabled':'')+'>'+(activada?'🔒 Cerrado: ya hay un match activado':'Solicitar match')+'</button></div></div>';
-  }).join('');
-}
-document.addEventListener('click',function(e){
-  var perfil=e.target.closest('[data-ver-perfil]');
-  if(perfil){
-    var cajaPerfil=document.getElementById(perfil.dataset.verPerfil);
-    if(cajaPerfil){
-      var abrir=cajaPerfil.classList.contains('oculto');
-      cajaPerfil.classList.toggle('oculto',!abrir);
-      perfil.setAttribute('aria-expanded',abrir?'true':'false');
-      perfil.textContent=abrir?'Ocultar perfil completo':'Ver perfil completo';
-    }
-    return;
-  }
-  var b=e.target.closest('[data-solicitar-match]');
-  if(b&&!b.disabled){
-    // Solicitar match entra a pagar: sin pago no hay match ni datos
-    var paso=document.getElementById('paso-pago');
-    paso.dataset.grupoMatch=b.dataset.grupoMatch;
-    paso.dataset.codigo=b.dataset.codigo;
-    paso.dataset.especialista=b.dataset.especialista;
-    paso.dataset.importe=b.dataset.importe;
-    document.getElementById('paso-pago-quien').textContent=etiquetaProtegida(b.dataset.codigo);
-    document.getElementById('paso-pago-importe').textContent=importeTxt(b.dataset.importe);
-    document.getElementById('paso-pago-confirmar').textContent='Pagar '+importeTxt(b.dataset.importe)+' en custodia y activar el match';
-    paso.classList.remove('oculto');
-    document.getElementById('paso-pago-confirmar').focus();
-    return;
-  }
-  if(e.target.closest('#paso-pago-volver')){
-    document.getElementById('paso-pago').classList.add('oculto');
-    return;
-  }
-  var confirmar=e.target.closest('#paso-pago-confirmar');
-  if(confirmar){
-    var pasoPago=document.getElementById('paso-pago');
-    var b={dataset:{grupoMatch:pasoPago.dataset.grupoMatch,codigo:pasoPago.dataset.codigo,especialista:pasoPago.dataset.especialista,importe:pasoPago.dataset.importe}};
-    pasoPago.classList.add('oculto');
-    var estado=leerEstadoMatch();
-    var yaActivada=estado.solicitudes.some(function(x){return x.grupo===b.dataset.grupoMatch&&x.estado==='pagado';});
-    if(yaActivada)return;
-    // Pagar en custodia activa el match en el acto y cierra a los demas del anuncio
-    estado.solicitudes=estado.solicitudes.filter(function(x){return x.grupo!==b.dataset.grupoMatch;});
-    var vistos={};
-    document.querySelectorAll('[data-solicitar-match][data-grupo-match="'+b.dataset.grupoMatch+'"]').forEach(function(o){
-      if(vistos[o.dataset.codigo])return;vistos[o.dataset.codigo]=1;
-      estado.solicitudes.push({grupo:o.dataset.grupoMatch,codigo:o.dataset.codigo,especialista:o.dataset.especialista,importe:Number(o.dataset.importe),estado:o.dataset.codigo===b.dataset.codigo?'pagado':'cerrada',titular:'María García López'});
-    });
-    guardarEstadoMatch(estado);pintarCircuito();
-    var caja=document.querySelector('[data-circuito="'+b.dataset.grupoMatch+'"]:not(.oculto)');
-    if(caja)caja.scrollIntoView({behavior:'smooth',block:'center'});
-    return;
-  }
-  if(e.target.closest('[data-ir-espacio]')){
-    // Solo se entra con match pagado Y su anuncio activado
-    if(!sincronizarEspacioCompartido(leerEstadoMatch().solicitudes)){
-      var notaEspacio=document.getElementById('estado-espacio');
-      if(notaEspacio)notaEspacio.scrollIntoView({behavior:'smooth',block:'center'});
-      return;
-    }
-    var nav=document.querySelector('[data-panel="espacio"]');if(nav)nav.click();
-    window.scrollTo({top:0,behavior:'smooth'});return;
-  }
-  if(e.target.closest('[data-reiniciar-match]')){guardarEstadoMatch(null);pintarCircuito();}
-});
-// Candado del espacio compartido: sin match pagado vigente ligado a un
-// anuncio activado, su boton esta oculto o apagado con candado y, aunque
-// se intentara pulsar, el panel del chat no se abre.
-document.addEventListener('click',function(e){
-  if(e.target.closest('[data-panel="espacio"]')&&
-     !matchPagadoVigente(leerEstadoMatch().solicitudes)){
-    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-    sincronizarEspacioCompartido(leerEstadoMatch().solicitudes);
-  }
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset,c=b.closest('article.ad');
+ if(d.resetDemo){
+ const g=d.resetDemo,m=paid(g);if(!m)return;
+ if(write(matchKey,{solicitudes:records().filter(x=>x.grupo!==g)})){
+ try{localStorage.removeItem('cp-chat-titular-'+m.codigo)}catch{}
+ render();focus(c.querySelector('h3'))}
+ return;
+ }
+ if(d.editar||d.compatibles){
+ const edit=!!d.editar,f=c.querySelector('form'),panel=c.querySelector('.compatibles'),el=edit?f:panel;
+ const show=el.classList.contains('oculto');
+ f.classList.toggle('oculto',!edit||!show);panel.classList.toggle('oculto',edit||!show);
+ c.querySelector('[data-editar]').setAttribute('aria-expanded',edit&&show);
+ c.querySelector('[data-compatibles]').setAttribute('aria-expanded',!edit&&show);
+ if(show)focus(edit?f.querySelector('input'):panel.querySelector('h4'));
+ }else if(d.alternar){
+ c.dataset.estado=active(c)?'desactivado':'activado';storeAds();render();
+ c.querySelector('.estado').textContent=active(c)?'Anuncio activado.':'Anuncio desactivado. Puedes volver a activarlo.'; 
+ }else if(d.verPerfil){
+ const panel=by(d.verPerfil),show=panel.classList.contains('oculto');
+ panel.classList.toggle('oculto',!show);b.setAttribute('aria-expanded',show);b.textContent=show?'Ocultar perfil completo':'Ver perfil completo';
+ if(show)focus(panel)
+ }else if(b.hasAttribute('data-solicitar-match'))request(b);
+ else if(d.chat)openChat(d.chat);
+ else if(d.panel==='espacio'&&!cards().some(c=>active(c)&&paid(group(c)))){e.preventDefault();e.stopImmediatePropagation()}
 },true);
-pintarCircuito();
-setInterval(pintarCircuito,2000);
-window.addEventListener('focus',pintarCircuito);
+
+function render(){
+ const valid=[],payments=[],inbox=by('bandeja-solicitudes');inbox.replaceChildren();
+ const summary=document.querySelector('.perfil-resumen strong');if(summary)summary.textContent=cards().length;
+ for(const c of cards()){
+ const g=group(c),m=paid(g),on=active(c),title=c.querySelector('h3').textContent;
+ if(m){payments.push(m);if(on)valid.push(m)}
+ c.querySelector('.status').textContent=on?(m?'Match activado':'Pendiente de conexión'):'Desactivado';
+ c.querySelector('.end').textContent=m?'Pago protegido hasta que terminen el servicio completo y su garantía.':on?'Anuncio activo · 24 horas para elegirse.':'Anuncio guardado. Puedes activarlo sin volver a escribirlo.';
+ c.querySelector('[data-alternar]').textContent=on?'Desactivar anuncio':'Activar anuncio';
+ const box=c.querySelector('.resumen-cp');box.hidden=!m;box.replaceChildren();
+ if(m){
+ const msg=document.createElement('strong');msg.textContent=m.especialista+' · '+amount(m.importe)+' en custodia';box.append(msg,document.createElement('br'),on?'Las demás ofertas de este anuncio se han cerrado.':'Chat desactivado. El dinero sigue en custodia.');
+ if(on){const b=document.createElement('button');b.className='btn';b.dataset.chat=g;b.textContent='Entrar en el espacio compartido';box.append(document.createElement('br'),b)}
+ }
+ if(m){
+ const reset=document.createElement('details'),caption=document.createElement('summary'),confirm=document.createElement('button');
+ caption.textContent='Reiniciar la prueba de este anuncio';confirm.dataset.resetDemo=g;
+ confirm.textContent='Confirmar reinicio de la prueba';
+ reset.append(caption,'Se quitarán el match, el pago simulado y los mensajes de prueba de este anuncio. El anuncio se conserva.',confirm);
+ box.append(reset)
+ }
+ const pane=c.querySelector('.compatibles');
+ pane.querySelector('.nota').textContent=m?'Solo queda el perfil elegido.':(on?'Identidad protegida hasta el pago.':'Activa el anuncio para solicitar un match.')+' Cuatro perfiles de prueba por compatibilidad.';
+ for(const item of all('.compatible',pane)){
+ const b=item.querySelector('[data-solicitar-match]'),chosen=m&&m.codigo===b.dataset.codigo;
+ item.hidden=!!m&&!chosen;b.disabled=!!m||!on;b.textContent=m?'Match activado':'Solicitar match';
+ item.querySelector('.identidad-protegida').textContent=chosen?m.especialista:'Identidad protegida';
+ const incoming=records().some(x=>x.grupo===g&&x.codigo===b.dataset.codigo&&x.estado==='solicitado');
+ if(!m&&(incoming||['dental-b','juridico-a'].includes(b.dataset.codigo))){
+ const copy=item.cloneNode(true);copy.querySelector('.perfil-completo').remove();copy.querySelector('[data-ver-perfil]').remove();
+ const t=document.createElement('h3');t.textContent=title;inbox.append(t,copy);
+ if(!on)copy.append('Activa el anuncio en Mis anuncios para continuar.')
+ }
+ }
+ }
+ if(!inbox.children.length)inbox.textContent='No hay ofertas pendientes.';
+ const nav=by('btn-menu-espacio'),chosen=valid.find(x=>x.grupo===selection)||valid[0];
+ nav.classList.toggle('oculto',!payments.length);nav.disabled=!chosen;nav.classList.toggle('espacio-apagado',!chosen);
+ by('btn-menu-espacio-texto').textContent=chosen?'Espacio compartido':'Espacio compartido desactivado';
+ if(!chosen&&by('espacio').classList.contains('activo'))document.querySelector('[data-panel="anuncios"]').click();
+ const money=by('custodia-actual');money.replaceChildren();
+ if(!payments.length)money.textContent='Sin pagos de prueba en custodia.';
+ for(const m of payments){const p=document.createElement('p');p.textContent=card(m.grupo).querySelector('h3').textContent+' · '+amount(m.importe)+' en custodia · 0 € liberados';money.append(p)}
+ const list=by('elegir-chat');list.replaceChildren();list.parentElement.hidden=valid.length<2;
+ for(const m of valid)list.add(new Option(card(m.grupo).querySelector('h3').textContent,m.grupo));
+ if(!chosen){chatKey='';by('chat-caja').replaceChildren();by('chat-persona').textContent='';return}
+ selection=chosen.grupo;list.value=selection;
+ by('chat-persona').textContent=chosen.especialista;by('chat-servicio').textContent=card(selection).querySelector('h3').textContent;
+ by('chat-total').textContent=amount(chosen.importe);
+ const k='cp-chat-titular-'+chosen.codigo;
+ if(k!==chatKey){
+ chatKey=k;by('chat-caja').replaceChildren();by('chat-texto').value='';by('aviso-chat').classList.add('oculto');by('estado-cita').textContent='';by('estado-doc').textContent='';
+ for(const msg of read(k,[]))line(msg);
+ }
+}
+by('elegir-chat').onchange=e=>{selection=e.target.value;render()};
+function line(msg){const p=document.createElement('p');p.className='msg yo';p.textContent='Tú · '+msg;by('chat-caja').append(p)}
+function send(msg){
+ if(!chatKey||!paid(selection)||!active(card(selection))||!msg)return;
+ if(mensajeProhibido(msg)){bloquearChat();return}
+ by('aviso-chat').classList.add('oculto');
+ if(write(chatKey,read(chatKey,[]).concat(msg)))line(msg)
+}
+by('chat-form-titular').addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();send(by('chat-texto').value.trim());by('chat-texto').value='';by('chat-texto').focus()},true);
+by('btn-siguiente-cita').onclick=()=>{send('Me gustaría pedir una nueva cita. ¿Qué horarios tienes?');decir('estado-cita','Solicitud de prueba añadida al chat.')};
+by('btn-cambiar-cita').onclick=()=>{by('chat-texto').value='¿Podríamos cambiar la fecha de la cita?';by('chat-texto').focus()};
+window.addEventListener('storage',e=>{if(e.key===matchKey)render()});
+render();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // Chat vigilado: bloquea datos de contacto fuera de Canal Puente
 function mensajeProhibido(texto){
   var limpio=texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -1043,46 +1235,46 @@ function bloquearChat(){
   p.innerHTML='<span class="nombre">Canal Puente · Chat vigilado</span>Mensaje bloqueado. Fuera de Canal Puente pierdes tu garantía.';
   caja.appendChild(p);aviso.scrollIntoView({behavior:'smooth',block:'center'});
 }
-// Chat: el mensaje aparece en el hilo, dirigido a la especialista, y ella responde
-var chatForm=document.getElementById('chat-form-titular');
-chatForm.addEventListener('submit',function(e){
-  e.preventDefault();e.stopImmediatePropagation();
-  var t=document.getElementById('chat-texto');if(!t.value.trim())return;
-  if(mensajeProhibido(t.value)){bloquearChat();t.value='';t.focus();return;}
-  document.getElementById('aviso-chat').classList.add('oculto');
-  var caja=document.getElementById('chat-caja');
-  var p=document.createElement('p');p.className='msg yo';
-  p.innerHTML='<span class="nombre">Tú → Dra. Isabel Soler</span>';
-  p.appendChild(document.createTextNode(t.value.trim()));
-  caja.appendChild(p);t.value='';
-  p.scrollIntoView({behavior:'smooth',block:'center'});
-  setTimeout(function(){
-    var r=document.createElement('p');r.className='msg ella';
-    r.innerHTML='<span class="nombre">Dra. Isabel Soler</span>Recibido, gracias. Te respondo por aquí mismo, en nuestro espacio compartido.';
-    caja.appendChild(r);r.scrollIntoView({behavior:'smooth',block:'center'});
-  },900);
-},true);
-// Siguiente cita dentro, en un toque: se pide aquí y la especialista confirma aquí
-document.getElementById('btn-siguiente-cita').addEventListener('click',function(){
-  this.disabled=true;this.textContent='✓ Siguiente cita pedida dentro de Canal Puente';
-  decir('estado-cita','Siguiente cita pedida en un toque, dentro de Canal Puente y con tu garantía. La Dra. Isabel Soler te la confirma aquí mismo y te llegará el recordatorio al móvil.');
-  var caja=document.getElementById('chat-caja');
-  var p=document.createElement('p');p.className='msg yo';
-  p.innerHTML='<span class="nombre">Tú → Dra. Isabel Soler</span>Quiero pedir mi siguiente cita dentro de Canal Puente, en mi horario de tardes.';
-  caja.appendChild(p);
-  setTimeout(function(){
-    var r=document.createElement('p');r.className='msg ella';
-    r.innerHTML='<span class="nombre">Dra. Isabel Soler</span>Perfecto, te propongo el jueves siguiente a las 17:30. Queda en nuestro espacio compartido, con tu dinero protegido.';
-    caja.appendChild(r);
-  },900);
-});
-// Pedir cambio de cita por el chat (el Titular no se da cita a sí mismo)
-document.getElementById('btn-cambiar-cita').addEventListener('click',function(){
-  var t=document.getElementById('chat-texto');
-  t.value='Hola, doctora. ¿Podríamos cambiar la cita del jueves a otro día por la tarde?';
-  t.focus();t.scrollIntoView({behavior:'smooth',block:'center'});
-  decir('estado-cita','Mensaje preparado en el chat: revísalo y pulsa Enviar. La nueva cita la confirma tu especialista.');
-});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // Tarjeta: QR real escaneable y código de visita que rota cada 60 segundos
 function pintarTarjeta(){
   var qr=qrcode(0,'M');
@@ -1116,26 +1308,26 @@ document.getElementById('btn-suscribir').addEventListener('click',function(){
   decir('estado-escudo','Escudo activado. Con incidencia verificada, devolución del 100 %.');
   decir('aviso-escudo','🛡️ Tu escudo está activo: 5,50 €/mes con tu nivel Plata, se renueva el día 1.');
   var hoy=document.getElementById('hoy-devolucion');
-  if(hoy)hoy.innerHTML='📍 <strong>Hoy tú:</strong> nivel Plata · 8 meses de antigüedad · 6 servicios dentro · escudo ACTIVO.<br>Si hoy hubiera una incidencia verificada, te devolveríamos el <strong>100 % de los 1.050 € que siguen en custodia = 1.050 €</strong>.';
+if(hoy)hoy.textContent='Escudo activo · 100 % en caso de incidencia verificada.'
   this.textContent='✓ Escudo activo';this.disabled=true;
 });
 
 // Blindaje serio: aviso tras la visita, confirmación de presupuesto y denuncia con recompensa
 document.getElementById('btn-tras-visita').addEventListener('click',function(){
-  var art=document.createElement('article');art.className='ad';art.id='ad-'+Date.now();art.dataset.estado='activado';
-  art.innerHTML='<div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio verificado</span></div>'
-    +'<div class="row"><small>Solicitud de servicio</small><span class="muted">Odontología · Puente Dental</span></div>'
-    +'<div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div>'
-    +'<div><small>Publicado por</small><br><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>'
-    +'<h3>Tratamiento que me han ofrecido en la visita</h3>'
-    +'<p class="desc">Me lo ofrecieron en la clínica y lo publico dentro de Canal Puente en un toque: yo marco mi precio, mi disponibilidad y mis normas, con mi dinero en custodia.</p>'
-    +'<p class="meta">Presencial · Presupuesto: <strong>el que yo marque</strong></p>'
-    +'<div class="details"><div><small>Día y hora preferentes</small><span>Lunes a jueves · tardes</span></div></div>'
-    +'<div class="end">Anuncio activado: tenéis <time>24 h</time> para elegiros. Si nadie se elige, quedará desactivado y podrás activarlo sin reescribirlo.</div>'
-    +'<div class="acciones"><button class="btn" data-alternar="'+art.id+'">Desactivar anuncio</button></div>'
-    +'<p class="estado" id="estado-'+art.id.replace('ad-','')+'"></p>';
-  var anuncios=document.getElementById('anuncios');
-  anuncios.insertBefore(art,document.getElementById('btn-nuevo'));
+add('Tratamiento propuesto en la visita',0,'Por confirmar','Indiferente','','');
+
+
+
+
+
+
+
+
+
+
+
+
+
   this.disabled=true;this.textContent='✓ Solicitud publicada dentro en un toque';
   decir('estado-tras-visita','✅ Tu solicitud ya está publicada dentro, en Mis anuncios, con tu precio y tus normas. Los especialistas ofertan dentro del puente, con tu garantía. La venta nueva ha nacido dentro.');
 });
