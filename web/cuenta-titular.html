@@ -163,7 +163,9 @@ button[data-solicitar-match]{font-weight:900}
 <nav class="menu" aria-label="Secciones de tu cuenta">
 <button data-panel="anuncios" aria-pressed="true">📣 Mis anuncios</button>
 <button data-panel="bandeja" aria-pressed="false">💛 Alguien te ha solicitado match</button>
-<button data-panel="espacio" aria-pressed="false">🤝 Espacio compartido</button>
+<!-- El espacio compartido (chat) no existe antes del pago: este botón solo
+     aparece arriba después de pagar en custodia y activar el match. -->
+<button data-panel="espacio" aria-pressed="false" class="oculto" id="btn-menu-espacio">🤝 Espacio compartido</button>
 <button data-panel="dinero" aria-pressed="false">🛡️ Mi dinero y mi escudo</button>
 <button data-panel="historia" aria-pressed="false">🗂️ Mi historia</button>
 <button data-panel="avisos" aria-pressed="false">🔔 Avisos y estrellas</button>
@@ -387,7 +389,7 @@ button[data-solicitar-match]{font-weight:900}
 </section>
 
 <section class="panel" id="espacio"><h2>Espacio compartido</h2>
-<p>Privado entre tú y tu especialista. <strong>Se abre al pagar en custodia tras solicitar el match:</strong> sin pago no hay datos ni espacio. Dentro: chat, citas, documentos y presupuesto cerrado antes de empezar.</p>
+<p>Privado entre tú y tu especialista. <strong>Este espacio solo existe después de pagar en custodia y activar el match:</strong> antes del pago no aparece ni hay chat, para que nadie se salte el puente. Dentro: chat, citas, documentos y presupuesto cerrado antes de empezar.</p>
 <h3>Chat Canal Puente</h3>
 <div class="chatbox">
 <div class="quien"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:33% 0%"></div>
@@ -545,7 +547,7 @@ button[data-solicitar-match]{font-weight:900}
 <li><strong>Devolución según tu antigüedad:</strong> si hay un problema verificado y no estás suscrito al escudo, te devolvemos el 50 % en tu primera etapa dentro, el 70 % si ya has hecho más de 10 servicios dentro y el 90 % a partir de 20 servicios, subiendo así con tu categoría en la plataforma. Con tu escudo suscrito, la devolución es del 100 %.</li>
 <li><strong>Identidad protegida hasta el pago:</strong> en las sugerencias y en el perfil completo no verás nombre completo, clínica, dirección, teléfono, correo ni colegiación completa del especialista: solo especialidad, zona general, estrellas, precio de su oferta y por qué encaja contigo. Su identidad se revela solo tras tu pago en custodia. Así nadie puede saltarse el puente ni contratar por fuera antes de pagar.</li>
 <li><strong>Alguien te ha solicitado match:</strong> un especialista puede solicitar enviarte su oferta y la verás en tu bandeja con identidad protegida y precio, pero no decide él: decides tú, que eres quien paga. En los perfiles sugeridos y en esta bandeja, «Solicitar match» te lleva a pagar en custodia, y solo ese pago activa el match.</li>
-<li><strong>El pago es el match:</strong> eliges la oferta pagando su precio en custodia, sin esperar solicitud ni aceptación por separado. Al pagar se activa tu match, se revela la identidad del especialista y se abre vuestro espacio compartido; los demás especialistas se cierran. Sin pago no hay datos ni espacio.</li>
+<li><strong>El pago es el match:</strong> eliges la oferta pagando su precio en custodia, sin esperar solicitud ni aceptación por separado. Al pagar se activa tu match, se revela la identidad del especialista y solo entonces aparece vuestro espacio compartido con su chat; los demás especialistas se cierran. Antes del pago no hay botón de espacio compartido, ni chat, ni datos.</li>
 <li><strong>Chat vigilado:</strong> dentro del puente no se comparten teléfonos, correos ni WhatsApp. Si alguien intenta sacar la conversación fuera, el mensaje se bloquea, porque fuera quedas desprotegido.</li>
 <li><strong>Aviso tras cada visita:</strong> al salir te preguntamos en tu móvil «¿Te han ofrecido más tratamiento?». Con un toque publicas tu solicitud dentro, con tu precio y tus normas, y la venta nueva nace protegida en el puente.</li>
 <li><strong>Confirmas tu presupuesto:</strong> el especialista debe subir a Canal Puente todo presupuesto que te dé en la visita. Tú confirmas en tu móvil si es todo el presupuesto que te dieron. Si te dieron otro mayor fuera, lo denuncias: eso es doble presupuesto y se sanciona.</li>
@@ -693,8 +695,32 @@ function etiquetaProtegida(codigo){
   return el?el.dataset.etiquetaOriginal||el.textContent:codigo;
 }
 var firmaMatchTitular=null;
+// El espacio compartido (chat) solo existe despues de pagar: sin un match
+// pagado, su boton no aparece en el menu de arriba y su panel no se puede
+// abrir. Al pagar y activar el match, el boton aparece arriba y tambien
+// se entra desde la caja del match activado («Entrar en el espacio
+// compartido»). Si se reinicia el circuito, vuelve a desaparecer.
+function hayMatchPagado(solicitudes){
+  return solicitudes.some(function(x){return x.estado==='pagado';});
+}
+function sincronizarEspacioCompartido(solicitudes){
+  var pagado=hayMatchPagado(solicitudes);
+  var btn=document.getElementById('btn-menu-espacio');
+  if(btn)btn.classList.toggle('oculto',!pagado);
+  var panel=document.getElementById('espacio');
+  if(!pagado&&panel&&panel.classList.contains('activo')){
+    panel.classList.remove('activo');
+    var anuncios=document.getElementById('anuncios');
+    if(anuncios)anuncios.classList.add('activo');
+    document.querySelectorAll('nav.menu button').forEach(function(x){
+      x.setAttribute('aria-pressed',x.dataset.panel==='anuncios'?'true':'false');
+    });
+  }
+  return pagado;
+}
 function pintarCircuito(){
   var estado=leerEstadoMatch(),solicitudes=estado.solicitudes;
+  sincronizarEspacioCompartido(solicitudes);
   var firma=JSON.stringify(estado);
   if(firma===firmaMatchTitular)return;
   firmaMatchTitular=firma;
@@ -720,7 +746,7 @@ function pintarCircuito(){
     caja.innerHTML='<h4>✅ Match activado con tu pago</h4>'
       +'<p>Has solicitado el match y lo has activado pagando <strong>'+importeTxt(activada.importe)+' en custodia</strong>. Ese pago en custodia es el que activa el match.</p><ol>'
       +'<li class="paso-ok">✅ Match activado con '+activada.especialista+': identidad revelada ahora, tras tu pago.</li>'
-      +'<li class="paso-ok">✅ Vuestro espacio compartido ya está abierto. Los demás especialistas de este anuncio quedan cerrados.</li>'
+      +'<li class="paso-ok">✅ Vuestro espacio compartido ya existe: su botón aparece ahora arriba, en el menú de tu cuenta. Los demás especialistas de este anuncio quedan cerrados.</li>'
       +'<li>Tu dinero queda en custodia y no se libera hasta terminar el servicio completo y su garantía. Al especialista ya le ha llegado el aviso de match pagado en su cuenta.</li></ol>'
       +'<button class="btn granate" data-ir-espacio>Entrar en el espacio compartido</button>'
       +'<br><button class="reiniciar-match" data-reiniciar-match>↩ Reiniciar el circuito para probarlo otra vez</button>';
@@ -795,11 +821,22 @@ document.addEventListener('click',function(e){
     return;
   }
   if(e.target.closest('[data-ir-espacio]')){
+    // Solo se entra desde el match activado, ya pagado en custodia
+    if(!sincronizarEspacioCompartido(leerEstadoMatch().solicitudes))return;
     var nav=document.querySelector('[data-panel="espacio"]');if(nav)nav.click();
     window.scrollTo({top:0,behavior:'smooth'});return;
   }
   if(e.target.closest('[data-reiniciar-match]')){guardarEstadoMatch(null);pintarCircuito();}
 });
+// Candado del espacio compartido: sin match pagado, su boton del menu esta
+// oculto y, aunque se intentara pulsar, el panel del chat no se abre.
+document.addEventListener('click',function(e){
+  if(e.target.closest('[data-panel="espacio"]')&&
+     !hayMatchPagado(leerEstadoMatch().solicitudes)){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    sincronizarEspacioCompartido(leerEstadoMatch().solicitudes);
+  }
+},true);
 pintarCircuito();
 setInterval(pintarCircuito,2000);
 window.addEventListener('focus',pintarCircuito);
