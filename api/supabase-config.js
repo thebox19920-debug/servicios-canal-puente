@@ -27,10 +27,17 @@ try{
   authStatus=usersResponse.status;
   const usersData=usersResponse.ok?await usersResponse.json().catch(()=>({})):{};
   authUser=usersData?.id&&String(usersData.email||'').trim().toLowerCase()===email?usersData:null;
+ }else{
+  const usersResponse=await fetch(url+'/auth/v1/admin/users?page=1&per_page=1000',{headers:serviceHeaders,cache:'no-store',signal:AbortSignal.timeout(4000)});
+  authStatus=usersResponse.status;
+  const usersData=usersResponse.ok?await usersResponse.json().catch(()=>({})):{};
+  authUser=(usersData.users||[]).find(u=>String(u.email||'').trim().toLowerCase()===email)||null;
  }
  const confirmed=!!(authUser?.email_confirmed_at||authUser?.confirmed_at);
  console.log('cp_recovery_check',JSON.stringify({adminMatch,authUser:!!authUser,confirmed,authStatus,profilesStatus:profilesResponse.status}));
- if(!adminProfile||!authUser||!confirmed)return res.json(generic);
+ if(!profilesResponse.ok||authStatus>=500)return res.status(502).json({ok:false,estado:'servidor',mensaje:'No se pudo comprobar tu cuenta en Supabase. Avísame y lo arreglo.'});
+ if(!authUser)return res.json({ok:true,estado:'sin_cuenta',mensaje:'Ese correo no figura como cuenta de administradora en Supabase, por eso no llega ningún enlace. No sigas pulsando: hay que entrar con el correo correcto o crear/confirmar esa cuenta en Supabase.'});
+ if(!confirmed)return res.json({ok:true,estado:'sin_confirmar',mensaje:'Esa cuenta existe en Supabase pero su correo no está confirmado, por eso no llega el enlace. Hay que confirmarla en Supabase antes de recuperar la contraseña.'});
  const redirect='https://servicios-canal-puente-pi.vercel.app/butaina';
  const recover=await fetch(url+'/auth/v1/recover?redirect_to='+encodeURIComponent(redirect),{method:'POST',headers:{apikey:anon,'Content-Type':'application/json'},body:JSON.stringify({email}),signal:AbortSignal.timeout(5000)});
  const detail=await recover.json().catch(()=>({}));
