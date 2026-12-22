@@ -13,6 +13,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/marketplace/:path*",
+      "destination": "/api/portal-admin?__scp_market=:path*"
+    },
+    {
       "source": "/api/portal/admin/:path*",
       "destination": "/api/portal-admin?__scp_path=admin/:path*"
     },

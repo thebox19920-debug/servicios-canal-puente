@@ -1,15 +1,44 @@
 import { portalApi } from '../worker/portal.mjs';
+import { marketApi } from '../worker/marketplace.mjs';
+import { ensureModuleASchema } from '../worker/module-a-schema.mjs';
 import { adminUnlocked } from '../worker/admin-access.mjs';
 import { portalContext, sendWebResponse, syncAdminProfile, configResponse } from './_portal-runtime.js';
 
 export default async function handler(req, res) {
   try {
-    const context = await portalContext(req);
-    if (context.response) return sendWebResponse(context.response, res);
-
     const host = req.headers['x-forwarded-host'] || req.headers.host || 'localhost';
     const proto = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
     const url = new URL(req.url || '/', proto + '://' + host);
+    const marketPath = url.searchParams.get('__scp_market');
+    const publicFeed = marketPath === 'feed' && req.method === 'GET';
+    const context = await portalContext(req, { allowNoSession: publicFeed });
+    if (context.response) return sendWebResponse(context.response, res);
+
+    if (marketPath !== null) {
+      if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/i.test(marketPath)) {
+        return sendWebResponse(new Response(JSON.stringify({ error: 'Ruta no disponible.' }), {
+          status: 404,
+          headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+        }), res);
+      }
+      if (marketPath.startsWith('admin/') && !context.admin) {
+        return sendWebResponse(new Response(JSON.stringify({ error: 'Solo la administradora puede realizar esta acción.' }), {
+          status: 403,
+          headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+        }), res);
+      }
+      const marketUrl = new URL(context.request.url);
+      marketUrl.pathname = '/api/marketplace/' + marketPath;
+      marketUrl.searchParams.delete('__scp_market');
+      const method = context.request.method;
+      const marketRequest = new Request(marketUrl, {
+        method,
+        headers: context.request.headers,
+        ...(method === 'GET' || method === 'HEAD' ? {} : { body: await context.request.arrayBuffer() })
+      });
+      await ensureModuleASchema(context.env.DB);
+      return sendWebResponse(await marketApi(marketRequest, context.env), res);
+    }
     const path = url.searchParams.get('__scp_path') || '';
     if (!/^admin\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/i.test(path)) {
       return sendWebResponse(new Response(JSON.stringify({ error: 'Ruta de administración no disponible.' }), {
