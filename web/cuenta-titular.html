@@ -789,13 +789,16 @@ formNuevo.addEventListener('submit',function(e){
     +'<div class="end">Anuncio activado: tenéis <time>24 h</time> para elegiros. Si nadie se elige, quedará desactivado y podrás activarlo sin reescribirlo.</div>'
     +'<div class="acciones"><button class="btn" data-alternar="'+art.id+'">Desactivar anuncio</button></div>'
     +'<p class="estado" id="estado-'+art.id.replace('ad-','')+'"></p>';
-  art.querySelector('.row .muted').textContent=sector;
+  art.querySelectorAll('.row .muted')[1].textContent=sector;
   art.querySelector('h3').textContent=titulo;
   art.querySelector('.meta strong').textContent=precio;
   art.querySelector('.details span').textContent=dispo;
   formNuevo.parentNode.insertBefore(art,btnNuevo);
   formNuevo.reset();formNuevo.classList.add('oculto');
-  decir('estado-nuevo','Anuncio publicado. Ya tienes un anuncio más: puedes publicar las solicitudes que quieras.');
+  decir('estado-nuevo','✅ Anuncio guardado en Mis anuncios, aquí en tu cuenta. Toca «Ver mi anuncio» para verlo. ');
+  var btnVer=document.createElement('button');btnVer.className='btn';btnVer.type='button';btnVer.textContent='Ver mi anuncio';
+  btnVer.onclick=function(){art.scrollIntoView({behavior:'smooth',block:'center'});art.style.outline='3px solid #ffda8b';setTimeout(function(){art.style.outline=''},2500)};
+  document.getElementById('estado-nuevo').appendChild(btnVer);
   pintarCircuito();
   art.scrollIntoView({behavior:'smooth',block:'center'});
 });
@@ -1211,4 +1214,4 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
 });
 })();
 
-</script></body></html>
+</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-espacio-compartido.js?v=20261222noche"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script></body></html>

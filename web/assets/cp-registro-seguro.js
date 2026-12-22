@@ -1,0 +1,219 @@
+/* Canal Puente · Registro seguro (tramo 3, local, sin publicar)
+   Máxima seguridad que podemos preparar nosotros + hueco para proveedor externo.
+   No guarda DNI ni fotos en claro en el navegador: solo huellas (hash) y estado pendiente. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.CPRegistroSeguro = api;
+  if (typeof document !== 'undefined') api.init();
+})(typeof window !== 'undefined' ? window : null, function () {
+  'use strict';
+  const LETRAS = 'TRWAGMYFPDXBNJZSQVHLCKE';
+  const norm = v => String(v == null ? '' : v).trim().toUpperCase().replace(/[\s-]/g, '');
+
+  function letraDNI(num) { return LETRAS[Number(num) % 23]; }
+  function validarDocumentoId(valor) {
+    const v = norm(valor);
+    let m = v.match(/^(\d{8})([A-Z])$/);
+    if (m) return letraDNI(m[1]) === m[2] ? { ok: true, tipo: 'DNI' } : { ok: false, error: 'La letra del DNI no coincide con el número. Revísala.' };
+    m = v.match(/^([XYZ])(\d{7})([A-Z])$/);
+    if (m) {
+      const n = String('XYZ'.indexOf(m[1])) + m[2];
+      return letraDNI(n) === m[3] ? { ok: true, tipo: 'NIE' } : { ok: false, error: 'La letra del NIE no coincide con el número. Revísala.' };
+    }
+    return { ok: false, error: 'Escribe un DNI (8 números y letra) o un NIE (X, Y o Z, 7 números y letra) válido.' };
+  }
+  function edad(fechaISO, hoy) {
+    const f = new Date(fechaISO + 'T00:00:00'), h = hoy || new Date();
+    if (isNaN(f)) return -1;
+    let e = h.getFullYear() - f.getFullYear();
+    if (h < new Date(h.getFullYear(), f.getMonth(), f.getDate())) e--;
+    return e;
+  }
+  const esFecha = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') && !isNaN(new Date(v + 'T00:00:00'));
+  function validar(d, hoy) {
+    hoy = hoy || new Date();
+    const errores = [];
+    const nombre = String(d.nombre || '').trim(), apellidos = String(d.apellidos || '').trim();
+    if (nombre.length < 2) errores.push('Falta tu nombre.');
+    if (apellidos.split(/\s+/).filter(Boolean).length < 2) errores.push('Escribe tus dos apellidos.');
+    if (/\b(prueba|test|ejemplo|falso|fake|xxx+)\b/i.test(nombre + ' ' + apellidos)) errores.push('Escribe tu nombre real, sin palabras de prueba.');
+    if (!esFecha(d.fechaNacimiento)) errores.push('Escribe tu fecha de nacimiento.');
+    else if (edad(d.fechaNacimiento, hoy) < 18) errores.push('Debes ser mayor de edad (18 años) para registrarte.');
+    else if (edad(d.fechaNacimiento, hoy) > 110) errores.push('Revisa tu fecha de nacimiento.');
+    const doc = validarDocumentoId(d.documentoId);
+    if (!doc.ok) errores.push(doc.error);
+    if (!esFecha(d.caducidadDocumento)) errores.push('Escribe la fecha de caducidad de tu documento.');
+    else if (new Date(d.caducidadDocumento + 'T23:59:59') < hoy) errores.push('Tu documento está caducado. Renuévalo antes de registrarte.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(d.correo || '').trim())) errores.push('Escribe un correo electrónico válido.');
+    const tel = String(d.telefono || '').replace(/[\s-]/g, '');
+    if (!/^(\+34)?[6789]\d{8}$/.test(tel)) errores.push('Escribe un teléfono español válido de 9 cifras.');
+    if (String(d.direccion || '').trim().length < 8) errores.push('Escribe tu dirección completa.');
+    if (!d.docAnverso) errores.push('Falta la foto o PDF del anverso de tu documento.');
+    if (!d.docReverso) errores.push('Falta la foto o PDF del reverso de tu documento.');
+    for (const f of [d.docAnverso, d.docReverso]) {
+      if (f && f.size > 8 * 1024 * 1024) errores.push('Cada documento debe pesar menos de 8 MB.');
+      if (f && f.type && !/^(image\/(jpeg|png|webp)|application\/pdf)$/.test(f.type)) errores.push('El documento debe ser foto JPG/PNG o PDF.');
+    }
+    if (d.docAnversoMeta || d.docReversoMeta) errores.push(...evaluarDocumentos(d.docAnversoMeta, d.docReversoMeta));
+    if (!d.selfieEnDirecto) errores.push('Falta tu selfie con la cámara en directo. No vale subir una foto guardada.');
+    if (d.rol === 'especialista') {
+      const exige = d.colegiacionExigida || d.sector === 'sanidad';
+      if (exige && String(d.colegio || '').trim().length < 3) errores.push('Escribe tu colegio profesional.');
+      if (exige && !/^[A-Za-z0-9/-]{3,30}$/.test(String(d.numeroColegiacion || '').trim())) errores.push('Escribe tu número de colegiación válido.');
+      if (String(d.negocio || '').trim().length < 2) errores.push('Falta el nombre de tu negocio o actividad.');
+    }
+    if (!d.aceptaNormas) errores.push('Acepta las normas de la casa y la privacidad para continuar.');
+    return { ok: errores.length === 0, errores, tipoDocumento: doc.tipo || null };
+  }
+
+  /* Una foto cualquiera NO es un DNI. Heurística honesta en el navegador:
+     para fotos que no parecen tarjeta (vertical/cuadrada, pequeña, en blanco,
+     misma foto en anverso y reverso). No prueba autenticidad: eso lo hace
+     el proveedor externo / revisión humana. Nunca se marca válido aquí. */
+  function evaluarDocumento(meta, lado) {
+    const errores = [];
+    if (!meta) return errores;
+    if (meta.type === 'application/pdf') return errores; // PDF: revisión manual, nunca válido automático
+    const w = meta.width || 0, h = meta.height || 0;
+    if (!w || !h) { errores.push('No se pudo leer la foto del ' + lado + ' de tu documento. Hazla de nuevo, entera y legible.'); return errores; }
+    const ratio = w / h;
+    if (ratio < 1.25 || ratio > 1.95)
+      errores.push('Esa foto no parece el ' + lado + ' de un DNI o NIE: el documento es una tarjeta apaisada. Haz la foto al documento original, entero, sin brillos.');
+    if (w < 600 || h < 380)
+      errores.push('La foto del ' + lado + ' es demasiado pequeña para leerse. Acércate y hazla de nuevo.');
+    if (typeof meta.varianza === 'number' && meta.varianza < 120)
+      errores.push('La foto del ' + lado + ' se ve en blanco o sin detalle: no parece un documento. Hazla de nuevo con buena luz.');
+    return errores;
+  }
+  function evaluarDocumentos(ma, mr) {
+    let errores = evaluarDocumento(ma, 'anverso').concat(evaluarDocumento(mr, 'reverso'));
+    if (ma && mr && ma.huella && mr.huella && ma.huella === mr.huella)
+      errores.push('Has subido la misma foto como anverso y reverso. Hacen falta las dos caras distintas de tu documento.');
+    return errores;
+  }
+  async function metaDeArchivo(file) {
+    if (!file) return null;
+    const meta = { size: file.size, type: file.type, name: file.name || '' };
+    if (file.type === 'application/pdf') return meta;
+    try {
+      const bmp = await createImageBitmap(file);
+      meta.width = bmp.width; meta.height = bmp.height;
+      const c = document.createElement('canvas'); c.width = 80; c.height = Math.max(1, Math.round(80 * bmp.height / bmp.width));
+      const ctx = c.getContext('2d'); ctx.drawImage(bmp, 0, 0, c.width, c.height);
+      const px = ctx.getImageData(0, 0, c.width, c.height).data;
+      let suma = 0, suma2 = 0, n = 0;
+      for (let i = 0; i < px.length; i += 16) { const g = (px[i] + px[i+1] + px[i+2]) / 3; suma += g; suma2 += g * g; n++; }
+      const media = suma / n; meta.varianza = suma2 / n - media * media;
+      meta.huella = await huella(file.name + ':' + file.size + ':' + bmp.width + 'x' + bmp.height + ':' + Math.round(media * 10));
+      if (bmp.close) bmp.close();
+    } catch (e) { /* sin meta: evaluarDocumento pedirá repetirla */ }
+    return meta;
+  }
+  async function huella(texto) {
+    if (typeof crypto !== 'undefined' && crypto.subtle) {
+      const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+      return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+    }
+    let h = 0; for (const c of texto) h = (h * 31 + c.charCodeAt(0)) >>> 0; return 'local-' + h;
+  }
+  /* Hueco proveedor externo (Facephi/Veriff u otro): se conecta aquí cuando se contrate.
+     Hoy devuelve pendiente: nadie queda verificado ni puede publicar. */
+  async function verificadorExterno() {
+    const prov = typeof window !== 'undefined' && window.CP_VERIFICADOR_EXTERNO;
+    if (prov && typeof prov.verificar === 'function') return prov.verificar();
+    return { estado: 'pendiente_proveedor', verificado: false };
+  }
+  async function guardarPendiente(d) {
+    if (typeof document !== 'undefined' && d.docAnverso && !d.docAnversoMeta) {
+      d = Object.assign({}, d, {
+        docAnversoMeta: await metaDeArchivo(d.docAnverso),
+        docReversoMeta: await metaDeArchivo(d.docReverso)
+      });
+    }
+    const v = validar(d);
+    if (!v.ok) return { ok: false, errores: v.errores };
+    const ext = await verificadorExterno();
+    const registro = {
+      rol: d.rol, estado: 'pendiente_revision', puedePublicar: false,
+      verificacionExterna: ext.estado, creado: new Date().toISOString(),
+      documentoHuella: await huella(norm(d.documentoId)),
+      correoHuella: await huella(String(d.correo).trim().toLowerCase()),
+      selfieHuella: d.selfieHuella || null, tipoDocumento: v.tipoDocumento
+    };
+    try {
+      const clave = 'cp-registro-pendiente-' + d.rol;
+      localStorage.setItem(clave, JSON.stringify(registro));
+    } catch (e) { /* sin guardado local, sigue pendiente */ }
+    return { ok: true, registro };
+  }
+
+  function init() {
+    const add = (form, rol) => {
+      if (!form || form.dataset.cpSeguro) return; form.dataset.cpSeguro = '1';
+      const box = document.createElement('fieldset');
+      box.className = 'lp-form-section lp-wide';
+      box.innerHTML = '<legend>Identidad y seguridad · cuenta pendiente sin publicar</legend>' +
+        '<p>Sin estos datos no se avanza. Tu cuenta queda pendiente de revisión y no podrás publicar hasta verificarte. El selfie es solo con cámara en directo.</p>' +
+        '<label>Correo electrónico<input name="cpCorreo" type="email" autocomplete="email" required></label>' +
+        (rol === 'titular' ? '<label>Dirección completa<input name="cpDireccion" autocomplete="street-address" required></label>' : '') +
+        '<label>Fecha de nacimiento<input name="cpNacimiento" type="date" required></label>' +
+        (rol === 'titular' ? '<label>DNI o NIE con letra<input name="cpDocumentoId" autocomplete="off" required></label>' : '') +
+        '<label>Caducidad del documento<input name="cpCaducidad" type="date" required></label>' +
+        '<label>Documento · anverso (foto o PDF)<input name="cpAnverso" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></label>' +
+        '<label>Documento · reverso (foto o PDF)<input name="cpReverso" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></label>' +
+        '<div><button type="button" data-cp-camara>Abrir cámara para mi selfie en directo</button>' +
+        '<video data-cp-video autoplay playsinline muted hidden style="max-width:100%"></video>' +
+        '<button type="button" data-cp-foto hidden>Hacer mi selfie ahora</button>' +
+        '<p data-cp-selfie-estado role="status">Selfie pendiente.</p></div>' +
+        '<p data-cp-errores role="alert"></p>';
+      const submit = form.querySelector('button[type="submit"]');
+      form.insertBefore(box, submit);
+      let selfieHuella = null, stream = null;
+      const video = box.querySelector('[data-cp-video]'), estado = box.querySelector('[data-cp-selfie-estado]');
+      box.querySelector('[data-cp-camara]').addEventListener('click', async () => {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+          video.srcObject = stream; video.hidden = false;
+          box.querySelector('[data-cp-foto]').hidden = false;
+          estado.textContent = 'Cámara abierta. Mira a la cámara y pulsa «Hacer mi selfie ahora».';
+        } catch (e) { estado.textContent = 'No se pudo abrir la cámara. Sin selfie en directo no se puede completar el registro.'; }
+      });
+      box.querySelector('[data-cp-foto]').addEventListener('click', async () => {
+        const c = document.createElement('canvas'); c.width = video.videoWidth || 320; c.height = video.videoHeight || 240;
+        c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
+        selfieHuella = await huella(c.toDataURL('image/jpeg', 0.7).slice(0, 200000));
+        if (stream) stream.getTracks().forEach(t => t.stop());
+        video.hidden = true; estado.textContent = 'Selfie en directo recibido. Queda pendiente de revisión.';
+      });
+      form.addEventListener('submit', async ev => {
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        const g = n => (form.elements[n] ? form.elements[n].value : '');
+        const file = n => (form.elements[n] && form.elements[n].files && form.elements[n].files[0]) || null;
+        const datos = rol === 'titular' ? {
+          rol, nombre: g('firstName'), apellidos: g('lastName'), telefono: g('phone'),
+          correo: g('cpCorreo'), direccion: g('cpDireccion'), fechaNacimiento: g('cpNacimiento'),
+          documentoId: g('cpDocumentoId'), caducidadDocumento: g('cpCaducidad'),
+          docAnverso: file('cpAnverso'), docReverso: file('cpReverso'),
+          selfieEnDirecto: !!selfieHuella, selfieHuella, aceptaNormas: form.elements.privacyRead.checked
+        } : {
+          rol, nombre: (g('name') || '').split(/\s+/)[0], apellidos: (g('name') || '').split(/\s+/).slice(1).join(' '),
+          telefono: g('phone'), correo: g('cpCorreo'),
+          direccion: g('address'), fechaNacimiento: g('cpNacimiento'),
+          documentoId: g('identityNumber'), caducidadDocumento: g('cpCaducidad'),
+          docAnverso: file('cpAnverso'), docReverso: file('cpReverso'),
+          selfieEnDirecto: !!selfieHuella, selfieHuella, aceptaNormas: form.elements.privacyRead.checked,
+          colegio: g('college'), numeroColegiacion: g('collegeNumber'),
+          colegiacionExigida: form.elements.registrationRequired.checked, sector: g('sector'), negocio: g('businessName')
+        };
+        const r = await guardarPendiente(datos);
+        const errBox = box.querySelector('[data-cp-errores]');
+        if (!r.ok) { errBox.textContent = 'Revisa esto: ' + r.errores.join(' '); errBox.scrollIntoView({ block: 'center' }); return; }
+        errBox.textContent = 'Solicitud guardada como PENDIENTE de revisión: tu documento aún no está verificado ni aceptado como válido. No puedes publicar fuera ni tu anuncio saldrá en la página de inicio hasta verificar tu identidad.';
+      }, true);
+    };
+    const run = () => { add(document.getElementById('holder-application'), 'titular'); add(document.getElementById('specialist-application'), 'especialista'); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  }
+  return { validar, validarDocumentoId, edad, guardarPendiente, verificadorExterno, evaluarDocumento, evaluarDocumentos, metaDeArchivo, init };
+});

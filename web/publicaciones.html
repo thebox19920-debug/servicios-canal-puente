@@ -120,4 +120,4 @@ const main=document.querySelector('main');let lastHeight=0,frameId
 const sync=()=>{const h=Math.ceil(main.getBoundingClientRect().height);if(h>0&&h!==lastHeight){lastHeight=h;parent.postMessage({adsHeight:h},location.origin)}}
 new ResizeObserver(()=>{cancelAnimationFrame(frameId);frameId=requestAnimationFrame(sync)}).observe(main);sync()
 }
-</script></html>
+</script><script src="/assets/cp-administracion-pendientes.js" defer></script></html>
