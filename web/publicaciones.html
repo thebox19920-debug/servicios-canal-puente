@@ -39,7 +39,7 @@ details.scp-crea-canal>div>a span:last-child{font:700 16px Arial,sans-serif!impo
 </style>
 <main><header><div><small>Método Canal Puente</small><h1>Publicaciones de servicios</h1><a style="color:#ffdc94" href="/recorrido-canal.html" target="_top">Explorar cuentas y espacio compartido · Demo</a><p>Publica tu solicitud o tu oferta. Tienen 24 horas para elegirse. El match solo existe cuando los dos se eligen. Todo presencial. Cada anuncio se verifica antes de publicarse: si no es viable, no se publica.</p></div><details class="scp-crea-canal" style="position:relative;display:inline-block"><summary style="list-style:none;cursor:pointer;background:linear-gradient(135deg,#701d37,#4f1228);color:#fff4df;border:1px solid #d4b26d;border-radius:999px;padding:10px 34px;min-width:min(420px,84vw);box-sizing:border-box;text-align:center;line-height:1.25;font:700 15px Arial,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.35)"><span style="display:block">Publica tu anuncio de solicitud o oferta</span><span style="display:block;margin-top:2px;color:#ffda8b;font:600 12px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase">Crea tu Cuenta Canal Puente</span></summary><div style="position:absolute;right:0;top:calc(100% + 10px);z-index:1400;display:flex;flex-direction:column;gap:14px;background:#0b3023;border:1px solid #c9a66a;border-radius:20px;padding:18px;width:100%;box-sizing:border-box;box-shadow:0 18px 45px rgba(0,0,0,.35)"><a style="display:block;background:linear-gradient(135deg,#005252,#002e2e);color:#fff4df;border:1px solid #d4b26d;border-radius:16px;padding:18px 24px;text-align:center;line-height:1.35;font:700 18px Arial,sans-serif;text-decoration:none" href="/cuenta-titular-demo.html" target="_top"><span style="display:block">Quiero publicar una solicitud de servicio</span><span style="display:block;margin-top:5px;color:#ffda8b;font:500 14px Arial,sans-serif">Crear mi Cuenta Canal Puente Titular</span></a><a style="display:block;background:linear-gradient(135deg,#701d37,#4f1228);color:#fff4df;border:1px solid #d4b26d;border-radius:16px;padding:18px 24px;text-align:center;line-height:1.35;font:700 18px Arial,sans-serif;text-decoration:none" href="/registro.html?tipo=especialista" target="_top"><span style="display:block">Quiero publicar mi oferta como especialista</span><span style="display:block;margin-top:5px;color:#ffda8b;font:500 14px Arial,sans-serif">Crear mi Cuenta Canal Puente Especialista</span></a></div></details><a id="logoutSofia" hidden href="/" target="_top" style="color:#ffda8b;font-weight:bold;padding:10px">Cerrar sesión</a></header>
 <div class=bar><div class=row id=filters></div><select id=area aria-label="Sector"><option>Todos los sectores</option><option>Odontología</option><option>Derecho</option></select><span class=muted id=count></span></div>
-<div id=list></div><div id=note class=muted></div></main>
+<div id="cp-anuncios-reales"></div><div id=list></div><div id=note class=muted></div></main>
 <dialog id=box><button class=close aria-label="Cerrar" onclick="box.classList.remove('wide');box.close()">×</button><div id=body></div></dialog>
 <script>if(parent!==window) document.documentElement.classList.add('embedded');
 const groups=[
@@ -120,4 +120,16 @@ const main=document.querySelector('main');let lastHeight=0,frameId
 const sync=()=>{const h=Math.ceil(main.getBoundingClientRect().height);if(h>0&&h!==lastHeight){lastHeight=h;parent.postMessage({adsHeight:h},location.origin)}}
 new ResizeObserver(()=>{cancelAnimationFrame(frameId);frameId=requestAnimationFrame(sync)}).observe(main);sync()
 }
-</script><script src="/assets/cp-administracion-pendientes.js" defer></script></html>
+</script><script>
+(function(){var box=document.getElementById('cp-anuncios-reales');if(!box)return;
+var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+fetch('/api/marketplace/feed?kind=public',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+var items=(d&&d.items)||[];if(!items.length)return;
+box.innerHTML='<div class="section"><small>Verificado por Canal Puente</small><h2>Anuncios aceptados en Administración Canal Puente</h2></div>'+items.map(function(a){
+return '<article><div class="row"><span class="status">\u25cf Esperando elegirse</span><span class="muted">Aceptado en Administración Canal Puente</span></div>'
++'<div class="row"><small>'+(a.kind==='offer'?'Oferta':'Solicitud')+' de servicio</small><span class="muted">'+esc(a.sector)+'</span></div>'
++'<h2>'+esc(a.title)+'</h2><p class="desc">'+esc(a.details)+'</p>'
++'<div class="meta">Presencial \u00b7 '+esc(a.city)+' \u00b7 <strong>'+(a.priceCents?esc((a.priceCents/100).toLocaleString('es-ES'))+' \u20ac':'Por concretar')+'</strong></div></article>'}).join('');
+}).catch(function(){});})();
+</script>
+<script src="/assets/cp-administracion-pendientes.js" defer></script></html>

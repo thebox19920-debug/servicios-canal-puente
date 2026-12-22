@@ -1,4 +1,5 @@
 import { portalApi } from '../worker/portal.mjs';
+import { adminUnlocked } from '../worker/admin-access.mjs';
 import { portalContext, sendWebResponse, syncAdminProfile, configResponse } from './_portal-runtime.js';
 
 export default async function handler(req, res) {
@@ -18,6 +19,26 @@ export default async function handler(req, res) {
     }
 
     const input = req.method === 'POST' && req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body) ? req.body : null;
+    if (path === 'admin/request-review' && req.method === 'POST') {
+      const deny = (status, error) => sendWebResponse(new Response(JSON.stringify({ error }), {
+        status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+      }), res);
+      if (!context.admin) return deny(403, 'Solo la administradora puede revisar anuncios.');
+      if (!await adminUnlocked(context.request, context.env)) return deny(423, 'Introduce tu código de fundadora en tu puerta de acceso.');
+      const id = String(input?.id || ''), status = String(input?.status || ''), reason = String(input?.reason || '').trim().slice(0, 1500);
+      if (!/^[0-9a-f-]{36}$/i.test(id) || !['PUBLISHED', 'REJECTED', 'PAUSED'].includes(status)) return deny(400, 'Anuncio o decisión no válidos.');
+      if (status === 'REJECTED' && !reason) return deny(400, 'Escribe el motivo del rechazo: queda registrado y el anuncio no sale.');
+      const db = context.env.DB;
+      try { await db.prepare("ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS admin_review_note TEXT NOT NULL DEFAULT ''").run(); } catch {}
+      const found = await db.prepare('SELECT id,status,budget_cents FROM service_requests WHERE id=?').bind(id).first();
+      if (!found) return deny(404, 'Ese anuncio no existe.');
+      if (status === 'PUBLISHED' && !found.budget_cents) return deny(409, 'Falta el presupuesto cerrado: no puede salir en inicio sin precio.');
+      await db.prepare('UPDATE service_requests SET status=?,admin_review_note=?,updated_at=CURRENT_TIMESTAMP WHERE id=?')
+        .bind(status, status === 'REJECTED' ? reason : '', id).run();
+      return sendWebResponse(new Response(JSON.stringify({ ok: true, status, message: status === 'PUBLISHED' ? 'Anuncio aceptado: ya sale en inicio.' : status === 'PAUSED' ? 'Anuncio dado de baja: ya no sale en inicio.' : 'Anuncio rechazado con motivo registrado. No sale.' }), {
+        status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+      }), res);
+    }
     const response = await portalApi(context.request, context.env, path);
     if (response.ok && path === 'admin/access' && input) {
       const status = input.action === 'approve' ? 'APPROVED' : input.action === 'deny' ? 'REJECTED' : input.action === 'block' ? 'SUSPENDED' : '';

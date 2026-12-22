@@ -38,6 +38,16 @@ async function marketApi(req,env){
    const filtered=[];for(const item of matches){if(city&&!marketLocationMatches(item.city,city))continue;const matchedOffers=[];for(const offer of ownOffers){if(await marketExactMatch(env,item,offer))matchedOffers.push(offer.id)}if(matchedOffers.length){const spec=await marketListingSpec(env,item.id);filtered.push({...item,budget_cents:spec?.budget_cents??null,urgency_mode:spec?.urgency_mode||null,requested_at:spec?.requested_at||null,matched_offer_ids:matchedOffers})}}
    return marketJSON({items:filtered,visibility:'Solo especialistas verificados con coincidencia exacta de sector, zona, horario y presupuesto. La identidad del Usuario Titular permanece oculta.'});
   }
+  if(kind==='public'){
+   const items=[];
+   try{const reqs=(await env.DB.prepare("SELECT id,sector,service_title,description,city,budget_cents,created_at FROM service_requests WHERE status='PUBLISHED' ORDER BY created_at DESC LIMIT 100").all()).results;
+   for(const r of reqs)items.push({id:r.id,kind:'demand',title:r.service_title,sector:r.sector,city:r.city,details:r.description,priceCents:r.budget_cents,createdAt:r.created_at});}catch{}
+   try{const offs=(await env.DB.prepare("SELECT id,sector,service_title,description,city,fixed_fee_cents,public_name,created_at FROM specialist_offers WHERE status='PUBLISHED' ORDER BY created_at DESC LIMIT 100").all()).results;
+   for(const o of offs)items.push({id:o.id,kind:'offer',title:o.service_title,sector:o.sector,city:o.city,details:o.description,priceCents:o.fixed_fee_cents,publicName:o.public_name||'Especialista verificado',createdAt:o.created_at});}catch{}
+   try{const rows=(await env.DB.prepare("SELECT * FROM scp_marketplace_listings WHERE status='published' ORDER BY created_at DESC LIMIT 100").all()).results;
+   for(const row of rows){if(row.kind==='offer'){const item=await listingPublic(row,env);if(item)items.push(item)}else items.push({id:row.id,kind:'demand',title:row.title,sector:row.sector,city:row.city,details:row.details,priceCents:row.spec?.budget_cents??null,createdAt:row.created_at})}}catch{}
+   return marketJSON({items,visibility:'Solo anuncios aceptados en Administración Canal Puente.'});
+  }
   if(kind!=='offer')return marketJSON({error:'Tipo de publicación no válido.'},400);
   const rows=(await env.DB.prepare("SELECT * FROM scp_marketplace_listings WHERE kind='offer' AND status='published' AND (? IS NULL OR sector=?) AND (? IS NULL OR lower(city)=lower(?)) ORDER BY created_at DESC LIMIT 100").bind(sector,sector,city,city).all()).results;
   const items=[];for(const row of rows){const item=await listingPublic(row,env);if(item)items.push(item)}
@@ -84,10 +94,10 @@ async function marketApi(req,env){
    if(feeRule?.amount_cents>0)return marketJSON({error:'La tarifa de publicación está configurada, pero falta activar el cobro online. No se ha publicado ni cobrado nada.'},503);
    let publicName='';if(kind==='offer'){const data=await env.BUCKET?.get('portal/details/'+encodeURIComponent(who.email)+'.json');if(data){try{const d=await data.json();publicName=clean(d.businessName||profile.name,120)}catch{}}if(!publicName)publicName=clean(profile.name,120)}
    const now=new Date().toISOString(),id=crypto.randomUUID(),deadline=kind==='demand'&&urgencyMode==='under_24h'?new Date(Date.now()+86400000).toISOString():null;
-   const status=kind==='offer'?'submitted':'published';
+   const status='submitted';
    await env.DB.batch([env.DB.prepare('INSERT INTO scp_marketplace_listings(id,owner_id,kind,title,sector,city,details,availability,urgency,fixed_price_cents,public_name,shared_with_verified,status,response_deadline,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(id,who.id,kind,title,sector,city,details,availability,urgency,kind==='offer'?price:null,publicName,kind==='demand'?1:0,status,deadline,now,now),env.DB.prepare('INSERT INTO scp_listing_specs(listing_id,urgency_mode,requested_at,location_key,time_slot_key,budget_cents,created_at) VALUES (?,?,?,?,?,?,?)').bind(id,urgencyMode,requestedAt,normalized(city),availability,kind==='demand'?budget:null,now)]);
-   const matches=kind==='demand'&&status==='published'?await marketRefreshDemandMatches(env,{id,sector}):[];
-   return marketJSON({id,status,kind,responseDeadline:deadline,matchCount:matches.length,message:kind==='offer'?'Oferta recibida para revisión. Se publicará cuando SCP apruebe el perfil y la ficha.':'Demanda publicada y comparada automáticamente con ofertas verificadas de presupuesto, zona y horario coincidentes.'},201);
+   const matches=[];
+   return marketJSON({id,status,kind,responseDeadline:deadline,matchCount:matches.length,message:'Anuncio recibido y pendiente de revisión en Administración Canal Puente. Solo saldrá cuando la administradora lo acepte.'},201);
   }
   if(path==='admin/queue'&&method==='GET'){
    const listings=(await env.DB.prepare("SELECT * FROM scp_marketplace_listings WHERE status IN ('submitted','published','matched','paused') ORDER BY CASE kind WHEN 'demand' THEN 0 ELSE 1 END,created_at ASC LIMIT 500").all()).results;for(const listing of listings)listing.spec=await marketListingSpec(env,listing.id);
@@ -121,8 +131,12 @@ async function marketApi(req,env){
     const owner=await env.DB.prepare("SELECT id,email,status FROM portal_users WHERE id=? AND role='collaborator'").bind(listing.owner_id).first();
     if(!owner||await marketEffectiveStatus(env,owner)!=='active')return marketJSON({error:'No se puede publicar: el especialista no está verificado y activo.'},409);
    }
+   const reason=clean(input.reason,1500);
+   if(action==='reject'&&!reason)return marketJSON({error:'Escribe el motivo del rechazo: queda registrado y el anuncio no sale.'},400);
    const status=({publish:'published',reject:'rejected',pause:'paused',close:'closed'})[action],now=new Date().toISOString();
-   await env.DB.prepare('UPDATE scp_marketplace_listings SET status=?,updated_at=? WHERE id=?').bind(status,now,id).run();
+   try{await env.DB.prepare('ALTER TABLE scp_marketplace_listings ADD COLUMN IF NOT EXISTS admin_review_note TEXT NOT NULL DEFAULT \'\'').run()}catch{}
+   await env.DB.prepare('UPDATE scp_marketplace_listings SET status=?,admin_review_note=?,updated_at=? WHERE id=?').bind(status,action==='reject'?reason:'',now,id).run();
+   if(action==='publish'&&listing.kind==='demand')await marketRefreshDemandMatches(env,listing);
    if(action==='publish'&&listing.kind==='offer'){
     await env.DB.prepare('INSERT OR IGNORE INTO scp_listing_specs(listing_id,urgency_mode,requested_at,location_key,time_slot_key,budget_cents,created_at) VALUES (?,NULL,NULL,?,?,NULL,?)').bind(listing.id,normalized(listing.city),listing.availability,now).run();
     const demands=(await env.DB.prepare("SELECT * FROM scp_marketplace_listings WHERE kind='demand' AND status='published' AND sector=? AND shared_with_verified=1 ORDER BY created_at LIMIT 500").bind(listing.sector).all()).results;
