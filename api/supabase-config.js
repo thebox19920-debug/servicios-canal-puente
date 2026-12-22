@@ -18,7 +18,7 @@ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!anon||!service){console.
 const serviceHeaders={apikey:service,Authorization:'Bearer '+service};
 try{
  const profileUrl=new URL(url+'/rest/v1/profiles');profileUrl.searchParams.set('select','id,email,role,approval_status');profileUrl.searchParams.set('email','ilike.'+email);profileUrl.searchParams.set('limit','1');
- const profilesResponse=await fetch(profileUrl,{headers:serviceHeaders,cache:'no-store',signal:AbortSignal.timeout(4000)});
+ const profilesResponse=await fetch(profileUrl,{headers:{apikey:service},cache:'no-store',signal:AbortSignal.timeout(4000)});
  const profiles=profilesResponse.ok?await profilesResponse.json().catch(()=>[]):[];
  const adminProfile=Array.isArray(profiles)?profiles.find(p=>String(p.email||'').trim().toLowerCase()===email):null;const adminMatch=!!adminProfile&&String(adminProfile.role||'').toUpperCase()==='ADMIN'&&['APPROVED','APROBADO'].includes(String(adminProfile.approval_status||'').toUpperCase());
  let authUser=null,authStatus=0;
