@@ -50,10 +50,11 @@ function showLogin(text=''){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){message('Escribe primero el correo de tu cuenta de administradora y pulsa «He olvidado mi contraseña».');email.focus();return}
   forgot.disabled=true;message('Enviando el enlace seguro a tu correo… Espera un momento.');
   try{
-   const {error}=await db.auth.resetPasswordForEmail(correo,{redirectTo:location.origin+'/butaina'});
-   if(error)throw error;
-   message('Pedido enviado. Si ese correo es el de tu cuenta de administradora, te llegará un enlace seguro para poner tu contraseña nueva. Revisa también correo no deseado o spam y busca «Canal Puente» o «Supabase». Si no llega en 5 minutos, ese puede no ser el correo de tu cuenta: no sigas pulsando, avísame y lo miramos.');nota.textContent='Pedido enviado: revisa tu correo y también spam. Si no llega en 5 minutos, puede que ese no sea el correo de tu cuenta de administradora.';nota.style.cssText='font-size:1.2rem;font-weight:700;line-height:1.45';nota.scrollIntoView({block:'center',behavior:'smooth'});
-  }catch(error){message(enEspanol(error,'No se pudo enviar el enlace seguro. Revisa el correo y vuelve a intentarlo.'))}
+   const respuesta=await fetch('/api/supabase-config?cpRecovery=admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:correo})});
+   const datos=await respuesta.json().catch(()=>({}));
+   if(!respuesta.ok||!datos.ok)throw Error(datos.mensaje||'No se pudo enviar el enlace seguro.');
+   message(datos.mensaje+' Si no llega en 5 minutos, no sigas pulsando: avísame y lo miramos.');nota.textContent=datos.mensaje;nota.style.cssText='font-size:1.2rem;font-weight:700;line-height:1.45';nota.scrollIntoView({block:'center',behavior:'smooth'});
+  }catch(error){message(error?.message||'No se pudo enviar el enlace seguro. Revisa el correo y vuelve a intentarlo.')}
   finally{forgot.disabled=false}
  });
  box.addEventListener('submit',async event=>{
