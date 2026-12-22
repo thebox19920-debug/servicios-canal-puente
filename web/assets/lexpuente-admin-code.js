@@ -41,8 +41,21 @@ function showLogin(text=''){
  const passLabel=document.createElement('label');passLabel.textContent='Contraseña';
  const pass=document.createElement('input');pass.type='password';pass.name='password';pass.autocomplete='current-password';pass.required=true;passLabel.append(pass);
  const button=document.createElement('button');button.type='submit';button.textContent='Iniciar sesión';
- box.append(emailLabel,passLabel,button);main.insertBefore(box,codeForm);ojo(pass,'la contraseña');
+ const forgot=document.createElement('button');forgot.type='button';forgot.textContent='He olvidado mi contraseña';forgot.style.cssText='min-height:3.5rem;font-size:1.15rem;font-weight:700;cursor:pointer';
+ const nota=document.createElement('p');nota.textContent='Tu contraseña nueva de la tarjeta segura aún no vale aquí. Pulsa «He olvidado mi contraseña» y te llegará un enlace seguro a tu correo para ponerla de verdad.';
+ box.append(emailLabel,passLabel,button,forgot,nota);main.insertBefore(box,codeForm);ojo(pass,'la contraseña');
  if(signin)signin.hidden=true;
+ forgot.addEventListener('click',async()=>{
+  const correo=email.value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){message('Escribe primero el correo de tu cuenta de administradora y pulsa «He olvidado mi contraseña».');email.focus();return}
+  forgot.disabled=true;message('Enviando el enlace seguro a tu correo… Espera un momento.');
+  try{
+   const {error}=await db.auth.resetPasswordForEmail(correo,{redirectTo:location.origin+'/butaina?recuperar=1'});
+   if(error)throw error;
+   message('Listo: revisa tu correo y abre el enlace seguro de Canal Puente. Ahí pondrás tu contraseña nueva tú misma. Si no llega en unos minutos, mira en correo no deseado.');
+  }catch(error){message(enEspanol(error,'No se pudo enviar el enlace seguro. Revisa el correo y vuelve a intentarlo.'))}
+  finally{forgot.disabled=false}
+ });
  box.addEventListener('submit',async event=>{
   event.preventDefault();
   if(!email.value.trim()){message('Falta tu correo electrónico. Escríbelo y pulsa «Iniciar sesión».');email.focus();return}
@@ -71,7 +84,35 @@ async function verifyAccount(){
  if(signin)signin.hidden=true;
  codeForm.hidden=false;message('Cuenta autorizada. Introduce tu código de acceso Canal Puente.');
 }
-verifyAccount().catch(error=>showLogin(enEspanol(error,'No se pudo comprobar tu cuenta. Inicia sesión y vuelve a intentarlo.')));
+async function showRecovery(){
+ codeForm.hidden=true;if(signin)signin.hidden=true;
+ const {data}=await db.auth.getSession().catch(()=>({data:null}));
+ if(!data?.session){showLogin('El enlace seguro ha caducado o ya se usó. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.');return}
+ const box=document.createElement('form');box.className='notice';box.noValidate=true;
+ const h=document.createElement('h2');h.textContent='Pon tu contraseña nueva';
+ const nota=document.createElement('p');nota.textContent='Escríbela aquí, en esta página segura. Nunca la pongas por chat. Al menos 12 caracteres, con mayúscula, minúscula y número.';
+ const l1=document.createElement('label');l1.textContent='Contraseña nueva';const p1=document.createElement('input');p1.type='password';p1.autocomplete='new-password';l1.append(p1);
+ const l2=document.createElement('label');l2.textContent='Repítela';const p2=document.createElement('input');p2.type='password';p2.autocomplete='new-password';l2.append(p2);
+ const b=document.createElement('button');b.type='submit';b.textContent='Guardar mi contraseña nueva';
+ box.append(h,nota,l1,l2,b);main.insertBefore(box,codeForm);ojo(p1,'la contraseña nueva');ojo(p2,'la contraseña repetida');
+ message('Enlace seguro correcto. Pon tu contraseña nueva y pulsa «Guardar mi contraseña nueva».');
+ box.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(p1.value.length<12||!/[A-ZÁÉÍÓÚÑ]/.test(p1.value)||!/[a-záéíóúñ]/.test(p1.value)||!/\d/.test(p1.value)){message('La contraseña necesita al menos 12 caracteres, con mayúscula, minúscula y número.');p1.focus();return}
+  if(p1.value!==p2.value){message('Las dos contraseñas no coinciden. Revísalas con el ojo.');p2.focus();return}
+  b.disabled=true;message('Guardando tu contraseña nueva… Espera un momento.');
+  try{
+   const {error}=await db.auth.updateUser({password:p1.value});
+   if(error)throw error;
+   box.remove();history.replaceState(null,'','/butaina');
+   message('Contraseña nueva guardada de verdad. Ahora comprobamos tu cuenta y te pedirá tu código de fundadora.');
+   await verifyAccount();
+  }catch(error){message(enEspanol(error,'No se pudo guardar. El enlace puede haber caducado: pide otro con «He olvidado mi contraseña».'))}
+  finally{b.disabled=false}
+ });
+}
+if(new URLSearchParams(location.search).get('recuperar')==='1'||location.hash.includes('type=recovery'))showRecovery().catch(()=>showLogin('El enlace seguro ha caducado o ya se usó. Pide otro con «He olvidado mi contraseña».'));
+else verifyAccount().catch(error=>showLogin(enEspanol(error,'No se pudo comprobar tu cuenta. Inicia sesión y vuelve a intentarlo.')));
 codeForm.noValidate=true;ojo(codeForm.elements.code,'el código de acceso');
 codeForm.addEventListener('submit',async event=>{
  event.preventDefault();const button=codeForm.querySelector('button');
