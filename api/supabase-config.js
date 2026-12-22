@@ -18,10 +18,10 @@ const url=(process.env.SUPABASE_URL||'').replace(/\/$/,''),anon=process.env.SUPA
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!anon||!service){console.error('cp_recovery_config_missing');return res.status(503).json({ok:false,estado:'servidor',mensaje:'La recuperación no está conectada en el servidor. Avísame y lo arreglo.'})}
 const serviceHeaders={apikey:service,Authorization:'Bearer '+service};
 try{
- let profiles=[],profilesStatus=0;
+ let profiles=[],profilesStatus=0,adminHint='';
  if(process.env.SUPABASE_DB_URL){
   const pool=new Pool({connectionString:process.env.SUPABASE_DB_URL,max:1,connectionTimeoutMillis:4000,ssl:{rejectUnauthorized:false}});
-  try{const result=await pool.query('select id,email,role,approval_status from public.profiles where lower(email)=lower($1) limit 1',[email]);profiles=result.rows;profilesStatus=200}catch{profilesStatus=503}finally{await pool.end().catch(()=>{})}
+  try{const result=await pool.query('select id,email,role,approval_status from public.profiles where lower(email)=lower($1) limit 1',[email]);profiles=result.rows;profilesStatus=200;if(!profiles.length){const admins=await pool.query("select email from public.profiles where role='ADMIN' and approval_status in ('APPROVED','APROBADO') order by created_at limit 1");const adminEmail=String(admins.rows[0]?.email||'').toLowerCase();if(adminEmail.includes('@')){const [name,domain]=adminEmail.split('@');adminHint=name.slice(0,2)+'***@'+domain}}}catch{profilesStatus=503}finally{await pool.end().catch(()=>{})}
  }
  const profilesResponse={ok:profilesStatus===200,status:profilesStatus};
  const adminProfile=Array.isArray(profiles)?profiles.find(p=>String(p.email||'').trim().toLowerCase()===email):null;const adminMatch=!!adminProfile&&String(adminProfile.role||'').toUpperCase()==='ADMIN'&&['APPROVED','APROBADO'].includes(String(adminProfile.approval_status||'').toUpperCase());
@@ -40,7 +40,7 @@ try{
  const confirmed=!!(authUser?.email_confirmed_at||authUser?.confirmed_at);
  console.log('cp_recovery_check',JSON.stringify({adminMatch,authUser:!!authUser,confirmed,authStatus,profilesStatus:profilesResponse.status}));
  if(authStatus>=500||(!profilesResponse.ok&&!authUser))return res.status(502).json({ok:false,estado:'servidor_'+profilesResponse.status+'_'+authStatus,mensaje:'No se pudo comprobar tu cuenta en Supabase. Avísame y lo arreglo.'});
- if(!authUser)return res.json({ok:true,estado:'sin_cuenta',mensaje:'Ese correo no figura como cuenta de administradora en Supabase, por eso no llega ningún enlace. No sigas pulsando: hay que entrar con el correo correcto o crear/confirmar esa cuenta en Supabase.'});
+ if(!authUser)return res.json({ok:true,estado:'sin_cuenta',mensaje:'Ese correo no figura como cuenta de administradora en Supabase, por eso no llega ningún enlace.'+(adminHint?' El correo administrador guardado empieza así: '+adminHint+'. Escribe ese correo completo y pulsa una sola vez.':' No sigas pulsando: hay que entrar con el correo correcto o crear/confirmar esa cuenta en Supabase.')});
  if(!confirmed)return res.json({ok:true,estado:'sin_confirmar',mensaje:'Esa cuenta existe en Supabase pero su correo no está confirmado, por eso no llega el enlace. Hay que confirmarla en Supabase antes de recuperar la contraseña.'});
  const redirect='https://servicios-canal-puente-pi.vercel.app/butaina';
  const recover=await fetch(url+'/auth/v1/recover?redirect_to='+encodeURIComponent(redirect),{method:'POST',headers:{apikey:anon,'Content-Type':'application/json'},body:JSON.stringify({email}),signal:AbortSignal.timeout(5000)});
