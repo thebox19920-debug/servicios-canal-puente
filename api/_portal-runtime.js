@@ -61,6 +61,7 @@ function compileSql(source) {
 
 function postgresDb(dbUrl) {
   const pool = poolFor(dbUrl);
+  const preparedStatements = new WeakMap();
   const prepare = (sql) => {
     const statement = { sql: compileSql(sql), values: [] };
     const bound = {
@@ -69,6 +70,7 @@ function postgresDb(dbUrl) {
       async all() { const result = await pool.query(statement.sql, statement.values); return { results: result.rows, success: true, meta: { changes: result.rowCount || 0 } }; },
       async run() { const result = await pool.query(statement.sql, statement.values); return { success: true, meta: { changes: result.rowCount || 0 } }; }
     };
+    preparedStatements.set(bound, statement);
     return bound;
   };
   return {
@@ -78,7 +80,9 @@ function postgresDb(dbUrl) {
       try {
         await client.query('BEGIN');
         const results = [];
-        for (const statement of statements) {
+        for (const bound of statements) {
+          const statement = preparedStatements.get(bound);
+          if (!statement) throw new TypeError('Invalid prepared statement in database batch');
           const result = await client.query(statement.sql, statement.values);
           results.push({ results: result.rows, success: true, meta: { changes: result.rowCount || 0 } });
         }
