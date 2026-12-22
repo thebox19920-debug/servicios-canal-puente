@@ -1,4 +1,5 @@
 import {createHash,timingSafeEqual} from 'node:crypto'
+import {Pool} from 'pg'
 function previewAccess(req,res){
 res.setHeader('Cache-Control','no-store')
 if(req.method!=='POST'||!req.headers['content-type']?.startsWith('application/json'))return res.status(405).end()
@@ -17,9 +18,12 @@ const url=(process.env.SUPABASE_URL||'').replace(/\/$/,''),anon=process.env.SUPA
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!anon||!service){console.error('cp_recovery_config_missing');return res.status(503).json({ok:false,estado:'servidor',mensaje:'La recuperación no está conectada en el servidor. Avísame y lo arreglo.'})}
 const serviceHeaders={apikey:service,Authorization:'Bearer '+service};
 try{
- const profileUrl=new URL(url+'/rest/v1/profiles');profileUrl.searchParams.set('select','id,email,role,approval_status');profileUrl.searchParams.set('email','ilike.'+email);profileUrl.searchParams.set('limit','1');
- const profilesResponse=await fetch(profileUrl,{headers:{apikey:service},cache:'no-store',signal:AbortSignal.timeout(4000)});
- const profiles=profilesResponse.ok?await profilesResponse.json().catch(()=>[]):[];
+ let profiles=[],profilesStatus=0;
+ if(process.env.SUPABASE_DB_URL){
+  const pool=new Pool({connectionString:process.env.SUPABASE_DB_URL,max:1,connectionTimeoutMillis:4000,ssl:{rejectUnauthorized:false}});
+  try{const result=await pool.query('select id,email,role,approval_status from public.profiles where lower(email)=lower($1) limit 1',[email]);profiles=result.rows;profilesStatus=200}catch{profilesStatus=503}finally{await pool.end().catch(()=>{})}
+ }
+ const profilesResponse={ok:profilesStatus===200,status:profilesStatus};
  const adminProfile=Array.isArray(profiles)?profiles.find(p=>String(p.email||'').trim().toLowerCase()===email):null;const adminMatch=!!adminProfile&&String(adminProfile.role||'').toUpperCase()==='ADMIN'&&['APPROVED','APROBADO'].includes(String(adminProfile.approval_status||'').toUpperCase());
  let authUser=null,authStatus=0;
  if(adminProfile){
