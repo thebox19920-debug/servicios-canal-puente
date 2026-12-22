@@ -11,6 +11,7 @@ function enEspanol(error,fallback){
  if(raw.includes('too many')||raw.includes('rate limit'))return 'Demasiados intentos seguidos. Espera unos minutos y vuelve a intentarlo.';
  if(raw.includes('failed to fetch')||raw.includes('network'))return 'No hay conexión con el servidor ahora. Revisa tu internet y vuelve a intentarlo.';
  if(raw.includes('invalid')&&raw.includes('email'))return 'El correo no está bien escrito. Revísalo y vuelve a intentarlo.';
+ if(raw.includes('otp_expired')||raw.includes('expired')||raw.includes('access_denied')||raw.includes('invalid')&&raw.includes('token'))return 'El enlace seguro ha caducado o ya se usó. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.';
  return fallback;
 }
 function ojo(input,nombre){
@@ -85,10 +86,50 @@ async function verifyAccount(){
  if(signin)signin.hidden=true;
  codeForm.hidden=false;message('Cuenta autorizada. Introduce tu código de acceso Canal Puente.');
 }
+function recoveryParams(){
+ const params=new URLSearchParams(location.search);
+ const hash=new URLSearchParams(location.hash.replace(/^#/,'')); 
+ for(const [key,value] of hash)if(!params.has(key))params.set(key,value);
+ return params;
+}
+async function recoverySession(){
+ if(!db?.auth)throw Error('sin_conexion');
+ const params=recoveryParams();
+ const errorCode=params.get('error_code')||params.get('error')||'';
+ if(errorCode)throw Error(errorCode+' '+(params.get('error_description')||''));
+ const code=params.get('code');
+ if(code&&db.auth.exchangeCodeForSession){
+  const {data,error}=await db.auth.exchangeCodeForSession(code);
+  if(error)throw error;
+  if(data?.session)return data.session;
+ }
+ const tokenHash=params.get('token_hash');
+ if(tokenHash&&db.auth.verifyOtp){
+  const type=params.get('type')||'recovery';
+  const {data,error}=await db.auth.verifyOtp({token_hash:tokenHash,type:['recovery','invite','signup','email'].includes(type)?type:'recovery'});
+  if(error)throw error;
+  if(data?.session)return data.session;
+ }
+ const accessToken=params.get('access_token'),refreshToken=params.get('refresh_token');
+ if(accessToken&&refreshToken&&db.auth.setSession){
+  const {data,error}=await db.auth.setSession({access_token:accessToken,refresh_token:refreshToken});
+  if(error)throw error;
+  if(data?.session)return data.session;
+ }
+ for(let intento=0;intento<12;intento++){
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
+  if(data?.session)return data.session;
+  await new Promise(resolve=>setTimeout(resolve,300));
+ }
+ return null;
+}
 async function showRecovery(){
  codeForm.hidden=true;if(signin)signin.hidden=true;
- const {data}=await db.auth.getSession().catch(()=>({data:null}));
- if(!data?.session){showLogin('El enlace seguro ha caducado o ya se usó. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.');return}
+ message('Enlace seguro recibido. Comprobando tu sesión… Espera un momento.');
+ let session=null;
+ try{session=await recoverySession()}catch(error){showLogin(enEspanol(error,'El enlace seguro no se pudo comprobar. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.'));return}
+ if(!session){showLogin('El enlace seguro ha caducado o ya se usó. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.');return}
  const box=document.createElement('form');box.className='notice';box.noValidate=true;
  const h=document.createElement('h2');h.textContent='Pon tu contraseña nueva';
  const nota=document.createElement('p');nota.textContent='Escríbela aquí, en esta página segura. Nunca la pongas por chat. Al menos 12 caracteres, con mayúscula, minúscula y número.';
@@ -112,7 +153,8 @@ async function showRecovery(){
   finally{b.disabled=false}
  });
 }
-if(new URLSearchParams(location.search).get('recuperar')==='1'||location.hash.includes('type=recovery')||location.hash.includes('type=invite')||location.hash.includes('type=signup'))showRecovery().catch(()=>showLogin('El enlace seguro ha caducado o ya se usó. Pide otro con «He olvidado mi contraseña».'));
+const entrada=recoveryParams();
+if(entrada.get('recuperar')==='1'||entrada.has('code')||entrada.has('token_hash')||entrada.has('access_token')||entrada.has('error')||entrada.has('error_code')||['recovery','invite','signup'].includes(entrada.get('type')))showRecovery().catch(()=>showLogin('El enlace seguro ha caducado o ya se usó. Pide otro con «He olvidado mi contraseña».'));
 else verifyAccount().catch(error=>showLogin(enEspanol(error,'No se pudo comprobar tu cuenta. Inicia sesión y vuelve a intentarlo.')));
 codeForm.noValidate=true;ojo(codeForm.elements.code,'el código de acceso');
 codeForm.addEventListener('submit',async event=>{
