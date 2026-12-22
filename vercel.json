@@ -30,6 +30,9 @@
     }
   ],
   "functions": {
+    "api/portal-admin.js": {
+      "maxDuration": 60
+    },
     "api/**/*.js": {
       "maxDuration": 10
     }
