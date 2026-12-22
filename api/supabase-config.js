@@ -35,7 +35,7 @@ try{
  }
  const confirmed=!!(authUser?.email_confirmed_at||authUser?.confirmed_at);
  console.log('cp_recovery_check',JSON.stringify({adminMatch,authUser:!!authUser,confirmed,authStatus,profilesStatus:profilesResponse.status}));
- if(!profilesResponse.ok||authStatus>=500)return res.status(502).json({ok:false,estado:'servidor_'+profilesResponse.status+'_'+authStatus,mensaje:'No se pudo comprobar tu cuenta en Supabase. Avísame y lo arreglo.'});
+ if(authStatus>=500||(!profilesResponse.ok&&!authUser))return res.status(502).json({ok:false,estado:'servidor_'+profilesResponse.status+'_'+authStatus,mensaje:'No se pudo comprobar tu cuenta en Supabase. Avísame y lo arreglo.'});
  if(!authUser)return res.json({ok:true,estado:'sin_cuenta',mensaje:'Ese correo no figura como cuenta de administradora en Supabase, por eso no llega ningún enlace. No sigas pulsando: hay que entrar con el correo correcto o crear/confirmar esa cuenta en Supabase.'});
  if(!confirmed)return res.json({ok:true,estado:'sin_confirmar',mensaje:'Esa cuenta existe en Supabase pero su correo no está confirmado, por eso no llega el enlace. Hay que confirmarla en Supabase antes de recuperar la contraseña.'});
  const redirect='https://servicios-canal-puente-pi.vercel.app/butaina';
