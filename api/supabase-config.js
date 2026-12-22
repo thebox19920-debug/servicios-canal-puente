@@ -17,22 +17,22 @@ const url=(process.env.SUPABASE_URL||'').replace(/\/$/,''),anon=process.env.SUPA
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!anon||!service){console.error('cp_recovery_config_missing');return res.status(503).json({ok:false,estado:'servidor',mensaje:'La recuperación no está conectada en el servidor. Avísame y lo arreglo.'})}
 const serviceHeaders={apikey:service,Authorization:'Bearer '+service};
 try{
- const profileUrl=new URL(url+'/rest/v1/profiles');profileUrl.searchParams.set('select','email,role,approval_status');profileUrl.searchParams.set('role','eq.ADMIN');profileUrl.searchParams.set('approval_status','eq.APPROVED');
- const profilesResponse=await fetch(profileUrl,{headers:serviceHeaders,cache:'no-store'});
+ const profileUrl=new URL(url+'/rest/v1/profiles');profileUrl.searchParams.set('select','id,email,role,approval_status');profileUrl.searchParams.set('email','ilike.'+email);profileUrl.searchParams.set('role','eq.ADMIN');profileUrl.searchParams.set('approval_status','eq.APPROVED');profileUrl.searchParams.set('limit','1');
+ const profilesResponse=await fetch(profileUrl,{headers:serviceHeaders,cache:'no-store',signal:AbortSignal.timeout(4000)});
  const profiles=profilesResponse.ok?await profilesResponse.json().catch(()=>[]):[];
- const adminMatch=Array.isArray(profiles)&&profiles.some(p=>String(p.email||'').trim().toLowerCase()===email);
+ const adminProfile=Array.isArray(profiles)?profiles.find(p=>String(p.email||'').trim().toLowerCase()===email):null;const adminMatch=!!adminProfile;
  let authUser=null,authStatus=0;
  if(adminMatch){
-  const usersResponse=await fetch(url+'/auth/v1/admin/users?page=1&per_page=1000',{headers:serviceHeaders,cache:'no-store'});
+  const usersResponse=await fetch(url+'/auth/v1/admin/users/'+encodeURIComponent(adminProfile.id),{headers:serviceHeaders,cache:'no-store',signal:AbortSignal.timeout(4000)});
   authStatus=usersResponse.status;
   const usersData=usersResponse.ok?await usersResponse.json().catch(()=>({})):{};
-  authUser=(usersData.users||[]).find(u=>String(u.email||'').trim().toLowerCase()===email)||null;
+  authUser=usersData?.id&&String(usersData.email||'').trim().toLowerCase()===email?usersData:null;
  }
  const confirmed=!!(authUser?.email_confirmed_at||authUser?.confirmed_at);
  console.log('cp_recovery_check',JSON.stringify({adminMatch,authUser:!!authUser,confirmed,authStatus,profilesStatus:profilesResponse.status}));
  if(!adminMatch||!authUser||!confirmed)return res.json(generic);
  const redirect='https://servicios-canal-puente-pi.vercel.app/butaina';
- const recover=await fetch(url+'/auth/v1/recover?redirect_to='+encodeURIComponent(redirect),{method:'POST',headers:{apikey:anon,'Content-Type':'application/json'},body:JSON.stringify({email})});
+ const recover=await fetch(url+'/auth/v1/recover?redirect_to='+encodeURIComponent(redirect),{method:'POST',headers:{apikey:anon,'Content-Type':'application/json'},body:JSON.stringify({email}),signal:AbortSignal.timeout(5000)});
  const detail=await recover.json().catch(()=>({}));
  const code=String(detail.error_code||detail.code||'').slice(0,80);
  console.log('cp_recovery_send',JSON.stringify({status:recover.status,code}));
