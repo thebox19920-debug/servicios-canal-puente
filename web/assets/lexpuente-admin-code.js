@@ -42,7 +42,7 @@ function showLogin(text=''){
  const pass=document.createElement('input');pass.type='password';pass.name='password';pass.autocomplete='current-password';pass.required=true;passLabel.append(pass);
  const button=document.createElement('button');button.type='submit';button.textContent='Iniciar sesión';
  const forgot=document.createElement('button');forgot.type='button';forgot.textContent='He olvidado mi contraseña';forgot.style.cssText='min-height:3.5rem;font-size:1.15rem;font-weight:700;cursor:pointer';
- const nota=document.createElement('p');nota.textContent='Tu contraseña nueva de la tarjeta segura aún no vale aquí. Pulsa «He olvidado mi contraseña» y te llegará un enlace seguro a tu correo para ponerla de verdad.';
+ const nota=document.createElement('p');nota.textContent='Pulsa «He olvidado mi contraseña» y te llegará un enlace seguro a tu correo para poner tu contraseña nueva viéndola con el ojo.';
  box.append(emailLabel,passLabel,button,forgot,nota);main.insertBefore(box,codeForm);ojo(pass,'la contraseña');
  if(signin)signin.hidden=true;
  forgot.addEventListener('click',async()=>{
@@ -112,7 +112,7 @@ async function showRecovery(){
   finally{b.disabled=false}
  });
 }
-if(new URLSearchParams(location.search).get('recuperar')==='1'||location.hash.includes('type=recovery'))showRecovery().catch(()=>showLogin('El enlace seguro ha caducado o ya se usó. Pide otro con «He olvidado mi contraseña».'));
+if(new URLSearchParams(location.search).get('recuperar')==='1'||location.hash.includes('type=recovery')||location.hash.includes('type=invite')||location.hash.includes('type=signup'))showRecovery().catch(()=>showLogin('El enlace seguro ha caducado o ya se usó. Pide otro con «He olvidado mi contraseña».'));
 else verifyAccount().catch(error=>showLogin(enEspanol(error,'No se pudo comprobar tu cuenta. Inicia sesión y vuelve a intentarlo.')));
 codeForm.noValidate=true;ojo(codeForm.elements.code,'el código de acceso');
 codeForm.addEventListener('submit',async event=>{
