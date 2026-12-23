@@ -174,9 +174,26 @@ export async function syncScpUserProfile(env, who, legacyProfile, admin = false,
   const verificationStatus = role !== 'ESPECIALISTA' ? 'NOT_REQUIRED' : (accountStatus === 'ACTIVE' ? 'VERIFIED' : 'PENDING');
   const subscribed = role === 'TITULAR' ? await hasActiveSubscription(env, who) : false;
   const now = new Date().toISOString();
-  await env.DB.prepare(`INSERT INTO scp_user_profiles(auth_subject,email,role,account_status,is_subscribed,verification_status,created_at,updated_at)
-    VALUES (?,?,?,?,?,?,?,?)
-    ON CONFLICT(auth_subject) DO UPDATE SET email=excluded.email,role=excluded.role,account_status=excluded.account_status,is_subscribed=excluded.is_subscribed,verification_status=excluded.verification_status,updated_at=excluded.updated_at`)
-    .bind(who.id, who.email, role, accountStatus, subscribed ? 1 : 0, verificationStatus, now, now).run();
-  return { authSubject: who.id, email: who.email, role, accountStatus, isSubscribed: subscribed, verificationStatus };
+  const email = String(who.email).trim().toLowerCase();
+  // A founder may have an older profile row with the same email but a previous
+  // auth subject. Rebind that single row instead of violating the email unique key.
+  const existing = (await env.DB.prepare(`SELECT auth_subject,email FROM scp_user_profiles
+    WHERE auth_subject=? OR lower(email)=lower(?)`).bind(who.id, email).all()).results || [];
+  if (existing.length > 1) {
+    // Keep the current auth row and remove only the stale duplicate email row.
+    await env.DB.prepare(`DELETE FROM scp_user_profiles WHERE lower(email)=lower(?) AND auth_subject<>?`)
+      .bind(email, who.id).run();
+  }
+  const update = () => env.DB.prepare(`UPDATE scp_user_profiles
+    SET auth_subject=?,email=?,role=?,account_status=?,is_subscribed=?,verification_status=?,updated_at=?
+    WHERE auth_subject=? OR lower(email)=lower(?)`)
+    .bind(who.id, email, role, accountStatus, subscribed ? 1 : 0, verificationStatus, now, who.id, email).run();
+  let result = await update();
+  if (!result?.meta?.changes) {
+    await env.DB.prepare(`INSERT INTO scp_user_profiles(auth_subject,email,role,account_status,is_subscribed,verification_status,created_at,updated_at)
+      VALUES (?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING`)
+      .bind(who.id, email, role, accountStatus, subscribed ? 1 : 0, verificationStatus, now, now).run();
+    result = await update();
+  }
+  return { authSubject: who.id, email, role, accountStatus, isSubscribed: subscribed, verificationStatus };
 }

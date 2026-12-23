@@ -54,6 +54,7 @@
   }
   function init() {
     const run = () => {
+      if (/administracion\.html$/.test(location.pathname)) return;
       const main = document.querySelector('main');
       if (!main || document.getElementById('cp-recuperacion-admin')) return;
       const caja = document.createElement('section');
