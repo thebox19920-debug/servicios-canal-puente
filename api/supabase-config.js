@@ -84,7 +84,7 @@ try{
  console.log('cp_recovery_send',JSON.stringify({status:recover.status,code}));
  if(recover.status===429||code.includes('rate'))return res.status(429).json({ok:false,estado:'limite',mensaje:'Supabase ha pausado los correos de recuperación por demasiados intentos. Espera una hora y pulsa una sola vez.'});
  if(!recover.ok)return res.status(502).json({ok:false,estado:'supabase',mensaje:'Supabase no aceptó enviar el enlace. Avísame: hay que revisar su configuración de correo y dirección de vuelta.'});
- return res.json({...generic,estado:'enviado',mensaje:'Enlace seguro enviado a tu correo de administradora. Revisa también correo no deseado o spam y busca «Canal Puente» o «Supabase».'});
+ const [n,d]=email.split('@');const buzon=n.slice(0,2)+'***'+n.slice(-2)+'@'+d;return res.json({...generic,estado:'enviado',mensaje:'Enlace seguro enviado al buzón '+buzon+'. Mira ese buzón exacto, también no deseado o spam, y busca «Canal Puente» o «Supabase». Si no llega en 5 minutos, Supabase tiene los correos pausados por intentos: no pulses más, espera una hora y pulsa una sola vez.'});
 }catch(error){console.error('cp_recovery_error',String(error?.name||'error'));return res.status(502).json({ok:false,estado:'servidor',mensaje:'No se pudo conectar con Supabase para enviar el enlace. Avísame y lo arreglo.'})}finally{if(pool)await pool.end().catch(()=>{})}
 }
 export default async function handler(req, res) {

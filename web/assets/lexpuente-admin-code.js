@@ -177,6 +177,7 @@ async function showRecovery(){
  let session=null;
  try{session=await recoverySession()}catch(error){showLogin(enEspanol(error,'El enlace seguro no se pudo comprobar. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.'));return}
  if(!session){showLogin('El enlace seguro ha caducado o ya se usó. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.');return}
+ history.replaceState(null,'','/butaina/');try{sessionStorage.setItem('cp-recuperando-admin','1')}catch{}
  const loginViejo=main?.querySelector('#'+loginFormId);if(loginViejo)loginViejo.remove();main?.querySelectorAll('.cp-recuperacion-nueva').forEach(x=>x.remove());
  const box=document.createElement('form');box.className='notice cp-recuperacion-nueva';box.noValidate=true;
  const h=document.createElement('h2');h.textContent='Pon tu contraseña nueva';
@@ -198,7 +199,7 @@ async function showRecovery(){
    message('Guardada. Comprobando entrando con tu contraseña nueva…');
    const entrada=await conTiempo(db.auth.signInWithPassword({email:correo,password:p1.value}));
    if(entrada.error)throw Error('La contraseña se guardó, pero la comprobación de entrada falló: '+entrada.error.message);
-   p1.value='';p2.value='';box.remove();history.replaceState(null,'','/butaina/');
+   p1.value='';p2.value='';box.remove();try{sessionStorage.removeItem('cp-recuperando-admin')}catch{}history.replaceState(null,'','/butaina/');
    message('Contraseña nueva guardada y comprobada entrando. Ahora tu código de fundadora.');
    await verifyAccount();
   }catch(error){message(enEspanol(error,'No se pudo guardar ni comprobar. No pidas otro enlace todavía: avísame con este aviso exacto.'))}
@@ -206,7 +207,8 @@ async function showRecovery(){
  });
 }
 const entrada=recoveryParams();
-if(entrada.get('recuperar')==='1'||entrada.has('code')||entrada.has('token_hash')||entrada.has('access_token')||entrada.has('error')||entrada.has('error_code')||['recovery','invite','signup'].includes(entrada.get('type')))showRecovery().catch(()=>showLogin('El enlace seguro ha caducado o ya se usó. Pide otro con «He olvidado mi contraseña».'));
+let recuperando=false;try{recuperando=sessionStorage.getItem('cp-recuperando-admin')==='1'}catch{}
+if(recuperando||entrada.get('recuperar')==='1'||entrada.has('code')||entrada.has('token_hash')||entrada.has('access_token')||entrada.has('error')||entrada.has('error_code')||['recovery','invite','signup'].includes(entrada.get('type')))showRecovery().catch(()=>showLogin('El enlace seguro ha caducado o ya se usó. Pide otro con «He olvidado mi contraseña».'));
 else verifyAccount().catch(error=>showLogin(enEspanol(error,'No se pudo comprobar tu cuenta. Inicia sesión y vuelve a intentarlo.')));
 codeForm.noValidate=true;ojo(codeForm.elements.code,'el código de acceso');
 codeForm.addEventListener('submit',async event=>{
