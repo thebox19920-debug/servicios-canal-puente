@@ -14,5 +14,5 @@ const rec=readFileSync(root+'web/assets/cp-recuperacion-admin.js','utf8');
 assert(rec.includes("redirectTo: 'https://servicios-canal-puente-pi.vercel.app/butaina'"));
 const api=readFileSync(root+'api/supabase-config.js','utf8');
 assert(api.includes("const redirect='https://servicios-canal-puente-pi.vercel.app/butaina'"));
-for(const f of ['web/butaina/index.html','web/acceso-scp.html']){const h=readFileSync(root+f,'utf8');assert(h.includes('lexpuente-admin-code.js?v=20261223-puerta-admin-v10'),f);assert(h.includes('canal-puente-logo-orbital-iii.svg')&&h.includes('Administración'),f);assert(!/publica/i.test(h),f+' sin publicar')}
+for(const f of ['web/butaina/index.html','web/acceso-scp.html']){const h=readFileSync(root+f,'utf8');assert(h.includes('lexpuente-admin-code.js?v=20261223-caja-contrasena-grande-v11'),f);assert(h.includes('canal-puente-logo-orbital-iii.svg')&&h.includes('Administración'),f);assert(!/publica/i.test(h),f+' sin publicar')}
 console.log('cp-recuperacion-pegar-enlace OK');

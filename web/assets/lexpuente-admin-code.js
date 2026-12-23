@@ -16,10 +16,11 @@ function enEspanol(error,fallback){
 }
 function ojo(input,nombre){
  if(!input||input.dataset.cpOjo)return;input.dataset.cpOjo='1';
- const wrap=document.createElement('span');wrap.style.cssText='display:flex;gap:.6rem;align-items:stretch';
- input.parentNode.insertBefore(wrap,input);wrap.append(input);input.style.flex='1';input.style.minWidth='0';
+ const wrap=document.createElement('span');wrap.style.cssText='display:block;width:100%';
+ input.parentNode.insertBefore(wrap,input);wrap.append(input);
+ input.style.cssText='display:block;width:100%;min-height:4.75rem;font-size:1.55rem;line-height:1.3;padding:.85rem 1rem;margin-top:.5rem;border:4px solid #002e2e;border-radius:.9rem;background:#ffffff;color:#002e2e;box-sizing:border-box';
  const b=document.createElement('button');b.type='button';b.textContent='👁 Ver';b.setAttribute('aria-label','Ver '+nombre);b.setAttribute('aria-pressed','false');
- b.style.cssText='min-width:7.5rem;min-height:3.5rem;font-size:1.15rem;font-weight:700;cursor:pointer';
+ b.style.cssText='display:block;width:100%;min-height:4.25rem;font-size:1.35rem;font-weight:800;cursor:pointer;margin-top:.6rem';
  b.addEventListener('click',()=>{const ver=input.type==='password';input.type=ver?'text':'password';b.textContent=ver?'🙈 Ocultar':'👁 Ver';b.setAttribute('aria-label',(ver?'Ocultar ':'Ver ')+nombre);b.setAttribute('aria-pressed',String(ver));input.focus()});
  wrap.append(b);
 }
