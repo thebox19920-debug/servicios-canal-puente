@@ -44,16 +44,34 @@ function showLogin(text=''){
  const button=document.createElement('button');button.type='submit';button.textContent='Iniciar sesión';
  const forgot=document.createElement('button');forgot.type='button';forgot.textContent='He olvidado mi contraseña';forgot.style.cssText='min-height:3.5rem;font-size:1.15rem;font-weight:700;cursor:pointer';
  const nota=document.createElement('p');nota.textContent='Pulsa «He olvidado mi contraseña» y te llegará un enlace seguro a tu correo para poner tu contraseña nueva viéndola con el ojo.';
- box.append(emailLabel,passLabel,button,forgot,nota);main.insertBefore(box,codeForm);ojo(pass,'la contraseña');
+ const pegarNota=document.createElement('p');pegarNota.textContent='Si el enlace del correo te llevó a una página que no carga, no pidas otro: copia esa dirección completa de arriba del navegador y pégala aquí.';pegarNota.style.cssText='font-size:1.15rem;font-weight:700;line-height:1.45';
+ const pegarLabel=document.createElement('label');pegarLabel.textContent='Pega aquí el enlace que te llegó por correo';
+ const pegar=document.createElement('input');pegar.type='text';pegar.autocomplete='off';pegar.placeholder='Pega el enlace completo aquí';pegarLabel.append(pegar);
+ const pegarBtn=document.createElement('button');pegarBtn.type='button';pegarBtn.textContent='Usar este enlace y poner mi contraseña nueva';pegarBtn.style.cssText='min-height:3.5rem;font-size:1.15rem;font-weight:700;cursor:pointer';
+ box.append(emailLabel,passLabel,button,forgot,nota,pegarNota,pegarLabel,pegarBtn);main.insertBefore(box,codeForm);ojo(pass,'la contraseña');
+ pegarBtn.addEventListener('click',async()=>{
+  const texto=pegar.value.trim();let url=null;
+  try{url=new URL(texto)}catch{message('Ese texto no es un enlace completo. Copia la dirección entera de arriba del navegador y pégala aquí, sin escribir tu contraseña por chat.');pegar.focus();return}
+  const q=new URLSearchParams(url.search),h=new URLSearchParams(url.hash.replace(/^#/,''));
+  for(const [k,v] of h)if(!q.has(k))q.set(k,v);
+  if(!q.has('access_token')&&!q.has('token_hash')&&!q.has('code')){message('En ese enlace no viene la llave segura. Pega el enlace completo que te llegó por correo, tal cual, sin recortarlo.');pegar.focus();return}
+  pegar.value='';pegarBtn.disabled=true;message('Enlace recibido. Comprobando tu sesión segura… Espera un momento.');
+  history.replaceState(null,'','/butaina#'+q.toString());
+  try{await showRecovery()}catch{showLogin('El enlace seguro ha caducado o ya se usó. No pidas otro todavía: avísame y lo miramos sin gastar intentos.')}
+  finally{pegarBtn.disabled=false}
+ });
  if(signin)signin.hidden=true;
  forgot.addEventListener('click',async()=>{
   const correo=email.value.trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){message('Escribe primero el correo de tu cuenta de administradora y pulsa «He olvidado mi contraseña».');email.focus();return}
+  const ultimo=Number(localStorage.getItem('cp-ultimo-enlace-admin')||0);
+  if(Date.now()-ultimo<600000){message('Ya pediste un enlace hace poco. No pulses otra vez: Supabase pausa los correos si se piden seguidos. Revisa tu correo y, si el enlace te llevó a una página que no carga, pégalo en la caja de abajo.');return}
   forgot.disabled=true;message('Enviando el enlace seguro a tu correo… Espera un momento.');
   try{
    const respuesta=await fetch('/api/supabase-config?cpRecovery=admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:correo})});
    const datos=await respuesta.json().catch(()=>({}));
    if(!respuesta.ok||!datos.ok)throw Error(datos.mensaje||'No se pudo enviar el enlace seguro.');
+   localStorage.setItem('cp-ultimo-enlace-admin',String(Date.now()));
    message(datos.mensaje+' Si no llega en 5 minutos, no sigas pulsando: avísame y lo miramos.');nota.textContent=datos.mensaje;nota.style.cssText='font-size:1.2rem;font-weight:700;line-height:1.45';nota.scrollIntoView({block:'center',behavior:'smooth'});
   }catch(error){message(error?.message||'No se pudo enviar el enlace seguro. Revisa el correo y vuelve a intentarlo.')}
   finally{forgot.disabled=false}
@@ -130,6 +148,7 @@ async function showRecovery(){
  let session=null;
  try{session=await recoverySession()}catch(error){showLogin(enEspanol(error,'El enlace seguro no se pudo comprobar. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.'));return}
  if(!session){showLogin('El enlace seguro ha caducado o ya se usó. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.');return}
+ const loginViejo=main?.querySelector('#'+loginFormId);if(loginViejo)loginViejo.remove();
  const box=document.createElement('form');box.className='notice';box.noValidate=true;
  const h=document.createElement('h2');h.textContent='Pon tu contraseña nueva';
  const nota=document.createElement('p');nota.textContent='Escríbela aquí, en esta página segura. Nunca la pongas por chat. Al menos 12 caracteres, con mayúscula, minúscula y número.';
