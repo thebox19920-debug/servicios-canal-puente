@@ -19,6 +19,36 @@
       "source": "/butaina",
       "destination": "/butaina/",
       "permanent": false
+    },
+    {
+      "source": "/verificadora.html",
+      "destination": "/butaina/",
+      "permanent": false
+    },
+    {
+      "source": "/recorrido-canal.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/vista-previa-estructura.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/servicios_catalogo_anterior.html",
+      "destination": "/areas-de-actividad.html",
+      "permanent": false
+    },
+    {
+      "source": "/suscribirme",
+      "destination": "/suscribirme.html",
+      "permanent": false
+    },
+    {
+      "source": "/planes",
+      "destination": "/planes.html",
+      "permanent": false
     }
   ],
   "rewrites": [
