@@ -12,8 +12,13 @@ function enEspanol(error,fallback){
  if(raw.includes('failed to fetch')||raw.includes('network'))return 'No hay conexión con el servidor ahora. Revisa tu internet y vuelve a intentarlo.';
  if(raw.includes('invalid')&&raw.includes('email'))return 'El correo no está bien escrito. Revísalo y vuelve a intentarlo.';
  if(raw.includes('otp_expired')||raw.includes('expired')||raw.includes('access_denied')||raw.includes('invalid')&&raw.includes('token'))return 'El enlace seguro ha caducado o ya se usó. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.';
+ if(raw.includes('same password')||raw.includes('different from'))return 'Esa contraseña ya era la anterior. Pon una distinta.';
+ if(raw.includes('password')&&(raw.includes('weak')||raw.includes('short')||raw.includes('least')))return 'Contraseña rechazada por débil o corta. Pon al menos 12 caracteres, mayúscula, minúscula y número.';
+ if(raw.includes('session')||raw.includes('jwt')||raw.includes('auth'))return 'La sesión segura ya no vale. Pide un enlace nuevo con «He olvidado mi contraseña», una sola vez.';
+ if(raw.includes('tiempo')||raw.includes('timeout'))return 'El servidor tardó demasiado y no confirmó el guardado. Revisa tu internet y pulsa guardar otra vez, sin pedir otro enlace.';
  return fallback;
 }
+function conTiempo(promesa,ms=15000){return Promise.race([promesa,new Promise((_,rej)=>setTimeout(()=>rej(Error('timeout tiempo')),ms))])}
 function ojo(input,nombre){
  if(!input||input.dataset.cpOjo)return;input.dataset.cpOjo='1';
  const wrap=document.createElement('span');wrap.style.cssText='display:block;width:100%';
@@ -185,15 +190,19 @@ async function showRecovery(){
   event.preventDefault();
   if(p1.value.length<12||!/[A-ZÁÉÍÓÚÑ]/.test(p1.value)||!/[a-záéíóúñ]/.test(p1.value)||!/\d/.test(p1.value)){message('La contraseña necesita al menos 12 caracteres, con mayúscula, minúscula y número.');p1.focus();return}
   if(p1.value!==p2.value){message('Las dos contraseñas no coinciden. Revísalas con el ojo.');p2.focus();return}
-  b.disabled=true;message('Guardando tu contraseña nueva… Espera un momento.');
+  b.disabled=true;b.textContent='Guardando… espera';message('Guardando tu contraseña nueva… Espera un momento, no cierres esta página.');
   try{
-   const {error}=await db.auth.updateUser({password:p1.value});
+   const correo=session?.user?.email;if(!correo)throw Error('session sin correo');
+   const {error}=await conTiempo(db.auth.updateUser({password:p1.value}));
    if(error)throw error;
-   box.remove();history.replaceState(null,'','/butaina/');
-   message('Contraseña nueva guardada de verdad. Ahora comprobamos tu cuenta y te pedirá tu código de fundadora.');
+   message('Guardada. Comprobando entrando con tu contraseña nueva…');
+   const entrada=await conTiempo(db.auth.signInWithPassword({email:correo,password:p1.value}));
+   if(entrada.error)throw Error('La contraseña se guardó, pero la comprobación de entrada falló: '+entrada.error.message);
+   p1.value='';p2.value='';box.remove();history.replaceState(null,'','/butaina/');
+   message('Contraseña nueva guardada y comprobada entrando. Ahora tu código de fundadora.');
    await verifyAccount();
-  }catch(error){message(enEspanol(error,'No se pudo guardar. El enlace puede haber caducado: pide otro con «He olvidado mi contraseña».'))}
-  finally{b.disabled=false}
+  }catch(error){message(enEspanol(error,'No se pudo guardar ni comprobar. No pidas otro enlace todavía: avísame con este aviso exacto.'))}
+  finally{b.disabled=false;b.textContent='Guardar mi contraseña nueva'}
  });
 }
 const entrada=recoveryParams();

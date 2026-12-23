@@ -1,0 +1,1 @@
+import assert from 'node:assert';import fs from 'node:fs';const s=fs.readFileSync('web/assets/lexpuente-admin-code.js','utf8');for(const x of ['conTiempo(db.auth.updateUser','signInWithPassword({email:correo,password:p1.value})','guardada y comprobada','timeout tiempo','código de fundadora'])assert(s.includes(x),x);console.log('ok guardar contraseña verificada');
