@@ -27,7 +27,7 @@
     const cfg = win.SCP_SUPABASE_CONFIG;
     const cliente = win.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
     const { error } = await cliente.auth.resetPasswordForEmail(String(correo).trim(), {
-      redirectTo: win.location.origin + '/administracion.html?recuperar=1' });
+      redirectTo: 'https://servicios-canal-puente-pi.vercel.app/butaina' });
     if (error) return { ok: false, error: 'No se pudo enviar el enlace. Revisa el correo y prueba otra vez.' };
     return { ok: true, mensaje: 'Enlace seguro enviado a tu correo. Ábrelo y pon tú tu contraseña nueva en la página segura. Después pondrás tu código nuevo de fundadora, también ahí, nunca por chat.' };
   }

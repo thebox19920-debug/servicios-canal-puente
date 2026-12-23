@@ -32,7 +32,7 @@ function loginForm(parent,{mode='login',role=null,redirect=true}={}){
     if(mode==='signup'){
       if(secret!==form.elements.confirmPassword.value)throw Error('Las contraseñas no coinciden.');
       const returnPath=role?`/registro.html?tipo=${role==='ESPECIALISTA'?'especialista':'titular'}`:'/iniciar-sesion.html';
-      const {data,error}=await db.auth.signUp({email:address,password:secret,options:{data:{scp_role:role||'TITULAR',display_name:''},emailRedirectTo:location.origin+returnPath}});if(error)throw error;
+      const {data,error}=await db.auth.signUp({email:address,password:secret,options:{data:{scp_role:role||'TITULAR',display_name:''},emailRedirectTo:'https://servicios-canal-puente-pi.vercel.app'+returnPath}});if(error)throw error;
       if(!data.session){feedback.textContent='Cuenta creada. Revisa tu correo y confirma la dirección. Después vuelve a Iniciar sesión para continuar.';return}
     }else{const {error}=await db.auth.signInWithPassword({email:address,password:secret});if(error)throw error}
     if(redirect){const p=await getMyProfile();if(!p)throw Error('La cuenta ya se ha identificado, pero no encontramos el perfil Canal Puente. Vuelve al registro desde la web.');location.replace(p.role==='ADMIN'?'/butaina':'/mi-cuenta.html')}
