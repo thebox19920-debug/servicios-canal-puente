@@ -19,8 +19,8 @@ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return res.status(400).json({ok:fal
 const url=(process.env.SUPABASE_URL||'').replace(/\/$/,''),anon=process.env.SUPABASE_ANON_KEY||'',service=process.env.SUPABASE_SERVICE_ROLE_KEY||'';
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!anon||!service){console.error('cp_recovery_config_missing');return res.status(503).json({ok:false,estado:'servidor',mensaje:'La recuperación no está conectada en el servidor. Avísame y lo arreglo.'})}
 const serviceHeaders={apikey:service,Authorization:'Bearer '+service};
-const founderEmail=String(process.env.SCP_FOUNDER_ADMIN_EMAIL||'thebox19920@gmail.com').trim().toLowerCase();
-const isFounder=email===founderEmail;
+const founderEmails=new Set(String(process.env.SCP_FOUNDER_ADMIN_EMAILS||process.env.SCP_FOUNDER_ADMIN_EMAIL||'thebox19920@gmail.com,thebox1992@gmail.com').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean));
+const isFounder=founderEmails.has(email);
 let pool=null;
 try{
  let profiles=[],profilesStatus=0,adminHint='';
@@ -62,7 +62,13 @@ try{
    }
   }
   if(!pool)return res.status(503).json({ok:false,estado:'servidor',mensaje:'No se pudo vincular tu perfil de administradora en el servidor. Avísame y lo arreglo.'});
-  if(!invited&&!(authUser.email_confirmed_at||authUser.confirmed_at))return res.json(generic);
+  if(!invited&&!(authUser.email_confirmed_at||authUser.confirmed_at)){
+   const confirm=await fetch(url+'/auth/v1/admin/users/'+encodeURIComponent(authUser.id),{method:'PUT',headers:{...serviceHeaders,'Content-Type':'application/json'},body:JSON.stringify({email_confirm:true}),signal:AbortSignal.timeout(5000)});
+   const confirmData=await confirm.json().catch(()=>({}));
+   console.log('cp_founder_confirm',JSON.stringify({status:confirm.status}));
+   if(!confirm.ok)return res.status(502).json({ok:false,estado:'confirmar_cuenta',mensaje:'Tu cuenta existe pero Supabase no la dejó confirmada para enviarte el enlace. No pulses otra vez: avísame y lo arreglo sin gastar intentos.'});
+   authUser={...authUser,...confirmData,email_confirmed_at:confirmData.email_confirmed_at||new Date().toISOString()};
+  }
   await pool.query(`insert into public.profiles (id,email,role,approval_status,is_subscribed,is_verified,display_name)
    values ($1,$2,'ADMIN','APPROVED',false,false,'Aina')
    on conflict (id) do update set email=excluded.email,role='ADMIN',approval_status='APPROVED',is_subscribed=false,is_verified=false,display_name=coalesce(nullif(public.profiles.display_name,''),'Aina'),updated_at=now()`,[authUser.id,email]);
