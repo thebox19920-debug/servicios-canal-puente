@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id),status=$('code-status'),codeForm=$('code-form'),signin=$('code-signin'),main=document.querySelector('main');
+const $=id=>document.getElementById(id),status=$('code-status'),codeForm=$('code-form'),resetForm=$('code-reset-form'),signin=$('code-signin'),main=document.querySelector('main');
 if(!status||!codeForm)return;
 const db=window.SCP_SUPABASE;
 const loginFormId='scp-admin-login';
@@ -34,7 +34,7 @@ function sessionToken(){
  return db.auth.getSession().then(({data})=>data?.session?.access_token||'');
 }
 function showLogin(text=''){
- codeForm.hidden=true;
+ codeForm.hidden=true;if(resetForm)resetForm.hidden=true;
  if(signin)signin.hidden=false;
  const existing=main?.querySelector('#'+loginFormId);
  if(existing){if(text)message(text);return}
@@ -128,10 +128,10 @@ async function verifyAccount(){
  const data=await response.json().catch(()=>({}));
  if(response.status===401){showLogin('Tu sesión no está iniciada o ha caducado. Inicia sesión con tu cuenta Canal Puente para continuar.');return}
  if(!response.ok)throw Error('No se pudo comprobar tu cuenta en el servidor. Espera un momento y vuelve a intentarlo.');
- if(!data.admin){codeForm.hidden=true;if(signin)signin.hidden=true;message('Esta cuenta ha entrado, pero no tiene permiso de administradora de Canal Puente. Entra con tu cuenta autorizada de fundadora.');return}
+ if(!data.admin){codeForm.hidden=true;if(resetForm)resetForm.hidden=true;if(signin)signin.hidden=true;message('Esta cuenta ha entrado, pero no tiene permiso de administradora de Canal Puente. Entra con tu cuenta autorizada de fundadora.');return}
  const login=main?.querySelector('#'+loginFormId);if(login)login.remove();
  if(signin)signin.hidden=true;
- codeForm.hidden=false;message('Cuenta autorizada. Introduce tu código de acceso Canal Puente.');
+ if(resetForm)resetForm.hidden=true;codeForm.hidden=false;message('Cuenta autorizada. Introduce tu código de fundadora. Si no lo recuerdas, pulsa «No recuerdo mi código: crear uno nuevo».');
 }
 function recoveryParams(){
  const params=new URLSearchParams(location.search);
@@ -172,7 +172,7 @@ async function recoverySession(){
  return null;
 }
 async function showRecovery(){
- codeForm.hidden=true;if(signin)signin.hidden=true;
+ codeForm.hidden=true;if(resetForm)resetForm.hidden=true;if(signin)signin.hidden=true;
  message('Enlace seguro recibido. Comprobando tu sesión… Espera un momento.');
  let session=null;
  try{session=await recoverySession()}catch(error){showLogin(enEspanol(error,'El enlace seguro no se pudo comprobar. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.'));return}
@@ -214,7 +214,7 @@ codeForm.noValidate=true;ojo(codeForm.elements.code,'el código de acceso');
 codeForm.addEventListener('submit',async event=>{
  event.preventDefault();const button=codeForm.querySelector('button[type="submit"],button:not([type])');
  if(!codeForm.elements.code.value.trim()){message('Falta tu código de acceso de fundadora. Escríbelo y pulsa «Entrar en mi administración».');codeForm.elements.code.focus();return}
- if(codeForm.elements.code.value.trim().length<8){message('Tu código es demasiado corto: tiene que tener entre 8 y 16 números. Revísalo con el ojo.');codeForm.elements.code.focus();return}
+ if(!/^\d{8}$/.test(codeForm.elements.code.value.replace(/\s/g,''))){message('Tu código tiene que tener exactamente 8 números. Revísalo con el ojo.');codeForm.elements.code.focus();return}
  button.disabled=true;message('Comprobando tu código de fundadora… Espera un momento.');
  try{
   const token=await sessionToken();if(!token){showLogin('La sesión ha caducado. Inicia sesión de nuevo.');return}
@@ -225,4 +225,42 @@ codeForm.addEventListener('submit',async event=>{
  }catch(error){message(enEspanol(error,'No se pudo comprobar el código. Vuelve a intentarlo.'))}
  finally{button.disabled=false}
 });
+
+const codeForgot=$('code-forgot'),codeResetBack=$('code-reset-back');
+if(codeForgot&&resetForm)codeForgot.addEventListener('click',()=>{
+ codeForm.hidden=true;resetForm.hidden=false;
+ message('Crea tu código nuevo aquí, sin ponerlo por chat: contraseña actual, 8 números y repetirlos.');
+ resetForm.elements.password.focus();
+});
+if(codeResetBack&&resetForm)codeResetBack.addEventListener('click',()=>{
+ resetForm.hidden=true;codeForm.hidden=false;message('Introduce tu código de fundadora.');codeForm.elements.code.focus();
+});
+if(resetForm){
+ resetForm.noValidate=true;
+ ojo(resetForm.elements.password,'la contraseña actual');
+ ojo(resetForm.elements.code,'el código nuevo');
+ ojo(resetForm.elements.codeRepeat,'el código nuevo repetido');
+ resetForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=resetForm.querySelector('button[type="submit"],button:not([type])');
+  const password=resetForm.elements.password.value;
+  const code=resetForm.elements.code.value.replace(/\s/g,'');
+  const codeRepeat=resetForm.elements.codeRepeat.value.replace(/\s/g,'');
+  if(!password){message('Falta tu contraseña actual. Escríbela para crear tu código nuevo.');resetForm.elements.password.focus();return}
+  if(!/^\d{8}$/.test(code)){message('El código nuevo tiene que tener exactamente 8 números.');resetForm.elements.code.focus();return}
+  if(code!==codeRepeat){message('Los dos códigos no coinciden. Revísalos con el ojo.');resetForm.elements.codeRepeat.focus();return}
+  if(/^(\d)\1{7}$/.test(code)||code==='12345678'||code==='87654321'){message('Ese código es demasiado fácil de adivinar. Elige otros 8 números.');resetForm.elements.code.focus();return}
+  button.disabled=true;message('Creando tu código nuevo de forma segura… Espera un momento.');
+  try{
+   const token=await sessionToken();if(!token){showLogin('La sesión ha caducado. Inicia sesión de nuevo con tu contraseña.');return}
+   const response=await fetch('/api/portal/admin/code-reset',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({password,code,codeRepeat})});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw Error(data.error||'No se pudo crear el código nuevo. Espera un momento y vuelve a intentarlo.');
+   resetForm.elements.password.value='';resetForm.elements.code.value='';resetForm.elements.codeRepeat.value='';
+   message(data.message||'Código nuevo creado y guardado. Entrando en tu administración…');
+   location.replace('/administracion.html');
+  }catch(error){message(enEspanol(error,'No se pudo crear el código nuevo. Revisa tu contraseña y vuelve a intentarlo.'))}
+  finally{button.disabled=false}
+ });
+}
 })();

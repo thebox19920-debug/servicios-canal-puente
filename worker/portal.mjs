@@ -1,7 +1,7 @@
 import {testAdminApi} from './test-accounts.mjs';
 import {signingApi,signingList} from './signing.mjs';
 import {createContractDraft,saveContractDraft} from './contract-templates.mjs';
-import {adminUnlocked,adminUnlock} from './admin-access.mjs';
+import {adminUnlocked,adminUnlock,adminCodeReset} from './admin-access.mjs';
 import {oppServiceRules} from './opp.mjs';
 import {syncScpUserProfile} from './module-a-schema.mjs';
 const portalHeaders={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex,nofollow'};
@@ -35,6 +35,7 @@ async function portalApi(req,env,pathOverride=null){
  if(path.startsWith('admin/')&&!admin)return portalJSON({error:'Solo la administradora puede realizar esta acción.'},403);
  try{
  if(path==='admin/unlock'&&req.method==='POST')return adminUnlock(req,env);
+ if(path==='admin/code-reset'&&req.method==='POST')return adminCodeReset(req,env);
  // Reserved access only needs Supabase identity; keep its account check independent of portal tables and private storage.
  if(path==='me'&&req.method==='GET'&&url.searchParams.get('flow')==='reserved'){
   if(!admin)return portalJSON({identity:who,admin:false,adminIssue:env.SCP_ADMIN_GATE_ISSUE||'Esta cuenta no tiene permisos de Administración SCP.'});

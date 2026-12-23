@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS portal_admin_codes (
+  actor_id TEXT PRIMARY KEY NOT NULL,
+  code_hash TEXT NOT NULL,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
