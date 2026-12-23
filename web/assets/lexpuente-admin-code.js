@@ -136,6 +136,7 @@ function recoveryParams(){
 }
 async function recoverySession(){
  if(!db?.auth)throw Error('sin_conexion');
+ const previa=await db.auth.getSession().catch(()=>null);if(previa?.data?.session){history.replaceState(null,'','/butaina');return previa.data.session}
  const params=recoveryParams();
  const errorCode=params.get('error_code')||params.get('error')||'';
  if(errorCode)throw Error(errorCode+' '+(params.get('error_description')||''));

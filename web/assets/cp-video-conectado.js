@@ -107,9 +107,10 @@
     const caja = document.createElement('div');
     caja.className = 'cp-video';
     caja.id = 'cp-video-conectado';
+const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const opciones = esTitular
       ? Array.from(document.querySelectorAll('#anuncios article.ad')).map(a =>
-          '<option value="' + a.id + '">' + ((a.querySelector('h3') || {}).textContent || a.id) + '</option>').join('')
+          '<option value="' + esc(a.id) + '">' + esc((a.querySelector('h3') || {}).textContent || a.id) + '</option>').join('')
       : '<option value="oferta-especialista">Mi oferta y mi perfil</option>';
     caja.innerHTML = '<h3>🎬 Mi vídeo conectado: una sola vez</h3>'
       + '<p>Lo subes <strong>una vez aquí</strong> y queda conectado a tu '
@@ -157,7 +158,7 @@
       if (esTitular) { // anuncios creados después también entran en la lista
         const previo = sel2.value;
         sel2.innerHTML = Array.from(document.querySelectorAll('#anuncios article.ad')).map(a =>
-          '<option value="' + a.id + '">' + ((a.querySelector('h3') || {}).textContent || a.id) + '</option>').join('');
+          '<option value="' + esc(a.id) + '">' + esc((a.querySelector('h3') || {}).textContent || a.id) + '</option>').join('');
         sel2.value = previo;
       }
       if (!r) return;

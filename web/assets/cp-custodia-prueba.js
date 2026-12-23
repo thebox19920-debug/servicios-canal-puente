@@ -24,7 +24,8 @@ function transicion(r,accion,ahora){
   if(accion==='abrir-incidencia'){c.incidenciaAbierta=true;c.estado='mediacion-dinero-retenido';}
   else if(accion==='servicio-completo')c.servicioCompleto=true;
   else if(accion==='garantia-superada'){if(!c.servicioCompleto)return{ok:false,errores:['Primero el servicio completo: nunca liberar por fases.']};c.garantiaSuperada=true;}
-  else if(accion==='cierre-confirmado')c.cierreConfirmadoCliente=true;
+  else if(accion==='resolver-incidencia'){if(!c.incidenciaAbierta)return{ok:false,errores:['No hay incidencia abierta que resolver.']};c.incidenciaAbierta=false;c.estado='retenido-en-prueba';}
+  else if(accion==='cierre-confirmado'){if(!c.servicioCompleto||!c.garantiaSuperada)return{ok:false,errores:['Primero servicio completo y garantía; después tu cierre confirmado.']};c.cierreConfirmadoCliente=true;}
   else if(accion==='liberar'){
     if(c.incidenciaAbierta)return{ok:false,errores:['Incidencia abierta: el dinero sigue retenido en mediación.']};
     if(!c.servicioCompleto||!c.garantiaSuperada||!c.cierreConfirmadoCliente)
@@ -63,7 +64,7 @@ function init(){
     botones.innerHTML=!r?btn('Retener en custodia de prueba','crear')
       :btn('Abrir incidencia (mediación)','abrir-incidencia')+btn('Marcar servicio completo','servicio-completo')
       +btn('Marcar garantía superada','garantia-superada')+btn('Confirmar cierre (cliente)','cierre-confirmado')
-      +btn('Liberar en prueba','liberar')+btn('Devolver en prueba tras mediación','devolver');
+      +btn('Resolver incidencia a favor de seguir (mediación)','resolver-incidencia')+btn('Liberar en prueba','liberar')+btn('Devolver en prueba tras mediación','devolver');
     estado.textContent=msg||(r?('Estado: '+r.estado+' · '+r.importe+' € de prueba · sin dinero real.'):'Todavía no hay custodia de prueba.');
   }
   botones.addEventListener('click',e=>{

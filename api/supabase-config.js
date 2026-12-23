@@ -8,11 +8,13 @@ if(typeof code!=='string'||code.length!==16||!timingSafeEqual(createHash('sha256
 if(!['access','preview'].includes(action))return res.status(400).end()
 return res.json({ok:true,scope:'private-preview',expires:Date.now()+86400000})
 }
+const recoveryHits=new Map();
 async function adminRecovery(req,res){
 res.setHeader('Cache-Control','no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');
 const generic={ok:true,estado:'pedido',mensaje:'Pedido recibido. Si ese correo es el de tu cuenta de administradora, te llegará un enlace seguro. Revisa también correo no deseado o spam.'};
 if(req.method!=='POST'||!req.headers['content-type']?.startsWith('application/json'))return res.status(405).json({ok:false,estado:'metodo',mensaje:'No se pudo pedir el enlace.'});
 const email=String(req.body?.email||'').trim().toLowerCase();
+const hitKey=email+'|'+String(req.headers['x-forwarded-for']||'').split(',')[0];const lastHit=recoveryHits.get(hitKey)||0;if(Date.now()-lastHit<600000)return res.status(429).json({ok:false,estado:'limite',mensaje:'Ya se pidió un enlace hace poco. Revisa tu correo y espera 10 minutos antes de pedir otro.'});recoveryHits.set(hitKey,Date.now());
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return res.status(400).json({ok:false,estado:'correo',mensaje:'Escribe primero el correo de tu cuenta de administradora.'});
 const url=(process.env.SUPABASE_URL||'').replace(/\/$/,''),anon=process.env.SUPABASE_ANON_KEY||'',service=process.env.SUPABASE_SERVICE_ROLE_KEY||'';
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!anon||!service){console.error('cp_recovery_config_missing');return res.status(503).json({ok:false,estado:'servidor',mensaje:'La recuperación no está conectada en el servidor. Avísame y lo arreglo.'})}
@@ -60,20 +62,15 @@ try{
    }
   }
   if(!pool)return res.status(503).json({ok:false,estado:'servidor',mensaje:'No se pudo vincular tu perfil de administradora en el servidor. Avísame y lo arreglo.'});
+  if(!invited&&!(authUser.email_confirmed_at||authUser.confirmed_at))return res.json(generic);
   await pool.query(`insert into public.profiles (id,email,role,approval_status,is_subscribed,is_verified,display_name)
    values ($1,$2,'ADMIN','APPROVED',false,false,'Aina')
    on conflict (id) do update set email=excluded.email,role='ADMIN',approval_status='APPROVED',is_subscribed=false,is_verified=false,display_name=coalesce(nullif(public.profiles.display_name,''),'Aina'),updated_at=now()`,[authUser.id,email]);
   console.log('cp_founder_linked',JSON.stringify({invited,confirmed:!!(authUser.email_confirmed_at||authUser.confirmed_at)}));
   if(invited)return res.json({ok:true,estado:'cuenta_creada_enlace_enviado',mensaje:'Tu correo ya figura como administradora de Canal Puente. Te hemos enviado un enlace seguro a ese correo: ábrelo y pon tu contraseña nueva viéndola con el ojo. Revisa también correo no deseado o spam y busca «Canal Puente» o «Supabase».'});
-  if(!(authUser.email_confirmed_at||authUser.confirmed_at)){
-   const confirm=await fetch(url+'/auth/v1/admin/users/'+encodeURIComponent(authUser.id),{method:'PUT',headers:{...serviceHeaders,'Content-Type':'application/json'},body:JSON.stringify({email_confirm:true}),signal:AbortSignal.timeout(5000)});
-   console.log('cp_founder_confirm',JSON.stringify({status:confirm.status}));
-   if(!confirm.ok)return res.status(502).json({ok:false,estado:'confirmar_cuenta',mensaje:'Tu perfil de administradora ya está vinculado, pero no se pudo confirmar tu correo para enviar el enlace. Avísame y lo arreglo.'});
-   confirmed=true;
-  }
+  if(!(authUser.email_confirmed_at||authUser.confirmed_at))return res.json(generic);
  }else{
-  if(!authUser)return res.json({ok:true,estado:'sin_cuenta',mensaje:'Ese correo no figura como cuenta de administradora en Supabase, por eso no llega ningún enlace. Escribe tu correo de administradora y pulsa una sola vez.'});
-  if(!confirmed)return res.json({ok:true,estado:'sin_confirmar',mensaje:'Esa cuenta existe en Supabase pero su correo no está confirmado, por eso no llega el enlace. Hay que confirmarla en Supabase antes de recuperar la contraseña.'});
+  if(!authUser||!confirmed||!adminMatch)return res.json(generic);
  }
  const recover=await fetch(url+'/auth/v1/recover?redirect_to='+encodeURIComponent(redirect),{method:'POST',headers:{apikey:anon,'Content-Type':'application/json'},body:JSON.stringify({email}),signal:AbortSignal.timeout(5000)});
  const detail=await recover.json().catch(()=>({}));
