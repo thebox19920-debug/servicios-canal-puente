@@ -84,6 +84,8 @@
       errores.push('La foto del ' + lado + ' es demasiado pequeña para leerse. Acércate y hazla de nuevo.');
     if (typeof meta.varianza === 'number' && meta.varianza < 120)
       errores.push('La foto del ' + lado + ' se ve en blanco o sin detalle: no parece un documento. Hazla de nuevo con buena luz.');
+    if (typeof meta.detalle === 'number' && meta.detalle < 0.01)
+      errores.push('Esa foto no parece el ' + lado + ' de un DNI o NIE: no se ven las letras y datos de una tarjeta. Una foto de una mesa o de casa no vale. Haz la foto al documento original, entero y legible.');
     return errores;
   }
   function evaluarDocumentos(ma, mr) {
@@ -99,12 +101,14 @@
     try {
       const bmp = await createImageBitmap(file);
       meta.width = bmp.width; meta.height = bmp.height;
-      const c = document.createElement('canvas'); c.width = 80; c.height = Math.max(1, Math.round(80 * bmp.height / bmp.width));
+      const c = document.createElement('canvas'); c.width = 160; c.height = Math.max(1, Math.round(160 * bmp.height / bmp.width));
       const ctx = c.getContext('2d'); ctx.drawImage(bmp, 0, 0, c.width, c.height);
       const px = ctx.getImageData(0, 0, c.width, c.height).data;
-      let suma = 0, suma2 = 0, n = 0;
-      for (let i = 0; i < px.length; i += 16) { const g = (px[i] + px[i+1] + px[i+2]) / 3; suma += g; suma2 += g * g; n++; }
-      const media = suma / n; meta.varianza = suma2 / n - media * media;
+      let suma = 0, suma2 = 0, n = 0, bordes = 0, pares = 0;
+      const gris = i => (px[i] + px[i+1] + px[i+2]) / 3;
+      for (let i = 0; i < px.length; i += 16) { const g = gris(i); suma += g; suma2 += g * g; n++; }
+      for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width - 1; x++) { const i = (y * c.width + x) * 4; pares++; if (Math.abs(gris(i) - gris(i + 4)) > 28) bordes++; }
+      const media = suma / n; meta.varianza = suma2 / n - media * media; meta.detalle = pares ? bordes / pares : 0;
       meta.huella = await huella(file.name + ':' + file.size + ':' + bmp.width + 'x' + bmp.height + ':' + Math.round(media * 10));
       if (bmp.close) bmp.close();
     } catch (e) { /* sin meta: evaluarDocumento pedirá repetirla */ }
