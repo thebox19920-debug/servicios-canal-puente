@@ -91,6 +91,7 @@ function showLogin(text=''){
   try{url=new URL(texto)}catch{message('Ese texto no es un enlace completo. Copia la dirección entera de arriba del navegador y pégala aquí, sin escribir tu contraseña por chat.');pegar.focus();return}
   const q=new URLSearchParams(url.search),h=new URLSearchParams(url.hash.replace(/^#/,''));
   for(const [k,v] of h)if(!q.has(k))q.set(k,v);
+  if(!q.has('token_hash')&&q.has('token'))q.set('token_hash',q.get('token'));
   if(!q.has('access_token')&&!q.has('token_hash')&&!q.has('code')){message('En ese enlace no viene la llave segura. Pega el enlace completo que te llegó por correo, tal cual, sin recortarlo.');pegar.focus();return}
   pegar.value='';pegarBtn.disabled=true;message('Enlace recibido. Comprobando tu sesión segura… Espera un momento.');
   history.replaceState(null,'','/butaina#'+q.toString());
