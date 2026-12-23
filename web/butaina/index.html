@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administración Canal Puente · Acceso reservado</title><meta property="og:site_name" content="Canal Puente: plataforma integral de servicios"><meta property="og:title" content="Canal Puente: plataforma integral de servicios"><meta property="og:image" content="https://servicios-canal-puente-pi.vercel.app/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii"><link rel="icon" href="/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii"><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administración Canal Puente · Acceso reservado</title><meta property="og:site_name" content="Canal Puente: plataforma integral de servicios"><meta property="og:title" content="Canal Puente: plataforma integral de servicios"><meta property="og:image" content="https://servicios-canal-puente-pi.vercel.app/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii"><link rel="icon" href="/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii"><link rel="manifest" href="/butaina/manifest.webmanifest"><meta name="theme-color" content="#002e2e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Administradora"><link rel="apple-touch-icon" href="/assets/app-admin/apple-touch-icon.png"><style>
 *{box-sizing:border-box}body{margin:0;background:#002e2e;color:#fff9e9;font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.5}
 .cp-admin{max-width:640px;margin:0 auto;padding:2rem 1.25rem 3rem;text-align:center}
 .cp-admin .logo{display:block;margin:0 auto 1rem;max-width:320px;width:80%}
@@ -18,14 +18,32 @@
 .cp-admin summary{font-size:1.15rem;font-weight:700;cursor:pointer;min-height:3rem}
 .cp-admin .volver{display:inline-block;margin-top:1rem;color:#ffda8b;font-size:1.2rem;font-weight:700}
 .cp-admin footer{margin-top:2rem;font-size:1rem;color:#fff9e9}
+.cp-admin .instalar{text-align:left;background:#0a4545;border:3px solid #ffda8b;border-radius:1.25rem;padding:1.5rem;margin:0 0 1.5rem}
+.cp-admin .instalar h2{color:#ffda8b}
+.cp-admin .instalar ol{font-size:1.25rem;line-height:1.55;margin:.6rem 0;padding-left:1.6rem}
+.cp-admin .instalar li{margin:.55rem 0}
+.cp-admin .instalar .aviso{font-size:1.2rem;font-weight:700}
+#instalar-admin-boton{background:#ffda8b;color:#002e2e;min-height:4.5rem;font-size:1.45rem}
 </style></head><body><main class="cp-admin">
 <a class="logo" href="/" aria-label="Canal Puente, volver a la portada"><img src="/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii" alt="Canal Puente: plataforma integral de servicios"></a>
 <p class="eyebrow">🔒 Acceso reservado</p>
 <h1>Administración<br>Canal Puente</h1>
 <p class="sub">Puerta privada de la fundadora. Solo administración.</p>
+<section id="instalar-admin" class="instalar" aria-label="Poner mi botón en el móvil">
+<h2>📱 Mi botón en tu móvil</h2>
+<button id="instalar-admin-boton" type="button" hidden>Añadir a mi pantalla</button>
+<p id="instalar-admin-estado" class="aviso" role="status" aria-live="polite">Si no sale el botón dorado, haz estos pasos en tu Samsung:</p>
+<ol>
+<li>Abre esta página en <strong>Chrome</strong>, no dentro de WhatsApp. Si estás en WhatsApp, toca los tres puntos de arriba y elige abrir en Chrome o en el navegador.</li>
+<li>En Chrome, toca los <strong>tres puntos ⋮</strong> de arriba a la derecha.</li>
+<li>Toca <strong>«Añadir a pantalla de inicio»</strong> o <strong>«Instalar aplicación»</strong>.</li>
+<li>Toca <strong>«Añadir»</strong> o <strong>«Instalar»</strong>. Queda un icono que dice <strong>«Administradora»</strong>.</li>
+</ol>
+<p>Si usas el navegador de Samsung: toca el menú <strong>☰</strong> de abajo y luego <strong>«Añadir página a» → «Pantalla de inicio»</strong>.</p>
+</section>
 <p id="code-status" role="status" aria-live="polite">Comprobando tu cuenta…</p>
 <a id="code-signin" class="volver" href="/iniciar-sesion.html" hidden>Iniciar sesión en Canal Puente</a>
 <form id="code-form" class="notice" hidden><label>Tu código de fundadora<input name="code" type="password" inputmode="numeric" autocomplete="off" minlength="8" maxlength="16" required></label><button>Entrar en mi administración</button><p>Cuenta autorizada y código. El acceso se desbloquea durante 30 minutos.</p></form>
 <a class="volver" href="/">← Volver a la portada</a>
 <footer>Canal Puente · Acceso privado de administración.</footer>
-</main><script src="/api/supabase-config" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="/assets/scp-supabase-app.js" defer></script><script src="/assets/lexpuente-admin-code.js?v=20261223-puerta-admin-v10" defer></script></body></html>
+</main><script src="/api/supabase-config" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="/assets/scp-supabase-app.js" defer></script><script src="/assets/lexpuente-admin-code.js?v=20261223-puerta-admin-v10" defer></script><script src="/assets/cp-instalar-admin.js?v=20261223-boton-instalable-v1" defer></script></body></html>
