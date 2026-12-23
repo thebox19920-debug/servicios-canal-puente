@@ -37,7 +37,7 @@ function showLogin(text=''){
   message(text||'No se ha podido cargar el formulario automático. Usa «Iniciar sesión en Canal Puente» para continuar.');
   return;
  }
- const box=document.createElement('form');box.id=loginFormId;box.className='notice';box.noValidate=true;
+ const box=document.createElement('form');box.id=loginFormId;box.className='notice cp-recuperacion-nueva';box.noValidate=true;
  const emailLabel=document.createElement('label');emailLabel.textContent='Correo electrónico';
  const email=document.createElement('input');email.type='email';email.name='email';email.autocomplete='username';email.required=true;emailLabel.append(email);
  const passLabel=document.createElement('label');passLabel.textContent='Contraseña';
@@ -95,7 +95,7 @@ function showLogin(text=''){
   if(!q.has('token_hash')&&q.has('token'))q.set('token_hash',q.get('token'));
   if(!q.has('access_token')&&!q.has('token_hash')&&!q.has('code')){message('En ese enlace no viene la llave segura. Pega el enlace completo que te llegó por correo, tal cual, sin recortarlo.');pegar.focus();return}
   pegar.value='';pegarBtn.disabled=true;message('Enlace recibido. Comprobando tu sesión segura… Espera un momento.');
-  history.replaceState(null,'','/butaina#'+q.toString());
+  history.replaceState(null,'','/butaina/#'+q.toString());
   try{await showRecovery()}catch{showLogin('El enlace seguro ha caducado o ya se usó. No pidas otro todavía: avísame y lo miramos sin gastar intentos.')}
   finally{pegarBtn.disabled=false}
  });
@@ -136,8 +136,7 @@ function recoveryParams(){
 }
 async function recoverySession(){
  if(!db?.auth)throw Error('sin_conexion');
- const previa=await db.auth.getSession().catch(()=>null);if(previa?.data?.session){history.replaceState(null,'','/butaina');return previa.data.session}
- const params=recoveryParams();
+ const params=recoveryParams();const hayLlave=params.has('code')||params.has('token_hash')||params.has('access_token');if(!hayLlave){const previa=await db.auth.getSession().catch(()=>null);if(previa?.data?.session){history.replaceState(null,'','/butaina/');return previa.data.session}}
  const errorCode=params.get('error_code')||params.get('error')||'';
  if(errorCode)throw Error(errorCode+' '+(params.get('error_description')||''));
  const code=params.get('code');
@@ -173,8 +172,8 @@ async function showRecovery(){
  let session=null;
  try{session=await recoverySession()}catch(error){showLogin(enEspanol(error,'El enlace seguro no se pudo comprobar. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.'));return}
  if(!session){showLogin('El enlace seguro ha caducado o ya se usó. Escribe tu correo y pulsa «He olvidado mi contraseña» para pedir otro.');return}
- const loginViejo=main?.querySelector('#'+loginFormId);if(loginViejo)loginViejo.remove();
- const box=document.createElement('form');box.className='notice';box.noValidate=true;
+ const loginViejo=main?.querySelector('#'+loginFormId);if(loginViejo)loginViejo.remove();main?.querySelectorAll('.cp-recuperacion-nueva').forEach(x=>x.remove());
+ const box=document.createElement('form');box.className='notice cp-recuperacion-nueva';box.noValidate=true;
  const h=document.createElement('h2');h.textContent='Pon tu contraseña nueva';
  const nota=document.createElement('p');nota.textContent='Escríbela aquí, en esta página segura. Nunca la pongas por chat. Al menos 12 caracteres, con mayúscula, minúscula y número.';
  const l1=document.createElement('label');l1.textContent='Contraseña nueva';const p1=document.createElement('input');p1.type='password';p1.autocomplete='new-password';l1.append(p1);
@@ -190,7 +189,7 @@ async function showRecovery(){
   try{
    const {error}=await db.auth.updateUser({password:p1.value});
    if(error)throw error;
-   box.remove();history.replaceState(null,'','/butaina');
+   box.remove();history.replaceState(null,'','/butaina/');
    message('Contraseña nueva guardada de verdad. Ahora comprobamos tu cuenta y te pedirá tu código de fundadora.');
    await verifyAccount();
   }catch(error){message(enEspanol(error,'No se pudo guardar. El enlace puede haber caducado: pide otro con «He olvidado mi contraseña».'))}
@@ -202,7 +201,7 @@ if(entrada.get('recuperar')==='1'||entrada.has('code')||entrada.has('token_hash'
 else verifyAccount().catch(error=>showLogin(enEspanol(error,'No se pudo comprobar tu cuenta. Inicia sesión y vuelve a intentarlo.')));
 codeForm.noValidate=true;ojo(codeForm.elements.code,'el código de acceso');
 codeForm.addEventListener('submit',async event=>{
- event.preventDefault();const button=codeForm.querySelector('button');
+ event.preventDefault();const button=codeForm.querySelector('button[type="submit"],button:not([type])');
  if(!codeForm.elements.code.value.trim()){message('Falta tu código de acceso de fundadora. Escríbelo y pulsa «Entrar en mi administración».');codeForm.elements.code.focus();return}
  if(codeForm.elements.code.value.trim().length<8){message('Tu código es demasiado corto: tiene que tener entre 8 y 16 números. Revísalo con el ojo.');codeForm.elements.code.focus();return}
  button.disabled=true;message('Comprobando tu código de fundadora… Espera un momento.');

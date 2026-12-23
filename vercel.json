@@ -7,7 +7,17 @@
   "redirects": [
     {
       "source": "/acceso-scp.html",
-      "destination": "/butaina",
+      "destination": "/butaina/",
+      "permanent": false
+    },
+    {
+      "source": "/acceso-scp",
+      "destination": "/butaina/",
+      "permanent": false
+    },
+    {
+      "source": "/butaina",
+      "destination": "/butaina/",
       "permanent": false
     }
   ],
@@ -19,10 +29,6 @@
     {
       "source": "/api/portal/admin/:path*",
       "destination": "/api/portal-admin?__scp_path=admin/:path*"
-    },
-    {
-      "source": "/butaina",
-      "destination": "/butaina/index.html"
     },
     {
       "source": "/contratar",

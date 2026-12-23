@@ -45,7 +45,7 @@ try{
  let confirmed=!!(authUser?.email_confirmed_at||authUser?.confirmed_at);
  console.log('cp_recovery_check',JSON.stringify({adminMatch,authUser:!!authUser,confirmed,authStatus,profilesStatus:profilesResponse.status,isFounder}));
  if(authStatus>=500||(!profilesResponse.ok&&!authUser&&!isFounder))return res.status(502).json({ok:false,estado:'servidor_'+profilesResponse.status+'_'+authStatus,mensaje:'No se pudo comprobar tu cuenta en Supabase. Avísame y lo arreglo.'});
- const redirect='https://servicios-canal-puente-pi.vercel.app/butaina';
+ const redirect='https://servicios-canal-puente-pi.vercel.app/butaina/';
  if(isFounder){
   let invited=false;
   if(!authUser){
