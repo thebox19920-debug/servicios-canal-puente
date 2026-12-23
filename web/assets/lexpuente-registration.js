@@ -7,7 +7,7 @@ const safeText=(node,text)=>{node.textContent=text};
 function setEntryCopy(t){const heading=$('registration-heading'),intro=$('registration-intro');if(!heading||!intro)return;if(t==='titular'){heading.textContent=requestService?'Registra tu solicitud de servicio':'Registro de Usuario Titular';intro.textContent=requestService?'Completa tus datos y cuéntanos qué servicio buscas. Canal Puente revisará el alta y te indicará los siguientes pasos.':'Solicita el alta. Tu cuenta solo se activa cuando Canal Puente aprueba la solicitud.'}else if(t==='especialista'){heading.textContent='Registro de Usuario Especialista';intro.textContent='Solicita el alta profesional. Tu cuenta solo se activa cuando Canal Puente revisa y aprueba la solicitud.'}else{heading.textContent='Elige cómo registrarte';intro.textContent='Crea tu perfil de Usuario Titular para contratar servicios o presenta tu actividad para colaborar con Canal Puente.'}}
 function showChoice(){setEntryCopy('');choices.hidden=false;authPanel.hidden=true;holderFlow.hidden=true;specialistFlow.hidden=true;state.textContent='';}
 function showFlow(t){choices.hidden=true;authPanel.hidden=true;holderFlow.hidden=t!=='titular';specialistFlow.hidden=t!=='especialista';}
-function signInUrl(){return '/signin-with-chatgpt?return_to='+encodeURIComponent(location.pathname+location.search)}
+function signInUrl(){return '/iniciar-sesion.html'}
 function setResult(target,title,body,linkText,href){target.replaceChildren();const h=document.createElement('h3'),p=document.createElement('p');h.textContent=title;p.textContent=body;target.append(h,p);if(linkText&&href){const a=document.createElement('a');a.href=href;a.textContent=linkText;target.append(a)}target.hidden=false}
 async function request(path,body,options={}){const headers={...(options.headers||{})};if(body&&!(body instanceof File)){headers['Content-Type']='application/json'}const response=await fetch('/api/portal/'+path,{method:options.method|| (body?'POST':'GET'),credentials:'same-origin',cache:'no-store',headers,body:body instanceof File?body:body?JSON.stringify(body):undefined});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||'No se ha podido guardar la solicitud.');return data}
 function formValues(form){const data={};for(const [key,value] of new FormData(form).entries())if(typeof value==='string')data[key]=value.trim();return data}
@@ -31,7 +31,7 @@ async function begin(t){
    statusMessage('Tu solicitud ya aparece como pendiente de revisión. Puedes completar o actualizar los datos y documentos antes de que se revise.');
   }else statusMessage('Completa los datos para enviar tu solicitud.');
  }catch(error){
-  if(/Inicia sesión|acceder/i.test(error.message)||error.message.includes('no disponible')){authPanel.hidden=false;holderFlow.hidden=true;specialistFlow.hidden=true;signin.hidden=false;statusMessage('Identifícate con ChatGPT y volverás aquí para completar tu perfil Canal Puente.');}
+  if(/Inicia sesión|acceder/i.test(error.message)||error.message.includes('no disponible')){authPanel.hidden=false;holderFlow.hidden=true;specialistFlow.hidden=true;signin.hidden=false;statusMessage('Entra a tu Cuenta Canal Puente y volverás aquí para completar tu perfil.');}
   else{statusMessage(error.message);}
  }
 }

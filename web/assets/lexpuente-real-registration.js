@@ -17,7 +17,7 @@ window.lexpuenteRegistrationSaved=input=>{
  const credentials=document.createElement('section');credentials.className='portal-item';
  const credentialsHeading=document.createElement('h3');credentialsHeading.textContent='Datos de acceso';
  const username=document.createElement('p');username.textContent='Usuario: '+(input.email||'');
- const password=document.createElement('p');password.textContent='Contraseña: no hay una contraseña local de Canal Puente. El especialista inicia sesión con ChatGPT usando este mismo correo.';
+ const password=document.createElement('p');password.textContent='Contraseña: entra con este correo y la contraseña que creó en Canal Puente.';
  const loginUrl=new URL('/iniciar-sesion.html',location.origin).href;
  const login=document.createElement('p');login.textContent='Enlace para iniciar sesión: '+loginUrl;
  credentials.append(credentialsHeading,username,password,login);
@@ -38,7 +38,7 @@ window.lexpuenteRegistrationSaved=input=>{
  const copyLogin=document.createElement('button');copyLogin.type='button';copyLogin.textContent='Copiar enlace de acceso';
  copyLogin.onclick=async()=>{try{await navigator.clipboard.writeText(loginUrl);copyLogin.textContent='Enlace copiado'}catch{window.prompt('Copia este enlace de acceso:',loginUrl)}};
  const prepareEmail=document.createElement('a');prepareEmail.className='button';prepareEmail.textContent='Preparar correo de acceso';
- prepareEmail.href='mailto:'+encodeURIComponent(input.email||'')+'?subject='+encodeURIComponent('Acceso a Canal Puente')+'&body='+encodeURIComponent('Hola '+(input.name||'')+',\n\nTu cuenta de Usuario Especialista de Canal Puente ya está dada de alta. Para entrar, inicia sesión con ChatGPT usando este correo: '+(input.email||'')+'.\n\nEnlace de acceso: '+loginUrl+'\n\nSSP');
+ prepareEmail.href='mailto:'+encodeURIComponent(input.email||'')+'?subject='+encodeURIComponent('Acceso a Canal Puente')+'&body='+encodeURIComponent('Hola '+(input.name||'')+',\n\nTu cuenta de Usuario Especialista de Canal Puente ya está dada de alta. Para entrar, usa tu Cuenta Canal Puente con este correo: '+(input.email||'')+'.\n\nEnlace de acceso: '+loginUrl+'\n\nSSP');
  actions.append(openProfile,copyLogin,prepareEmail);box.append(heading,name,state,signature,credentials,note,actions);
  form.hidden=true;box.hidden=false;box.tabIndex=-1;box.focus({preventScroll:true});box.scrollIntoView({block:'start',behavior:'smooth'});
 };

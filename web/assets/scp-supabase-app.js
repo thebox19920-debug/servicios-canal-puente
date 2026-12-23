@@ -43,7 +43,7 @@ function loginForm(parent,{mode='login',role=null,redirect=true}={}){
 }
 async function currentUser(){const {data,error}=await db.auth.getUser();if(error)throw error;return data.user}
 async function getMyProfile(user=null){user=user||await currentUser();if(!user)return null;const {data,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;return data}
-function authNavigation(){const nav=$('portal-account-navigation');if(!nav)return;nav.hidden=false;const signout=nav.querySelector('a[href*="signout-with-chatgpt"]');if(signout){signout.href='/iniciar-sesion.html';signout.addEventListener('click',async e=>{e.preventDefault();await db.auth.signOut();location.replace('/iniciar-sesion.html')})}}
+function authNavigation(){const nav=$('portal-account-navigation');if(!nav)return;nav.hidden=false;const signout=nav.querySelector('a[href*="iniciar-sesion.html"]');if(signout){signout.href='/iniciar-sesion.html';signout.addEventListener('click',async e=>{e.preventDefault();await db.auth.signOut();location.replace('/iniciar-sesion.html')})}}
 
 async function registrationPage(){
   const status=$('registration-status'),choice=$('registration-choice'),auth=$('registration-auth'),holder=$('holder-flow'),specialist=$('specialist-flow');
