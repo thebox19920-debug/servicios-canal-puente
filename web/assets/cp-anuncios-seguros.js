@@ -25,7 +25,7 @@
     const limpio = norm(t);
     return /(whatsapp|wasap|telegram|llamame|mi numero|mi telefono|mi movil|por fuera)/.test(limpio)
       || /[a-z0-9._%+-]+\s*(?:@|\sarroba\s)\s*[a-z0-9.-]+\s*(?:\.|\spunto\s)\s*[a-z]{2,}/.test(limpio)
-      || t.replace(/\D/g, '').length >= 9;
+      || /(?:\d[\s.-]?){9,}/.test(t);
   }
   /* Precio en euros: "700–1.100 €", "40-70", "120 €". Fuera 0, negativos y basura. */
   function validarPrecio(precio) {

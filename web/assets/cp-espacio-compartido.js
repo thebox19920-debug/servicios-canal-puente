@@ -25,14 +25,16 @@
     if (/(\+?34[\s.-]?)?[6789](?:[\s.-]?\d){8}\b/.test(t)) return true;
     if (digitos.length >= 9 && /(telefono|movil|numero|llamame|whats|wasap|telegram)/.test(t)) return true;
     if (/[^\s@]+@[^\s@]+\.[^\s@]+/.test(t)) return true;
-    if (/\b(arroba)\b.*\b(punto)\b/.test(t)) return true;
+    if (/\b(arroba)\b/.test(t)) return true;
     if (/\b(whatsapp|wasap|telegram|llamame|mi numero|mi telefono|mi movil|por fuera|fuera de canal puente|pagame fuera|en efectivo fuera)\b/.test(t)) return true;
     return false;
   }
   function matchPagado(s) {
     const m = leer(s, CLAVE_MATCH);
-    if (!m || !m.pagado) return null;
-    return m;
+    if (!m) return null;
+    if (m.pagado) return m;
+    const sol = Array.isArray(m.solicitudes) ? m.solicitudes.find(x => x && x.estado === 'pagado') : null;
+    return sol ? Object.assign({}, sol, { pagado: true, anuncioId: sol.anuncioId || sol.adId || m.anuncioId || null }) : null;
   }
   function anuncioActivo(s, anuncioId) {
     const lista = leer(s, CLAVE_ANUNCIOS);
