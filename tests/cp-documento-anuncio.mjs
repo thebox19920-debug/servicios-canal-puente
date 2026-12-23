@@ -30,7 +30,7 @@ const demo = readFileSync(new URL('../web/cuenta-titular-demo.html', import.meta
 assert.ok(!demo.includes("location.href='/#publicaciones'"), 'Ver mi anuncio sigue yendo a inicio');
 assert.ok(demo.includes('cp-anuncio-pendiente-v1') && demo.includes('Mi anuncio'));
 assert.ok(demo.includes('no parece el ') && demo.includes('misma foto como anverso'));
-assert.ok(demo.includes('canal-puente-logo-orbital-iii.svg') && !demo.includes("'Registro seguro'"));
+assert.ok(demo.includes('canal-puente-logo-orbital-iii-oro.svg') && !demo.includes("'Registro seguro'"));
 assert.ok(demo.includes('Volver a la portada') && demo.includes('detalle<0.01'));
 const titular = readFileSync(new URL('../web/cuenta-titular.html', import.meta.url),'utf8');
 assert.ok(titular.includes('Ver mi anuncio') && titular.includes("querySelectorAll('.row .muted')[1].textContent=sector"));

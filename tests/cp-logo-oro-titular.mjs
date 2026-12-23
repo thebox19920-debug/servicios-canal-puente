@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const titular = readFileSync(new URL('../web/cuenta-titular-demo.html', import.meta.url), 'utf8');
+const portada = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
+const oro = readFileSync(new URL('../web/assets/canal-puente-logo-orbital-iii-oro.svg', import.meta.url), 'utf8');
+assert.match(titular, /canal-puente-logo-orbital-iii-oro\.svg\?v=20261223-oro-titular/);
+assert.doesNotMatch(portada, /canal-puente-logo-orbital-iii-oro/);
+assert.match(oro, /linearGradient id="oro"/);
+assert.match(oro, /#FFD700/);
+assert.doesNotMatch(oro, /#FFF9E9/i);
+assert.match(oro, /@keyframes orbita/);
+assert.match(oro, /animation:orbita/);
+assert.match(oro, /\.texto g\{fill:#FFE98A;stroke:#FFD700;stroke-width:7/);
+assert.match(oro, /prefers-reduced-motion/);
+console.log('cp-logo-oro-titular OK');
