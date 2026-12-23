@@ -41,7 +41,7 @@ function showLogin(text=''){
  const email=document.createElement('input');email.type='email';email.name='email';email.autocomplete='username';email.required=true;emailLabel.append(email);
  const passLabel=document.createElement('label');passLabel.textContent='Contraseña';
  const pass=document.createElement('input');pass.type='password';pass.name='password';pass.autocomplete='current-password';pass.required=true;passLabel.append(pass);
- const button=document.createElement('button');button.type='submit';button.textContent='Iniciar sesión';
+ const button=document.createElement('button');button.type='submit';button.textContent='Entrar en mi administración';
  const forgot=document.createElement('button');forgot.type='button';forgot.textContent='He olvidado mi contraseña';forgot.style.cssText='min-height:3.5rem;font-size:1.15rem;font-weight:700;cursor:pointer';
  const nota=document.createElement('p');nota.textContent='¿No recuerdas tu contraseña? Pulsa «He olvidado mi contraseña»: es la puerta normal, sin pegar enlaces raros.';
  const rec=document.createElement('section');rec.hidden=true;rec.setAttribute('aria-label','Recuperar mi contraseña');
@@ -52,15 +52,15 @@ function showLogin(text=''){
  const enviar=document.createElement('button');enviar.type='button';enviar.textContent='Enviarme el enlace';enviar.style.cssText='min-height:4rem;font-size:1.3rem;font-weight:800;cursor:pointer;width:100%';
  const recAviso=document.createElement('p');recAviso.setAttribute('role','status');recAviso.setAttribute('aria-live','polite');recAviso.style.cssText='font-size:1.2rem;font-weight:700;line-height:1.5';
  const volver=document.createElement('button');volver.type='button';volver.textContent='Volver a iniciar sesión';volver.style.cssText='min-height:3.5rem;font-size:1.15rem;font-weight:700;cursor:pointer';
- const rescate=document.createElement('section');rescate.setAttribute('aria-label','Pega aquí el enlace copiado');rescate.style.cssText='margin:0 0 1.5rem;padding:1.25rem;border:4px solid #ffda8b;border-radius:1rem;font-size:1.25rem;line-height:1.5';
- const rescateTitulo=document.createElement('h2');rescateTitulo.textContent='Pega aquí el enlace copiado';rescateTitulo.style.cssText='font-size:2rem;line-height:1.2;margin:0 0 .75rem';
+ const rescate=document.createElement('details');rescate.setAttribute('aria-label','Pega aquí el enlace copiado');
+ const rescateTitulo=document.createElement('summary');rescateTitulo.textContent='Solo si el enlace del correo abre una página que no carga: pega aquí el enlace copiado';
  const pegarNota=document.createElement('p');pegarNota.textContent='Si ya copiaste el enlace de la página que no carga, pégalo en esta caja grande. No pidas otro correo.';pegarNota.style.cssText='font-size:1.3rem;font-weight:700;line-height:1.5';
  const pegarLabel=document.createElement('label');pegarLabel.textContent='Enlace copiado';pegarLabel.style.cssText='font-size:1.3rem;font-weight:800';
  const pegar=document.createElement('input');pegar.type='text';pegar.autocomplete='off';pegar.placeholder='Pega el enlace completo aquí';pegar.style.cssText='min-height:4.5rem;font-size:1.3rem;width:100%';pegarLabel.append(pegar);
  const pegarBtn=document.createElement('button');pegarBtn.type='button';pegarBtn.textContent='Usar este enlace y poner mi contraseña nueva';pegarBtn.style.cssText='min-height:4.5rem;font-size:1.35rem;font-weight:800;cursor:pointer;width:100%';
  rescate.append(rescateTitulo,pegarNota,pegarLabel,pegarBtn);
  rec.append(recH,recPasos,recLabel,enviar,recAviso,volver);
- box.append(rescate,emailLabel,passLabel,button,forgot,nota,rec);main.insertBefore(box,codeForm);ojo(pass,'la contraseña');
+ box.append(emailLabel,passLabel,button,forgot,nota,rec,rescate);main.insertBefore(box,codeForm);ojo(pass,'la contraseña');
  let frenoTimer=null;
  function actualizarFreno(){
   const ultimo=Number(localStorage.getItem('cp-ultimo-enlace-admin')||0),resta=600000-(Date.now()-ultimo);
@@ -113,7 +113,7 @@ function showLogin(text=''){
   }catch(error){message(enEspanol(error,'No se pudo iniciar sesión. Revisa tu correo y tu contraseña y vuelve a intentarlo.'))}
   finally{button.disabled=false}
  });
- if(text)message(text);else message('Arriba tienes la caja grande «Pega aquí el enlace copiado». O inicia sesión con tu cuenta Canal Puente.');
+ if(text)message(text);else message('Inicia sesión con tu correo y tu contraseña de administradora.');
 }
 async function verifyAccount(){
  const token=await sessionToken();
