@@ -43,12 +43,49 @@ function showLogin(text=''){
  const pass=document.createElement('input');pass.type='password';pass.name='password';pass.autocomplete='current-password';pass.required=true;passLabel.append(pass);
  const button=document.createElement('button');button.type='submit';button.textContent='Iniciar sesión';
  const forgot=document.createElement('button');forgot.type='button';forgot.textContent='He olvidado mi contraseña';forgot.style.cssText='min-height:3.5rem;font-size:1.15rem;font-weight:700;cursor:pointer';
- const nota=document.createElement('p');nota.textContent='Pulsa «He olvidado mi contraseña» y te llegará un enlace seguro a tu correo para poner tu contraseña nueva viéndola con el ojo.';
- const pegarNota=document.createElement('p');pegarNota.textContent='Si el enlace del correo te llevó a una página que no carga, no pidas otro: copia esa dirección completa de arriba del navegador y pégala aquí.';pegarNota.style.cssText='font-size:1.15rem;font-weight:700;line-height:1.45';
+ const nota=document.createElement('p');nota.textContent='¿No recuerdas tu contraseña? Pulsa «He olvidado mi contraseña»: es la puerta normal, sin pegar enlaces raros.';
+ const rec=document.createElement('section');rec.hidden=true;rec.setAttribute('aria-label','Recuperar mi contraseña');
+ const recH=document.createElement('h2');recH.textContent='Recuperar mi contraseña';recH.style.cssText='font-size:1.8rem;line-height:1.2';
+ const recPasos=document.createElement('p');recPasos.textContent='1. Escribe tu correo de administradora. 2. Pulsa «Enviarme el enlace». 3. Abre el enlace que te llegue por correo: volverá a esta misma página para poner tu contraseña nueva viéndola con el ojo.';recPasos.style.cssText='font-size:1.2rem;font-weight:700;line-height:1.5';
+ const recLabel=document.createElement('label');recLabel.textContent='Tu correo de administradora';
+ const recEmail=document.createElement('input');recEmail.type='email';recEmail.autocomplete='username';recEmail.required=true;recEmail.placeholder='tu-correo@ejemplo.com';recLabel.append(recEmail);
+ const enviar=document.createElement('button');enviar.type='button';enviar.textContent='Enviarme el enlace';enviar.style.cssText='min-height:4rem;font-size:1.3rem;font-weight:800;cursor:pointer;width:100%';
+ const recAviso=document.createElement('p');recAviso.setAttribute('role','status');recAviso.setAttribute('aria-live','polite');recAviso.style.cssText='font-size:1.2rem;font-weight:700;line-height:1.5';
+ const volver=document.createElement('button');volver.type='button';volver.textContent='Volver a iniciar sesión';volver.style.cssText='min-height:3.5rem;font-size:1.15rem;font-weight:700;cursor:pointer';
+ const rescate=document.createElement('details');rescate.style.cssText='margin-top:1rem;font-size:1.05rem;line-height:1.45';
+ const rescateTitulo=document.createElement('summary');rescateTitulo.textContent='Solo si el enlace del correo abre una página que no carga';rescateTitulo.style.cssText='min-height:3rem;font-weight:700;cursor:pointer';
+ const pegarNota=document.createElement('p');pegarNota.textContent='Último recurso, no lo normal: no pidas otro correo. Copia la dirección completa de arriba del navegador en esa página que no carga y pégala aquí.';
  const pegarLabel=document.createElement('label');pegarLabel.textContent='Pega aquí el enlace que te llegó por correo';
  const pegar=document.createElement('input');pegar.type='text';pegar.autocomplete='off';pegar.placeholder='Pega el enlace completo aquí';pegarLabel.append(pegar);
  const pegarBtn=document.createElement('button');pegarBtn.type='button';pegarBtn.textContent='Usar este enlace y poner mi contraseña nueva';pegarBtn.style.cssText='min-height:3.5rem;font-size:1.15rem;font-weight:700;cursor:pointer';
- box.append(emailLabel,passLabel,button,forgot,nota,pegarNota,pegarLabel,pegarBtn);main.insertBefore(box,codeForm);ojo(pass,'la contraseña');
+ rescate.append(rescateTitulo,pegarNota,pegarLabel,pegarBtn);
+ rec.append(recH,recPasos,recLabel,enviar,recAviso,volver,rescate);
+ box.append(emailLabel,passLabel,button,forgot,nota,rec);main.insertBefore(box,codeForm);ojo(pass,'la contraseña');
+ let frenoTimer=null;
+ function actualizarFreno(){
+  const ultimo=Number(localStorage.getItem('cp-ultimo-enlace-admin')||0),resta=600000-(Date.now()-ultimo);
+  if(resta>0){enviar.disabled=true;const min=Math.ceil(resta/60000);enviar.textContent='Enlace ya pedido · espera '+min+(min===1?' minuto':' minutos');if(!recAviso.textContent)recAviso.textContent='Ya se pidió un enlace hace poco. Revisa tu correo, también no deseado o spam. No pulses otra vez: pedirlos seguidos hace que Supabase pause los correos.';return true}
+  enviar.disabled=false;enviar.textContent='Enviarme el enlace';return false;
+ }
+ forgot.addEventListener('click',()=>{
+  recEmail.value=email.value.trim();emailLabel.hidden=true;passLabel.hidden=true;button.hidden=true;forgot.hidden=true;nota.hidden=true;rec.hidden=false;
+  actualizarFreno();message('Puerta normal de recuperación: escribe tu correo y pulsa «Enviarme el enlace» una sola vez.');recEmail.focus();
+ });
+ volver.addEventListener('click',()=>{rec.hidden=true;emailLabel.hidden=false;passLabel.hidden=false;button.hidden=false;forgot.hidden=false;nota.hidden=false;message('Inicia sesión con tu cuenta Canal Puente para continuar.');email.focus()});
+ enviar.addEventListener('click',async()=>{
+  const correo=recEmail.value.trim().toLowerCase();email.value=correo;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){recAviso.textContent='Escribe primero tu correo de administradora, bien escrito.';message(recAviso.textContent);recEmail.focus();return}
+  if(actualizarFreno()){message(recAviso.textContent);return}
+  enviar.disabled=true;enviar.textContent='Enviando… espera un momento';recAviso.textContent='Enviando el enlace seguro a tu correo…';message(recAviso.textContent);
+  try{
+   const respuesta=await fetch('/api/supabase-config?cpRecovery=admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:correo})});
+   const datos=await respuesta.json().catch(()=>({}));
+   if(!respuesta.ok||!datos.ok)throw Error(datos.mensaje||'No se pudo enviar el enlace seguro.');
+   localStorage.setItem('cp-ultimo-enlace-admin',String(Date.now()));
+   recAviso.textContent=datos.mensaje+' Abre ese enlace: volverá a esta página para poner tu contraseña nueva. Si no llega en 5 minutos, no sigas pulsando: avísame y lo miramos sin gastar intentos.';
+   message(recAviso.textContent);actualizarFreno();clearInterval(frenoTimer);frenoTimer=setInterval(actualizarFreno,30000);
+  }catch(error){recAviso.textContent=error?.message||'No se pudo enviar el enlace seguro. Revisa el correo y vuelve a intentarlo.';message(recAviso.textContent);enviar.disabled=false;enviar.textContent='Enviarme el enlace'}
+ });
  pegarBtn.addEventListener('click',async()=>{
   const texto=pegar.value.trim();let url=null;
   try{url=new URL(texto)}catch{message('Ese texto no es un enlace completo. Copia la dirección entera de arriba del navegador y pégala aquí, sin escribir tu contraseña por chat.');pegar.focus();return}
@@ -61,21 +98,6 @@ function showLogin(text=''){
   finally{pegarBtn.disabled=false}
  });
  if(signin)signin.hidden=true;
- forgot.addEventListener('click',async()=>{
-  const correo=email.value.trim().toLowerCase();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){message('Escribe primero el correo de tu cuenta de administradora y pulsa «He olvidado mi contraseña».');email.focus();return}
-  const ultimo=Number(localStorage.getItem('cp-ultimo-enlace-admin')||0);
-  if(Date.now()-ultimo<600000){message('Ya pediste un enlace hace poco. No pulses otra vez: Supabase pausa los correos si se piden seguidos. Revisa tu correo y, si el enlace te llevó a una página que no carga, pégalo en la caja de abajo.');return}
-  forgot.disabled=true;message('Enviando el enlace seguro a tu correo… Espera un momento.');
-  try{
-   const respuesta=await fetch('/api/supabase-config?cpRecovery=admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:correo})});
-   const datos=await respuesta.json().catch(()=>({}));
-   if(!respuesta.ok||!datos.ok)throw Error(datos.mensaje||'No se pudo enviar el enlace seguro.');
-   localStorage.setItem('cp-ultimo-enlace-admin',String(Date.now()));
-   message(datos.mensaje+' Si no llega en 5 minutos, no sigas pulsando: avísame y lo miramos.');nota.textContent=datos.mensaje;nota.style.cssText='font-size:1.2rem;font-weight:700;line-height:1.45';nota.scrollIntoView({block:'center',behavior:'smooth'});
-  }catch(error){message(error?.message||'No se pudo enviar el enlace seguro. Revisa el correo y vuelve a intentarlo.')}
-  finally{forgot.disabled=false}
- });
  box.addEventListener('submit',async event=>{
   event.preventDefault();
   if(!email.value.trim()){message('Falta tu correo electrónico. Escríbelo y pulsa «Iniciar sesión».');email.focus();return}
