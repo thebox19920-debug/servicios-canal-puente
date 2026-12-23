@@ -10,6 +10,6 @@ assert.match(oro, /#FFD700/);
 assert.doesNotMatch(oro, /#FFF9E9/i);
 assert.match(oro, /@keyframes orbita/);
 assert.match(oro, /animation:orbita/);
-assert.match(oro, /\.texto g\{fill:#FFE98A;stroke:#FFD700;stroke-width:7/);
+assert.match(oro, /\.texto g\{fill:#FFE98A;stroke:#FFD700;stroke-width:12/);
 assert.match(oro, /prefers-reduced-motion/);
 console.log('cp-logo-oro-titular OK');
