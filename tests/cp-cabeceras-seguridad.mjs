@@ -1,0 +1,1 @@
+import fs from 'node:fs';const s=fs.readFileSync('vercel.json','utf8');for(const x of ['nosniff','Referrer-Policy','X-Frame-Options','Permissions-Policy'])if(!s.includes(x))throw new Error(x);console.log('ok')
