@@ -33,6 +33,20 @@ assert.ok(read('cuenta-titular.html').includes('CUENTA DE CLIENTE'), 'Cliente: �
 assert.ok(!read('cuenta-titular-demo.html').includes('Cuenta titular'), 'Demo Cliente: sin «Cuenta titular»');
 assert.ok(read('cuenta-titular-demo.html').includes('Cuenta de cliente'), 'Demo Cliente: «Cuenta de cliente»');
 assert.ok(read('administracion.html').includes('Después, los clientes.'), 'Administración: «Después, los clientes»');
+// Restos en el código que pinta Administración y en el recorrido (tramo 2026-12-24 18:15):
+// etiquetas y frases visibles que genera el JS, no solo el HTML fijo.
+const appJs = read('assets/scp-supabase-app.js');
+assert.ok(!appJs.includes('FICHA TITULAR'), 'JS Administración: sin «FICHA TITULAR»');
+assert.ok(appJs.includes('FICHA CLIENTE'), 'JS Administración: «FICHA CLIENTE»');
+assert.ok(!appJs.includes('anuncios de titulares'), 'JS Administración: sin «anuncios de titulares»');
+assert.ok(appJs.includes('anuncios de clientes'), 'JS Administración: «anuncios de clientes»');
+const marketJs = read('assets/scp-marketplace.js');
+assert.ok(!marketJs.includes('SELECCIONADA POR TITULAR'), 'JS cola: sin «SELECCIONADA POR TITULAR»');
+assert.ok(marketJs.includes('SELECCIONADA POR CLIENTE'), 'JS cola: «SELECCIONADA POR CLIENTE»');
+const recorrido = read('recorrido-canal.html');
+assert.ok(!recorrido.includes('Cuenta titular'), 'Recorrido: sin «Cuenta titular»');
+assert.ok(!recorrido.includes('confirmación del titular'), 'Recorrido: sin «confirmación del titular»');
+assert.ok(recorrido.includes('confirmación del cliente'), 'Recorrido: «confirmación del cliente»');
 assert.ok(read('iniciar-sesion.html').includes('Cliente de prueba'), 'acceso ficticio de Cliente');
 assert.ok(read('iniciar-sesion.html').includes('Especialista de prueba'), 'acceso ficticio de Especialista');
 assert.ok(read('cuenta-titular.html').includes('Espacio compartido'), 'barriga Cliente: espacio compartido');
