@@ -273,7 +273,7 @@ Presupuesto del titular: <strong>700–1.100 €</strong> · Zona: Barcelona · 
 <p>Material sin ir proveedor por proveedor. El proveedor envía directo y tú no almacenas nada. <strong>Con tu nivel Plata: −10 % en tienda</strong> por vender dentro; con Oro, −20 %.</p>
 <div class="grid">
 <div class="card"><h3>Guantes y material de clínica</h3><p>Precio de tienda Canal Puente.</p><button class="btn" data-accion="estado-tienda" data-mensaje="Próximamente: sin proveedor firmado todavía no hay pedido ni cobro. No fingimos una compra.">Consultar (próximamente)</button></div>
-<div class="card"><h3>Material de implantes</h3><p>Conectado con Laboratorios Puente.</p><button class="btn" data-accion="estado-tienda" data-mensaje="Próximamente: sin proveedor firmado todavía no hay pedido ni cobro.">Consultar (próximamente)</button></div>
+<div class="card"><h3>Material de implantes</h3><p>Laboratorios Puente: próximamente, sin proveedor firmado todavía.</p><button class="btn" data-accion="estado-tienda" data-mensaje="Próximamente: sin proveedor firmado todavía no hay pedido ni cobro.">Consultar (próximamente)</button></div>
 <div class="card"><h3>Tienda Jurídica Puente y Tienda Salud Puente</h3><p>Cada sector entra completo: herramientas, tienda y caja.</p><button class="btn" data-accion="estado-tienda" data-mensaje="Las tiendas de cada sector viven dentro de tu cuenta.">Ver tiendas</button></div>
 </div>
 <div class="bloqueada"><h3>🔒 Publicidad en vídeo dentro de Canal Puente</h3>
@@ -347,7 +347,7 @@ document.getElementById('btn-urgencia').addEventListener('click',function(){
   var m=document.getElementById('motivo-urgencia').value.trim();
   if(!m){decir('estado-urgencia','⛔ Escribe primero el motivo de la urgencia. Sin motivo registrado, no se abre ni el resumen vital.');return;}
   var ahora=new Date().toLocaleString('es-ES');
-  decir('estado-urgencia','🚨 Resumen vital abierto por urgencia el '+ahora+'. Motivo registrado: «'+m+'». Aviso guardado en la cuenta del paciente y revisión de Canal Puente en marcha. Su historia entera sigue cerrada sin él presente.');
+  decir('estado-urgencia','🚨 Resumen vital abierto por urgencia el '+ahora+'. Motivo registrado: «'+m+'». Queda registrado en la cuenta del paciente (aviso al móvil todavía no conectado) y revisión de Canal Puente en marcha. Su historia entera sigue cerrada sin él presente.');
 });
 // Regla primera oferta > 1.000 €, nunca primera visita
 document.getElementById('oferta-form').addEventListener('submit',function(ev){

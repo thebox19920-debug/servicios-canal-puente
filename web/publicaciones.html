@@ -133,7 +133,7 @@ return '<article><div class="row"><span class="status">\u25cf Esperando elegirse
 +'<p class="muted">Identidad protegida hasta el pago en custodia. Sin nombre ni foto en esta lista.</p>'
 +(a.expiresAt?'<p class="muted">⏳ Caduca el '+esc(new Date(a.expiresAt).toLocaleString('es-ES'))+' · 24 horas desde que Administración lo publicó.</p>':'')
 +'<div class="meta">Presencial \u00b7 '+esc(a.city)+' \u00b7 <strong>'+(a.priceCents?esc((a.priceCents/100).toLocaleString('es-ES'))+' \u20ac':'Por concretar')+'</strong></div>'
-+'<div class="row"><a class="cta" style="display:inline-block;text-decoration:none" href="/mi-cuenta.html" target="_top">Solicitar match desde mi cuenta</a></div><p class="muted">Necesitas cuenta aceptada por Administración. Solicitar no consume el anuncio: 24 horas para pagar en custodia de prueba o cancelar; sin pago no hay datos ni espacio compartido.</p></article>'}).join('');
-}).catch(function(){});})();
++'<div class="row"><a class="cta" style="display:inline-block;text-decoration:none" href="/mi-cuenta.html?anuncio='+encodeURIComponent(a.id)+'&tipo='+encodeURIComponent(a.kind)+'" target="_top">Solicitar match desde mi cuenta</a></div><p class="muted">Necesitas cuenta aceptada por Administración. Solicitar no consume el anuncio: 24 horas para pagar en custodia de prueba o cancelar; sin pago no hay datos ni espacio compartido.</p></article>'}).join('');
+}).catch(function(){var h=document.getElementById('cp-anuncios-reales');if(h)h.innerHTML='<article><h2>Anuncios reales no cargaron</h2><p>Hubo un fallo al buscar los anuncios aceptados en Administración. Los ejemplos de abajo son ficticios. Vuelve a cargar la página en un momento.</p></article>'});})();
 </script>
 <script src="/assets/cp-administracion-pendientes.js" defer></script></html>

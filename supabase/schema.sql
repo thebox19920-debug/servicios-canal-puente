@@ -1,3 +1,7 @@
+-- ⚠️ OBSOLETO 2026-12-24: NO REAPLICAR. Este archivo está desincronizado con
+-- producción (sin canario, sin caducidad, grants antiguos, comisión posible).
+-- La fuente viva son supabase/migrations/ + los cierres idempotentes de
+-- api/_cp-security.js. Reaplicar esto reabriría huecos en silencio.
 -- Servicios Canal Puente (SCP) · Módulo A
 -- Pegar una vez en Supabase > SQL Editor > New query.
 -- El cliente del navegador solo usa la clave pública (anon/publishable) y RLS.

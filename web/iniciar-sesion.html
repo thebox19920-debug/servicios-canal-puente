@@ -61,6 +61,12 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 <button class="submit" type="submit">Entrar a mi cuenta</button>
 <p id="estado" role="status" aria-live="polite"></p>
 </form>
+<button type="button" id="olvido" style="display:block;width:100%;padding:18px;margin-top:10px;border:2px solid #002e2e;border-radius:999px;background:#fff;color:#002e2e;font:800 20px Arial;cursor:pointer">He olvidado mi contraseña</button>
+<form id="form-olvido" hidden>
+<label>Tu correo de la cuenta<input type="email" id="correo-olvido" autocomplete="email" autocapitalize="none" placeholder="tu@correo.es"></label>
+<button class="submit" type="submit">Enviarme el enlace seguro a mi correo</button>
+<p>Te llegará un enlace para poner tú tu contraseña nueva. Nadie te la pide por chat.</p>
+</form>
 </section>
 <p>¿Aún no tienes cuenta? Crea la tuya:</p>
 <nav class="paths">
@@ -120,16 +126,37 @@ document.getElementById('acceso').addEventListener('submit',async e=>{
   const cfg=window.SCP_SUPABASE_CONFIG;
   if(!window.supabase||!cfg||!cfg.SUPABASE_URL)throw new Error('sin-backend');
   const db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
-  const {error}=await Promise.race([db.auth.signInWithPassword({email:correo,password:clave}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('sin-respuesta')),12000))]);
+  const {data,error}=await Promise.race([db.auth.signInWithPassword({email:correo,password:clave}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('sin-respuesta')),12000))]);
   if(error)throw error;
-  estado.textContent='Cuenta reconocida. Abriendo tu panel…';
-  location.href='/mi-cuenta.html';
+  // Rol comprobado en servidor: manda el perfil real, no el botón elegido.
+  let rolReal='';
+  try{const {data:perfil}=await db.from('profiles').select('role,approval_status').eq('id',data.user.id).single();rolReal=String(perfil?.role||'').toLowerCase();}catch(_){}
+  if(rolReal==='admin'){estado.textContent='Tu cuenta es de administradora: entra por tu puerta privada.';location.href='/butaina/';return;}
+  if(rolReal&&rolReal!==rol){estado.textContent='Cuenta reconocida. Tu cuenta es de '+(rolReal==='titular'?'Titular':'Especialista')+', no de '+(rol==='titular'?'Titular':'Especialista')+'. Te abro tu cuenta de verdad…';}
+  else estado.textContent='Cuenta reconocida. Abriendo tu panel…';
+  setTimeout(()=>{location.href='/mi-cuenta.html'},rolReal&&rolReal!==rol?1400:0);
  }catch(err){
   const m=String(err&&err.message||err);
   if(/invalid|credentials|password/i.test(m)){estado.textContent='Correo o contraseña no reconocidos. Revisa los datos o crea tu cuenta abajo.';return}
-  estado.textContent='El acceso seguro aún no responde. Te llevamos a tu espacio Canal Puente para seguir; la entrada con contraseña quedará activa al confirmar el servicio de cuentas.';
-  setTimeout(()=>{location.href=rol==='titular'?'/registro.html?tipo=titular&solicitud=servicio':'/registro.html?tipo=especialista'},1600);
+  estado.textContent='El acceso seguro no responde ahora mismo. No te hemos movido de aquí: espera un momento y pulsa otra vez «Entrar a mi cuenta».';
  }
+});
+document.getElementById('olvido').onclick=()=>{
+  const f=document.getElementById('form-olvido');f.hidden=!f.hidden;
+  if(!f.hidden){document.getElementById('correo-olvido').value=document.getElementById('correo').value;document.getElementById('correo-olvido').focus();}
+};
+document.getElementById('form-olvido').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const correo=document.getElementById('correo-olvido').value.replace(/\s+/g,'').toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){estado.textContent='Escribe el correo de tu cuenta para enviarte el enlace.';return;}
+  const cfg=window.SCP_SUPABASE_CONFIG;
+  if(!window.supabase||!cfg||!cfg.SUPABASE_URL){estado.textContent='La conexión segura aún no cargó. Espera unos segundos y prueba otra vez.';return;}
+  estado.textContent='Enviando el enlace seguro a tu correo…';
+  const db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+  const {error}=await db.auth.resetPasswordForEmail(correo,{redirectTo:location.origin+'/recuperar.html'});
+  estado.textContent=error
+    ? 'No se pudo enviar ahora. Revisa el correo y prueba otra vez en un momento.'
+    : '✅ Si ese correo tiene cuenta Canal Puente, te llegará un enlace seguro para poner tu contraseña nueva. Mira también la carpeta de correo no deseado.';
 });
 </script>
 <script async src="/api/supabase-config"></script>

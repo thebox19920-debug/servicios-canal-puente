@@ -14,7 +14,16 @@ export default async function handler(req, res) {
         headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
       }), res);
     }
-    const oldAdminAllowed = ['admin/unlock','admin/code-reset','admin/test-accounts','admin/signing/create'].includes(path) || path.startsWith('admin/test-accounts/');
+    const oldAdminAllowed = ['admin/unlock','admin/code-reset','admin/test-accounts','admin/signing/create'].includes(path) || path.startsWith('admin/test-accounts/') || path.startsWith('admin/documents/') || path.startsWith('admin/contract-drafts/');
+    // Lista cerrada: rutas antiguas (register, dashboard, cases, signing suelto)
+    // cerradas. Solo me, puerta admin, archivo admin de solo lectura y descargar
+    // el contrato propio.
+    const allowed = path === 'me' || oldAdminAllowed || (path.startsWith('contracts/') && req.method === 'GET');
+    if (!allowed) {
+      return sendWebResponse(new Response(JSON.stringify({ error: 'Ruta antigua cerrada. Usa tu cuenta Canal Puente: una sola fuente de verdad.' }), {
+        status: 409, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+      }), res);
+    }
     if (path.startsWith('admin/') && !oldAdminAllowed) {
       return sendWebResponse(new Response(JSON.stringify({ error: 'Panel antiguo cerrado y solo lectura. Decide en Solicitudes, Personas o Anuncios: una sola fuente de verdad.' }), {
         status: 409, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }

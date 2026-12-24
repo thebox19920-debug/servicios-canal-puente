@@ -571,8 +571,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="cuerpo"><small style="color:#ffda8b;font-weight:bold;letter-spacing:1.5px">ESCUDO CANAL PUENTE</small>
 <h3>Devolución del 100 % si algo sale mal</h3>
 <p style="font-size:19px;color:#d0e3e1">Con tu escudo, si hay una incidencia verificada te devolvemos el 100 % de tu dinero. Sin escudo, tu devolución depende de tu antigüedad dentro: 50 % al empezar, 70 % con más de 10 servicios y 90 % a partir de 20 servicios, subiendo con tu categoría. Una sola suscripción sirve para todos los sectores: dental, jurídico y salud.</p>
-<p class="precio">7 €/mes</p>
-<button class="btn granate" id="btn-suscribir">Quiero mi escudo · 7 €/mes</button>
+<p class="precio">Precio orientativo de ejemplo: 7 €/mes · todavía no se cobra ni se contrata</p>
+<button class="btn granate" id="btn-suscribir">Probar el escudo de ejemplo · sin pagar</button>
 <p class="estado" id="estado-escudo" style="color:#91efca"></p></div></div>
 <div class="escala"><h3>🩺 Segunda opinión en incidencias serias, solo dentro</h3>
 <p style="font-size:20px">Si hay una incidencia seria dentro de Canal Puente y nadie admite el error, se puede pedir una segunda opinión en mediación. <strong>La paga el culpable</strong>, no Canal Puente de sus beneficios.</p>
@@ -587,7 +587,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <section class="panel" id="historia"><h2><span class="seccion-num">5</span>Mi historia</h2>
 <p class="grande" style="font-size:24px">Tú ves solo lo tuyo, con máxima confidencialidad.</p>
 <div class="candado"><h3>🔒 Tu historia solo se abre dentro, con tu Tarjeta Canal Puente</h3>
-<p>En cada visita, el especialista solo puede abrir tu historia escaneando el QR de tu Tarjeta Canal Puente o con el código de visita que te llega a tu móvil en esa visita y tú le enseñas. Sin ti presente y sin tu código de esa visita, no se abre: ni radiografías, ni tratamientos, ni documentos. El código cambia cada 60 segundos y caduca, así que una foto vieja no sirve. Tú controlas quién entra.</p><p>🚨 <strong>Urgencia de verdad:</strong> si no puedes estar presente, el especialista puede abrir solo tu resumen vital (alergias y medicación) desde dentro de Canal Puente, escribiendo el motivo. Queda registrado con fecha y hora, te llega un aviso a tu móvil y Canal Puente lo revisa. Nunca tu historia entera sin ti.</p>
+<p>En cada visita, el especialista solo puede abrir tu historia escaneando el QR de tu Tarjeta Canal Puente o con el código de visita que te llega a tu móvil en esa visita y tú le enseñas. Sin ti presente y sin tu código de esa visita, no se abre: ni radiografías, ni tratamientos, ni documentos. El código cambia cada 60 segundos y caduca, así que una foto vieja no sirve. Tú controlas quién entra.</p><p>🚨 <strong>Urgencia de verdad:</strong> si no puedes estar presente, el especialista puede abrir solo tu resumen vital (alergias y medicación) desde dentro de Canal Puente, escribiendo el motivo. Queda registrado con fecha y hora, queda registrado en tu cuenta (aviso al móvil todavía no conectado) y Canal Puente lo revisa. Nunca tu historia entera sin ti.</p>
 <label>Tu código de visita de ahora (está en tu tarjeta, cambia cada 60 segundos)<input id="codigo-historia" inputmode="numeric" placeholder="6 números"></label>
 <button class="btn granate" id="btn-abrir-historia">Abrir mi historia con mi código</button>
 <p class="estado" id="estado-historia"></p></div>
@@ -597,7 +597,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p><strong>Historia abierta solo para esta visita.</strong> Al terminar, se vuelve a cerrar.</p></div></section>
 
 <section class="panel" id="avisos"><h2><span class="seccion-num">6</span>Avisos y estrellas</h2>
-<div class="card"><p>🔔 Tus anuncios tienen especialistas compatibles nuevos: míralos en Mis anuncios, botón «Ver especialistas compatibles».</p><p>📱 Recordatorio en tu móvil: tu cita del jueves a las 17:30 con tu especialista de ejemplo.</p><p id="aviso-escudo">🛡️ Aún no tienes tu escudo: actívalo por 7 €/mes con tu nivel Plata en Mi dinero y mi escudo.</p></div>
+<div class="card"><p>🔔 Tus anuncios tienen especialistas compatibles nuevos: míralos en Mis anuncios, botón «Ver especialistas compatibles».</p><p>📱 Ejemplo de recordatorio (avisos al móvil todavía no conectados): tu cita del jueves a las 17:30 con tu especialista de ejemplo.</p><p id="aviso-escudo">🛡️ Ejemplo: aún no tienes escudo contratado. Precio orientativo 7 €/mes, todavía sin cobro.</p></div>
 <h3>Valora a tu especialista</h3>
 <div class="estrellas"><button aria-label="1 estrella">★</button><button aria-label="2 estrellas">★</button><button aria-label="3 estrellas">★</button><button aria-label="4 estrellas">★</button><button aria-label="5 estrellas">★</button></div>
 <p class="estado" id="estado-estrellas"></p>
@@ -1141,9 +1141,9 @@ document.getElementById('btn-abrir-historia').addEventListener('click',function(
 });
 // Suscribirse al escudo
 document.getElementById('btn-suscribir').addEventListener('click',function(){
-  decir('estado-suscripcion','🛡️ Tu escudo Canal Puente: ACTIVO · 7 €/mes con tu nivel Plata. Sirve para todos los sectores.');
-  decir('estado-escudo','Escudo activado. Con incidencia verificada, devolución del 100 %.');
-  decir('aviso-escudo','🛡️ Tu escudo está activo: 7 €/mes con tu nivel Plata, se renueva el día 1.');
+  decir('estado-suscripcion','🛡️ Ejemplo de escudo activado en esta cuenta ficticia · precio orientativo 7 €/mes, sin cobro real y sin contratación.');
+  decir('estado-escudo','Ejemplo: escudo activado solo en esta cuenta ficticia. En real, con incidencia verificada, devolución del 100 % cuando esté contratado.');
+  decir('aviso-escudo','🛡️ Ejemplo de escudo activo en cuenta ficticia · sin cobro ni renovación real.');
   var hoy=document.getElementById('hoy-devolucion');
   if(hoy)hoy.innerHTML='📍 <strong>Hoy tú:</strong> nivel Plata · 8 meses de antigüedad · 6 servicios dentro · escudo ACTIVO.<br>Si hoy hubiera una incidencia verificada, te devolveríamos el <strong>100 % de los 1.050 € que siguen en custodia = 1.050 €</strong>.';
   this.textContent='✓ Escudo activo';this.disabled=true;

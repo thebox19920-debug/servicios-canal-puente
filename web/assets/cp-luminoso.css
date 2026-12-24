@@ -19,3 +19,18 @@ body.cp-luminoso .cp-espacio-expediente{background:#fffdf4;border:3px solid #b88
 body.cp-luminoso .cp-espacio-chat{background:#eef6f2;border-radius:16px;padding:16px;margin:14px 0}
 @media(max-width:680px){body.cp-luminoso main{padding-left:14px!important;padding-right:14px!important}
 body.cp-luminoso main button,body.cp-luminoso main .btn,body.cp-luminoso main .button{width:100%;margin:8px 0!important}}
+/* Contraste: superficies claras con texto oscuro siempre legible (auditoría 2026-12-24). */
+body.cp-luminoso main article *,body.cp-luminoso main .card *,body.cp-luminoso main .notice *,
+body.cp-luminoso main .scp-market__card *,body.cp-luminoso main .portal-item *{color:#002e2e!important}
+body.cp-luminoso main article small,body.cp-luminoso main .type{color:#7a5a00!important;font-size:15px!important}
+body.cp-luminoso main .status{color:#005c33!important;font-size:18px!important;font-weight:800}
+body.cp-luminoso main .pending{color:#7a5a00!important}
+body.cp-luminoso main time{color:#005c33!important}
+body.cp-luminoso main .muted,body.cp-luminoso main .desc,body.cp-luminoso main .details,
+body.cp-luminoso main .extra,body.cp-luminoso main .trust,body.cp-luminoso main .meta{font-size:18px!important;color:#234f4c!important}
+body.cp-luminoso main .details small{font-size:14px!important}
+body.cp-luminoso dialog{background:#fff9e9!important;color:#002e2e!important;font-size:20px;line-height:1.55}
+body.cp-luminoso dialog *,body.cp-luminoso dialog label{color:#002e2e!important;font-size:19px!important}
+body.cp-luminoso dialog button,body.cp-luminoso dialog summary{min-height:64px!important;font-size:21px!important;font-weight:800!important;padding:15px 24px!important}
+body.cp-luminoso dialog input,body.cp-luminoso dialog textarea,body.cp-luminoso dialog select{min-height:62px!important;font-size:20px!important;background:#fff!important;color:#002e2e!important}
+body.cp-luminoso main .cta{color:#fff9e9!important;font-size:21px!important;font-weight:800;padding:18px 26px!important;border-radius:999px}

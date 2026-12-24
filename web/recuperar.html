@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Pon tu contraseña nueva · Canal Puente</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9e9;color:#002e2e;font:20px/1.55 Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1}
+.card{background:#fff;border:2px solid #d8b95c;border-radius:26px;padding:28px;margin:24px 0}
+label{display:block;font-weight:800;margin:18px 0}
+input{display:block;width:100%;font-size:21px;padding:16px;margin-top:8px;border:2px solid #002e2e;border-radius:14px;background:#fff;color:#002e2e}
+button{display:block;width:100%;min-height:64px;padding:18px;border-radius:999px;font:800 21px Arial;cursor:pointer;margin:14px 0}
+.ver{background:#fff;color:#002e2e;border:2px solid #002e2e}
+.guardar{background:linear-gradient(135deg,#ffda8b,#e8b95a);color:#002e2e;border:2px solid #002e2e}
+#estado{font-weight:800;min-height:32px}
+a.grande{display:block;text-align:center;font-weight:800;font-size:21px;padding:18px;color:#002e2e}
+</style></head><body>
+<main>
+<h1>Pon tu contraseña nueva</h1>
+<p>Has llegado desde el enlace seguro de tu correo. Escribe tu contraseña nueva dos veces y guárdala. Nadie te la pide por chat ni por correo: solo aquí.</p>
+<section class="card">
+<form id="form-nueva">
+<label>Contraseña nueva<input type="password" id="nueva" autocomplete="new-password" required placeholder="Al menos 8 caracteres"></label>
+<label>Repítela igual<input type="password" id="repetida" autocomplete="new-password" required placeholder="La misma otra vez"></label>
+<button type="button" class="ver" id="ver">👁️ Ver mis contraseñas</button>
+<button type="submit" class="guardar">Guardar mi contraseña nueva</button>
+<p id="estado" role="status" aria-live="polite"></p>
+</form>
+</section>
+<a class="grande" href="/iniciar-sesion.html">← Volver a entrar en mi cuenta</a>
+</main>
+<script async src="/api/supabase-config"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const estado=document.getElementById('estado');
+const nueva=document.getElementById('nueva'),repetida=document.getElementById('repetida');
+document.getElementById('ver').onclick=function(){
+  const ver=nueva.type==='password';
+  nueva.type=repetida.type=ver?'text':'password';
+  this.textContent=ver?'🙈 Ocultar mis contraseñas':'👁️ Ver mis contraseñas';
+};
+function cliente(){
+  const cfg=window.SCP_SUPABASE_CONFIG;
+  if(!window.supabase||!cfg||!cfg.SUPABASE_URL)return null;
+  return window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+}
+document.getElementById('form-nueva').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(nueva.value.length<8){estado.textContent='La contraseña necesita al menos 8 caracteres.';return;}
+  if(nueva.value!==repetida.value){estado.textContent='Las dos contraseñas no coinciden. Míralas con el ojo y repítelas igual.';return;}
+  const db=cliente();
+  if(!db){estado.textContent='La conexión segura aún no cargó. Espera unos segundos y prueba otra vez.';return;}
+  estado.textContent='Guardando tu contraseña nueva…';
+  try{
+    // El enlace del correo crea la sesión segura; si trae código, se canjea aquí.
+    const params=new URLSearchParams(location.search);
+    if(params.get('code'))await db.auth.exchangeCodeForSession(params.get('code'));
+    const {data:{session}}=await db.auth.getSession();
+    if(!session){estado.textContent='Este enlace ya caducó o ya se usó. Vuelve a entrar y pide otro enlace seguro desde «He olvidado mi contraseña».';return;}
+    const {error}=await db.auth.updateUser({password:nueva.value});
+    if(error)throw error;
+    estado.textContent='✅ Contraseña nueva guardada. Ya puedes entrar en tu cuenta.';
+    setTimeout(()=>{location.href='/iniciar-sesion.html'},1600);
+  }catch(err){
+    estado.textContent='No se pudo guardar. El enlace puede haber caducado: pide otro desde «He olvidado mi contraseña».';
+  }
+});
+</script>
+</body></html>

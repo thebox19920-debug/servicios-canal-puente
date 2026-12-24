@@ -189,6 +189,22 @@ const DDL = [
      using ((select public.is_scp_admin()) or exists (select 1 from public.service_orders o where o.id=order_id
        and (o.titular_id=(select auth.uid()) or o.specialist_id=(select auth.uid()))
        and o.status<>'CANCELADO' and (o.financial_status in ('HELD_IN_ESCROW','RELEASED') or (o.test_paid_at is not null and o.test_expires_at>now()))))`,
+  // Tablas del sistema antiguo: cerradas a anon/authenticated (PostgREST directo).
+  // El servidor entra por conexión directa y no se ve afectado.
+  `do $$ declare t text; begin
+     foreach t in array array['portal_users','portal_collaborators','portal_cases','portal_events',
+       'scp_marketplace_listings','scp_marketplace_cases','scp_specialist_internal_notes',
+       'scp_marketplace_admin_notes','scp_payment_records','scp_payment_movements',
+       'scp_publication_fee_rules','agenda_bookings','site_pageviews','portal_storage_aliases',
+       'portal_admin_codes','portal_contracts','portal_documents','portal_applications',
+       'portal_subscriptions','portal_rates','portal_signing','signing_documents']
+     loop
+       if to_regclass('public.' || t) is not null then
+         execute 'alter table public.' || quote_ident(t) || ' enable row level security';
+         execute 'revoke all on public.' || quote_ident(t) || ' from anon, authenticated';
+       end if;
+     end loop;
+   end $$`,
   `drop policy if exists order_documents_insert_paid on public.order_documents`,
   `create policy order_documents_insert_paid on public.order_documents for insert to authenticated
      with check (uploaded_by=(select auth.uid()) and exists (select 1 from public.service_orders o where o.id=order_id
@@ -309,6 +325,9 @@ const FUNCTIONS = [
      if p_status='PAUSED'::public.scp_listing_status and v_offer.status<>'PUBLISHED'::public.scp_listing_status then raise exception 'Solo se puede dar de baja una oferta publicada.'; end if;
      update public.specialist_offers set status=p_status,
        paused_by=case when p_status='PAUSED'::public.scp_listing_status then 'ADMIN' when p_status='PUBLISHED'::public.scp_listing_status then '' else paused_by end,
+       published_at=case when p_status='PUBLISHED'::public.scp_listing_status then now() else published_at end,
+       expires_at=case when p_status='PUBLISHED'::public.scp_listing_status then now()+interval '24 hours' else expires_at end,
+       expired_at=case when p_status='PUBLISHED'::public.scp_listing_status then null else expired_at end,
        admin_review_note=left(coalesce(p_note,''),1500)
        where id=p_offer_id returning * into v_offer;
      return v_offer;
@@ -333,7 +352,24 @@ const FUNCTIONS = [
      return v_order;
    end; $$`,
   `revoke all on function public.admin_set_order_status(uuid,public.scp_order_status,text) from public,anon`,
-  `grant execute on function public.admin_set_order_status(uuid,public.scp_order_status,text) to authenticated,service_role`
+  `grant execute on function public.admin_set_order_status(uuid,public.scp_order_status,text) to authenticated,service_role`,
+  // Identidad protegida en el texto del anuncio: sin teléfono/correo/redes antes del pago.
+  `create or replace function public.cp_block_contact_in_listing()
+   returns trigger language plpgsql set search_path='' as $$
+   declare v_text text; v_compact text;
+   begin
+     v_text := lower(coalesce(new.service_title,'') || ' ' || coalesce(new.description,'') || ' ' || coalesce(new.city,''));
+     v_compact := regexp_replace(v_text, '[\s()._/-]+', '', 'g');
+     if v_text ~ '(whatsapp|wa\.me|t\.me/|instagram|telegram|tiktok|facebook|https?://|www\.|[^\s@]+@[^\s@]+\.[^\s@]+|@[a-z0-9_.]{3,})'
+        or v_compact ~ '(whatsapp|arroba|instagram|telegram|tiktok)' or v_compact ~ '[0-9]{9,}'
+     then raise exception 'No pongas teléfono, correo, WhatsApp ni redes en el anuncio: identidad protegida hasta el pago.';
+     end if;
+     return new;
+   end; $$`,
+  `drop trigger if exists service_requests_cp_no_contact on public.service_requests`,
+  `create trigger service_requests_cp_no_contact before insert or update of service_title,description,city on public.service_requests for each row execute function public.cp_block_contact_in_listing()`,
+  `drop trigger if exists specialist_offers_cp_no_contact on public.specialist_offers`,
+  `create trigger specialist_offers_cp_no_contact before insert or update of service_title,description,city on public.specialist_offers for each row execute function public.cp_block_contact_in_listing()`
 
 ];
 
@@ -353,7 +389,7 @@ const json = (status, body) => new Response(JSON.stringify(body), {
 export async function cpSafeRoute(context, marketPath, adminUnlocked) {
   const db = context.env.DB;
   await applyCpSecurity(db);
-  if (marketPath === 'security/apply') return json(200, { ok: true });
+  if (marketPath === 'security/apply') { if (!context.admin) return json(403, { error: 'Solo la administradora puede aplicar los cierres de seguridad.' }); return json(200, { ok: true }); }
   const me = await db.prepare('SELECT id,role,approval_status,is_verified,is_canary FROM profiles WHERE id=?')
     .bind(context.user.id).first();
   if (!me) return json(403, { error: 'No se encontró tu perfil Canal Puente.' });
@@ -373,9 +409,11 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
   };
   const spaceOpen = o => o && o.status !== 'CANCELADO' &&
     (['HELD_IN_ESCROW','RELEASED'].includes(o.financial_status) || (!!o.test_paid_at && o.test_expires_at && new Date(o.test_expires_at)>new Date()));
-  const contactLeak = text => { const raw=String(text||''); const compact=raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s()._-]+/g,'');
-    return /(\+?\d{9,}|[^\s@]+@[^\s@]+\.[^\s@]+|whatsapp|wa\.me|t\.me\/|instagram|facebook|signal|discord|arroba|https?:\/\/|www\.)/i.test(raw)
-      || /(whatsapp|arroba|instagram|facebook|signal|discord)/.test(compact) || /\d{9,}/.test(compact); };
+  const contactLeak = text => { const raw=String(text||'').replace(/[０-９]/g,c=>String(c.charCodeAt(0)-0xFF10));
+    const compact=raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s()._/-]+/g,'');
+    const digitWords=(compact.match(/(cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)/g)||[]).length;
+    return /(\+?\d{9,}|[^\s@]+@[^\s@]+\.[^\s@]+|whatsapp|wa\.me|t\.me\/|instagram|telegram|tiktok|facebook|signal|discord|arroba|insta:|https?:\/\/|www\.|@[a-z0-9_.]{3,})/i.test(raw)
+      || /(whatsapp|arroba|instagram|telegram|tiktok|facebook|signal|discord)/.test(compact) || /\d{9,}/.test(compact) || digitWords>=7; };
 
   if (marketPath === 'safe-offers') {
     if (!approved || me.role !== 'TITULAR') return json(403, { error: 'Solo un Titular aceptado por Administración puede ver perfiles sugeridos.' });
@@ -546,8 +584,8 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     const all = async sql => (await db.prepare(sql).all()).results;
     const [profiles, offers, requests, orders, specialistDocs, identityDocs, reviews, events] = await Promise.all([
       all('SELECT * FROM profiles ORDER BY created_at DESC LIMIT 500'),
-      all('SELECT * FROM specialist_offers ORDER BY created_at DESC LIMIT 500'),
-      all('SELECT * FROM service_requests ORDER BY created_at DESC LIMIT 500'),
+      all('SELECT o.*,p.is_canary AS owner_canary FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id ORDER BY o.created_at DESC LIMIT 500'),
+      all('SELECT r.*,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id ORDER BY r.created_at DESC LIMIT 500'),
       all(`SELECT o.*,
              coalesce(nullif(t.display_name,''), trim(t.first_name || ' ' || t.last_name)) AS titular_display_name,
              coalesce(nullif(s.business_name,''), nullif(s.display_name,''), trim(s.first_name || ' ' || s.last_name)) AS specialist_display_name

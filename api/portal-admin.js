@@ -5,6 +5,12 @@ import { adminUnlocked } from '../worker/admin-access.mjs';
 import { portalContext, sendWebResponse, syncAdminProfile, configResponse } from './_portal-runtime.js';
 import { cpSafeRoute } from './_cp-security.js';
 
+// Fuga de contacto antes del pago: teléfono, correo o redes en texto libre.
+const contactoEnTexto = text => { const raw = String(text || '');
+  const compact = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s()._/-]+/g, '');
+  return /(\+?\d{9,}|[^\s@]+@[^\s@]+\.[^\s@]+|whatsapp|wa\.me|t\.me\/|instagram|telegram|tiktok|facebook|@[a-z0-9_.]{3,}|https?:\/\/|www\.)/i.test(raw)
+    || /(whatsapp|arroba|instagram|telegram|tiktok)/.test(compact) || /\d{9,}/.test(compact); };
+
 export default async function handler(req, res) {
   try {
     const host = req.headers['x-forwarded-host'] || req.headers.host || 'localhost';
@@ -37,12 +43,12 @@ export default async function handler(req, res) {
       if (publicFeed) {
         const db = context.env.DB, items = [];
         try {
-          await db.prepare("UPDATE service_requests SET status='PAUSED',paused_by='EXPIRY',expired_at=now() WHERE status='PUBLISHED' AND expires_at<=now()").run().catch(()=>{}); await db.prepare("UPDATE specialist_offers SET status='PAUSED',paused_by='EXPIRY',expired_at=now() WHERE status='PUBLISHED' AND expires_at<=now()").run().catch(()=>{}); const reqs = (await db.prepare("SELECT r.id,r.sector,r.service_title,r.description,r.city,r.budget_cents,r.created_at,r.expires_at FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.status='PUBLISHED' AND r.expires_at>now() AND r.share_with_verified AND p.role='TITULAR' AND p.approval_status='APPROVED' AND NOT p.is_canary ORDER BY r.created_at DESC LIMIT 100").all()).results;
-          for (const r of reqs) items.push({ id: r.id, kind: 'demand', title: r.service_title, sector: r.sector, city: r.city, details: r.description, priceCents: r.budget_cents, createdAt: r.created_at, expiresAt: r.expires_at });
+          await db.prepare("UPDATE service_requests SET status='PAUSED',paused_by='EXPIRY',expired_at=now() WHERE status='PUBLISHED' AND expires_at<=now()").run().catch(()=>{}); await db.prepare("UPDATE specialist_offers SET status='PAUSED',paused_by='EXPIRY',expired_at=now() WHERE status='PUBLISHED' AND expires_at<=now()").run().catch(()=>{}); const reqs = (await db.prepare("SELECT r.id,r.sector,r.service_title,r.city,r.budget_cents,r.created_at,r.expires_at FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.status='PUBLISHED' AND r.expires_at>now() AND r.share_with_verified AND p.role='TITULAR' AND p.approval_status='APPROVED' AND NOT p.is_canary ORDER BY r.created_at DESC LIMIT 100").all()).results;
+          for (const r of reqs) { if (contactoEnTexto(r.service_title + ' ' + r.city)) continue; items.push({ id: r.id, kind: 'demand', title: r.service_title, sector: r.sector, city: r.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: r.budget_cents, createdAt: r.created_at, expiresAt: r.expires_at }); }
         } catch {}
         try {
-          const offs = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.description,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND o.expires_at>now() AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified AND NOT p.is_canary ORDER BY o.created_at DESC LIMIT 100").all()).results;
-          for (const o of offs) items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: o.description, priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at });
+          const offs = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND o.expires_at>now() AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified AND NOT p.is_canary ORDER BY o.created_at DESC LIMIT 100").all()).results;
+          for (const o of offs) { if (contactoEnTexto(o.service_title + ' ' + o.city)) continue; items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at }); }
         } catch {}
         // Una sola fuente de verdad: Supabase. La tabla antigua no sale en Publicaciones.
         return sendWebResponse(new Response(JSON.stringify({ items, visibility: 'Solo anuncios aceptados en Administración Canal Puente.' }), {
@@ -86,9 +92,11 @@ export default async function handler(req, res) {
       if (status === 'REJECTED' && !reason) return deny(400, 'Escribe el motivo del rechazo: queda registrado y el anuncio no sale.');
       const db = context.env.DB;
       try { await db.prepare("ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS admin_review_note TEXT NOT NULL DEFAULT ''").run(); } catch {}
-      const found = await db.prepare('SELECT id,status,budget_cents,paused_by FROM service_requests WHERE id=?').bind(id).first();
+      const found = await db.prepare('SELECT r.id,r.status,r.budget_cents,r.paused_by,r.service_title,r.description,r.city,p.approval_status AS owner_status,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.id=?').bind(id).first();
       if (!found) return deny(404, 'Ese anuncio no existe.');
       if (status === 'PUBLISHED' && !found.budget_cents) return deny(409, 'Falta el presupuesto cerrado: no puede salir en inicio sin precio.');
+      if (status === 'PUBLISHED' && found.owner_status !== 'APPROVED') return deny(409, 'El Titular de este anuncio no está aprobado: no puede salir en inicio hasta decidir su alta en Solicitudes.');
+      if (status === 'PUBLISHED' && contactoEnTexto(found.service_title + ' ' + found.description + ' ' + found.city)) return deny(409, 'El anuncio lleva teléfono, correo o redes en el texto: identidad protegida hasta el pago. Recházalo con ese motivo.');
       const allowed = { DRAFT:['PUBLISHED','REJECTED'], PENDING_REVIEW:['PUBLISHED','REJECTED'], PUBLISHED:['PAUSED','REJECTED'], PAUSED:['PUBLISHED','REJECTED'] };
       if (!(allowed[found.status] || []).includes(status)) return deny(409, 'Ese cambio no toca desde el estado actual del anuncio.');
       if (status === 'PUBLISHED' && found.status === 'PAUSED' && found.paused_by === 'OWNER') return deny(409, 'Lo pausó su dueño: solo el dueño puede reactivarlo.');
@@ -138,7 +146,7 @@ export default async function handler(req, res) {
       let invited = false;
       const invite = await fetch(context.config.url + '/auth/v1/invite', {
         method: 'POST', headers: serviceHeaders, cache: 'no-store',
-        body: JSON.stringify({ email, data: { scp_role: 'TITULAR', display_name: name } })
+        body: JSON.stringify({ email, data: { scp_role: 'TITULAR', display_name: name }, redirect_to: 'https://servicios-canal-puente-pi.vercel.app/recuperar.html' })
       });
       if (invite.ok) invited = true;
       else {
@@ -161,6 +169,73 @@ export default async function handler(req, res) {
         message: invited
           ? name + ' ya está dado de alta como Titular. Le ha llegado un correo para poner su contraseña y entrar.'
           : name + ' ya tenía cuenta: queda dado de alta como Titular y puede entrar con su contraseña de siempre.'
+      }), { status: 201, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }), res);
+    }
+    if (path === 'admin/direct-especialista' && req.method === 'POST') {
+      const deny = (status, error) => sendWebResponse(new Response(JSON.stringify({ error }), {
+        status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+      }), res);
+      if (!context.admin) return deny(403, 'Solo la administradora puede dar de alta.');
+      if (!await adminUnlocked(context.request, context.env)) return deny(423, 'Introduce tu código de fundadora en tu puerta de acceso.');
+      const s = (k, max) => String(input?.[k] || '').trim().slice(0, max);
+      const name = s('name', 120), email = s('email', 254).toLowerCase(), phone = s('phone', 40);
+      if (!name || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return deny(400, 'Escribe nombre, correo y teléfono del Especialista.');
+      if (!s('businessName', 160) || !s('sector', 60)) return deny(400, 'Escribe el negocio y el área de actividad del Especialista.');
+      if (input?.documentsConfirmed !== true) return deny(400, 'Confirma que has revisado identidad, acreditaciones, seguro y contrato antes del alta.');
+      const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
+      if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
+      const existingUrl = new URL(context.config.url + '/rest/v1/profiles');
+      existingUrl.searchParams.set('select', 'role,approval_status');
+      existingUrl.searchParams.set('email', 'eq.' + email);
+      existingUrl.searchParams.set('limit', '1');
+      const existingRes = await fetch(existingUrl, { headers: serviceHeaders, cache: 'no-store' });
+      if (!existingRes.ok) return deny(502, 'No pude comprobar si ese correo ya existe. No he dado de alta a nadie.');
+      const existingRows = await existingRes.json().catch(() => []);
+      const existingRole = existingRows[0]?.role || '';
+      if (existingRole === 'ESPECIALISTA' && existingRows[0]?.approval_status && existingRows[0].approval_status !== 'APPROVED')
+        return deny(409, 'Ese Especialista ya existe y no está aprobado (puede estar suspendido o pendiente). No lo reactivo sin que lo decidas en Solicitudes o Personas.');
+      if (existingRole && existingRole !== 'ESPECIALISTA')
+        return deny(409, 'Ese correo ya es de un ' + (existingRole === 'TITULAR' ? 'Titular' : 'perfil de Administración') + '. No lo convierto en Especialista para no pisar su cuenta.');
+      let invited = false;
+      const invite = await fetch(context.config.url + '/auth/v1/invite', {
+        method: 'POST', headers: serviceHeaders, cache: 'no-store',
+        body: JSON.stringify({ email, data: { scp_role: 'ESPECIALISTA', display_name: name }, redirect_to: 'https://servicios-canal-puente-pi.vercel.app/recuperar.html' })
+      });
+      if (invite.ok) invited = true;
+      else {
+        const detail = await invite.json().catch(() => ({}));
+        const msg = String(detail.msg || detail.message || detail.error_description || '');
+        if (!/already|exists|registered/i.test(msg)) return deny(502, 'No se pudo enviar la invitación: ' + (msg || 'error del servidor de correo.'));
+      }
+      // Fuente única: profiles. Número de identidad nunca en texto plano: solo tipo y terminación.
+      const profileData = { altaDirecta: true, identidadEstado: 'pendiente_revision',
+        identityType: s('identityType', 40), identityLast4: s('identityLast4', 4),
+        businessName: s('businessName', 160), businessLegalName: s('businessLegalName', 160),
+        businessActivity: s('businessActivity', 160), sector: s('sector', 60),
+        college: s('college', 120), collegeNumber: s('collegeNumber', 60),
+        documentosAltaDirecta: Array.isArray(input?.documentKinds) ? input.documentKinds.map(x => String(x).slice(0, 40)).slice(0, 10) : [] };
+      const patchUrl = new URL(context.config.url + '/rest/v1/profiles');
+      patchUrl.searchParams.set('email', 'eq.' + email);
+      patchUrl.searchParams.set('role', 'eq.ESPECIALISTA');
+      const patch = await fetch(patchUrl, {
+        method: 'PATCH', headers: { ...serviceHeaders, Prefer: 'return=representation' }, cache: 'no-store',
+        body: JSON.stringify({ role: 'ESPECIALISTA', approval_status: 'APPROVED', is_verified: true,
+          display_name: name, phone, address: s('address', 300), profession: s('profession', 120),
+          college: s('college', 120), college_number: s('collegeNumber', 60),
+          registration_required: input?.registrationRequired === true,
+          business_name: s('businessName', 160), legal_name: s('businessLegalName', 160),
+          tax_id: s('businessTaxId', 40), business_address: s('businessAddress', 300),
+          business_activity: s('businessActivity', 160), sector: s('sector', 60),
+          license_number: s('registrationNumber', 120), requires_license: input?.requiresLicense === true,
+          profile_data: profileData })
+      });
+      const rows = patch.ok ? await patch.json().catch(() => []) : [];
+      if (!patch.ok || !rows.length) return deny(502, 'La invitación salió, pero no se pudo dejar la cuenta aprobada. Revisa Solicitudes.');
+      return sendWebResponse(new Response(JSON.stringify({
+        ok: true, invited, profileId: rows[0].id,
+        message: invited
+          ? name + ' ya está dado de alta como Especialista en la fuente única. Le ha llegado un correo para poner su contraseña y entrar.'
+          : name + ' ya tenía cuenta: queda dado de alta como Especialista y puede entrar con su contraseña de siempre.'
       }), { status: 201, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }), res);
     }
     const oldAdminAllowed = ['admin/unlock','admin/code-reset','admin/test-accounts','admin/signing/create'].includes(path) || path.startsWith('admin/test-accounts/');
