@@ -29,7 +29,8 @@ assert.ok(!security.includes('public_name FROM specialist_offers'));
 assert.ok(app.includes("cpApi('safe-offers')") && app.includes("cpApi('safe-requests')"));
 assert.ok(app.includes("cpApi('my-orders')") && app.includes("cpApi('admin/data')"));
 assert.ok(app.includes("share:v.requestShare==='on'")) // compartir se guarda en servidor al reenviar;
-assert.ok(portal.includes("share_with_verified=CASE WHEN ?='PUBLISHED' THEN true"));
+assert.ok(!portal.includes("share_with_verified=CASE WHEN ?='PUBLISHED' THEN true")); // nadie fabrica el consentimiento
+assert.ok(portal.includes('No consta la autorización expresa del Titular'));
 assert.ok(portal.includes('No lo convierto en Titular'));
 assert.ok(registro.includes('subirDocumentosIdentidad'));
 assert.ok(registro.includes('identity_front') && registro.includes('selfie'));

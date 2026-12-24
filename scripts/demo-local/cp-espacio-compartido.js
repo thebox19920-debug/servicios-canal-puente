@@ -33,7 +33,7 @@
     const m = leer(s, CLAVE_MATCH);
     if (!m) return null;
     if (m.pagado) return m;
-    const sol = Array.isArray(m.solicitudes) ? m.solicitudes.find(x => x && x.estado === 'pagado') : null;
+    const sol = Array.isArray(m.solicitudes) ? m.solicitudes.find(x => x && x.estado === 'ejemplo') : null;
     return sol ? Object.assign({}, sol, { pagado: true, anuncioId: sol.anuncioId || sol.adId || m.anuncioId || null }) : null;
   }
   function anuncioActivo(s, anuncioId) {

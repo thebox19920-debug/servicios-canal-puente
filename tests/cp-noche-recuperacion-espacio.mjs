@@ -4,7 +4,7 @@ const cargar = (f, nombre) => { const s = {};
   new Function('window', readFileSync(new URL(f, import.meta.url), 'utf8'))(s);
   return s[nombre]; };
 const rec = cargar('../web/assets/cp-recuperacion-admin.js', 'CPRecuperacionAdmin');
-const esp = cargar('../web/assets/cp-espacio-compartido.js', 'CPEspacioCompartido');
+const esp = cargar('../scripts/demo-local/cp-espacio-compartido.js', 'CPEspacioCompartido');
 const store = () => { const m = new Map(); return {
   getItem: k => m.has(k) ? m.get(k) : null,
   setItem: (k, v) => m.set(k, String(v)) }; };

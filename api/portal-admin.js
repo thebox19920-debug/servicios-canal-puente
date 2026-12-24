@@ -38,9 +38,7 @@ export default async function handler(req, res) {
       }
       if (publicFeed) {
         const db = context.env.DB, items = [];
-        try {
-          await db.prepare("UPDATE service_requests SET status='PAUSED',paused_by='EXPIRY',expired_at=now() WHERE status='PUBLISHED' AND expires_at<=now()").run().catch(()=>{}); await db.prepare("UPDATE specialist_offers SET status='PAUSED',paused_by='EXPIRY',expired_at=now() WHERE status='PUBLISHED' AND expires_at<=now()").run().catch(()=>{}); // Demandas fuera del feed anónimo: solo dentro de cuenta aceptada.
-        } catch {}
+        // Lectura pura: sin escrituras de caducidad al leer el feed.
         try {
           let offs;
           try { offs = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND o.expires_at>now() AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified AND NOT p.is_canary ORDER BY o.created_at DESC LIMIT 100").all()).results; }
@@ -94,15 +92,16 @@ export default async function handler(req, res) {
       if (status === 'REJECTED' && !reason) return deny(400, 'Escribe el motivo del rechazo: queda registrado y el anuncio no sale.');
       { const limited = await adminLimit(`request-review:${context.user.id}`, 30); if (limited) return limited; }
       const db = context.env.DB;
-      const found = await db.prepare('SELECT r.id,r.sector,r.status,r.budget_cents,r.paused_by,r.service_title,r.description,r.city,p.approval_status AS owner_status,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.id=?').bind(id).first();
+      const found = await db.prepare('SELECT r.id,r.sector,r.status,r.budget_cents,r.paused_by,r.service_title,r.description,r.city,r.service_area,r.time_window,r.postal_code,r.share_with_verified,p.approval_status AS owner_status,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.id=?').bind(id).first();
       if (!found) return deny(404, 'Ese anuncio no existe.');
       if (status === 'PUBLISHED' && !found.budget_cents) return deny(409, 'Falta el presupuesto cerrado: no puede salir en inicio sin precio.');
       if (status === 'PUBLISHED' && found.owner_status !== 'APPROVED') return deny(409, 'El Titular de este anuncio no está aprobado: no puede salir en inicio hasta decidir su alta en Solicitudes.');
-      if (status === 'PUBLISHED' && contactoEnTexto((found.sector||'') + ' ' + found.service_title + ' ' + found.description + ' ' + found.city)) return deny(409, 'El anuncio lleva teléfono, correo o redes en el texto: identidad protegida hasta el pago. Recházalo con ese motivo.');
+      if (status === 'PUBLISHED' && !found.share_with_verified) return deny(409, 'No consta la autorización expresa del Titular para compartir su demanda con especialistas aceptados: no la activamos por él. Que la marque al editar su anuncio.');
+      if (status === 'PUBLISHED' && contactoEnTexto([found.sector,found.service_title,found.description,found.city,found.service_area,found.time_window,found.postal_code].join(' '))) return deny(409, 'El anuncio lleva teléfono, correo o redes en el texto: identidad protegida hasta el pago. Recházalo con ese motivo.');
       const allowed = { DRAFT:['PUBLISHED','REJECTED'], PENDING_REVIEW:['PUBLISHED','REJECTED'], PUBLISHED:['PAUSED','REJECTED'], PAUSED:['PUBLISHED','REJECTED'] };
       if (!(allowed[found.status] || []).includes(status)) return deny(409, 'Ese cambio no toca desde el estado actual del anuncio.');
       if (status === 'PUBLISHED' && found.status === 'PAUSED' && found.paused_by === 'OWNER') return deny(409, 'Lo pausó su dueño: solo el dueño puede reactivarlo.');
-      const doneReview = await db.prepare("UPDATE service_requests SET status=?,paused_by=CASE WHEN ?='PAUSED' THEN 'ADMIN' WHEN ?='PUBLISHED' THEN '' ELSE paused_by END,admin_review_note=?,share_with_verified=CASE WHEN ?='PUBLISHED' THEN true ELSE share_with_verified END,published_at=CASE WHEN ?='PUBLISHED' THEN now() ELSE published_at END,expires_at=CASE WHEN ?='PUBLISHED' THEN now()+interval '24 hours' ELSE expires_at END,expired_at=CASE WHEN ?='PUBLISHED' THEN NULL ELSE expired_at END,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status=?")
+      const doneReview = await db.prepare("UPDATE service_requests SET status=?,paused_by=CASE WHEN ?='PAUSED' THEN 'ADMIN' WHEN ?='PUBLISHED' THEN '' ELSE paused_by END,admin_review_note=?,share_with_verified=share_with_verified,published_at=CASE WHEN ?='PUBLISHED' THEN now() ELSE published_at END,expires_at=CASE WHEN ?='PUBLISHED' THEN now()+interval '24 hours' ELSE expires_at END,expired_at=CASE WHEN ?='PUBLISHED' THEN NULL ELSE expired_at END,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status=?")
         .bind(status, status, status, status === 'REJECTED' ? reason : '', status, status, status, status, id, found.status).run();
       if (!doneReview.meta?.changes) return deny(409, 'El anuncio cambió mientras lo revisabas. Vuelve a mirarlo.');
       return sendWebResponse(new Response(JSON.stringify({ ok: true, status, message: status === 'PUBLISHED' ? 'Anuncio aceptado: ya sale en inicio.' : status === 'PAUSED' ? 'Anuncio dado de baja: ya no sale en inicio.' : 'Anuncio rechazado con motivo registrado. No sale.' }), {
@@ -157,21 +156,21 @@ export default async function handler(req, res) {
         const msg = String(detail.msg || detail.message || detail.error_description || '');
         if (!/already|exists|registered/i.test(msg)) return deny(502, 'No se pudo enviar la invitación. Revisa el correo y vuelve a intentarlo.');
       }
-      // Su cuenta nace aprobada: no espera revision.
+      // Su cuenta nace PENDIENTE de revisión: el alta directa no salta la comprobación de documentos en Solicitudes.
       const patchUrl = new URL(context.config.url + '/rest/v1/profiles');
       patchUrl.searchParams.set('email', 'eq.' + email);
       patchUrl.searchParams.set('role', 'eq.TITULAR');
       const patch = await fetch(patchUrl, {
         method: 'PATCH', headers: { ...serviceHeaders, Prefer: 'return=representation' }, cache: 'no-store',
-        body: JSON.stringify({ role: 'TITULAR', approval_status: 'APPROVED', display_name: name, first_name: extra.firstName, last_name: extra.lastName, phone, contact_preference: extra.contactPreference, address: extra.address, profile_data: { ciudad: city, altaDirecta: true, ...extra } })
+        body: JSON.stringify({ role: 'TITULAR', approval_status: 'PENDING', display_name: name, first_name: extra.firstName, last_name: extra.lastName, phone, contact_preference: extra.contactPreference, address: extra.address, profile_data: { ciudad: city, altaDirecta: true, ...extra } })
       });
       const rows = patch.ok ? await patch.json().catch(() => []) : [];
-      if (!patch.ok || !rows.length) return deny(502, 'La invitación salió, pero no se pudo dejar la cuenta aprobada. Revisa Solicitudes.');
+      if (!patch.ok || !rows.length) return deny(502, 'La invitación salió, pero no se pudo dejar la cuenta pendiente en Solicitudes. Revisa Solicitudes.');
       return sendWebResponse(new Response(JSON.stringify({
         ok: true, invited,
         message: invited
-          ? name + ' ya está dado de alta como Titular. Le ha llegado un correo para poner su contraseña y entrar.'
-          : name + ' ya tenía cuenta: queda dado de alta como Titular y puede entrar con su contraseña de siempre.'
+          ? name + ' queda dado de alta como Titular PENDIENTE de tu revisión en Solicitudes. Le ha llegado un correo para poner su contraseña.'
+          : name + ' ya tenía cuenta: queda como Titular PENDIENTE de tu revisión en Solicitudes.'
       }), { status: 201, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }), res);
     }
     if (path === 'admin/direct-especialista' && req.method === 'POST') {

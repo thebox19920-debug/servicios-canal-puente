@@ -16,7 +16,7 @@ if(!pool){const lastHit=recoveryHits.get(hitKey)||0;if(Date.now()-lastHit<600000
 const url=(process.env.SUPABASE_URL||'').replace(/\/$/,''),anon=process.env.SUPABASE_ANON_KEY||'',service=process.env.SUPABASE_SERVICE_ROLE_KEY||'';
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!anon||!service){console.error('cp_recovery_config_missing');if(pool)await pool.end().catch(()=>{});return res.status(503).json({ok:false,estado:'servidor',mensaje:'La recuperación no está conectada en el servidor. Avísame y lo arreglo.'})}
 const serviceHeaders={apikey:service,Authorization:'Bearer '+service};
-const founderEmails=new Set(String(process.env.SCP_FOUNDER_ADMIN_EMAILS||process.env.SCP_FOUNDER_ADMIN_EMAIL||'thebox19920@gmail.com,thebox1992@gmail.com').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean));
+const founderEmails=new Set(String(process.env.SCP_FOUNDER_ADMIN_EMAILS||process.env.SCP_FOUNDER_ADMIN_EMAIL||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean));
 const isFounder=founderEmails.has(email);
 try{
  let profiles=[],profilesStatus=0;

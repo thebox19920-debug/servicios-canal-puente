@@ -436,17 +436,17 @@ function pintarSolicitud(){
   var firma=JSON.stringify(solicitudes);
   if(firma===firmaMatchEsp)return;
   firmaMatchEsp=firma;
-  var pagadas=solicitudes.filter(function(m){return m.estado==='pagado';});
-  var html='<h3>💛 Aviso de match pagado</h3>'
+  var pagadas=solicitudes.filter(function(m){return m.estado==='ejemplo';});
+  var html='<h3>💛 Aviso de ejemplo de match (sin pago real)</h3>'
     +'<p><strong>El pago es el match:</strong> el titular elige tu oferta pagando su precio en custodia, sin esperar nada más. Hasta ese pago, identidad protegida y ningún dato: ni teléfono, ni correo, ni dirección.</p>';
   if(!pagadas.length){
-    html+='<ol><li class="paso-espera">⏳ Todavía no hay ningún match pagado. Cuando un titular pague tu oferta en custodia, el aviso aparecerá aquí al momento.</li>'
+    html+='<ol><li class="paso-espera">⏳ Todavía no hay ningún ejemplo de match activado. Cuando un titular pague tu oferta en custodia, el aviso aparecerá aquí al momento.</li>'
       +'<li>Cuando un titular elija tu oferta y la pague en custodia, aquí verás su nombre, el importe en custodia y vuestro espacio compartido abierto.</li></ol>';
   }
   pagadas.forEach(function(m){
     html+='<div style="border-top:1px solid #ffffff44;padding:14px 0">'
-      +'<p><strong>'+(m.titular||'Una titular')+'</strong> ha pagado tu oferta a <strong>'+m.especialista+'</strong>: <strong>'+importeTxt(m.importe)+' en custodia</strong>.</p>'
-      +'<ol><li class="paso-ok">✅ Match pagado y activado con ese pago, antes de pasarse ningún dato.</li>'
+      +'<p>Ejemplo: <strong>'+(m.titular||'Una titular')+'</strong> habría activado el match con <strong>'+importeTxt(m.importe)+'</strong>. No se ha pagado nada: en la plataforma real esto solo pasa con un pago confirmado por el servidor.</p>'
+      +'<ol><li class="paso-ok">✅ Ejemplo de match activado, antes de pasarse ningún dato.</li>'
       +'<li class="paso-ok">✅ Identidad revelada y espacio compartido abierto. Los demás especialistas de ese anuncio quedan cerrados.</li>'
       +'<li>Cobrarás al terminar el servicio completo y su garantía: no se libera nada antes.</li></ol></div>';
   });
@@ -462,7 +462,7 @@ function pintarSolicitarOferta(){
   var b=document.getElementById('btn-solicitar-oferta');if(!b)return;
   var s=leerEstadoMatch().solicitudes;
   var mia=s.filter(function(x){return x.codigo==='dental-a';})[0];
-  if(mia&&mia.estado==='pagado'){b.disabled=true;b.textContent='✅ Match activado: el titular pagó tu oferta';
+  if(mia&&mia.estado==='ejemplo'){b.disabled=true;b.textContent='✅ Ejemplo de match activado (sin pago real)';
     decir('estado-solicitar-oferta','✅ El titular decidió pagando: match activado, datos revelados y espacio compartido abierto.');}
   else if(mia&&mia.estado==='cerrada'){b.disabled=true;b.textContent='🔒 Cerrado: el titular pagó otra oferta';
     decir('estado-solicitar-oferta','El titular pagó otra oferta de ese anuncio. Tu solicitud queda cerrada, sin datos pasados.');}
@@ -484,7 +484,7 @@ window.addEventListener('focus',pintarSolicitud);
 
 // Espacio compartido solo tras el pago: candado visible hasta el match pagado
 function pintarCandadoEspacio(){
-  var pagadas=leerEstadoMatch().solicitudes.filter(function(m){return m.estado==='pagado';});
+  var pagadas=leerEstadoMatch().solicitudes.filter(function(m){return m.estado==='ejemplo';});
   var abierto=pagadas.length>0;
   var zona=document.getElementById('chat-zona'),candado=document.getElementById('candado-chat'),
       nota=document.getElementById('estado-espacio'),boton=document.getElementById('btn-menu-espacio'),
@@ -496,11 +496,11 @@ function pintarCandadoEspacio(){
   if(boton)boton.classList.toggle('espacio-apagado',!abierto);
   if(paso)paso.classList.toggle('cerrado',!abierto);
   if(pasoTexto)pasoTexto.textContent=abierto
-    ? '✅ Match pagado: espacio compartido abierto. Cobras al terminar el servicio completo y su garantía.'
+    ? '✅ Ejemplo de match: espacio compartido de ejemplo abierto. En la real, cobrarías al terminar el servicio completo y su garantía.'
     : '🔒 Solo tras el pago: chat, agenda y documentos. Cobras al terminar el servicio completo y su garantía.';
   if(nota){nota.classList.toggle('activo',abierto);
     nota.innerHTML=abierto
-      ? '✅ <strong>Espacio compartido abierto:</strong> hay un match pagado en custodia. Ábrelo en la sección 2.'
+      ? '✅ <strong>Espacio compartido de ejemplo abierto:</strong> hay un ejemplo de match activado. Ábrelo en la sección 2.'
       : '🔒 <strong>Espacio compartido cerrado.</strong> Solo se abre cuando un titular pague tu oferta en custodia: el pago es el match. Sin pago no hay chat ni datos, para que nadie se salte el puente.';}
 }
 setInterval(pintarCandadoEspacio,2000);pintarCandadoEspacio();

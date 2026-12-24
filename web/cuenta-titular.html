@@ -761,7 +761,7 @@ document.addEventListener('click',function(e){
   var grupoCard=Object.keys(ANUNCIO_DE_GRUPO).filter(function(g){return ANUNCIO_DE_GRUPO[g]===card.id;})[0];
   var solicitudesAhora=leerEstadoMatch().solicitudes;
   var espacioActivoAhora=sincronizarEspacioCompartido(solicitudesAhora);
-  var matchDeEsteAnuncio=grupoCard&&solicitudesAhora.some(function(x){return x.grupo===grupoCard&&x.estado==='pagado';});
+  var matchDeEsteAnuncio=grupoCard&&solicitudesAhora.some(function(x){return x.grupo===grupoCard&&x.estado==='ejemplo';});
   if(matchDeEsteAnuncio&&estabaActivado){
     decir('estado-'+card.id.replace('ad-',''),'Anuncio desactivado. Tu espacio compartido se ha desactivado automáticamente, con candado, porque el anuncio de tu match pagado ya no está activado. Tu pago sigue en custodia, no se pierde: activa este anuncio y el espacio compartido volverá solo.');
   }else if(matchDeEsteAnuncio&&!estabaActivado&&espacioActivoAhora){
@@ -821,7 +821,7 @@ formNuevo.addEventListener('submit',function(e){
 // especialistas de ese anuncio se cierran. Identidad protegida hasta el pago.
 // Estado compartido con la cuenta Especialista en este navegador:
 // {solicitudes:[{grupo,codigo,especialista,importe,estado,titular}]}
-// estado 'pagado' = match activado; 'cerrada' = otro pago gano en ese anuncio.
+// estado 'ejemplo' = match de ejemplo activado SIN pago real; 'cerrada' = otro ejemplo gano en ese anuncio.
 var CLAVE_MATCH='cp-match-circuito';
 function leerEstadoMatch(){
   try{
@@ -866,12 +866,12 @@ function hayAlgunAnuncioActivado(){
   });
 }
 function hayMatchPagado(solicitudes){
-  return solicitudes.some(function(x){return x.estado==='pagado';});
+  return solicitudes.some(function(x){return x.estado==='ejemplo';});
 }
 function matchPagadoVigente(solicitudes){
   // Match pagado cuyo anuncio sigue activado: solo ese abre el espacio
   return solicitudes.filter(function(x){
-    return x.estado==='pagado'&&anuncioActivado(x.grupo);
+    return x.estado==='ejemplo'&&anuncioActivado(x.grupo);
   })[0]||null;
 }
 function sincronizarEspacioCompartido(solicitudes){
@@ -930,32 +930,32 @@ function pintarCircuito(){
   if(firma===firmaMatchTitular)return;
   firmaMatchTitular=firma;
   function activadaDe(grupo){
-    return solicitudes.filter(function(x){return x.grupo===grupo&&x.estado==='pagado';})[0]||null;
+    return solicitudes.filter(function(x){return x.grupo===grupo&&x.estado==='ejemplo';})[0]||null;
   }
   document.querySelectorAll('[data-solicitar-match]').forEach(function(b){
     var activada=activadaDe(b.dataset.grupoMatch);
-    if(activada&&activada.codigo===b.dataset.codigo){b.disabled=true;b.textContent='✅ Match activado · '+importeTxt(b.dataset.importe)+' en custodia';}
+    if(activada&&activada.codigo===b.dataset.codigo){b.disabled=true;b.textContent='✅ Ejemplo de match activado · sin pago real';}
     else if(activada){b.disabled=true;b.textContent='🔒 Cerrado: ya hay un match activado';}
     else{b.disabled=false;b.textContent='Solicitar match';}
   });
-  // La identidad solo se revela en pantalla tras el pago en custodia
+  // Ni siquiera en el ejemplo se revela la identidad: solo la revela el servidor tras un pago confirmado
   document.querySelectorAll('[data-nombre-protegido]').forEach(function(el){
     if(!el.dataset.etiquetaOriginal)el.dataset.etiquetaOriginal=el.textContent;
-    var activada=solicitudes.filter(function(x){return x.codigo===el.dataset.nombreProtegido&&x.estado==='pagado';})[0];
-    el.textContent=activada?activada.especialista+' · identidad revelada tras tu pago':el.dataset.etiquetaOriginal;
+    var activada=solicitudes.filter(function(x){return x.codigo===el.dataset.nombreProtegido&&x.estado==='ejemplo';})[0];
+    el.textContent=activada?'Especialista de ejemplo · identidad protegida (en la plataforma real solo la revela el servidor tras un pago confirmado)':el.dataset.etiquetaOriginal;
   });
   document.querySelectorAll('[data-circuito]').forEach(function(caja){
     var activada=activadaDe(caja.dataset.circuito);
     if(!activada){caja.classList.add('oculto');caja.innerHTML='';return;}
     caja.classList.remove('oculto');
     var anuncioOk=anuncioActivado(caja.dataset.circuito);
-    caja.innerHTML='<h4>✅ Match activado con tu pago</h4>'
-      +'<p>Has solicitado el match y lo has activado pagando <strong>'+importeTxt(activada.importe)+' en custodia</strong>. Ese pago en custodia es el que activa el match.</p><ol>'
-      +'<li class="paso-ok">✅ Match activado con '+activada.especialista+': identidad revelada ahora, tras tu pago.</li>'
+    caja.innerHTML='<h4>✅ Ejemplo de match activado · sin pago real</h4>'
+      +'<p>Esto es una demostración en tu navegador: <strong>no has pagado nada</strong>. En la plataforma real, el match solo se activa cuando el servidor confirma un pago de <strong>'+importeTxt(activada.importe)+'</strong> retenido en custodia.</p><ol>'
+      +'<li class="paso-ok">✅ Ejemplo de match activado. La identidad sigue protegida: en la plataforma real solo se revela tras un pago confirmado por el servidor.</li>'
       +(anuncioOk
         ?'<li class="paso-ok">✅ Vuestro espacio compartido está activo: su botón aparece arriba, en el menú de tu cuenta, porque este anuncio está activado. Los demás especialistas de este anuncio quedan cerrados.</li>'
-        :'<li class="paso-espera">🔒 Vuestro espacio compartido está desactivado automáticamente: este anuncio está desactivado. Sin anuncio activado no se puede acceder, aunque el match esté pagado. Tu pago sigue en custodia: activa este anuncio y el espacio volverá solo.</li>')
-      +'<li>Tu dinero queda en custodia y no se libera hasta terminar el servicio completo y su garantía. Al especialista ya le ha llegado el aviso de match pagado en su cuenta.</li></ol>'
+        :'<li class="paso-espera">🔒 Vuestro espacio compartido está desactivado automáticamente: este anuncio está desactivado. Sin anuncio activado no se puede acceder. Activa este anuncio y el espacio de ejemplo volverá solo.</li>')
+      +'<li>En la plataforma real, el dinero quedaría en custodia y no se liberaría hasta terminar el servicio completo y su garantía. Aquí no se ha movido dinero ni se ha avisado a nadie.</li></ol>'
       +(anuncioOk
         ?'<button class="btn granate" data-ir-espacio>Entrar en el espacio compartido</button>'
         :'<button class="btn granate" disabled>🔒 Espacio compartido desactivado: activa este anuncio</button>')
@@ -970,7 +970,7 @@ function pintarBandeja(solicitudes){
   var pedidas=solicitudes.filter(function(x){return x.estado==='solicitado';});
   if(!pedidas.length){caja.innerHTML='';return;}
   caja.innerHTML=pedidas.map(function(x){
-    var activada=solicitudes.some(function(y){return y.grupo===x.grupo&&y.estado==='pagado';});
+    var activada=solicitudes.some(function(y){return y.grupo===x.grupo&&y.estado==='ejemplo';});
     return '<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>'
     +'<div class="datos"><strong>'+(x.etiqueta||'Especialista de ejemplo')+'</strong> <span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span>'
     +'<div class="confianza">Te solicita enviarte su oferta para tu anuncio «'+(x.anuncio||'')+'» · '+(x.detalle||'')+'</div>'
@@ -993,7 +993,7 @@ document.addEventListener('click',function(e){
   }
   var b=e.target.closest('[data-solicitar-match]');
   if(b&&!b.disabled){
-    // Solicitar match entra a pagar: sin pago no hay match ni datos
+    // Solicitar match abre el ejemplo: sin pago real no hay match ni datos de verdad
     var paso=document.getElementById('paso-pago');
     paso.dataset.grupoMatch=b.dataset.grupoMatch;
     paso.dataset.codigo=b.dataset.codigo;
@@ -1001,7 +1001,7 @@ document.addEventListener('click',function(e){
     paso.dataset.importe=b.dataset.importe;
     document.getElementById('paso-pago-quien').textContent=etiquetaProtegida(b.dataset.codigo);
     document.getElementById('paso-pago-importe').textContent=importeTxt(b.dataset.importe);
-    document.getElementById('paso-pago-confirmar').textContent='Pagar '+importeTxt(b.dataset.importe)+' en custodia y activar el match';
+    document.getElementById('paso-pago-confirmar').textContent='Ver el ejemplo de match activado · '+importeTxt(b.dataset.importe)+' · sin pagar nada';
     paso.classList.remove('oculto');
     document.getElementById('paso-pago-confirmar').focus();
     return;
@@ -1016,14 +1016,14 @@ document.addEventListener('click',function(e){
     var b={dataset:{grupoMatch:pasoPago.dataset.grupoMatch,codigo:pasoPago.dataset.codigo,especialista:pasoPago.dataset.especialista,importe:pasoPago.dataset.importe}};
     pasoPago.classList.add('oculto');
     var estado=leerEstadoMatch();
-    var yaActivada=estado.solicitudes.some(function(x){return x.grupo===b.dataset.grupoMatch&&x.estado==='pagado';});
+    var yaActivada=estado.solicitudes.some(function(x){return x.grupo===b.dataset.grupoMatch&&x.estado==='ejemplo';});
     if(yaActivada)return;
-    // Pagar en custodia activa el match en el acto y cierra a los demas del anuncio
+    // El ejemplo marca el match como activado SOLO en este navegador, sin pago real, y cierra a los demas del anuncio
     estado.solicitudes=estado.solicitudes.filter(function(x){return x.grupo!==b.dataset.grupoMatch;});
     var vistos={};
     document.querySelectorAll('[data-solicitar-match][data-grupo-match="'+b.dataset.grupoMatch+'"]').forEach(function(o){
       if(vistos[o.dataset.codigo])return;vistos[o.dataset.codigo]=1;
-      estado.solicitudes.push({grupo:o.dataset.grupoMatch,codigo:o.dataset.codigo,especialista:o.dataset.especialista,importe:Number(o.dataset.importe),estado:o.dataset.codigo===b.dataset.codigo?'pagado':'cerrada',titular:'María García López'});
+      estado.solicitudes.push({grupo:o.dataset.grupoMatch,codigo:o.dataset.codigo,especialista:o.dataset.especialista,importe:Number(o.dataset.importe),estado:o.dataset.codigo===b.dataset.codigo?'ejemplo':'cerrada',titular:'María García López'});
     });
     guardarEstadoMatch(estado);pintarCircuito();
     var caja=document.querySelector('[data-circuito="'+b.dataset.grupoMatch+'"]:not(.oculto)');

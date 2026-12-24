@@ -54,6 +54,16 @@ const DDL = [
      with check (titular_id=(select auth.uid())
        and exists (select 1 from public.profiles p where p.id=(select auth.uid()) and p.role='TITULAR'::public.scp_user_role)
        and status in ('DRAFT'::public.scp_listing_status,'PENDING_REVIEW'::public.scp_listing_status))`,
+  // Ofertas y expedientes: nadie inserta directo saltándose Administración ni
+  // las rutas seguras. Oferta solo nace en DRAFT/PENDING_REVIEW y es del dueño;
+  // expedientes solo nacen por create_service_order (service_role / función).
+  `revoke insert on public.specialist_offers, public.service_orders from anon, authenticated`,
+  `drop policy if exists offers_insert_own_pending on public.specialist_offers`,
+  `create policy offers_insert_own_pending on public.specialist_offers for insert to authenticated
+     with check (specialist_id=(select auth.uid())
+       and exists (select 1 from public.profiles p where p.id=(select auth.uid()) and p.role='ESPECIALISTA'::public.scp_user_role)
+       and status in ('DRAFT'::public.scp_listing_status,'PENDING_REVIEW'::public.scp_listing_status))`,
+  `drop policy if exists orders_insert_none on public.service_orders`,
   // DNI nunca en texto plano: fuera columna editable y limpieza de valores antiguos.
   `update public.profiles set identity_number='' where identity_number<>'' and identity_number not like 'sha256:%'`,
   `update public.profiles set profile_data = profile_data - 'identityNumber' - 'cpDocumentoId' - 'documentoId'
@@ -397,7 +407,8 @@ const FUNCTIONS = [
      return v_count;
    end; $$`,
   `revoke all on function public.expire_cp_listings_and_unpaid_orders() from public,anon`,
-  `grant execute on function public.expire_cp_listings_and_unpaid_orders() to authenticated,service_role`,
+  `revoke execute on function public.expire_cp_listings_and_unpaid_orders() from authenticated`,
+  `grant execute on function public.expire_cp_listings_and_unpaid_orders() to service_role`,
   `create or replace function public.cancel_unpaid_order(p_order_id uuid,p_note text default '')
    returns uuid language plpgsql security definer set search_path = '' as $$
    declare v_order public.service_orders;
@@ -470,9 +481,9 @@ const FUNCTIONS = [
      end if;
      v_text := lower(coalesce(new.sector,'') || ' ' || coalesce(new.service_title,'') || ' ' || coalesce(new.description,'') || ' ' || coalesce(new.city,''));
      v_compact := regexp_replace(v_text, '[\s()._/-]+', '', 'g');
-     if v_text ~ '(whatsapp|wa\.me|t\.me/|instagram|telegram|tiktok|facebook|https?://|www\.|[^\s@]+@[^\s@]+\.[^\s@]+|@[a-z0-9_.]{3,})'
-        or v_compact ~ '(whatsapp|arroba|instagram|telegram|tiktok|\\(at\\)|\\(dot\\)|\\[at\\]|\\[dot\\])' or v_compact ~ '[0-9]{9,}'
-        or (select count(*) from regexp_matches(v_compact,'(cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)','g')) >= 7
+     if v_text ~ '(whatsapp|wasap|guasap|watsap|uatsap|wa\.me|t\.me/|instagram|telegram|tiktok|facebook|https?://|www\.|[^\s@]+@[^\s@]+\.[^\s@]+|@[a-z0-9_.]{3,})'
+        or v_compact ~ '(whatsapp|wasap|guasap|watsap|uatsap|arroba|instagram|telegram|tiktok|\\(at\\)|\\(dot\\)|\\[at\\]|\\[dot\\])' or v_compact ~ '[0-9]{9,}'
+        or (select count(*) from regexp_matches(v_compact,'(cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|zero|one|two|three|four|five|six|seven|eight|nine|quatre|cinc|sis|set|vuit|nou|deux|trois|cinq|sept|huit|neuf|dix)','g')) >= 5
      then raise exception 'No pongas teléfono, correo, WhatsApp ni redes en el anuncio: identidad protegida hasta el pago.';
      end if;
      return new;
@@ -495,9 +506,9 @@ const FUNCTIONS = [
   `-- Tramo 2026-12-24: identidad semántica antes del pago + anti-mutación tras aprobación.
 create or replace function public.cp_normalize_text(p_text text)
 returns text language sql immutable set search_path='' as $$
-  select translate(lower(coalesce(p_text,'')),
-    'áéíóúüñàèìòùäëïöüç０１２３４５６７８９٠١٢٣٤٥٦٧٨٩',
-    'aeiouunaeiouaeiouc01234567890123456789')
+  select translate(lower(normalize(coalesce(p_text,''), NFKC)),
+    'áéíóúüñàèìòùäëïöüç０１２３４５６７８９٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹๐๑๒๓๔๕๖๗๘๙०१२३४५६७८९',
+    'aeiouunaeiouaeiouc01234567890123456789012345678901234567890123456789')
 $$;
 create or replace function public.cp_block_contact_in_listing()
 returns trigger language plpgsql set search_path='' as $$
@@ -508,12 +519,12 @@ begin
   v_text := public.cp_normalize_text(concat_ws(' ', v->>'sector', v->>'service_title', v->>'description',
     v->>'city', v->>'service_area', v->>'public_name', v->>'qualifications_summary', v->>'time_window',
     v->>'availability_slots'));
-  v_text := regexp_replace(v_text, '[' || chr(8203) || chr(8204) || chr(8205) || chr(65279) || ']', '', 'g');
+  v_text := regexp_replace(v_text, '[' || chr(8203) || chr(8204) || chr(8205) || chr(65279) || chr(173) || chr(8288) || chr(8289) || chr(8290) || chr(8291) || chr(8292) || chr(8293) || chr(8294) || chr(8295) || chr(8296) || chr(8297) || chr(6158) || chr(1564) || chr(65039) || ']', '', 'g');
   v_compact := regexp_replace(v_text, '[\s()._/-]+', '', 'g');
-  if v_text ~ '(whatsapp|wa\.me|t\.me/|instagram|telegram|tiktok|facebook|signal|discord|snapchat|linkedin|youtube|linktr|https?://|www\.|[^\s@]+@[^\s@]+\.[^\s@]+|\S+\s*@\s*\S+\s*\.\s*\S+|@[a-z0-9_.]{3,}|\m[\w-]+\.(es|com|cat|net|org|io|info)\M|gmail|hotmail|outlook|yahoo|\(at\)|\(dot\)|\[at\]|\[dot\]|\minsta\M|\mig\s*:)'
-     or v_compact ~ '(whatsapp|arroba|instagram|telegram|tiktok|facebook|signal|discord|snapchat|linkedin|youtube|linktr|gmail|hotmail|outlook|yahoo)'
+  if v_text ~ '(whatsapp|wasap|guasap|watsap|uatsap|wa\.me|t\.me/|instagram|telegram|tiktok|facebook|signal|discord|snapchat|linkedin|youtube|linktr|https?://|www\.|[^\s@]+@[^\s@]+\.[^\s@]+|\S+\s*@\s*\S+\s*\.\s*\S+|@[a-z0-9_.]{3,}|\m[\w-]+\.(es|com|cat|net|org|io|info)\M|gmail|hotmail|outlook|yahoo|\(at\)|\(dot\)|\[at\]|\[dot\]|\minsta\M|\mig\s*:)'
+     or v_compact ~ '(whatsapp|wasap|guasap|watsap|uatsap|arroba|instagram|telegram|tiktok|facebook|signal|discord|snapchat|linkedin|youtube|linktr|gmail|hotmail|outlook|yahoo)'
      or v_compact ~ '[0-9]{9,}'
-     or (select count(*) from regexp_matches(v_compact,'(cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|zero|one|two|three|four|five|six|seven|eight|nine|quatre|cinc|sis|set|vuit|nou)','g')) >= 7
+     or (select count(*) from regexp_matches(v_compact,'(cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|zero|one|two|three|four|five|six|seven|eight|nine|quatre|cinc|sis|set|vuit|nou|deux|trois|cinq|sept|huit|neuf|dix)','g')) >= 5
      or v_text ~ '\m(soy|me llamo|mi nombre es|em dic)\s+[a-z]'
      or v_text ~ '\m(dr|dra|doctor|doctora)\.?\s+[a-z]{3,}'
      or v_text ~ '\m(clinica|despacho|bufete|consulta|centro|gabinete)\s+(de\s+)?[a-z]{3,}\s+[a-z]{3,}'
@@ -712,18 +723,25 @@ const cpCursorDecode = raw => {
 
 // Filtro único de identidad/contacto antes del pago (servidor). Espejo en el
 // trigger cp_block_contact_in_listing: si cambia uno, cambia el otro.
+const CP_DIGIT_BLOCKS = [0xFF10,0x0660,0x06F0,0x07C0,0x0890,0x0900,0x09E6,0x0A66,0x0AE6,0x0B66,0x0BE6,0x0C66,0x0CE6,0x0D66,0x0DE6,0x0E50,0x0ED0,0x0F20,0x1040,0x1090,0x17E0,0x1810,0x1946,0x19D0,0x1A80,0x1A90,0x1B50,0x1BB0,0x1C40,0xA620,0xA8D0,0xA900,0xA9D0,0xA9F0,0xAA50,0xABF0];
+const CP_CONFUSABLES = {'а':'a','à':'a','е':'e','о':'o','ο':'o','р':'p','с':'c','х':'x','у':'y','і':'i','ј':'j','ѕ':'s','һ':'h','α':'a','ν':'v','τ':'t','κ':'k','μ':'u','π':'n','ω':'w','ß':'ss'};
+export function cpNormalizeDigits(text) {
+  return String(text || '').replace(/\p{Nd}/gu, c => {
+    const cp = c.codePointAt(0);
+    for (const base of CP_DIGIT_BLOCKS) if (cp >= base && cp <= base + 9) return String(cp - base);
+    return c;
+  });
+}
 export function cpContactLeak(text) {
-  let raw = String(text || '').normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g, '');
-  raw = raw.replace(/[\uFF10-\uFF19]/g, c => String(c.charCodeAt(0) - 0xFF10))
-           .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x0660))
-           .replace(/[\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) - 0x06F0));
-  const plain = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  let raw = cpNormalizeDigits(String(text || '').normalize('NFKC')).replace(/\p{Cf}/gu, '');
+  const plain0 = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const plain = [...plain0].map(c => CP_CONFUSABLES[c] || c).join('');
   const compact = plain.replace(/[\s()._/-]+/g, '');
-  const digitWords = (compact.match(/(cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|zero|one|two|three|four|five|six|seven|eight|nine|quatre|cinc|sis|set|vuit|nou)/g) || []).length;
+  const digitWords = (compact.match(/(cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|zero|one|two|three|four|five|six|seven|eight|nine|quatre|cinc|sis|set|vuit|nou|deux|trois|quatre|cinq|sept|huit|neuf|dix)/g) || []).length;
   const digits = (compact.match(/\d/g) || []).length;
-  return /(\+?\d{9,}|[^\s@]+@[^\s@]+\.[^\s@]+|\S+\s*@\s*\S+\s*\.\s*\S+|whatsapp|wa\.me|t\.me\/|instagram|telegram|tiktok|facebook|signal|discord|snapchat|linkedin|youtube|linktr|arroba|insta\b|ig\s*:|https?:\/\/|www\.|@[a-z0-9_.]{3,}|\b[\w-]+\.(es|com|cat|net|org|io|info)\b|gmail|hotmail|outlook|yahoo|\(at\)|\(dot\)|\[at\]|\[dot\])/i.test(raw)
-    || /(whatsapp|arroba|instagram|telegram|tiktok|facebook|signal|discord|snapchat|linkedin|youtube|linktr|gmail|hotmail|outlook|yahoo)/.test(compact)
-    || /\d{9,}/.test(compact) || digitWords >= 7 || (digitWords >= 2 && digits >= 4) || /(\d\D{0,2}){8}\d/.test(raw)
+  return /(\+?\d{9,}|[^\s@]+@[^\s@]+\.[^\s@]+|\S+\s*@\s*\S+\s*\.\s*\S+|whatsapp|wasap|guasap|watsap|uatsap|wa\.me|t\.me\/|instagram|telegram|tiktok|facebook|signal|discord|snapchat|linkedin|youtube|linktr|arroba|insta\b|ig\s*:|buscame en ig|https?:\/\/|www\.|@[a-z0-9_.]{3,}|\b[\w-]+\.(es|com|cat|net|org|io|info|eu|online|me|co|app|site|xyz|pro|tv|link|gg)\b|gmail|hotmail|outlook|yahoo|\(at\)|\(dot\)|\[at\]|\[dot\])/i.test(plain)
+    || /(whatsapp|wasap|guasap|watsap|uatsap|arroba|instagram|telegram|tiktok|facebook|signal|discord|snapchat|linkedin|youtube|linktr|gmail|hotmail|outlook|yahoo)/.test(compact)
+    || /\d{9,}/.test(compact) || digitWords >= 5 || (digitWords >= 2 && digits >= 4) || /(\d\D{0,2}){8}\d/.test(raw)
     // Identidad semántica: nombre propio, clínica/despacho con nombre, dirección.
     || /\b(soy|me llamo|mi nombre es|em dic)\s+[a-z]/.test(plain)
     || /\b(dr|dra|doctor|doctora)\.?\s+[a-z]{3,}/.test(plain)
@@ -776,16 +794,15 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
   if (marketPath === 'safe-requests') {
     if (!approved || me.role !== 'ESPECIALISTA' || !me.is_verified) return json(403, { error: 'Solo un Especialista aceptado por Administración puede ver demandas compartidas.' });
     const rows = (await db.prepare(
-      `SELECT r.id,r.sector,r.service_title,r.city,r.urgency,r.time_window,r.description,r.budget_cents,r.status,r.created_at,r.expires_at
+      `SELECT r.id,r.sector,r.service_title,r.city,r.urgency,r.time_window,r.budget_cents,r.status,r.created_at,r.expires_at
          FROM service_requests r JOIN profiles p ON p.id=r.titular_id
         WHERE r.status='PUBLISHED' AND r.expires_at>now() AND r.share_with_verified AND p.role='TITULAR' AND p.approval_status='APPROVED' AND p.is_canary=?
         ORDER BY r.created_at DESC LIMIT 200`).bind(!!me.is_canary).all()).results;
     const mySectors=new Set([me.sector, me.profile_data?.sector, me.profile_data?.area].filter(Boolean).map(x=>String(x).toLowerCase()));
     try{const offs=(await db.prepare("SELECT DISTINCT sector FROM specialist_offers WHERE specialist_id=? AND status='PUBLISHED'").bind(me.id).all()).results;for(const o of offs)if(o.sector)mySectors.add(String(o.sector).toLowerCase())}catch{}
-    return json(200, { items: rows.filter(r => !contactLeak([r.sector,r.service_title,r.city,r.time_window].join(' '))).map(r => {
-      if(!mySectors.has(String(r.sector||'').toLowerCase())) return { ...r, description: 'Descripción completa solo para especialistas de tu sector. Identidad protegida hasta el pago.' };
-      return contactLeak(r.description) ? { ...r, description: 'Descripción retenida por Administración: llevaba datos de contacto. Identidad protegida hasta el pago.' } : r;
-    }) });
+    void mySectors;
+    return json(200, { items: rows.filter(r => !contactLeak([r.sector,r.service_title,r.city,r.time_window].join(' '))).map(r => ({ ...r,
+      description: 'Resumen antes del pago: la descripción completa del Titular solo se libera dentro del expediente, tras crear la solicitud de match y confirmarse el pago. Identidad protegida hasta el pago.' })) });
   }
   if (marketPath === 'my-orders') {
     const rows = (await db.prepare(
@@ -821,6 +838,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
   if (marketPath === 'order-action') {
     const order = await orderForMe(input.orderId);
     if (!order) return json(404, { error: 'No se encuentra ese expediente.' });
+    if (['SUSPENDED','REJECTED'].includes(me.approval_status)) return json(403, { error: 'Tu cuenta está bloqueada por Administración: no puedes avanzar expedientes. Solo cancelar solicitudes sin pagar.' });
     const to = String(input.status || '');
     const note = String(input.note || '').trim().slice(0, 1500);
     const paid = ['HELD_IN_ESCROW','RELEASED'].includes(order.financial_status);
@@ -858,8 +876,10 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       return json(409, { error: 'La solicitud caducó sin pagar. El anuncio quedó libre.' });
     if (input.confirmTest !== 'PRUEBA SIN DINERO REAL')
       return json(400, { error: 'Confirma en llano: PRUEBA SIN DINERO REAL.' });
-    if (context.env.CP_TEST_PAYMENTS === 'off')
-      return json(403, { error: 'La prueba canario está apagada en el servidor.' });
+    if (context.env.CP_TEST_PAYMENTS !== 'on')
+      return json(403, { error: 'La prueba canario está apagada en el servidor: solo se enciende expresamente.' });
+    try { if (await cpConsumeLimit(db, `order-test-pay:${context.user.id}`, 10)) return cpLimitError(); }
+    catch { return json(503, { error: 'No se pudo comprobar el límite de la prueba. Inténtalo en unos minutos.' }); }
     if (!approved) return json(403, { error: 'Tu cuenta debe estar aceptada por Administración.' });
     const parties = await db.prepare(`SELECT
         (SELECT is_canary AND approval_status='APPROVED' FROM profiles WHERE id=?) AS titular_ok,
@@ -883,6 +903,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
   if (marketPath === 'order-space') {
     const order = await orderForMe(input.orderId);
     if (!order) return json(404, { error: 'No se encuentra ese expediente.' });
+    if (['SUSPENDED','REJECTED'].includes(me.approval_status)) return json(403, { error: 'Tu cuenta está bloqueada por Administración: el espacio compartido queda cortado. Solo puedes leer tus expedientes y cancelar solicitudes sin pagar.' });
     if (!spaceOpen(order)) return json(403, { error: 'Espacio compartido cerrado: sin pago retenido o de prueba no hay chat, citas ni documentos.' });
     // Paginación estable (tramo 2026-12-24): pageSize por defecto 100 (máx. 200)
     // y cursores opacos por colección. Sin cursores, misma forma de respuesta
@@ -940,6 +961,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
   if (['order-message','order-appointment','order-document'].includes(marketPath)) {
     const order = await orderForMe(input.orderId);
     if (!order) return json(404, { error: 'No se encuentra ese expediente.' });
+    if (['SUSPENDED','REJECTED'].includes(me.approval_status)) return json(403, { error: 'Tu cuenta está bloqueada por Administración: no puedes escribir en el espacio compartido.' });
     if (!spaceOpen(order)) return json(403, { error: 'Espacio compartido cerrado: sin pago retenido o de prueba no se puede escribir.' });
     const isTest = !['HELD_IN_ESCROW','RELEASED'].includes(order.financial_status);
     // Contador durable tras validar y antes de insertar (tramo 2026-12-24):
@@ -954,11 +976,23 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       } catch { return json(503, { error: 'No se pudo comprobar el límite de escritura. Inténtalo en unos minutos.' }); }
     };
     const countOf = async table => Number((await db.prepare(`SELECT count(*) AS n FROM ${table} WHERE order_id=?`).bind(order.id).first())?.n || 0);
+    // Fragmentación acumulada: el corpus del expediente (mensajes, citas y
+    // documentos) se comprueba junto con la pieza nueva, sin separadores,
+    // para que un teléfono partido en trozos no pase pieza a pieza.
+    const corpusExpediente = async () => {
+      const piezas = [];
+      try {
+        for (const r of (await db.prepare('SELECT body FROM order_messages WHERE order_id=? ORDER BY created_at DESC LIMIT 50').bind(order.id).all()).results) piezas.push(r.body);
+        for (const r of (await db.prepare('SELECT title,place FROM order_appointments WHERE order_id=? ORDER BY created_at DESC LIMIT 50').bind(order.id).all()).results) piezas.push((r.title || '') + (r.place || ''));
+        for (const r of (await db.prepare('SELECT title,note FROM order_documents WHERE order_id=? ORDER BY created_at DESC LIMIT 50').bind(order.id).all()).results) piezas.push((r.title || '') + (r.note || ''));
+      } catch {}
+      return piezas.join('');
+    };
+    const fugaAcumulada = async nuevo => contactLeak((await corpusExpediente()) + String(nuevo || ''));
     if (marketPath === 'order-message') {
       const body = String(input.body || '').trim().slice(0, 2000);
       if (!body) return json(400, { error: 'Escribe un mensaje.' });
-      const prev = (await db.prepare('SELECT body FROM order_messages WHERE order_id=? ORDER BY created_at DESC LIMIT 10').bind(order.id).all()).results.map(r => r.body).join(' ');
-      if (contactLeak(body) || contactLeak(prev + ' ' + body)) return json(400, { error: 'Chat vigilado: no compartas teléfono, correo, WhatsApp ni redes. Todo queda dentro de Canal Puente.' });
+      if (contactLeak(body) || await fugaAcumulada(body)) return json(400, { error: 'Chat vigilado: no compartas teléfono, correo, WhatsApp ni redes, ni partido en trozos. Todo queda dentro de Canal Puente.' });
       const limited = await consumeWrite(`order-msg:${context.user.id}:${order.id}`, 30, `order-msg-user:${context.user.id}`, 60);
       if (limited) return limited;
       if (await countOf('order_messages') >= 2000) return json(409, { error: 'Este expediente ya tiene el máximo de mensajes guardados.' });
@@ -971,7 +1005,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       const startsAt = new Date(input.startsAt || '');
       const place = String(input.place || '').trim().slice(0, 200);
       if (!title || Number.isNaN(startsAt.getTime())) return json(400, { error: 'Escribe título y fecha de la cita.' });
-      if (contactLeak(title + ' ' + place)) return json(400, { error: 'No pongas teléfono, correo ni redes en la cita.' });
+      if (contactLeak(title + ' ' + place) || await fugaAcumulada(title + place)) return json(400, { error: 'No pongas teléfono, correo ni redes en la cita, ni partido en trozos con otros mensajes del expediente.' });
       const limited = await consumeWrite(`order-appt:${context.user.id}:${order.id}`, 20, `order-write-user:${context.user.id}`, 40);
       if (limited) return limited;
       if (await countOf('order_appointments') >= 200) return json(409, { error: 'Este expediente ya tiene el máximo de citas guardadas.' });
@@ -982,7 +1016,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     const title = String(input.title || '').trim().slice(0, 160);
     const note = String(input.note || '').trim().slice(0, 1000);
     if (!title) return json(400, { error: 'Escribe el nombre del documento.' });
-    if (contactLeak(title + ' ' + note)) return json(400, { error: 'No pongas teléfono, correo ni redes en el documento.' });
+    if (contactLeak(title + ' ' + note) || await fugaAcumulada(title + note)) return json(400, { error: 'No pongas teléfono, correo ni redes en el documento, ni partido en trozos con otros mensajes del expediente.' });
     const limited = await consumeWrite(`order-doc:${context.user.id}:${order.id}`, 20, `order-write-user:${context.user.id}`, 40);
     if (limited) return limited;
     if (await countOf('order_documents') >= 200) return json(409, { error: 'Este expediente ya tiene el máximo de documentos guardados.' });
@@ -1016,8 +1050,9 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       if (!['OWNER','EXPIRY'].includes(item.paused_by || '') && !item.expired_at)
         return json(409, { error: 'No consta quién lo pausó. Debe revisarlo Administración antes de reactivar.' });
       if (contactLeak([item.sector,item.service_title,item.description,item.city,item.time_window,JSON.stringify(item.availability_slots||[])].join(' '))) { await db.prepare(`UPDATE ${table} SET status='PENDING_REVIEW',paused_by='',expires_at=NULL WHERE id=? AND ${ownerCol}=? AND status='PAUSED'`).bind(id, context.user.id).run(); return json(409, { error: 'Tu anuncio llevaba datos de contacto: ha vuelto a revisión de Administración y no sale hasta que lo acepte.' }); }
-      const share = kind === 'request' ? ',share_with_verified=true' : '';
-      const done = await db.prepare(`UPDATE ${table} SET status='PUBLISHED',paused_by='',published_at=now(),expires_at=now()+interval '24 hours',expired_at=NULL${share} WHERE id=? AND ${ownerCol}=? AND status='PAUSED' AND paused_by IN ('OWNER','EXPIRY')`).bind(id, context.user.id).run();
+      if (kind === 'request' && !item.share_with_verified)
+        return json(409, { error: 'No consta tu autorización expresa para compartir esta demanda con especialistas aceptados. Edítala y marca la autorización al enviarla a revisión: nunca la activamos por ti.' });
+      const done = await db.prepare(`UPDATE ${table} SET status='PUBLISHED',paused_by='',published_at=now(),expires_at=now()+interval '24 hours',expired_at=NULL WHERE id=? AND ${ownerCol}=? AND status='PAUSED' AND paused_by IN ('OWNER','EXPIRY')`).bind(id, context.user.id).run();
       if (!done.meta?.changes) return json(409, { error: 'El anuncio cambió o lo dio de baja Administración. Edítalo para enviarlo a revisión.' });
       return json(200, { ok: true, message: 'Anuncio reactivado sin reescribirlo. Caduca en 24 horas.' });
     }
@@ -1172,7 +1207,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
         const owner = await db.prepare("SELECT approval_status,is_verified FROM profiles WHERE id=?").bind(offer.specialist_id).first();
         if (!owner || owner.approval_status !== 'APPROVED' || !owner.is_verified)
           return json(409, { error: 'El especialista debe estar aceptado por Administración.' });
-        if (contactLeak(offer.service_title + ' ' + offer.description + ' ' + offer.city))
+        if (contactLeak([offer.sector,offer.service_title,offer.description,offer.city,offer.service_area,offer.public_name,offer.qualifications_summary,offer.time_window,JSON.stringify(offer.availability_slots||[])].join(' ')))
           return json(409, { error: 'La oferta lleva teléfono, correo o redes: identidad protegida hasta el pago.' });
       }
       if (status === 'PAUSED' && offer.status !== 'PUBLISHED') return json(409, { error: 'Solo se puede dar de baja una oferta publicada.' });
@@ -1191,6 +1226,13 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       const order = await db.prepare('SELECT * FROM service_orders WHERE id=?').bind(id).first();
       if (!order) return json(404, { error: 'Ese expediente no existe.' });
       if (!/^[A-Z_]{3,20}$/.test(status)) return json(400, { error: 'Estado no válido.' });
+      try { if (await cpConsumeLimit(db, `admin-order:${context.user.id}`, 30)) return cpLimitError(); }
+      catch { return json(503, { error: 'No se pudo comprobar el límite de decisiones. Inténtalo en unos minutos.' }); }
+      const transicionesAdmin = { VISTO:['INCIDENCIA','CANCELADO'], ACEPTADO:['EN_CURSO','INCIDENCIA','CANCELADO'],
+        EN_CURSO:['ENTREGADO','INCIDENCIA','CANCELADO'], ENTREGADO:['CONFORMIDAD_OK','INCIDENCIA'],
+        CONFORMIDAD_OK:['INCIDENCIA'], INCIDENCIA:['VISTO','ACEPTADO','EN_CURSO','ENTREGADO','CANCELADO'], CANCELADO:[] };
+      if (!(transicionesAdmin[order.status] || []).includes(status))
+        return json(409, { error: 'Ese cambio no toca desde el estado actual del expediente (de un expediente cancelado no se sale).' });
       if (order.financial_status === 'UNPAID' && !['VISTO','INCIDENCIA','CANCELADO'].includes(status))
         return json(409, { error: 'Sin pago real retenido no se marca aceptado, en curso, entregado ni conformidad. La prueba canario no es un pago.' });
       if (contactLeak(reason))

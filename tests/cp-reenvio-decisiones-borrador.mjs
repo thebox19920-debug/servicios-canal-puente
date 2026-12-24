@@ -49,7 +49,7 @@ assert.match(adminApi, /Documentos y colegiación también en servidor/);
 assert.match(adminApi, /docPermitidos/);
 // Incidencia antes del pago no filtra contacto a la otra parte
 assert.match(security, /to_status is distinct from 'INCIDENCIA'/);
-assert.match(security, /Descripción retenida por Administración/);
+assert.match(security, /Resumen antes del pago/);
 // Autoguardado de fichas sin DNI completo ni contraseñas
 assert.match(admin, /cp-admin-borrador-fichas\.js/);
 assert.match(borrador, /cp-admin-borrador-especialista-v1/);
