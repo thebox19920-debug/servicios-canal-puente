@@ -67,3 +67,7 @@ body.cp-luminoso main .mi-perfil h1,body.cp-luminoso main .mi-perfil h2{font-siz
 
 /* Diálogo Publicaciones: paneles claros, nunca texto oscuro sobre oscuro. */
 body.cp-luminoso dialog .matchpanel,body.cp-luminoso dialog .panel,body.cp-luminoso dialog .chatmsg,body.cp-luminoso dialog .protect,body.cp-luminoso dialog .circle{background:#fff!important;color:#002e2e!important;border:2px solid #d8b95c!important}
+
+/* Publicaciones: botones y filtros claros con letra oscura, nunca oscuro sobre oscuro. */
+body.cp-luminoso main button:not(.cta),body.cp-luminoso main select{background:#fff!important;color:#002e2e!important;border:2px solid #002e2e!important}
+body.cp-luminoso main button[aria-pressed="true"],body.cp-luminoso main .filtro-activo{background:#ffda8b!important;color:#002e2e!important}

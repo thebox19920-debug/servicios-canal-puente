@@ -262,6 +262,9 @@ export default async function handler(req, res) {
         return deny(400, 'Cada documento debe ser un PDF válido de hasta 8 MB.');
       const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
       if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
+      const prof = await fetch(context.config.url + '/rest/v1/profiles?id=eq.' + profileId + '&select=role,approval_status', { cache: 'no-store', headers: serviceHeaders });
+      const profRows = prof.ok ? await prof.json().catch(() => []) : [];
+      if (!profRows.length || profRows[0].role !== 'ESPECIALISTA' || profRows[0].approval_status !== 'PENDING') return deny(409, 'Solo se archivan documentos en una ficha de Especialista pendiente de alta. Una ficha aprobada no se sobrescribe: vuelve a revisión.');
       const objectPath = profileId + '/' + kind + '.pdf';
       const up = await fetch(context.config.url + '/storage/v1/object/scp-specialist-documents/' + objectPath, {
         method: 'POST', cache: 'no-store',

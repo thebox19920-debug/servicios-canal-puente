@@ -39,14 +39,12 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 <p style="font-size:22px;font-weight:800">Tus cuentas de prueba ya están rellenas. Solo toca el botón grande y entras, sin escribir nada. Tu sesión queda guardada en este móvil: al volver entrarás directo a tu cuenta.</p>
 <section class="prueba-card titular-card" aria-label="Cuenta Titular de prueba">
 <h2>👤 Titular de prueba</h2>
-<div class="dato"><small>CORREO</small>titular@canalpuente.es</div>
-<div class="dato"><small>CONTRASEÑA</small>Titular2026</div>
+<div class="dato"><small>EJEMPLO FICTICIO</small>Datos inventados, sin dinero real</div>
 <button type="button" id="prueba-titular">Entrar como Titular de prueba →</button>
 </section>
 <section class="prueba-card especialista-card" aria-label="Cuenta Especialista de prueba">
 <h2>🩺 Especialista de prueba</h2>
-<div class="dato"><small>CORREO</small>especialista@canalpuente.es</div>
-<div class="dato"><small>CONTRASEÑA</small>Especialista2026</div>
+<div class="dato"><small>EJEMPLO FICTICIO</small>Datos inventados, sin dinero real</div>
 <button type="button" id="prueba-especialista">Entrar como Especialista de prueba →</button>
 </section>
 <section class="card">
@@ -118,7 +116,7 @@ document.getElementById('acceso').addEventListener('submit',async e=>{
  if(PRUEBA[correo]){
    // Sin castigar mayúsculas ni espacios: en el móvil se cuelan solos.
    if(clave.toLowerCase()===PRUEBA[correo].clave){entrarPrueba(correo);}
-   else{estado.textContent='Esa contraseña no es la de esta cuenta de prueba. Pulsa «Ver mi contraseña» y mírala: Titular2026 o Especialista2026.';}
+   else{estado.textContent='Esa contraseña no es la de esta cuenta de ejemplo. Usa el botón grande de ejemplo, sin escribir nada.';}
    return;
  }
  estado.textContent='Comprobando tu cuenta…';

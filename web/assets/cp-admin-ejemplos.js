@@ -47,3 +47,26 @@
     if (r) r.textContent = b.dataset.accion + ' (solo ejemplo, nadie real ha cambiado)';
   });
 })();
+
+/* Navegación Administración: abrir el apartado destino y cargar visitas sin depender del archivo antiguo. */
+(function(){
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var el=document.getElementById(a.getAttribute('href').slice(1));
+      if(!el)return;
+      var d=el.closest('details')|| (el.tagName==='DETAILS'?el:null);
+      if(d)d.open=true;
+      setTimeout(function(){el.scrollIntoView({block:'start'})},50);
+    });
+  });
+  var stats=document.getElementById('portal-stats');
+  if(stats&&window.SCP_SUPABASE){
+    window.SCP_SUPABASE.auth.getSession().then(function(r){
+      var token=r&&r.data&&r.data.session&&r.data.session.access_token;
+      return fetch('/api/statistics',{cache:'no-store',credentials:'same-origin',headers:token?{Authorization:'Bearer '+token}:{}});
+    }).then(function(r){return r.ok?r.json():null}).then(function(s){
+      if(!s){stats.textContent='Visitas no disponibles ahora. Solo cuenta quien aceptó estadísticas.';return}
+      stats.textContent='Hoy: '+(s.today??0)+' · Semana: '+(s.week??0)+' · Mes: '+(s.month??0)+' visitantes que aceptaron estadísticas. No es el total de entradas y tú no cuentas.';
+    }).catch(function(){stats.textContent='Visitas no disponibles ahora.'});
+  }
+})();
