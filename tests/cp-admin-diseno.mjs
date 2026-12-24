@@ -7,3 +7,6 @@ assert(c.includes('#002e2e')&&c.includes('#fff9e9')&&c.includes('#ffda8b'));
 assert(c.includes('font-size:20px')&&c.includes('min-height:64px'));
 assert(!c.includes('lex-organized-header')&&!c.toLowerCase().includes('carousel'));
 console.log('cp-admin-diseno ok');
+
+// sin exterior: solo botón administradora interior
+for(const fuera of ['Iniciar sesión','Membresías','Publica el servicio que buscas','Publica los servicios que ofreces','lex-organized-header','lex-primary-nav','WhatsApp','lp-legal-footer']) assert(!h.includes(fuera), fuera);
