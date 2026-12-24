@@ -300,7 +300,21 @@ const DDL = [
      using ((select public.is_scp_admin()) or (event_type <> 'ADMIN_NOTE' and exists (
        select 1 from public.service_orders o where o.id = order_id and
        (o.titular_id = (select auth.uid()) or o.specialist_id = (select auth.uid()))
-       and (o.financial_status in ('HELD_IN_ESCROW','RELEASED') or to_status is distinct from 'INCIDENCIA'::public.scp_order_status))))`
+       and (o.financial_status in ('HELD_IN_ESCROW','RELEASED') or to_status is distinct from 'INCIDENCIA'::public.scp_order_status))))`,
+  // Contador durable de escrituras (tramo límites espacio/paginación 2026-12-24):
+  // misma tabla que recuperación y acceso de administración, garantizada aquí
+  // para que el contador de las rutas seguras no dependa de migración manual.
+  `create table if not exists public.portal_admin_attempts (
+     actor_id text primary key not null,
+     window_id integer not null,
+     attempts integer not null default 0
+   )`,
+  `alter table public.portal_admin_attempts enable row level security`,
+  `revoke all on public.portal_admin_attempts from anon, authenticated`,
+  // Paginación estable del espacio compartido (creado_at + id como desempate).
+  `create index if not exists order_messages_order_page_idx on public.order_messages(order_id, created_at desc, id desc)`,
+  `create index if not exists order_documents_order_page_idx on public.order_documents(order_id, created_at desc, id desc)`,
+  `create index if not exists order_appointments_order_page_idx on public.order_appointments(order_id, starts_at asc, id asc)`
 
 ];
 
@@ -661,9 +675,39 @@ export async function applyCpSecurity(db) {
   return globalThis.__cpSecurityReady;
 }
 
-const json = (status, body) => new Response(JSON.stringify(body), {
-  status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+const json = (status, body, headers = {}) => new Response(JSON.stringify(body), {
+  status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', ...headers }
 });
+
+// Contador durable de escrituras (ventana fija de 10 minutos): reutiliza
+// portal_admin_attempts, la misma tabla de recuperación y del acceso de
+// administración. Upsert atómico con RETURNING, como adminAttempt.
+// Devuelve true si se supera el tope. Si el contador falla, lanza el error:
+// en escrituras se falla cerrado (503), nunca se escribe sin contar.
+async function cpConsumeLimit(db, actor, cap, now = Date.now()) {
+  const windowId = Math.floor(now / 600000);
+  const row = await db.prepare(`INSERT INTO portal_admin_attempts AS r(actor_id,window_id,attempts)
+    VALUES (?,?,1) ON CONFLICT(actor_id) DO UPDATE SET
+      attempts=CASE WHEN r.window_id=excluded.window_id THEN r.attempts+1 ELSE 1 END,
+      window_id=excluded.window_id RETURNING r.attempts`).bind(actor, windowId).first();
+  return Number(row?.attempts || 0) > cap;
+}
+const cpLimitError = () => json(429,
+  { error: 'Demasiadas escrituras seguidas. Espera unos minutos y vuelve a intentarlo.' },
+  { 'Retry-After': '600' });
+// Cursores opacos de paginación del espacio: base64url de JSON {c,i} o {s,i}.
+const cpCursorEncode = obj => Buffer.from(JSON.stringify(obj), 'utf8').toString('base64url');
+const cpCursorDecode = raw => {
+  if (raw === undefined || raw === null || raw === '') return null;
+  try {
+    const obj = JSON.parse(Buffer.from(String(raw), 'base64url').toString('utf8'));
+    if (!obj || typeof obj !== 'object') throw new Error('cursor');
+    const ts = obj.c ?? obj.s;
+    if (typeof ts !== 'string' || Number.isNaN(new Date(ts).getTime())) throw new Error('cursor');
+    if (!/^[0-9a-f-]{36}$/i.test(String(obj.i || ''))) throw new Error('cursor');
+    return obj;
+  } catch { return undefined; }
+};
 
 
 // Filtro único de identidad/contacto antes del pago (servidor). Espejo en el
@@ -692,6 +736,9 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
   if (marketPath === 'security/apply') {
     const admin = await db.prepare('SELECT role FROM profiles WHERE id=?').bind(context.user.id).first().catch(() => null);
     if (!admin || admin.role !== 'ADMIN') return json(403, { error: 'Solo Administración puede aplicar los cierres de seguridad.' });
+    // Segundo factor de la casa, como en admin/decision: código de fundadora.
+    if (typeof adminUnlocked === 'function' && !await adminUnlocked(context.request, context.env))
+      return json(423, { error: 'Introduce tu código de fundadora en tu puerta de acceso. Nunca lo pongas por chat.' });
     await applyCpSecurity(db);
     return json(200, { ok: true });
   }
@@ -833,25 +880,76 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     const order = await orderForMe(input.orderId);
     if (!order) return json(404, { error: 'No se encuentra ese expediente.' });
     if (!spaceOpen(order)) return json(403, { error: 'Espacio compartido cerrado: sin pago retenido o de prueba no hay chat, citas ni documentos.' });
-    const [messages, appointments, documents] = await Promise.all([
-      db.prepare('SELECT id,author_role,body,is_test,created_at FROM order_messages WHERE order_id=? ORDER BY created_at').bind(order.id).all(),
-      db.prepare('SELECT id,title,starts_at,place,is_test,created_at FROM order_appointments WHERE order_id=? ORDER BY starts_at').bind(order.id).all(),
-      db.prepare('SELECT id,title,note,is_test,created_at FROM order_documents WHERE order_id=? ORDER BY created_at').bind(order.id).all()
-    ]);
-    const safeMessages = messages.results.map(m => contactLeak(m.body) ? { ...m, body: 'Mensaje oculto por el chat vigilado: contenía datos de contacto o identidad.' } : m);
+    // Paginación estable (tramo 2026-12-24): pageSize por defecto 100 (máx. 200)
+    // y cursores opacos por colección. Sin cursores, misma forma de respuesta
+    // de siempre más el bloque page: el cliente actual no se rompe.
+    let pageSize = input.pageSize === undefined ? 100 : Number(input.pageSize);
+    if (!Number.isFinite(pageSize)) return json(400, { error: 'Paginación no válida.' });
+    pageSize = Math.min(200, Math.max(1, Math.floor(pageSize)));
+    const cursorsIn = (input.cursors && typeof input.cursors === 'object') ? input.cursors : {};
+    const curMsg = cpCursorDecode(cursorsIn.messages);
+    const curDoc = cpCursorDecode(cursorsIn.documents);
+    const curAppt = cpCursorDecode(cursorsIn.appointments);
+    if (curMsg === undefined || curDoc === undefined || curAppt === undefined)
+      return json(400, { error: 'Paginación no válida.' });
+    const fetchPage = async (sqlAll, sqlCursor, cursor, binds) => {
+      const rows = cursor
+        ? (await db.prepare(sqlCursor).bind(order.id, ...binds(cursor), pageSize + 1).all()).results
+        : (await db.prepare(sqlAll).bind(order.id, pageSize + 1).all()).results;
+      return { rows: rows.slice(0, pageSize), hasMore: rows.length > pageSize };
+    };
+    const msgPage = await fetchPage(
+      'SELECT id,author_role,body,is_test,created_at FROM order_messages WHERE order_id=? ORDER BY created_at DESC, id DESC LIMIT ?',
+      'SELECT id,author_role,body,is_test,created_at FROM order_messages WHERE order_id=? AND (created_at, id) < (?, ?) ORDER BY created_at DESC, id DESC LIMIT ?',
+      curMsg, c => [c.c, c.i]);
+    const docPage = await fetchPage(
+      'SELECT id,title,note,is_test,created_at FROM order_documents WHERE order_id=? ORDER BY created_at DESC, id DESC LIMIT ?',
+      'SELECT id,title,note,is_test,created_at FROM order_documents WHERE order_id=? AND (created_at, id) < (?, ?) ORDER BY created_at DESC, id DESC LIMIT ?',
+      curDoc, c => [c.c, c.i]);
+    const apptPage = await fetchPage(
+      'SELECT id,title,starts_at,place,is_test,created_at FROM order_appointments WHERE order_id=? ORDER BY starts_at ASC, id ASC LIMIT ?',
+      'SELECT id,title,starts_at,place,is_test,created_at FROM order_appointments WHERE order_id=? AND (starts_at, id) > (?, ?) ORDER BY starts_at ASC, id ASC LIMIT ?',
+      curAppt, c => [c.s, c.i]);
+    // Mensajes y documentos vuelven en orden cronológico, como siempre.
+    const msgRows = [...msgPage.rows].reverse();
+    const docRows = [...docPage.rows].reverse();
+    const safeMessages = msgRows.map(m => contactLeak(m.body) ? { ...m, body: 'Mensaje oculto por el chat vigilado: contenía datos de contacto o identidad.' } : m);
+    const lastOf = rows => rows[rows.length - 1];
     return json(200, { ok: true, isTest: !['HELD_IN_ESCROW','RELEASED'].includes(order.financial_status),
-      messages: safeMessages, appointments: appointments.results, documents: documents.results });
+      messages: safeMessages, appointments: apptPage.rows, documents: docRows,
+      page: { pageSize,
+        hasMore: { messages: msgPage.hasMore, appointments: apptPage.hasMore, documents: docPage.hasMore },
+        next: {
+          messages: msgPage.hasMore && msgPage.rows.length ? cpCursorEncode({ c: lastOf(msgPage.rows).created_at, i: lastOf(msgPage.rows).id }) : null,
+          documents: docPage.hasMore && docPage.rows.length ? cpCursorEncode({ c: lastOf(docPage.rows).created_at, i: lastOf(docPage.rows).id }) : null,
+          appointments: apptPage.hasMore && apptPage.rows.length ? cpCursorEncode({ s: lastOf(apptPage.rows).starts_at, i: lastOf(apptPage.rows).id }) : null
+        } } });
   }
   if (['order-message','order-appointment','order-document'].includes(marketPath)) {
     const order = await orderForMe(input.orderId);
     if (!order) return json(404, { error: 'No se encuentra ese expediente.' });
     if (!spaceOpen(order)) return json(403, { error: 'Espacio compartido cerrado: sin pago retenido o de prueba no se puede escribir.' });
     const isTest = !['HELD_IN_ESCROW','RELEASED'].includes(order.financial_status);
+    // Contador durable tras validar y antes de insertar (tramo 2026-12-24):
+    // un mensaje rechazado por el chat vigilado no quema cuota; el válido sí.
+    // Doble clave (por expediente y global por usuario) y techo absoluto por
+    // expediente. Si el contador falla, no se escribe (503).
+    const consumeWrite = async (perOrderKey, perOrderCap, globalKey, globalCap) => {
+      try {
+        if (await cpConsumeLimit(db, perOrderKey, perOrderCap)) return cpLimitError();
+        if (await cpConsumeLimit(db, globalKey, globalCap)) return cpLimitError();
+        return null;
+      } catch { return json(503, { error: 'No se pudo comprobar el límite de escritura. Inténtalo en unos minutos.' }); }
+    };
+    const countOf = async table => Number((await db.prepare(`SELECT count(*) AS n FROM ${table} WHERE order_id=?`).bind(order.id).first())?.n || 0);
     if (marketPath === 'order-message') {
       const body = String(input.body || '').trim().slice(0, 2000);
       if (!body) return json(400, { error: 'Escribe un mensaje.' });
       const prev = (await db.prepare('SELECT body FROM order_messages WHERE order_id=? ORDER BY created_at DESC LIMIT 10').bind(order.id).all()).results.map(r => r.body).join(' ');
       if (contactLeak(body) || contactLeak(prev + ' ' + body)) return json(400, { error: 'Chat vigilado: no compartas teléfono, correo, WhatsApp ni redes. Todo queda dentro de Canal Puente.' });
+      const limited = await consumeWrite(`order-msg:${context.user.id}:${order.id}`, 30, `order-msg-user:${context.user.id}`, 60);
+      if (limited) return limited;
+      if (await countOf('order_messages') >= 2000) return json(409, { error: 'Este expediente ya tiene el máximo de mensajes guardados.' });
       await db.prepare('INSERT INTO order_messages(order_id,author_id,author_role,body,is_test) VALUES(?,?,?,?,?)')
         .bind(order.id, context.user.id, me.role, body, isTest).run();
       return json(201, { ok: true, message: 'Mensaje guardado en este expediente.' });
@@ -862,6 +960,9 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       const place = String(input.place || '').trim().slice(0, 200);
       if (!title || Number.isNaN(startsAt.getTime())) return json(400, { error: 'Escribe título y fecha de la cita.' });
       if (contactLeak(title + ' ' + place)) return json(400, { error: 'No pongas teléfono, correo ni redes en la cita.' });
+      const limited = await consumeWrite(`order-appt:${context.user.id}:${order.id}`, 20, `order-write-user:${context.user.id}`, 40);
+      if (limited) return limited;
+      if (await countOf('order_appointments') >= 200) return json(409, { error: 'Este expediente ya tiene el máximo de citas guardadas.' });
       await db.prepare('INSERT INTO order_appointments(order_id,created_by,title,starts_at,place,is_test) VALUES(?,?,?,?,?,?)')
         .bind(order.id, context.user.id, title, startsAt.toISOString(), place, isTest).run();
       return json(201, { ok: true, message: 'Cita guardada en este expediente. Avisos al móvil todavía no están conectados.' });
@@ -870,6 +971,9 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     const note = String(input.note || '').trim().slice(0, 1000);
     if (!title) return json(400, { error: 'Escribe el nombre del documento.' });
     if (contactLeak(title + ' ' + note)) return json(400, { error: 'No pongas teléfono, correo ni redes en el documento.' });
+    const limited = await consumeWrite(`order-doc:${context.user.id}:${order.id}`, 20, `order-write-user:${context.user.id}`, 40);
+    if (limited) return limited;
+    if (await countOf('order_documents') >= 200) return json(409, { error: 'Este expediente ya tiene el máximo de documentos guardados.' });
     await db.prepare('INSERT INTO order_documents(order_id,uploaded_by,title,note,is_test) VALUES(?,?,?,?,?)')
       .bind(order.id, context.user.id, title, note, isTest).run();
     return json(201, { ok: true, message: 'Documento registrado en este expediente. La subida de archivos a la nube todavía no está conectada.' });
@@ -909,6 +1013,8 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       const price = Math.round(Number(input.price) * 100);
       if (title.length < 8 || !description || !city || !(price > 0)) return json(400, { error: 'Completa título, descripción, ciudad y precio cerrado.' });
       if (contactLeak(title + ' ' + description + ' ' + city)) return json(400, { error: 'No pongas teléfono, correo, WhatsApp ni redes en el anuncio.' });
+      try { if (await cpConsumeLimit(db, `listing-edit:${context.user.id}:${id}`, 20)) return cpLimitError(); }
+      catch { return json(503, { error: 'No se pudo comprobar el límite de escritura. Inténtalo en unos minutos.' }); }
       const done = await db.prepare(`UPDATE ${table} SET service_title=?,description=?,city=?,${priceCol}=?,
         status='PENDING_REVIEW',paused_by='',expires_at=NULL,expired_at=NULL WHERE id=? AND ${ownerCol}=? AND status=?`)
         .bind(title, description, city, price, id, context.user.id, item.status).run();
@@ -928,6 +1034,8 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     const expiry = String(input.identityExpiry || '').trim();
     if (expiry && !/^\d{4}-\d{2}-\d{2}$/.test(expiry)) return json(400, { error: 'La caducidad del documento no es una fecha válida.' });
     if (expiry && new Date(expiry + 'T23:59:59') <= new Date()) return json(400, { error: 'Tu documento está caducado: renueva el documento antes de reenviar.' });
+    try { if (await cpConsumeLimit(db, `resubmit:${context.user.id}`, 10)) return cpLimitError(); }
+    catch { return json(503, { error: 'No se pudo comprobar el límite de escritura. Inténtalo en unos minutos.' }); }
     const statements = [
       db.prepare(`UPDATE profiles SET approval_status='PENDING', is_verified=false,
         identity_expiry=COALESCE(?::date, identity_expiry),

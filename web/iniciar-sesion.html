@@ -37,16 +37,6 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 <h1>Entra a tu Cuenta Canal Puente</h1>
 <p>Elige si eres Titular o Especialista, escribe tu correo y tu contraseña, y entra a tu panel.</p>
 <p style="font-size:22px;font-weight:800">Primero tu cuenta real, justo debajo. Las cuentas de prueba son ejemplos ficticios y van después.</p>
-<section class="prueba-card titular-card" aria-label="Cuenta Titular de prueba">
-<h2>👤 Titular de prueba</h2>
-<div class="dato"><small>EJEMPLO FICTICIO</small>Datos inventados, sin dinero real</div>
-<button type="button" id="prueba-titular">Entrar como Titular de prueba →</button>
-</section>
-<section class="prueba-card especialista-card" aria-label="Cuenta Especialista de prueba">
-<h2>🩺 Especialista de prueba</h2>
-<div class="dato"><small>EJEMPLO FICTICIO</small>Datos inventados, sin dinero real</div>
-<button type="button" id="prueba-especialista">Entrar como Especialista de prueba →</button>
-</section>
 <section class="card">
 <div class="roles" role="group" aria-label="Elige tu tipo de cuenta">
 <button type="button" id="rol-titular" aria-pressed="true">Soy Titular</button>
@@ -66,6 +56,16 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 <p>Te llegará un enlace para poner tú tu contraseña nueva. Nadie te la pide por chat.</p>
 </form>
 </section>
+<section class="prueba-card titular-card" aria-label="Cuenta Titular de prueba">
+<h2>👤 Titular de prueba</h2>
+<div class="dato"><small>EJEMPLO FICTICIO</small>Datos inventados, sin dinero real</div>
+<button type="button" id="prueba-titular">Ver el ejemplo ficticio de Titular →</button>
+</section>
+<section class="prueba-card especialista-card" aria-label="Cuenta Especialista de prueba">
+<h2>🩺 Especialista de prueba</h2>
+<div class="dato"><small>EJEMPLO FICTICIO</small>Datos inventados, sin dinero real</div>
+<button type="button" id="prueba-especialista">Ver el ejemplo ficticio de Especialista →</button>
+</section>
 <p>¿Aún no tienes cuenta? Crea la tuya:</p>
 <nav class="paths">
 <a class="titular" href="/registro.html?tipo=titular&solicitud=servicio">Quiero publicar una solicitud de servicio<span>Crear mi Cuenta Canal Puente Titular</span></a>
@@ -83,29 +83,29 @@ function elegir(r){rol=r;bt.setAttribute('aria-pressed',r==='titular');be.setAtt
 bt.onclick=()=>elegir('titular');be.onclick=()=>elegir('especialista');
 const campoClave=document.getElementById('clave'),botonVer=document.getElementById('ver-clave');
 botonVer.onclick=()=>{const ver=campoClave.type==='password';campoClave.type=ver?'text':'password';botonVer.textContent=ver?'🙈 Ocultar mi contraseña':'👁️ Ver mi contraseña';campoClave.focus();};
-// Cuentas de prueba creadas por Canal Puente: base de todas las cuentas futuras.
-const PRUEBA={'titular@canalpuente.es':{clave:'titular2026',destino:'/cuenta-titular.html',rol:'titular',nombre:'Titular'},'especialista@canalpuente.es':{clave:'especialista2026',destino:'/cuenta-especialista.html',rol:'especialista',nombre:'Especialista'}};
-function entrarPrueba(correo){
- const cuenta=PRUEBA[correo];if(!cuenta)return false;
- elegir(cuenta.rol);
- try{sessionStorage.setItem('cp-cuenta',cuenta.rol);localStorage.setItem('cp-sesion',JSON.stringify({rol:cuenta.rol,correo:correo,destino:cuenta.destino,nombre:cuenta.nombre}));}catch(_){}
- estado.textContent='Cuenta '+cuenta.nombre+' reconocida. Abriendo tu cuenta por dentro…';
+// Ejemplos ficticios: puerta de demostración, sin contraseña ni sesión real.
+// Ninguna clave va escrita en esta página; las cuentas de verdad entran
+// contra el servidor en el formulario de arriba.
+const EJEMPLO={'titular':{destino:'/cuenta-titular.html',nombre:'Titular'},'especialista':{destino:'/cuenta-especialista.html',nombre:'Especialista'}};
+function entrarEjemplo(rol){
+ const cuenta=EJEMPLO[rol];if(!cuenta)return false;
+ elegir(rol);
+ try{sessionStorage.setItem('cp-cuenta',rol);localStorage.setItem('cp-sesion',JSON.stringify({rol:rol,ejemplo:true,destino:cuenta.destino,nombre:cuenta.nombre}));}catch(_){}
+ estado.textContent='Abriendo el ejemplo ficticio de '+cuenta.nombre+': datos inventados, sin dinero real.';
  location.href=cuenta.destino;
  return true;
 }
 
 // Sin auto-redirección: la cuenta real siempre accesible.
-document.getElementById('prueba-titular').onclick=()=>entrarPrueba('titular@canalpuente.es');
-document.getElementById('prueba-especialista').onclick=()=>entrarPrueba('especialista@canalpuente.es');
+document.getElementById('prueba-titular').onclick=()=>entrarEjemplo('titular');
+document.getElementById('prueba-especialista').onclick=()=>entrarEjemplo('especialista');
 document.getElementById('acceso').addEventListener('submit',async e=>{
  e.preventDefault();
  const correo=document.getElementById('correo').value.replace(/\s+/g,'').toLowerCase();
  const clave=campoClave.value.trim();
  if(!correo||!clave){estado.textContent='Escribe tu correo y tu contraseña, y pulsa Entrar a mi cuenta.';return;}
- if(PRUEBA[correo]){
-   // Sin castigar mayúsculas ni espacios: en el móvil se cuelan solos.
-   if(clave.toLowerCase()===PRUEBA[correo].clave){entrarPrueba(correo);}
-   else{estado.textContent='Esa contraseña no es la de esta cuenta de ejemplo. Usa el botón grande de ejemplo, sin escribir nada.';}
+ if(correo==='titular@canalpuente.es'||correo==='especialista@canalpuente.es'){
+   estado.textContent='Esa es una cuenta de ejemplo ficticio: no tiene contraseña. Usa su botón grande de ejemplo, más abajo.';
    return;
  }
  estado.textContent='Comprobando tu cuenta…';

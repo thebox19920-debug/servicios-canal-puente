@@ -113,7 +113,7 @@ const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
           '<option value="' + esc(a.id) + '">' + esc((a.querySelector('h3') || {}).textContent || a.id) + '</option>').join('')
       : '<option value="oferta-especialista">Mi oferta y mi perfil</option>';
     caja.innerHTML = '<h3>🎬 Mi vídeo conectado: una sola vez</h3>'
-      + '<p>Lo subes <strong>una vez aquí</strong> y queda conectado a tu '
+      + '<p>Lo dejas preparado <strong>una vez aquí</strong> y queda conectado a tu '
       + (esTitular ? 'anuncio y a tu perfil' : 'oferta y a tu perfil')
       + ', sin subirlo cinco veces. Para el carrusel queda <strong>preparado</strong> en tu ficha, sin tocar el carrusel todavía.</p>'
       + (esTitular ? '' : '<p><strong>Ojo:</strong> tu publicidad en vídeo sigue bloqueada hasta el nivel Oro. Esto deja el terreno listo y tu ficha pendiente; no desbloquea ni publica nada.</p>')

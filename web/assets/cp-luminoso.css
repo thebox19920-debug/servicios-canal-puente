@@ -88,3 +88,7 @@ body.cp-luminoso main .end,body.cp-luminoso main .mid{font-size:18px!important}
 body.cp-luminoso .lp-legal-footer{font-size:17px!important}
 body.cp-luminoso .lp-legal-footer a{color:#7a5a00!important}
 body.cp-luminoso header .logo small,body.cp-luminoso footer a{color:#7a5a00!important}
+
+/* Enlaces de texto dentro de párrafos y listas: dorado oscuro legible sobre
+   crema (auditoría páginas de prueba 2026-12-24). Los enlaces-botón no se tocan. */
+body.cp-luminoso main p a:not(.button):not(.btn):not(.cta),body.cp-luminoso main li a:not(.button):not(.btn):not(.cta){color:#7a5a00!important}

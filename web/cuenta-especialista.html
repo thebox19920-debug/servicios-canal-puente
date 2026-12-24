@@ -492,6 +492,7 @@ function pintarCandadoEspacio(){
   if(zona){zona.classList.toggle('chat-cerrado',!abierto);zona.setAttribute('aria-hidden',abierto?'false':'true');}
   if(candado)candado.style.display=abierto?'none':'';
   var texto=document.getElementById('chat-texto');if(texto)texto.disabled=!abierto;
+  var enviar=document.querySelector('#chat-form button[type="submit"]');if(enviar)enviar.disabled=!abierto;
   if(boton)boton.classList.toggle('espacio-apagado',!abierto);
   if(paso)paso.classList.toggle('cerrado',!abierto);
   if(pasoTexto)pasoTexto.textContent=abierto
@@ -536,4 +537,4 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   });
 });
 })();
-</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-espacio-compartido.js?v=20261222noche"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20261223"></script></body></html>
+</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20261223"></script></body></html>
