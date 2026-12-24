@@ -145,6 +145,53 @@ body.cp-luminoso article,body.cp-luminoso .card{border-style:solid}
 body.cp-luminoso p,body.cp-luminoso li{font-size:19px;line-height:1.55}
 body.cp-luminoso small{font-size:16px}
 
+/* ---------- Mi cuenta real: botones de 64 px ---------- */
+body.cp-cuenta-real button,
+body.cp-cuenta-real .btn,
+body.cp-cuenta-real a.btn,
+body.cp-cuenta-real input[type="submit"]{
+  min-height:64px!important;
+  border-radius:var(--cp-radio)!important;
+  font-size:19px;
+}
+
+/* ---------- Portada bajo el carrusel: fuera letra 8–14 y pastilla
+   pequeña de WhatsApp (solo la barra de acciones bajo el carrusel;
+   el cabezal y el carrusel no se tocan) ---------- */
+#scp-home-under-carousel-actions>.scp-header-whatsapp{
+  border-radius:var(--cp-radio)!important;
+  height:auto!important;min-height:64px!important;
+  width:auto!important;min-width:0!important;max-width:none!important;
+  padding:12px 22px!important;
+  background:#0b3023!important;
+  box-shadow:none!important;
+}
+#scp-home-under-carousel-actions .scp-header-whatsapp-copy strong{font-size:19px!important;line-height:1.25!important}
+#scp-home-under-carousel-actions .scp-header-whatsapp-copy small{font-size:16px!important;line-height:1.3!important}
+#scp-home-under-carousel-actions .scp-categories-menu>summary,
+#scp-home-under-carousel-actions .scp-categories-trigger{
+  font-size:19px!important;min-height:56px!important;border-radius:var(--cp-radio)!important;
+}
+#scp-home-under-carousel-actions .scp-categories-panel a{font-size:17px!important;padding:12px 14px!important}
+#scp-home-under-carousel-actions .lp-mobile-whatsapp{
+  border-radius:var(--cp-radio)!important;min-height:56px!important;
+  font-size:19px!important;padding:10px 18px!important;
+  background:#0b3023!important;box-shadow:none!important;
+}
+/* Secciones de portada bajo el carrusel: suelo de letra serio */
+body.lp-elegant-home main section.lp-home-hero p,
+body.lp-elegant-home main section.scp-account-pathways p,
+body.lp-elegant-home main section.scp-account-pathways li,
+body.lp-elegant-home main section.scp-demo-marketplace p,
+body.lp-elegant-home main section.scp-demo-marketplace li,
+body.lp-elegant-home main section.lp-scp-entry-choices p{font-size:19px;line-height:1.55}
+body.lp-elegant-home main section.lp-home-hero .lp-home-kicker,
+body.lp-elegant-home main section .scp-prueba-b-eyebrow{font-size:16px}
+body.lp-elegant-home main section.scp-demo-marketplace article,
+body.lp-elegant-home main section.scp-account-pathways article{
+  border-radius:var(--cp-radio)!important;box-shadow:none!important;
+}
+
 /* Banda superior de página luminosa en verde profundo, como la diapositiva */
 body.cp-luminoso main>header{
   background:linear-gradient(100deg,var(--cp-verde-noche),var(--cp-verde) 70%);
