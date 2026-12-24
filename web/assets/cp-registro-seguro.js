@@ -176,13 +176,13 @@
     ];
     for (const [kind, file] of piezas) {
       if (!file) throw new Error('Falta un documento de identidad o el selfie en directo.');
-      const path = user.id + '/' + kind + '-' + Date.now() + '-' + crypto.randomUUID() + '.' + ext(file);
-      const { error: upError } = await db.storage.from('cp-identity-documents').upload(path, file, { contentType: file.type, upsert: false });
+      const path = user.id + '/' + kind + '.' + ext(file); /* ruta fija por tipo: reenviar reemplaza, no duplica */
+      const { error: upError } = await db.storage.from('cp-identity-documents').upload(path, file, { contentType: file.type, upsert: true });
       if (upError) throw new Error('No se pudo guardar tu documento de forma privada. Tu solicitud no se ha enviado.');
-      const { error: metaError } = await db.from('identity_documents').insert({
+      const { error: metaError } = await db.from('identity_documents').upsert({
         profile_id: user.id, document_kind: kind, object_path: path,
         file_name: file.name || kind, mime_type: file.type, size_bytes: file.size
-      });
+      }, { onConflict: 'profile_id,document_kind' });
       if (metaError) throw new Error('Tu documento se guardó pero no llegó a Administración. Tu solicitud no se ha enviado; inténtalo otra vez.');
     }
   }

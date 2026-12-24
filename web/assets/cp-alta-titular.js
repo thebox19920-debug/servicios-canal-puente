@@ -23,7 +23,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   const r=await fetch('/api/portal/admin/direct-titular',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(payload)});
   const d=await r.json().catch(()=>({}));
   if(!r.ok)throw Error(d.error||'No se pudo dar de alta.');
-  status.textContent='✅ '+d.message;form.reset();
+  status.textContent='✅ '+d.message;form.reset();window.cpBorrarBorradorFicha?.('cp-alta-titular');
  }catch(err){status.textContent='⛔ '+err.message}
  finally{btn.disabled=false}});
 })();

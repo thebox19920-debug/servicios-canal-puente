@@ -34,3 +34,14 @@ body.cp-luminoso dialog *,body.cp-luminoso dialog label{color:#002e2e!important;
 body.cp-luminoso dialog button,body.cp-luminoso dialog summary{min-height:64px!important;font-size:21px!important;font-weight:800!important;padding:15px 24px!important}
 body.cp-luminoso dialog input,body.cp-luminoso dialog textarea,body.cp-luminoso dialog select{min-height:62px!important;font-size:20px!important;background:#fff!important;color:#002e2e!important}
 body.cp-luminoso main .cta{color:#fff9e9!important;font-size:21px!important;font-weight:800;padding:18px 26px!important;border-radius:999px}
+
+/* Contraste registro y cuentas de ejemplo: ningún panel oscuro con texto oscuro. */
+body.cp-luminoso main .lp-onboarding-panel,body.cp-luminoso main .escala,body.cp-luminoso main .escudo-publi,
+body.cp-luminoso main .cita,body.cp-luminoso main .movil,body.cp-luminoso main .tarjeta-digital,
+body.cp-luminoso main .circuito-match{background:#fff!important;color:#002e2e!important;border:2px solid #d8b95c!important;border-radius:22px!important}
+body.cp-luminoso main .lp-onboarding-panel *,body.cp-luminoso main .escala *,body.cp-luminoso main .escudo-publi *,
+body.cp-luminoso main .cita *,body.cp-luminoso main .movil *,body.cp-luminoso main .tarjeta-digital *,
+body.cp-luminoso main .circuito-match *,body.cp-luminoso main .normas *{color:#002e2e!important}
+body.cp-luminoso main .normas strong{color:#7a5a00!important}
+body.cp-luminoso main small,body.cp-luminoso main .type,body.cp-luminoso main .details small,
+body.cp-luminoso main .identidad-protegida{font-size:17px!important}

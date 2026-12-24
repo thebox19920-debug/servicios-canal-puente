@@ -121,16 +121,16 @@ input.altaDirecta=result;
 // no sube, se dice en llano y no se finge archivado.
 const noSubidos=[];
 for(const [key,kind]of files){const file=f.elements[key]?.files[0];if(!file||!result.profileId)continue;
- try{const path=result.profileId+'/'+kind+'-'+Date.now()+'.pdf';
-  const up=await window.SCP_SUPABASE.storage.from('scp-specialist-documents').upload(path,file,{contentType:'application/pdf'});
+ try{const path=result.profileId+'/'+kind+'.pdf';
+  const up=await window.SCP_SUPABASE.storage.from('scp-specialist-documents').upload(path,file,{contentType:'application/pdf',upsert:true});
   if(up.error)throw up.error;
-  const ins=await window.SCP_SUPABASE.from('specialist_documents').insert({specialist_id:result.profileId,document_kind:kind,object_path:path,file_name:file.name,mime_type:'application/pdf',size_bytes:file.size});
+  const ins=await window.SCP_SUPABASE.from('specialist_documents').upsert({specialist_id:result.profileId,document_kind:kind,object_path:path,file_name:file.name,mime_type:'application/pdf',size_bytes:file.size},{onConflict:'specialist_id,document_kind'});
   if(ins.error)throw ins.error;
  }catch{noSubidos.push(kind)}}
 if(noSubidos.length)$('portal-invite-status').textContent='Alta guardada en la fuente única, pero estos documentos NO se archivaron todavía: '+noSubidos.join(', ')+'. Guárdalos y súbelos desde su ficha; no están archivados.';
 return input}
 window.lexpuenteRealRegistration={api,saveSpecialist,adminLoad};
-$('portal-invite')?.addEventListener('submit',e=>{e.preventDefault();if($('portal-test-mode')?.checked){$('portal-inline-test').scrollIntoView({block:'start'});return}run(async()=>{const input=await saveSpecialist();$('portal-invite-status').textContent=input.altaDirecta?.message||'Especialista dado de alta en la fuente única.';document.getElementById('cp-admin-refresh')?.click();window.lexpuenteRegistrationSaved?.(input)}).catch(()=>{})});
+$('portal-invite')?.addEventListener('submit',e=>{e.preventDefault();if($('portal-test-mode')?.checked){$('portal-inline-test').scrollIntoView({block:'start'});return}run(async()=>{const input=await saveSpecialist();$('portal-invite-status').textContent=input.altaDirecta?.message||'Especialista dado de alta en la fuente única.';document.getElementById('cp-admin-refresh')?.click();window.cpBorrarBorradorFicha?.('portal-invite');window.lexpuenteRegistrationSaved?.(input)}).catch(()=>{})});
 $('portal-contract-upload')?.addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;run(async()=>{const file=f.elements.file.files[0];if(!file||file.size>8388608)throw Error('Selecciona un PDF de hasta 8 MB.');const d=await api('admin/contracts?collaborator='+encodeURIComponent(f.elements.email.value.trim())+'&title='+encodeURIComponent(f.elements.title.value),null,{method:'POST',headers:{'Content-Type':'application/pdf'},body:file});f.reset();await adminLoad();status(d.message)})});
 $('portal-case-create')?.addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;run(async()=>{throw Error('Archivo anterior cerrado: los encargos reales nacen del match con pago en custodia, no se registran a mano aquí.')})});
 

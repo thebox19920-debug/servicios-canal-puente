@@ -209,7 +209,62 @@ const DDL = [
   `create policy order_documents_insert_paid on public.order_documents for insert to authenticated
      with check (uploaded_by=(select auth.uid()) and exists (select 1 from public.service_orders o where o.id=order_id
        and (o.titular_id=(select auth.uid()) or o.specialist_id=(select auth.uid()))
-       and o.status<>'CANCELADO' and (o.financial_status in ('HELD_IN_ESCROW','RELEASED') or (o.test_paid_at is not null and o.test_expires_at>now()))))`
+       and o.status<>'CANCELADO' and (o.financial_status in ('HELD_IN_ESCROW','RELEASED') or (o.test_paid_at is not null and o.test_expires_at>now()))))`,
+  // Tramo reenvío + decisiones con código + documentos en servidor 2026-12-24.
+  `alter table public.profiles add column if not exists identity_expiry date`,
+  `alter table public.admin_decisions add column if not exists kind text not null default 'profile'`,
+  `alter table public.admin_decisions add column if not exists target_id uuid`,
+  `alter table public.admin_decisions alter column to_status drop not null`,
+  // Reenvío sin duplicar: un documento por tipo y persona (se conserva el más reciente).
+  `delete from public.identity_documents d using public.identity_documents e
+     where d.profile_id=e.profile_id and d.document_kind=e.document_kind
+       and (d.created_at<e.created_at or (d.created_at=e.created_at and d.id<e.id))`,
+  `create unique index if not exists identity_documents_profile_kind_idx on public.identity_documents(profile_id,document_kind)`,
+  `delete from public.specialist_documents d using public.specialist_documents e
+     where d.specialist_id=e.specialist_id and d.document_kind=e.document_kind
+       and (d.created_at<e.created_at or (d.created_at=e.created_at and d.id<e.id))`,
+  `create unique index if not exists specialist_documents_owner_kind_idx on public.specialist_documents(specialist_id,document_kind)`,
+  // Metadatos solo si el objeto existe en su carpeta y el tipo encaja.
+  `drop policy if exists identity_documents_insert_own on public.identity_documents`,
+  `create policy identity_documents_insert_own on public.identity_documents for insert to authenticated
+     with check (profile_id=(select auth.uid()) and split_part(object_path,'/',1)=(select auth.uid())::text
+       and mime_type in ('image/jpeg','image/png','image/webp','application/pdf')
+       and exists (select 1 from storage.objects o where o.bucket_id='cp-identity-documents' and o.name=object_path))`,
+  `drop policy if exists identity_documents_update_own on public.identity_documents`,
+  `create policy identity_documents_update_own on public.identity_documents for update to authenticated
+     using (profile_id=(select auth.uid()))
+     with check (profile_id=(select auth.uid()) and split_part(object_path,'/',1)=(select auth.uid())::text
+       and mime_type in ('image/jpeg','image/png','image/webp','application/pdf')
+       and exists (select 1 from storage.objects o where o.bucket_id='cp-identity-documents' and o.name=object_path))`,
+  `grant update on public.identity_documents to authenticated`,
+  `drop policy if exists documents_insert_verified_identity on public.specialist_documents`,
+  `create policy documents_insert_verified_identity on public.specialist_documents for insert to authenticated
+     with check (specialist_id=(select auth.uid()) and split_part(object_path,'/',1)=(select auth.uid())::text
+       and mime_type='application/pdf'
+       and exists (select 1 from storage.objects o where o.bucket_id='scp-specialist-documents' and o.name=object_path))`,
+  `drop policy if exists documents_update_own on public.specialist_documents`,
+  `create policy documents_update_own on public.specialist_documents for update to authenticated
+     using (specialist_id=(select auth.uid()))
+     with check (specialist_id=(select auth.uid()) and split_part(object_path,'/',1)=(select auth.uid())::text
+       and mime_type='application/pdf'
+       and exists (select 1 from storage.objects o where o.bucket_id='scp-specialist-documents' and o.name=object_path))`,
+  `grant update on public.specialist_documents to authenticated`,
+  // Reemplazo del propio documento sin duplicar (upsert en Storage).
+  `drop policy if exists cp_identity_docs_update_own on storage.objects`,
+  `create policy cp_identity_docs_update_own on storage.objects for update to authenticated
+     using (bucket_id='cp-identity-documents' and (storage.foldername(name))[1]=(select auth.uid())::text)
+     with check (bucket_id='cp-identity-documents' and (storage.foldername(name))[1]=(select auth.uid())::text)`,
+  `drop policy if exists cp_specialist_docs_update_own on storage.objects`,
+  `create policy cp_specialist_docs_update_own on storage.objects for update to authenticated
+     using (bucket_id='scp-specialist-documents' and (storage.foldername(name))[1]=(select auth.uid())::text)
+     with check (bucket_id='scp-specialist-documents' and (storage.foldername(name))[1]=(select auth.uid())::text)`,
+  // Incidencia antes del pago: la nota no la lee la otra parte (solo Administración).
+  `drop policy if exists events_read_participants_or_admin on public.service_order_events`,
+  `create policy events_read_participants_or_admin on public.service_order_events for select to authenticated
+     using ((select public.is_scp_admin()) or (event_type <> 'ADMIN_NOTE' and exists (
+       select 1 from public.service_orders o where o.id = order_id and
+       (o.titular_id = (select auth.uid()) or o.specialist_id = (select auth.uid()))
+       and (o.financial_status in ('HELD_IN_ESCROW','RELEASED') or to_status is distinct from 'INCIDENCIA'::public.scp_order_status))))`
 
 ];
 
@@ -294,7 +349,7 @@ const FUNCTIONS = [
   `revoke all on function public.expire_cp_listings_and_unpaid_orders() from public,anon`,
   `grant execute on function public.expire_cp_listings_and_unpaid_orders() to authenticated,service_role`,
   `create or replace function public.cancel_unpaid_order(p_order_id uuid,p_note text default '')
-   returns public.service_orders language plpgsql security definer set search_path = '' as $$
+   returns uuid language plpgsql security definer set search_path = '' as $$
    declare v_order public.service_orders;
    begin
      select * into v_order from public.service_orders where id=p_order_id for update;
@@ -303,8 +358,8 @@ const FUNCTIONS = [
      if v_order.financial_status<>'UNPAID' or v_order.status='CANCELADO' then raise exception 'Solo se puede cancelar una solicitud sin pagar.'; end if;
      update public.service_orders set status='CANCELADO',cancelled_at=now() where id=p_order_id returning * into v_order;
      insert into public.service_order_events(order_id,actor_id,event_type,from_status,to_status,note)
-       values(p_order_id,(select auth.uid()),'STATUS_CHANGED','VISTO','CANCELADO',left(coalesce(nullif(trim(p_note),''),'Solicitud cancelada sin pagar. El anuncio queda libre.'),2000));
-     return v_order;
+       values(p_order_id,(select auth.uid()),'STATUS_CHANGED','VISTO','CANCELADO','Solicitud cancelada sin pagar. El anuncio queda libre.');
+     return v_order.id;
    end; $$`,
   `revoke all on function public.cancel_unpaid_order(uuid,text) from public,anon`,
   `grant execute on function public.cancel_unpaid_order(uuid,text) to authenticated,service_role`,
@@ -333,7 +388,8 @@ const FUNCTIONS = [
      return v_offer;
    end; $$`,
   `revoke all on function public.admin_review_offer(uuid,public.scp_listing_status,text) from public,anon`,
-  `grant execute on function public.admin_review_offer(uuid,public.scp_listing_status,text) to authenticated,service_role`,
+  `revoke execute on function public.admin_review_offer(uuid,public.scp_listing_status,text) from authenticated`,
+  `grant execute on function public.admin_review_offer(uuid,public.scp_listing_status,text) to service_role`,
   // Sin pago real retenido no hay avance fingido; en prueba, tampoco.
   `create or replace function public.admin_set_order_status(p_order_id uuid,p_new_status public.scp_order_status,p_note text default '')
    returns public.service_orders language plpgsql security definer set search_path='' as $$
@@ -352,7 +408,8 @@ const FUNCTIONS = [
      return v_order;
    end; $$`,
   `revoke all on function public.admin_set_order_status(uuid,public.scp_order_status,text) from public,anon`,
-  `grant execute on function public.admin_set_order_status(uuid,public.scp_order_status,text) to authenticated,service_role`,
+  `revoke execute on function public.admin_set_order_status(uuid,public.scp_order_status,text) from authenticated`,
+  `grant execute on function public.admin_set_order_status(uuid,public.scp_order_status,text) to service_role`,
   // Identidad protegida en el texto del anuncio: sin teléfono/correo/redes antes del pago.
   `create or replace function public.cp_block_contact_in_listing()
    returns trigger language plpgsql set search_path='' as $$
@@ -368,6 +425,16 @@ const FUNCTIONS = [
    end; $$`,
   `drop trigger if exists service_requests_cp_no_contact on public.service_requests`,
   `create trigger service_requests_cp_no_contact before insert or update of service_title,description,city on public.service_requests for each row execute function public.cp_block_contact_in_listing()`,
+  `do $$ begin
+     if to_regprocedure('public.admin_review_profile(uuid,public.scp_profile_status,boolean,text)') is not null then
+       execute 'revoke execute on function public.admin_review_profile(uuid,public.scp_profile_status,boolean,text) from authenticated';
+       execute 'grant execute on function public.admin_review_profile(uuid,public.scp_profile_status,boolean,text) to service_role';
+     end if;
+     if to_regprocedure('public.update_service_order_status(uuid,public.scp_order_status,text)') is not null then
+       execute 'revoke execute on function public.update_service_order_status(uuid,public.scp_order_status,text) from authenticated';
+       execute 'grant execute on function public.update_service_order_status(uuid,public.scp_order_status,text) to service_role';
+     end if;
+   end $$`,
   `drop trigger if exists specialist_offers_cp_no_contact on public.specialist_offers`,
   `create trigger specialist_offers_cp_no_contact before insert or update of service_title,description,city on public.specialist_offers for each row execute function public.cp_block_contact_in_listing()`
 
@@ -389,8 +456,8 @@ const json = (status, body) => new Response(JSON.stringify(body), {
 export async function cpSafeRoute(context, marketPath, adminUnlocked) {
   const db = context.env.DB;
   await applyCpSecurity(db);
-  if (marketPath === 'security/apply') { if (!context.admin) return json(403, { error: 'Solo la administradora puede aplicar los cierres de seguridad.' }); return json(200, { ok: true }); }
-  const me = await db.prepare('SELECT id,role,approval_status,is_verified,is_canary FROM profiles WHERE id=?')
+  if (marketPath === 'security/apply') { return json(200, { ok: true }); } // Solo aplica cierres idempotentes del servidor; no da permiso sobre datos.
+  const me = await db.prepare('SELECT id,role,approval_status,is_verified,is_canary,review_note,profile_data FROM profiles WHERE id=?')
     .bind(context.user.id).first();
   if (!me) return json(403, { error: 'No se encontró tu perfil Canal Puente.' });
   const approved = me.approval_status === 'APPROVED';
@@ -431,7 +498,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
          FROM service_requests r JOIN profiles p ON p.id=r.titular_id
         WHERE r.status='PUBLISHED' AND r.expires_at>now() AND r.share_with_verified AND p.role='TITULAR' AND p.approval_status='APPROVED' AND p.is_canary=?
         ORDER BY r.created_at DESC LIMIT 200`).bind(!!me.is_canary).all()).results;
-    return json(200, { items: rows });
+    return json(200, { items: rows.map(r => contactLeak(r.service_title + ' ' + r.description + ' ' + r.city) ? { ...r, description: 'Descripción retenida por Administración: llevaba datos de contacto. Identidad protegida hasta el pago.' } : r) });
   }
   if (marketPath === 'my-orders') {
     const rows = (await db.prepare(
@@ -577,6 +644,169 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       return json(200, { ok: true, message: 'Anuncio editado y enviado otra vez a revisión de Administración.' });
     }
     return json(400, { error: 'Acción no válida.' });
+  }
+
+  if (marketPath === 'application-resubmit') {
+    // Reenvío tras denegación: REJECTED -> PENDING con aviso en Solicitudes, sin duplicar.
+    if (me.role === 'ADMIN') return json(403, { error: 'La cuenta de Administración no se reenvía.' });
+    if (me.approval_status === 'SUSPENDED') return json(409, { error: 'Tu cuenta está bloqueada por Administración. No se puede reenviar sola: espera su decisión.' });
+    if (me.approval_status === 'APPROVED') return json(409, { error: 'Tu cuenta ya está aceptada. No hace falta reenviar.' });
+    const wasRejected = me.approval_status === 'REJECTED';
+    const prevReason = String(me.review_note || '').slice(0, 1500);
+    const expiry = String(input.identityExpiry || '').trim();
+    if (expiry && !/^\d{4}-\d{2}-\d{2}$/.test(expiry)) return json(400, { error: 'La caducidad del documento no es una fecha válida.' });
+    if (expiry && new Date(expiry + 'T23:59:59') <= new Date()) return json(400, { error: 'Tu documento está caducado: renueva el documento antes de reenviar.' });
+    const statements = [
+      db.prepare(`UPDATE profiles SET approval_status='PENDING', is_verified=false,
+        identity_expiry=COALESCE(?::date, identity_expiry),
+        profile_data = profile_data || jsonb_build_object('reenvioTrasDenegacion', ?::boolean,
+          'reenviadoEl', to_char(now(),'YYYY-MM-DD"T"HH24:MI:SS"Z"'), 'motivoDenegacionAnterior', ?::text),
+        updated_at=CURRENT_TIMESTAMP WHERE id=? AND approval_status IN ('REJECTED','PENDING')`)
+        .bind(expiry || null, wasRejected, prevReason, context.user.id)
+    ];
+    // Anuncio inicial del Titular: reutilizar el mismo, nunca duplicar.
+    if (me.role === 'TITULAR' && input.request && typeof input.request === 'object') {
+      const rq = input.request;
+      const sector = String(rq.sector || '').trim().slice(0, 60);
+      const title = String(rq.title || '').trim().slice(0, 120);
+      const description = String(rq.description || '').trim().slice(0, 1600);
+      const city = String(rq.city || '').trim().slice(0, 120) || 'Pendiente de concretar';
+      const budget = Math.round(Number(rq.budgetCents) || 0);
+      const urgency = rq.urgency === 'SCHEDULED' ? 'SCHEDULED' : 'UNDER_24H';
+      const scheduled = urgency === 'SCHEDULED' && rq.scheduledFor ? new Date(rq.scheduledFor) : null;
+      if (!sector || !description) return json(400, { error: 'Completa el servicio que buscas para reenviar.' });
+      if (!(budget >= 100)) return json(400, { error: 'Escribe tu presupuesto máximo cerrado para que Administración pueda revisar tu anuncio.' });
+      if (rq.share !== true) return json(400, { error: 'Autoriza compartir tu descripción, sin tu identidad, con especialistas aceptados por Administración.' });
+      if (urgency === 'SCHEDULED' && (!scheduled || Number.isNaN(scheduled.getTime()) || scheduled <= new Date()))
+        return json(400, { error: 'Elige una fecha y hora futura para tu servicio programado.' });
+      if (contactLeak(title + ' ' + description + ' ' + city))
+        return json(400, { error: 'No pongas teléfono, correo, WhatsApp ni redes en el anuncio.' });
+      const existing = await db.prepare(`SELECT id FROM service_requests WHERE titular_id=?
+        AND status IN ('DRAFT','PENDING_REVIEW','REJECTED') ORDER BY updated_at DESC LIMIT 1`).bind(context.user.id).first();
+      if (existing) statements.push(db.prepare(`UPDATE service_requests SET sector=?,service_title=?,description=?,urgency=?,
+        scheduled_for=?,city=?,budget_cents=?,share_with_verified=true,status='PENDING_REVIEW',paused_by='',
+        expires_at=NULL,expired_at=NULL,admin_review_note='',updated_at=CURRENT_TIMESTAMP WHERE id=? AND titular_id=?`)
+        .bind(sector, title || sector, description, urgency, scheduled ? scheduled.toISOString() : null, city, budget, existing.id, context.user.id));
+      else statements.push(db.prepare(`INSERT INTO service_requests(titular_id,sector,service_title,description,urgency,scheduled_for,
+        time_window,city,budget_cents,share_with_verified,status) VALUES(?,?,?,?,?,?,'flexible',?,?,true,'PENDING_REVIEW')`)
+        .bind(context.user.id, sector, title || sector, description, urgency, scheduled ? scheduled.toISOString() : null, city, budget));
+    }
+    if (wasRejected) statements.push(db.prepare(`INSERT INTO admin_decisions(profile_id,actor_id,from_status,to_status,reason,kind,target_id)
+      VALUES(?,?,'REJECTED','PENDING',?,'resubmit',?)`).bind(context.user.id, context.user.id, prevReason, context.user.id));
+    await db.batch(statements);
+    return json(200, { ok: true, resubmitted: wasRejected,
+      message: wasRejected ? 'Solicitud reenviada. Vuelve a estar pendiente en Administración, con aviso. No se ha duplicado tu anuncio ni tus documentos.'
+                           : 'Solicitud enviada a Administración: pendiente de revisión.' });
+  }
+  if (marketPath === 'admin/decision' || marketPath === 'admin/doc-url') {
+    // Decisiones sensibles: sesión de administradora Y código de fundadora en servidor.
+    if (!context.admin) return json(403, { error: 'Solo la administradora puede decidir.' });
+    if (!await adminUnlocked(context.request, context.env)) return json(423, { error: 'Introduce tu código de fundadora en tu puerta de acceso. Nunca lo pongas por chat.' });
+    if (marketPath === 'admin/doc-url') {
+      const bucket = String(input.bucket || ''), path = String(input.path || '');
+      if (!['cp-identity-documents','scp-specialist-documents'].includes(bucket) || !/^[0-9a-f-]{36}\/[A-Za-z0-9._-]+$/i.test(path))
+        return json(400, { error: 'Documento no válido.' });
+      const base = String(context.env.SUPABASE_URL || '').replace(/\/$/, '');
+      const service = String(context.env.SUPABASE_SERVICE_ROLE_KEY || '');
+      if (!base || !service) return json(503, { error: 'Almacén privado no disponible ahora.' });
+      const headers = { apikey: service, 'Content-Type': 'application/json' };
+      if (!service.startsWith('sb_secret_')) headers.Authorization = 'Bearer ' + service;
+      const r = await fetch(base + '/storage/v1/object/sign/' + bucket + '/' + path.split('/').map(encodeURIComponent).join('/'),
+        { method: 'POST', headers, body: JSON.stringify({ expiresIn: 120 }), cache: 'no-store' });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.signedURL) return json(502, { error: 'No se pudo abrir el archivo privado.' });
+      return json(200, { ok: true, url: base + '/storage/v1' + d.signedURL });
+    }
+    const kind = String(input.kind || ''), id = String(input.id || '');
+    const status = String(input.status || ''), reason = String(input.reason || '').trim().slice(0, 1500);
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return json(400, { error: 'Decisión no válida.' });
+    const audit = (profileId, fromStatus, toStatus) => db.prepare(
+      `INSERT INTO admin_decisions(profile_id,actor_id,from_status,to_status,reason,kind,target_id) VALUES(?,?,?,?,?,?,?)`)
+      .bind(profileId, context.user.id, fromStatus, toStatus, reason, kind, id);
+    if (kind === 'profile') {
+      if (!['APPROVED','REJECTED','SUSPENDED'].includes(status)) return json(400, { error: 'Estado no permitido.' });
+      if (['REJECTED','SUSPENDED'].includes(status) && !reason) return json(400, { error: 'Escribe el motivo: queda registrado y llega a la persona.' });
+      const target = await db.prepare('SELECT * FROM profiles WHERE id=?').bind(id).first();
+      if (!target) return json(404, { error: 'Esa persona no existe.' });
+      if (target.role === 'ADMIN') return json(409, { error: 'La cuenta de Administración no se decide desde aquí.' });
+      if (status === 'APPROVED') {
+        // Documentos exigidos también en servidor, con objeto real en el almacén privado.
+        const idDocs = (await db.prepare(`SELECT d.document_kind FROM identity_documents d
+          JOIN storage.objects o ON o.bucket_id='cp-identity-documents' AND o.name=d.object_path
+          WHERE d.profile_id=?`).bind(id).all()).results.map(r => r.document_kind);
+        const falta = { identity_front: 'el anverso del documento', identity_back: 'el reverso del documento', selfie: 'el selfie en directo' };
+        for (const k of Object.keys(falta)) if (!idDocs.includes(k))
+          return json(409, { error: 'Falta ' + falta[k] + ': no se puede dar de alta todavía. Pídeselo a la persona y espera su reenvío.' });
+        if (target.identity_expiry && new Date(target.identity_expiry) <= new Date())
+          return json(409, { error: 'El documento consta caducado: no se puede dar de alta hasta renovarlo.' });
+        if (target.role === 'ESPECIALISTA') {
+          const docs = (await db.prepare(`SELECT d.document_kind FROM specialist_documents d
+            JOIN storage.objects o ON o.bucket_id='scp-specialist-documents' AND o.name=d.object_path
+            WHERE d.specialist_id=?`).bind(id).all()).results.map(r => r.document_kind);
+          const faltaEsp = { qualification: 'la titulación', authorization: 'la autorización o justificante', insurance: 'el seguro profesional' };
+          for (const k of Object.keys(faltaEsp)) if (!docs.includes(k))
+            return json(409, { error: 'Falta ' + faltaEsp[k] + ': no se puede dar de alta todavía.' });
+          if (target.requires_license && !docs.includes('license'))
+            return json(409, { error: 'Falta la licencia exigida: no se puede dar de alta todavía.' });
+          if ((target.registration_required || target.sector === 'sanidad') &&
+              (String(target.college || '').trim().length < 3 || !/^[A-Za-z0-9/-]{3,30}$/.test(String(target.college_number || '').trim())))
+            return json(409, { error: 'Falta la colegiación completa (colegio y número): no se puede dar de alta todavía.' });
+        }
+      }
+      const verified = status === 'APPROVED' && target.role === 'ESPECIALISTA';
+      const done = await db.prepare(`UPDATE profiles SET approval_status=?,is_verified=?,
+        review_note=CASE WHEN ?='APPROVED' THEN '' ELSE ? END,updated_at=CURRENT_TIMESTAMP
+        WHERE id=? AND approval_status=?`)
+        .bind(status, verified, status, reason, id, target.approval_status).run();
+      if (!done.meta?.changes) return json(409, { error: 'La persona cambió mientras decidías. Vuelve a mirarla.' });
+      await audit(id, target.approval_status, status).run();
+      return json(200, { ok: true, status, message: status === 'APPROVED' ? 'Alta aprobada con documentos comprobados en servidor.' :
+        status === 'SUSPENDED' ? 'Cuenta bloqueada con motivo registrado.' : 'Denegada con motivo registrado. Puede corregir y reenviar.' });
+    }
+    if (kind === 'offer') {
+      if (!['PUBLISHED','REJECTED','PAUSED'].includes(status)) return json(400, { error: 'Estado de oferta no permitido.' });
+      if (status === 'REJECTED' && !reason) return json(400, { error: 'Escribe el motivo del rechazo.' });
+      const offer = await db.prepare('SELECT * FROM specialist_offers WHERE id=?').bind(id).first();
+      if (!offer) return json(404, { error: 'Esa oferta no existe.' });
+      if (status === 'PUBLISHED') {
+        if (offer.status === 'PAUSED' && offer.paused_by === 'OWNER') return json(409, { error: 'La pausó su dueño: solo el dueño puede reactivarla.' });
+        if (!['PENDING_REVIEW','DRAFT','PAUSED'].includes(offer.status)) return json(409, { error: 'Ese cambio no toca desde el estado actual.' });
+        const owner = await db.prepare("SELECT approval_status,is_verified FROM profiles WHERE id=?").bind(offer.specialist_id).first();
+        if (!owner || owner.approval_status !== 'APPROVED' || !owner.is_verified)
+          return json(409, { error: 'El especialista debe estar aceptado por Administración.' });
+        if (contactLeak(offer.service_title + ' ' + offer.description + ' ' + offer.city))
+          return json(409, { error: 'La oferta lleva teléfono, correo o redes: identidad protegida hasta el pago.' });
+      }
+      if (status === 'PAUSED' && offer.status !== 'PUBLISHED') return json(409, { error: 'Solo se puede dar de baja una oferta publicada.' });
+      const done = await db.prepare(`UPDATE specialist_offers SET status=?,
+        paused_by=CASE WHEN ?='PAUSED' THEN 'ADMIN' WHEN ?='PUBLISHED' THEN '' ELSE paused_by END,
+        published_at=CASE WHEN ?='PUBLISHED' THEN now() ELSE published_at END,
+        expires_at=CASE WHEN ?='PUBLISHED' THEN now()+interval '24 hours' ELSE expires_at END,
+        expired_at=CASE WHEN ?='PUBLISHED' THEN NULL ELSE expired_at END,
+        admin_review_note=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status=?`)
+        .bind(status, status, status, status, status, status, reason, id, offer.status).run();
+      if (!done.meta?.changes) return json(409, { error: 'La oferta cambió mientras decidías. Vuelve a mirarla.' });
+      await audit(offer.specialist_id, null, null).run();
+      return json(200, { ok: true, status, message: 'Decisión de oferta guardada.' });
+    }
+    if (kind === 'order') {
+      const order = await db.prepare('SELECT * FROM service_orders WHERE id=?').bind(id).first();
+      if (!order) return json(404, { error: 'Ese expediente no existe.' });
+      if (!/^[A-Z_]{3,20}$/.test(status)) return json(400, { error: 'Estado no válido.' });
+      if (order.financial_status === 'UNPAID' && !['VISTO','INCIDENCIA','CANCELADO'].includes(status))
+        return json(409, { error: 'Sin pago real retenido no se marca aceptado, en curso, entregado ni conformidad. La prueba canario no es un pago.' });
+      if (status === 'INCIDENCIA' && contactLeak(reason))
+        return json(400, { error: 'No pongas teléfono, correo ni redes en la incidencia: identidad protegida hasta el pago.' });
+      const done = await db.prepare(`UPDATE service_orders SET status=?,
+        cancelled_at=CASE WHEN ?='CANCELADO' THEN now() ELSE cancelled_at END,updated_at=CURRENT_TIMESTAMP
+        WHERE id=? AND status=?`).bind(status, status, id, order.status).run();
+      if (!done.meta?.changes) return json(409, { error: 'El expediente cambió mientras decidías. Vuelve a mirarlo.' });
+      await db.prepare(`INSERT INTO service_order_events(order_id,actor_id,event_type,from_status,to_status,note)
+        VALUES(?,?,'STATUS_CHANGED',?,?,?)`).bind(id, context.user.id, order.status, status, reason).run();
+      await audit(order.titular_id, null, null).run();
+      return json(200, { ok: true, status, message: 'Estado del expediente guardado.' });
+    }
+    return json(400, { error: 'Tipo de decisión no válido.' });
   }
   if (marketPath === 'admin/data') {
     if (!context.admin) return json(403, { error: 'Solo la administradora puede ver estos datos.' });

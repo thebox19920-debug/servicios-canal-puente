@@ -46,7 +46,7 @@ assert.doesNotMatch(admin, /cp-recuperacion-admin\.js/);
 assert.match(security, /portal_admin_codes/);
 assert.match(security, /enable row level security/);
 assert.match(security, /cp_block_contact_in_listing/);
-assert.match(security, /Solo la administradora puede aplicar los cierres/);
+assert.match(security, /security\/apply.*ok: true/s); // aplicar cierres no bloquea al registro normal
 assert.match(security, /owner_canary/);
 // Administración: canario fuera de avisos reales, refresco sin vaciar ni solapar
 assert.match(app, /!p\.is_canary/);

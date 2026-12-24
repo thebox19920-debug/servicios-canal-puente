@@ -28,8 +28,8 @@ export default async function handler(req, res) {
           headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
         }), res);
       }
-      if (['security/apply','safe-offers','safe-requests','my-orders','admin/data','order-cancel','order-test-pay','order-space','order-message','order-appointment','order-document','listing-action'].includes(marketPath)) {
-        const postRoutes=['order-cancel','order-test-pay','order-space','order-message','order-appointment','order-document','listing-action'];
+      if (['security/apply','safe-offers','safe-requests','my-orders','admin/data','order-cancel','order-test-pay','order-space','order-message','order-appointment','order-document','listing-action','application-resubmit','admin/decision','admin/doc-url'].includes(marketPath)) {
+        const postRoutes=['order-cancel','order-test-pay','order-space','order-message','order-appointment','order-document','listing-action','application-resubmit','admin/decision','admin/doc-url'];
         if (postRoutes.includes(marketPath) ? req.method !== 'POST' : req.method !== 'GET') return sendWebResponse(new Response(JSON.stringify({ error: 'Ruta no disponible.' }), { status: 405, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
         return sendWebResponse(await cpSafeRoute(context, marketPath, adminUnlocked), res);
       }
@@ -182,6 +182,16 @@ export default async function handler(req, res) {
       if (!name || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return deny(400, 'Escribe nombre, correo y teléfono del Especialista.');
       if (!s('businessName', 160) || !s('sector', 60)) return deny(400, 'Escribe el negocio y el área de actividad del Especialista.');
       if (input?.documentsConfirmed !== true) return deny(400, 'Confirma que has revisado identidad, acreditaciones, seguro y contrato antes del alta.');
+      // Documentos y colegiación también en servidor, no solo en el navegador.
+      const docKinds = Array.isArray(input?.documentKinds) ? input.documentKinds.map(x => String(x)) : [];
+      const docPermitidos = ['identity','qualification','authorization','insurance','license','business','contract','catalogue'];
+      if (docKinds.some(k => !docPermitidos.includes(k))) return deny(400, 'Tipo de documento no válido en el alta directa.');
+      for (const [k, etiqueta] of [['identity','la identidad'],['qualification','la titulación'],['authorization','la autorización o justificante'],['insurance','el seguro profesional']])
+        if (!docKinds.includes(k)) return deny(409, 'Falta ' + etiqueta + ' en la ficha: no se da de alta hasta adjuntarla y revisarla.');
+      if (input?.requiresLicense === true && !docKinds.includes('license')) return deny(409, 'Falta la licencia exigida: no se da de alta hasta adjuntarla.');
+      if ((input?.registrationRequired === true || s('sector', 60) === 'sanidad') &&
+          (s('college', 120).length < 3 || !/^[A-Za-z0-9/-]{3,30}$/.test(s('collegeNumber', 60))))
+        return deny(409, 'Falta la colegiación completa (colegio y número): no se da de alta todavía.');
       const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
       if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
       const existingUrl = new URL(context.config.url + '/rest/v1/profiles');
@@ -208,12 +218,12 @@ export default async function handler(req, res) {
         if (!/already|exists|registered/i.test(msg)) return deny(502, 'No se pudo enviar la invitación: ' + (msg || 'error del servidor de correo.'));
       }
       // Fuente única: profiles. Número de identidad nunca en texto plano: solo tipo y terminación.
-      const profileData = { altaDirecta: true, identidadEstado: 'pendiente_revision',
+      const profileData = { altaDirecta: true, identidadEstado: 'revisada_por_fundadora_en_alta_directa', atestacionFundadora: 'Documentos revisados por la fundadora en el alta directa; proveedor profesional de identidad todavía no conectado.',
         identityType: s('identityType', 40), identityLast4: s('identityLast4', 4),
         businessName: s('businessName', 160), businessLegalName: s('businessLegalName', 160),
         businessActivity: s('businessActivity', 160), sector: s('sector', 60),
         college: s('college', 120), collegeNumber: s('collegeNumber', 60),
-        documentosAltaDirecta: Array.isArray(input?.documentKinds) ? input.documentKinds.map(x => String(x).slice(0, 40)).slice(0, 10) : [] };
+        documentosAltaDirecta: docKinds };
       const patchUrl = new URL(context.config.url + '/rest/v1/profiles');
       patchUrl.searchParams.set('email', 'eq.' + email);
       patchUrl.searchParams.set('role', 'eq.ESPECIALISTA');
