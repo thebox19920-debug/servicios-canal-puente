@@ -1,10 +1,10 @@
 import assert from 'node:assert';import fs from 'node:fs';
 const pub=fs.readFileSync('web/publicaciones.html','utf8');
-// Variantes de foto por servicio en el mismo mundo
-for(const f of ['cp-servicio-ortodoncia.webp','cp-servicio-implantes.webp','cp-servicio-herencias.webp','cp-servicio-consulta.webp'])
-  assert(fs.existsSync('web/assets/anuncios/'+f),f);
-for(const x of ['fotoSolicitud','fotoOferta','cp-solicitud-dental','cp-oferta-dental','cp-solicitud-juridico','cp-oferta-juridico','cp-solicitud-salud','cp-oferta-salud','fotoDeTipo','fotoReal(a.kind,a.sector'])
+// Fotos reales de banco de imagenes: una distinta por anuncio y mapas de reserva reales
+for(const x of ['fotoSolicitud','fotoOferta','foto-feed-sol-dental.jpg','foto-feed-ofe-dental.jpg','foto-feed-sol-derecho.jpg','foto-feed-ofe-derecho.jpg','foto-feed-sol-salud.jpg','foto-feed-ofe-salud.jpg','fotoDeTipo','fotoReal(a.kind,a.sector'])
   assert(pub.includes(x),x);
+for(const g of ['cp-solicitud-','cp-oferta-','cp-servicio-','cp-sector-','cp-ciudad-plataforma'])
+  assert(!pub.includes(g),'fuera foto generada '+g);
 // Sin plazo de revision de 48 horas laborables en ningun JS
 for(const f of ['web/assets/lexpuente-registration.js','web/assets/lexpuente-portal.js']){
   const js=fs.readFileSync(f,'utf8');

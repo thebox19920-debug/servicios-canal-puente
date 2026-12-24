@@ -12,10 +12,15 @@ for(const meta of ['La busca un Titular','La ofrece un Especialista','se ve la c
 assert.ok(pub.includes('class="tipo '),'etiqueta de tipo pequeña');
 assert.ok(pub.includes("'Oferta':'Solicitud'")||pub.includes('Oferta</span>'),'etiqueta Oferta/Solicitud sin frases');
 
-// 3) Foto grande por tipo: SOLICITUD = cara de quien busca; OFERTA = profesional trabajando.
-for(const f of ['cp-solicitud-dental.webp','cp-solicitud-juridico.webp','cp-solicitud-salud.webp','cp-oferta-dental.webp','cp-oferta-juridico.webp','cp-oferta-salud.webp']){
-  assert.ok(pub.includes('/assets/anuncios/'+f),'Publicaciones usa '+f);
+// 3) Foto grande REAL y distinta por anuncio: SOLICITUD = cara de quien busca; OFERTA = profesional trabajando.
+const fotosReales=['foto-sol-ortodoncia.jpg','foto-ofe-ortodoncia.jpg','foto-sol-alquiler.jpg','foto-ofe-contratos-badalona.jpg','foto-sol-higiene.jpg','foto-ofe-higiene.jpg','foto-sol-herencias.jpg','foto-ofe-herencias.jpg','foto-sol-implantes.jpg','foto-ofe-implantes.jpg','foto-sol-blanqueamiento.jpg','foto-ofe-contratos-girona.jpg','foto-sol-despido.jpg','foto-ofe-endodoncia.jpg','foto-sol-protesis.jpg','foto-ofe-extranjeria.jpg','foto-sol-dermatologia.jpg','foto-ofe-dermatologia.jpg','foto-sol-fisioterapia.jpg','foto-ofe-fisioterapia.jpg','foto-sol-chequeo.jpg','foto-ofe-medicina.jpg'];
+assert.equal(new Set(fotosReales).size,22,'las 22 fotos son distintas');
+for(const f of fotosReales){
+  assert.ok(pub.includes('/assets/anuncios/'+f),'Publicaciones usa la foto real '+f);
   assert.ok(existsSync(new URL('../web/assets/anuncios/'+f,import.meta.url)),'existe el archivo '+f);
+}
+for(const g of ['cp-solicitud-dental.webp','cp-oferta-dental.webp','cp-solicitud-juridico.webp','cp-oferta-juridico.webp','cp-solicitud-salud.webp','cp-oferta-salud.webp','cp-ciudad-plataforma.webp']){
+  assert.ok(!pub.includes(g),'fuera la foto generada '+g);
 }
 assert.ok(pub.includes('Un profesional trabajando en su clínica o despacho'),'alt de oferta: profesional trabajando');
 assert.ok(pub.includes('Una persona que busca un servicio'),'alt de solicitud: persona que busca');
