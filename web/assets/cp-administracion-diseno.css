@@ -33,3 +33,20 @@ body.lp-access-layout main canvas{max-width:100%;background:#fff;border:3px soli
 .portal-metrics strong{display:block;font-size:44px;color:#ffda8b}
 .portal-metrics span{font-size:20px}
 @media(max-width:640px){.cp-admin-nav{grid-template-columns:1fr 1fr}.cp-admin-nav a{min-height:150px;padding:14px}.cp-admin-nav span{font-size:21px}}
+.cp-admin-intro{font-size:24px;font-weight:800;color:#ffda8b}
+.cp-grande{font-size:26px!important}
+.cp-lista-clara{font-size:21px;line-height:1.6;padding-left:26px}
+.cp-leyenda,.cp-acciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0}
+.cp-leyenda>div,.cp-acciones>div{border:2px solid #ffda8b;border-radius:18px;background:#063b3b;padding:18px}
+.cp-acciones strong{font-size:23px;color:#ffda8b}
+.cp-chip{display:inline-block;border-radius:999px;padding:6px 14px;font-size:16px;font-weight:900;letter-spacing:.06em;margin:4px 6px 4px 0;vertical-align:middle}
+.cp-chip--real{background:#2e7d32;color:#fff}
+.cp-chip--prueba{background:#ffda8b;color:#002e2e;border:2px dashed #002e2e}
+.cp-chip--espera{background:#fff9e9;color:#7a2e00;border:2px solid #ffda8b}
+.cp-ejemplo{border:3px dashed #ffda8b;border-radius:20px;background:#fff9e9;color:#002e2e;padding:20px;margin:16px 0}
+.cp-ejemplo h4{font-size:27px;margin:8px 0;color:#002e2e}
+.cp-ejemplo p{color:#002e2e}
+.cp-ejemplo-botones{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.cp-ejemplo-botones button{width:100%;margin:0}
+.cp-ejemplo-resultado{font-weight:900;font-size:21px;min-height:32px}
+@media(max-width:640px){.cp-leyenda,.cp-acciones,.cp-ejemplo-botones{grid-template-columns:1fr}}
