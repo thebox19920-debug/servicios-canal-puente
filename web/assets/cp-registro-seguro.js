@@ -191,6 +191,7 @@
         video.hidden = true; estado.textContent = 'Selfie en directo recibido. Queda pendiente de revisión.';
       });
       form.addEventListener('submit', async ev => {
+        if (form.dataset.cpSeguroOk === '1') return; /* ya validado: sigue al servidor */
         ev.preventDefault(); ev.stopImmediatePropagation();
         const g = n => (form.elements[n] ? form.elements[n].value : '');
         const file = n => (form.elements[n] && form.elements[n].files && form.elements[n].files[0]) || null;
@@ -213,7 +214,9 @@
         const r = await guardarPendiente(datos);
         const errBox = box.querySelector('[data-cp-errores]');
         if (!r.ok) { errBox.textContent = 'Revisa esto: ' + r.errores.join(' '); errBox.scrollIntoView({ block: 'center' }); return; }
-        errBox.textContent = 'Solicitud guardada como PENDIENTE de revisión: tu documento aún no está verificado ni aceptado como válido. No puedes publicar fuera ni tu anuncio saldrá en la página de inicio hasta verificar tu identidad.';
+        errBox.textContent = 'Datos revisados. Enviando tu solicitud a Canal Puente: quedará PENDIENTE en Administración. Tu documento aún no está verificado ni aceptado como válido y no podrás publicar fuera hasta verificar tu identidad.';
+        form.dataset.cpSeguroOk = '1';
+        form.requestSubmit();
       }, true);
     };
     const run = () => { add(document.getElementById('holder-application'), 'titular'); add(document.getElementById('specialist-application'), 'especialista'); };

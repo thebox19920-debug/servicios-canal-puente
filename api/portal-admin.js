@@ -96,6 +96,10 @@ export default async function handler(req, res) {
       const email = String(input?.email || '').trim().toLowerCase();
       const phone = String(input?.phone || '').trim().slice(0, 40);
       const city = String(input?.city || '').trim().slice(0, 100);
+      const extra = {};
+      for (const [key, max] of [['firstName',80],['lastName',120],['address',300],['contactPreference',40],['interestArea',80],['serviceLocation',120],['requestSummary',1000]])
+        extra[key] = String(input?.[key] || '').trim().slice(0, max);
+      extra.rulesAccepted = input?.rulesAccepted === true;
       if (!name || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return deny(400, 'Escribe nombre, correo y teléfono del Titular.');
       const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
       if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
@@ -116,7 +120,7 @@ export default async function handler(req, res) {
       patchUrl.searchParams.set('email', 'eq.' + email);
       const patch = await fetch(patchUrl, {
         method: 'PATCH', headers: { ...serviceHeaders, Prefer: 'return=representation' }, cache: 'no-store',
-        body: JSON.stringify({ role: 'TITULAR', approval_status: 'APPROVED', display_name: name, phone, profile_data: { ciudad: city, altaDirecta: true } })
+        body: JSON.stringify({ role: 'TITULAR', approval_status: 'APPROVED', display_name: name, first_name: extra.firstName, last_name: extra.lastName, phone, contact_preference: extra.contactPreference, address: extra.address, profile_data: { ciudad: city, altaDirecta: true, ...extra } })
       });
       const rows = patch.ok ? await patch.json().catch(() => []) : [];
       if (!patch.ok || !rows.length) return deny(502, 'La invitación salió, pero no se pudo dejar la cuenta aprobada. Revisa Solicitudes.');

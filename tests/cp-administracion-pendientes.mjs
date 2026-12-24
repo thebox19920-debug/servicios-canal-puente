@@ -35,6 +35,6 @@ assert.ok(p.decisiones.length >= 3 && p.decisiones.some(d => d.motivo === 'Docum
 const ver = readFileSync(new URL('../web/administracion.html', import.meta.url), 'utf8');
 const vieja = readFileSync(new URL('../web/verificadora.html', import.meta.url), 'utf8');
 const pub = readFileSync(new URL('../web/publicaciones.html', import.meta.url), 'utf8');
-assert.ok(ver.includes('cp-administracion-pendientes') && ver.includes('cp-administracion-pendientes.js'));
+assert.ok(!ver.includes('cp-administracion-pendientes.js'), 'Administracion ya lee del servidor, no del navegador');
 assert.ok(pub.includes('cp-administracion-pendientes.js'));
 console.log('cp-administracion-pendientes: todas las pruebas pasan');

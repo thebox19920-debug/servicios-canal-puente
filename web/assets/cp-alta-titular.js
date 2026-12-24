@@ -1,12 +1,20 @@
-/* Alta directa de Titular desde Administracion: Aina rellena, la cuenta
-   nace aprobada y al Titular le llega correo para poner su contrasena. */
+/* Alta directa de Titular desde Administracion: ficha completa equivalente.
+   Aina rellena, la cuenta nace aprobada y le llega correo para su contrasena. */
 (()=>{'use strict';
 const open=document.getElementById('cp-open-titular'),form=document.getElementById('cp-alta-titular');
+const openSpec=document.getElementById('portal-open-invite'),formSpec=document.getElementById('portal-invite');
 if(!open||!form)return;
-open.addEventListener('click',()=>{const show=form.hidden;form.hidden=!show;open.setAttribute('aria-expanded',String(show));if(show)form.scrollIntoView({behavior:'smooth',block:'start'})});
+open.addEventListener('click',()=>{const show=form.hidden;form.hidden=!show;open.setAttribute('aria-expanded',String(show));
+ if(show&&formSpec){formSpec.hidden=true;openSpec?.setAttribute('aria-expanded','false')}
+ if(show)form.scrollIntoView({behavior:'smooth',block:'start'})});
+openSpec?.addEventListener('click',()=>{if(formSpec&&!formSpec.hidden){form.hidden=true;open.setAttribute('aria-expanded','false')}});
 form.addEventListener('submit',async e=>{e.preventDefault();
  const status=document.getElementById('cp-alta-titular-status'),btn=form.querySelector('button[type=submit]');
- const fd=new FormData(form),payload={name:String(fd.get('name')||'').trim(),email:String(fd.get('email')||'').trim(),phone:String(fd.get('phone')||'').trim(),city:String(fd.get('city')||'').trim()};
+ const fd=new FormData(form),g=k=>String(fd.get(k)||'').trim();
+ const payload={name:[g('firstName'),g('lastName')].filter(Boolean).join(' '),firstName:g('firstName'),lastName:g('lastName'),
+  email:g('email'),phone:g('phone'),city:g('city'),address:g('address'),contactPreference:g('contactPreference'),
+  interestArea:g('interestArea'),serviceLocation:g('serviceLocation'),requestSummary:g('requestSummary'),
+  rulesAccepted:form.elements.rulesAccepted.checked};
  btn.disabled=true;status.textContent='Dando de alta…';
  try{
   const session=await window.SCP_SUPABASE?.auth.getSession();
