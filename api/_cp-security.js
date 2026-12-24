@@ -197,7 +197,11 @@ const DDL = [
        'scp_marketplace_admin_notes','scp_payment_records','scp_payment_movements',
        'scp_publication_fee_rules','agenda_bookings','site_pageviews','portal_storage_aliases',
        'portal_admin_codes','portal_contracts','portal_documents','portal_applications',
-       'portal_subscriptions','portal_rates','portal_signing','signing_documents']
+       'portal_subscriptions','portal_rates','portal_signing','signing_documents',
+       'portal_admin_attempts','scp_marketplace_interests','scp_marketplace_events',
+       'scp_private_reviews','scp_module_migrations','scp_user_profiles','scp_listing_specs',
+       'scp_service_matches','scp_service_workflows','scp_service_assignments',
+       'scp_service_incidents','scp_provider_events','scp_publication_fee_charges']
      loop
        if to_regclass('public.' || t) is not null then
          execute 'alter table public.' || quote_ident(t) || ' enable row level security';
@@ -415,16 +419,20 @@ const FUNCTIONS = [
    returns trigger language plpgsql set search_path='' as $$
    declare v_text text; v_compact text;
    begin
-     v_text := lower(coalesce(new.service_title,'') || ' ' || coalesce(new.description,'') || ' ' || coalesce(new.city,''));
+     if coalesce(new.sector,'') not in ('sanidad','administrativo','inmobiliario','academia','bienestar','comunica','otros')
+     then raise exception 'Sector no válido: elige un sector de la lista Canal Puente.';
+     end if;
+     v_text := lower(coalesce(new.sector,'') || ' ' || coalesce(new.service_title,'') || ' ' || coalesce(new.description,'') || ' ' || coalesce(new.city,''));
      v_compact := regexp_replace(v_text, '[\s()._/-]+', '', 'g');
      if v_text ~ '(whatsapp|wa\.me|t\.me/|instagram|telegram|tiktok|facebook|https?://|www\.|[^\s@]+@[^\s@]+\.[^\s@]+|@[a-z0-9_.]{3,})'
-        or v_compact ~ '(whatsapp|arroba|instagram|telegram|tiktok)' or v_compact ~ '[0-9]{9,}'
+        or v_compact ~ '(whatsapp|arroba|instagram|telegram|tiktok|\\(at\\)|\\(dot\\)|\\[at\\]|\\[dot\\])' or v_compact ~ '[0-9]{9,}'
+        or (select count(*) from regexp_matches(v_compact,'(cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)','g')) >= 7
      then raise exception 'No pongas teléfono, correo, WhatsApp ni redes en el anuncio: identidad protegida hasta el pago.';
      end if;
      return new;
    end; $$`,
   `drop trigger if exists service_requests_cp_no_contact on public.service_requests`,
-  `create trigger service_requests_cp_no_contact before insert or update of service_title,description,city on public.service_requests for each row execute function public.cp_block_contact_in_listing()`,
+  `create trigger service_requests_cp_no_contact before insert or update of sector,service_title,description,city on public.service_requests for each row execute function public.cp_block_contact_in_listing()`,
   `do $$ begin
      if to_regprocedure('public.admin_review_profile(uuid,public.scp_profile_status,boolean,text)') is not null then
        execute 'revoke execute on function public.admin_review_profile(uuid,public.scp_profile_status,boolean,text) from authenticated';
@@ -436,7 +444,7 @@ const FUNCTIONS = [
      end if;
    end $$`,
   `drop trigger if exists specialist_offers_cp_no_contact on public.specialist_offers`,
-  `create trigger specialist_offers_cp_no_contact before insert or update of service_title,description,city on public.specialist_offers for each row execute function public.cp_block_contact_in_listing()`
+  `create trigger specialist_offers_cp_no_contact before insert or update of sector,service_title,description,city on public.specialist_offers for each row execute function public.cp_block_contact_in_listing()`
 
 ];
 
@@ -480,7 +488,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     const compact=raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s()._/-]+/g,'');
     const digitWords=(compact.match(/(cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)/g)||[]).length;
     return /(\+?\d{9,}|[^\s@]+@[^\s@]+\.[^\s@]+|whatsapp|wa\.me|t\.me\/|instagram|telegram|tiktok|facebook|signal|discord|arroba|insta:|https?:\/\/|www\.|@[a-z0-9_.]{3,})/i.test(raw)
-      || /(whatsapp|arroba|instagram|telegram|tiktok|facebook|signal|discord)/.test(compact) || /\d{9,}/.test(compact) || digitWords>=7; };
+      || /(whatsapp|arroba|instagram|telegram|tiktok|facebook|signal|discord|\(at\)|\(dot\)|\[at\]|\[dot\])/.test(compact) || /\d{9,}/.test(compact) || digitWords>=7 || /(\d\D{0,2}){8}\d/.test(raw); };
 
   if (marketPath === 'safe-offers') {
     if (!approved || me.role !== 'TITULAR') return json(403, { error: 'Solo un Titular aceptado por Administración puede ver perfiles sugeridos.' });
@@ -825,7 +833,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       if (!/^[A-Z_]{3,20}$/.test(status)) return json(400, { error: 'Estado no válido.' });
       if (order.financial_status === 'UNPAID' && !['VISTO','INCIDENCIA','CANCELADO'].includes(status))
         return json(409, { error: 'Sin pago real retenido no se marca aceptado, en curso, entregado ni conformidad. La prueba canario no es un pago.' });
-      if (status === 'INCIDENCIA' && contactLeak(reason))
+      if (contactLeak(reason))
         return json(400, { error: 'No pongas teléfono, correo ni redes en la incidencia: identidad protegida hasta el pago.' });
       const done = await db.prepare(`UPDATE service_orders SET status=?,
         cancelled_at=CASE WHEN ?='CANCELADO' THEN now() ELSE cancelled_at END,updated_at=CURRENT_TIMESTAMP
@@ -841,26 +849,35 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
   if (marketPath === 'admin/data') {
     if (!context.admin) return json(403, { error: 'Solo la administradora puede ver estos datos.' });
     if (!await adminUnlocked(context.request, context.env)) return json(423, { error: 'Introduce tu código de fundadora en tu puerta de acceso.' });
-    const all = async sql => (await db.prepare(sql).all()).results;
+    const page = Math.min(50, Math.max(0, parseInt(new URL(context.request.url).searchParams.get('page') || '0', 10) || 0));
+    const offset = page * 500;
+    const all = async sql => (await db.prepare(sql).bind(offset).all()).results;
+    const count = async table => Number((await db.prepare(`SELECT count(*)::int AS n FROM ${table}`).first())?.n || 0);
     const [profiles, offers, requests, orders, specialistDocs, identityDocs, reviews, events] = await Promise.all([
-      all('SELECT * FROM profiles ORDER BY (approval_status=\'PENDING\') DESC, coalesce(updated_at,created_at) DESC LIMIT 500'),
-      all('SELECT o.*,p.is_canary AS owner_canary FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id ORDER BY o.created_at DESC LIMIT 500'),
-      all('SELECT r.*,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id ORDER BY r.created_at DESC LIMIT 500'),
+      all('SELECT * FROM profiles ORDER BY (approval_status=\'PENDING\') DESC, coalesce(updated_at,created_at) DESC, id DESC LIMIT 501 OFFSET ?'),
+      all("SELECT o.*,p.is_canary AS owner_canary FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id ORDER BY (o.status='PENDING_REVIEW') DESC, o.created_at DESC, o.id DESC LIMIT 501 OFFSET ?"),
+      all("SELECT r.*,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id ORDER BY (r.status IN ('DRAFT','PENDING_REVIEW')) DESC, r.created_at DESC, r.id DESC LIMIT 501 OFFSET ?"),
       all(`SELECT o.*,
              coalesce(nullif(t.display_name,''), trim(t.first_name || ' ' || t.last_name)) AS titular_display_name,
              coalesce(nullif(s.business_name,''), nullif(s.display_name,''), trim(s.first_name || ' ' || s.last_name)) AS specialist_display_name
            FROM service_orders o JOIN profiles t ON t.id=o.titular_id JOIN profiles s ON s.id=o.specialist_id
-           ORDER BY o.created_at DESC LIMIT 500`),
-      all('SELECT * FROM specialist_documents ORDER BY created_at DESC LIMIT 500'),
-      all('SELECT * FROM identity_documents ORDER BY created_at DESC LIMIT 500'),
-      all('SELECT * FROM specialist_reviews ORDER BY created_at DESC LIMIT 500'),
-      all('SELECT * FROM service_order_events ORDER BY created_at DESC LIMIT 1000')
+           ORDER BY (o.status='INCIDENCIA') DESC, (o.financial_status='UNPAID' AND o.status<>'CANCELADO') DESC, o.created_at DESC, o.id DESC LIMIT 501 OFFSET ?`),
+      all('SELECT * FROM specialist_documents ORDER BY created_at DESC, id DESC LIMIT 501 OFFSET ?'),
+      all('SELECT * FROM identity_documents ORDER BY created_at DESC, id DESC LIMIT 501 OFFSET ?'),
+      all('SELECT * FROM specialist_reviews ORDER BY created_at DESC, id DESC LIMIT 501 OFFSET ?'),
+      all('SELECT * FROM service_order_events ORDER BY created_at DESC, id DESC LIMIT 1001 OFFSET ?')
     ]);
+    const truncated = { profiles: profiles.length > 500, offers: offers.length > 500, requests: requests.length > 500,
+      orders: orders.length > 500, specialistDocs: specialistDocs.length > 500, identityDocs: identityDocs.length > 500,
+      reviews: reviews.length > 500, events: events.length > 1000 };
+    const totals = page === 0 ? { profiles: await count('profiles'), offers: await count('specialist_offers'),
+      requests: await count('service_requests'), orders: await count('service_orders') } : null;
     const docs = [
-      ...specialistDocs.map(d => ({ ...d, bucket: 'scp-specialist-documents' })),
-      ...identityDocs.map(d => ({ ...d, specialist_id: d.profile_id, bucket: 'cp-identity-documents' }))
+      ...specialistDocs.slice(0,500).map(d => ({ ...d, bucket: 'scp-specialist-documents' })),
+      ...identityDocs.slice(0,500).map(d => ({ ...d, specialist_id: d.profile_id, bucket: 'cp-identity-documents' }))
     ];
-    return json(200, { profiles, offers, requests, orders, docs, reviews, events });
+    return json(200, { page, truncated, totals, profiles: profiles.slice(0,500), offers: offers.slice(0,500),
+      requests: requests.slice(0,500), orders: orders.slice(0,500), docs, reviews: reviews.slice(0,500), events: events.slice(0,1000) });
   }
   return json(404, { error: 'Ruta no disponible.' });
 }

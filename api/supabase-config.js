@@ -63,11 +63,10 @@ try{
   }
   if(!pool)return res.status(503).json({ok:false,estado:'servidor',mensaje:'No se pudo vincular tu perfil de administradora en el servidor. Avísame y lo arreglo.'});
   if(!invited&&!(authUser.email_confirmed_at||authUser.confirmed_at)){
-   const confirm=await fetch(url+'/auth/v1/admin/users/'+encodeURIComponent(authUser.id),{method:'PUT',headers:{...serviceHeaders,'Content-Type':'application/json'},body:JSON.stringify({email_confirm:true}),signal:AbortSignal.timeout(5000)});
-   const confirmData=await confirm.json().catch(()=>({}));
-   console.log('cp_founder_confirm',JSON.stringify({status:confirm.status}));
-   if(!confirm.ok)return res.status(502).json({ok:false,estado:'confirmar_cuenta',mensaje:'Tu cuenta existe pero Supabase no la dejó confirmada para enviarte el enlace. No pulses otra vez: avísame y lo arreglo sin gastar intentos.'});
-   authUser={...authUser,...confirmData,email_confirmed_at:confirmData.email_confirmed_at||new Date().toISOString()};
+   // Seguridad: una cuenta pre-registrada sin confirmar no se confirma ni se promueve
+   // sin prueba del buzón. Solo se envía el enlace genérico de recuperación.
+   console.log('cp_founder_unconfirmed_no_promote',JSON.stringify({invited:false}));
+   return res.json(generic);
   }
   await pool.query(`insert into public.profiles (id,email,role,approval_status,is_subscribed,is_verified,display_name)
    values ($1,$2,'ADMIN','APPROVED',false,false,'Aina')

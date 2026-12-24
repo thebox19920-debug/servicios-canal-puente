@@ -9,7 +9,7 @@ import { cpSafeRoute } from './_cp-security.js';
 const contactoEnTexto = text => { const raw = String(text || '');
   const compact = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s()._/-]+/g, '');
   return /(\+?\d{9,}|[^\s@]+@[^\s@]+\.[^\s@]+|whatsapp|wa\.me|t\.me\/|instagram|telegram|tiktok|facebook|@[a-z0-9_.]{3,}|https?:\/\/|www\.)/i.test(raw)
-    || /(whatsapp|arroba|instagram|telegram|tiktok)/.test(compact) || /\d{9,}/.test(compact); };
+    || /(whatsapp|arroba|instagram|telegram|tiktok|\(at\)|\(dot\)|\[at\]|\[dot\])/.test(compact) || /\d{9,}/.test(compact) || /(\d\D{0,2}){8}\d/.test(raw); };
 
 export default async function handler(req, res) {
   try {
@@ -44,11 +44,11 @@ export default async function handler(req, res) {
         const db = context.env.DB, items = [];
         try {
           await db.prepare("UPDATE service_requests SET status='PAUSED',paused_by='EXPIRY',expired_at=now() WHERE status='PUBLISHED' AND expires_at<=now()").run().catch(()=>{}); await db.prepare("UPDATE specialist_offers SET status='PAUSED',paused_by='EXPIRY',expired_at=now() WHERE status='PUBLISHED' AND expires_at<=now()").run().catch(()=>{}); const reqs = (await db.prepare("SELECT r.id,r.sector,r.service_title,r.city,r.budget_cents,r.created_at,r.expires_at FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.status='PUBLISHED' AND r.expires_at>now() AND r.share_with_verified AND p.role='TITULAR' AND p.approval_status='APPROVED' AND NOT p.is_canary ORDER BY r.created_at DESC LIMIT 100").all()).results;
-          for (const r of reqs) { if (contactoEnTexto(r.service_title + ' ' + r.city)) continue; items.push({ id: r.id, kind: 'demand', title: r.service_title, sector: r.sector, city: r.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: r.budget_cents, createdAt: r.created_at, expiresAt: r.expires_at }); }
+          for (const r of reqs) { if (contactoEnTexto(r.sector + ' ' + r.service_title + ' ' + r.city)) continue; items.push({ id: r.id, kind: 'demand', title: r.service_title, sector: r.sector, city: r.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: r.budget_cents, createdAt: r.created_at, expiresAt: r.expires_at }); }
         } catch {}
         try {
           const offs = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND o.expires_at>now() AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified AND NOT p.is_canary ORDER BY o.created_at DESC LIMIT 100").all()).results;
-          for (const o of offs) { if (contactoEnTexto(o.service_title + ' ' + o.city)) continue; items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at }); }
+          for (const o of offs) { if (contactoEnTexto(o.sector + ' ' + o.service_title + ' ' + o.city)) continue; items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at }); }
         } catch {}
         // Una sola fuente de verdad: Supabase. La tabla antigua no sale en Publicaciones.
         return sendWebResponse(new Response(JSON.stringify({ items, visibility: 'Solo anuncios aceptados en Administración Canal Puente.' }), {
@@ -92,11 +92,11 @@ export default async function handler(req, res) {
       if (status === 'REJECTED' && !reason) return deny(400, 'Escribe el motivo del rechazo: queda registrado y el anuncio no sale.');
       const db = context.env.DB;
       try { await db.prepare("ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS admin_review_note TEXT NOT NULL DEFAULT ''").run(); } catch {}
-      const found = await db.prepare('SELECT r.id,r.status,r.budget_cents,r.paused_by,r.service_title,r.description,r.city,p.approval_status AS owner_status,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.id=?').bind(id).first();
+      const found = await db.prepare('SELECT r.id,r.sector,r.status,r.budget_cents,r.paused_by,r.service_title,r.description,r.city,p.approval_status AS owner_status,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.id=?').bind(id).first();
       if (!found) return deny(404, 'Ese anuncio no existe.');
       if (status === 'PUBLISHED' && !found.budget_cents) return deny(409, 'Falta el presupuesto cerrado: no puede salir en inicio sin precio.');
       if (status === 'PUBLISHED' && found.owner_status !== 'APPROVED') return deny(409, 'El Titular de este anuncio no está aprobado: no puede salir en inicio hasta decidir su alta en Solicitudes.');
-      if (status === 'PUBLISHED' && contactoEnTexto(found.service_title + ' ' + found.description + ' ' + found.city)) return deny(409, 'El anuncio lleva teléfono, correo o redes en el texto: identidad protegida hasta el pago. Recházalo con ese motivo.');
+      if (status === 'PUBLISHED' && contactoEnTexto((found.sector||'') + ' ' + found.service_title + ' ' + found.description + ' ' + found.city)) return deny(409, 'El anuncio lleva teléfono, correo o redes en el texto: identidad protegida hasta el pago. Recházalo con ese motivo.');
       const allowed = { DRAFT:['PUBLISHED','REJECTED'], PENDING_REVIEW:['PUBLISHED','REJECTED'], PUBLISHED:['PAUSED','REJECTED'], PAUSED:['PUBLISHED','REJECTED'] };
       if (!(allowed[found.status] || []).includes(status)) return deny(409, 'Ese cambio no toca desde el estado actual del anuncio.');
       if (status === 'PUBLISHED' && found.status === 'PAUSED' && found.paused_by === 'OWNER') return deny(409, 'Lo pausó su dueño: solo el dueño puede reactivarlo.');

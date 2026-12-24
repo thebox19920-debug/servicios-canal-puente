@@ -119,7 +119,7 @@
       caja = document.createElement('div'); caja.id = 'cp-anuncios-aprobados';
       lista.parentNode.insertBefore(caja, lista);
     }
-    caja.innerHTML = '<div class="section"><small>Verificado por Canal Puente</small>'
+    caja.innerHTML = '<div class="section"><small>Aceptado por Administración</small>'
       + '<h2>Anuncios aceptados en Administración Canal Puente</h2></div>'
       + aprobados.map(a => '<article><div class="row"><span class="status">● Esperando elegirse</span>'
         + '<span class="muted">Aceptado en Administración Canal Puente</span></div>'

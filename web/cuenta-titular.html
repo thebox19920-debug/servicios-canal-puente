@@ -972,7 +972,7 @@ function pintarBandeja(solicitudes){
   caja.innerHTML=pedidas.map(function(x){
     var activada=solicitudes.some(function(y){return y.grupo===x.grupo&&y.estado==='pagado';});
     return '<div class="compatible"><div class="pic pic-protegida" aria-hidden="true">🛡️</div>'
-    +'<div class="datos"><strong>'+(x.etiqueta||'Especialista verificado')+'</strong> <span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span>'
+    +'<div class="datos"><strong>'+(x.etiqueta||'Especialista de ejemplo')+'</strong> <span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span>'
     +'<div class="confianza">Te solicita enviarte su oferta para tu anuncio «'+(x.anuncio||'')+'» · '+(x.detalle||'')+'</div>'
     +'<p class="oferta">Oferta: <b>'+(x.oferta||'')+'</b></p><div class="precio-oferta"><span class="importe">'+importeTxt(x.importe)+'</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>'
     +'<p class="confianza">Él solicita, tú decides: toca «Solicitar match», entra a pagar en custodia y solo ese pago activa el match.</p></div>'

@@ -45,3 +45,15 @@ body.cp-luminoso main .circuito-match *,body.cp-luminoso main .normas *{color:#0
 body.cp-luminoso main .normas strong{color:#7a5a00!important}
 body.cp-luminoso main small,body.cp-luminoso main .type,body.cp-luminoso main .details small,
 body.cp-luminoso main .identidad-protegida{font-size:17px!important}
+/* Cuenta real luminosa grande: sin contenedores oscuros con texto oscuro (2026-12-24). */
+body.cp-luminoso main .scp-market,body.cp-luminoso main .specialist-dashboard-heading,
+body.cp-luminoso main .specialist-notice,body.cp-luminoso main .scp-market__notice,
+body.cp-luminoso main .scp-market__blank,body.cp-luminoso main #portal-status{
+  background:#fff!important;color:#002e2e!important;border:2px solid #d8b95c!important;border-radius:22px!important}
+body.cp-luminoso main .specialist-metric span,body.cp-luminoso main .specialist-metric strong,
+body.cp-luminoso main .specialist-details dt,body.cp-luminoso main dl dt{color:#002e2e!important}
+body.cp-luminoso main .scp-market__tag{background:#ffda8b!important;color:#002e2e!important;font-size:17px!important;padding:8px 14px!important}
+body.cp-luminoso main .portal-progress li{background:#fff!important;color:#002e2e!important;border:2px solid #d8b95c!important;font-size:19px!important}
+body.cp-luminoso main .portal-progress li[data-state="current"]{background:#ffda8b!important}
+body.cp-luminoso main a{min-height:56px;font-size:19px}
+body.cp-luminoso main #cp-cuenta-secciones a{display:inline-flex;align-items:center;min-height:64px;font-size:21px;font-weight:800;margin:6px}
