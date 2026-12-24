@@ -58,6 +58,12 @@ const DDL = [
   `update public.profiles set identity_number='' where identity_number<>'' and identity_number not like 'sha256:%'`,
   `update public.profiles set profile_data = profile_data - 'identityNumber' - 'cpDocumentoId' - 'documentoId'
      where profile_data ?| array['identityNumber','cpDocumentoId','documentoId']`,
+  `create or replace function public.cp_strip_identity_profile_data() returns trigger language plpgsql as $$ begin
+     new.profile_data := coalesce(new.profile_data,'{}'::jsonb) - 'identityNumber' - 'identity_number' - 'cpDocumentoId' - 'documentoId' - 'founderIdentity';
+     if new.identity_number is not null and new.identity_number<>'' and new.identity_number not like 'sha256:%' then new.identity_number:=''; end if;
+     return new; end $$`,
+  `drop trigger if exists profiles_cp_strip_identity on public.profiles`,
+  `create trigger profiles_cp_strip_identity before insert or update on public.profiles for each row execute function public.cp_strip_identity_profile_data()`,
   `revoke update on public.profiles from authenticated`,
   `grant update (display_name, first_name, last_name, phone, contact_preference, identity_type,
      address, profession, college, college_number, registration_required,
@@ -463,8 +469,13 @@ const json = (status, body) => new Response(JSON.stringify(body), {
 
 export async function cpSafeRoute(context, marketPath, adminUnlocked) {
   const db = context.env.DB;
+  if (marketPath === 'security/apply') {
+    const admin = await db.prepare('SELECT role FROM profiles WHERE id=?').bind(context.user.id).first().catch(() => null);
+    if (!admin || admin.role !== 'ADMIN') return json(403, { error: 'Solo Administración puede aplicar los cierres de seguridad.' });
+    await applyCpSecurity(db);
+    return json(200, { ok: true });
+  }
   await applyCpSecurity(db);
-  if (marketPath === 'security/apply') { return json(200, { ok: true }); } // Solo aplica cierres idempotentes del servidor; no da permiso sobre datos.
   const me = await db.prepare('SELECT id,role,approval_status,is_verified,is_canary,review_note,profile_data FROM profiles WHERE id=?')
     .bind(context.user.id).first();
   if (!me) return json(403, { error: 'No se encontró tu perfil Canal Puente.' });

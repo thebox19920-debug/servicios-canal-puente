@@ -181,6 +181,7 @@ export default async function handler(req, res) {
       const name = s('name', 120), email = s('email', 254).toLowerCase(), phone = s('phone', 40);
       if (!name || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return deny(400, 'Escribe nombre, correo y teléfono del Especialista.');
       if (!s('businessName', 160) || !s('sector', 60)) return deny(400, 'Escribe el negocio y el área de actividad del Especialista.');
+      if (input?.identityNumber || input?.founderIdentity || input?.documentoId || input?.dni) return deny(400, 'No envíes el número de identidad completo: solo tipo y terminación.');
       if (input?.documentsConfirmed !== true) return deny(400, 'Confirma que has revisado identidad, acreditaciones, seguro y contrato antes del alta.');
       // Documentos y colegiación también en servidor, no solo en el navegador.
       const docKinds = Array.isArray(input?.documentKinds) ? input.documentKinds.map(x => String(x)) : [];
@@ -218,7 +219,7 @@ export default async function handler(req, res) {
         if (!/already|exists|registered/i.test(msg)) return deny(502, 'No se pudo enviar la invitación: ' + (msg || 'error del servidor de correo.'));
       }
       // Fuente única: profiles. Número de identidad nunca en texto plano: solo tipo y terminación.
-      const profileData = { altaDirecta: true, identidadEstado: 'revisada_por_fundadora_en_alta_directa', atestacionFundadora: 'Documentos revisados por la fundadora en el alta directa; proveedor profesional de identidad todavía no conectado.',
+      const profileData = { altaDirecta: true, identidadEstado: 'pendiente_comprobar_archivos_en_servidor', atestacionFundadora: 'Alta directa pendiente: no se marca comprobado hasta verificar los archivos en el servidor. Proveedor profesional de identidad todavía no conectado.',
         identityType: s('identityType', 40), identityLast4: s('identityLast4', 4),
         businessName: s('businessName', 160), businessLegalName: s('businessLegalName', 160),
         businessActivity: s('businessActivity', 160), sector: s('sector', 60),
@@ -229,7 +230,7 @@ export default async function handler(req, res) {
       patchUrl.searchParams.set('role', 'eq.ESPECIALISTA');
       const patch = await fetch(patchUrl, {
         method: 'PATCH', headers: { ...serviceHeaders, Prefer: 'return=representation' }, cache: 'no-store',
-        body: JSON.stringify({ role: 'ESPECIALISTA', approval_status: 'APPROVED', is_verified: true,
+        body: JSON.stringify({ role: 'ESPECIALISTA', approval_status: 'PENDING', is_verified: false,
           display_name: name, phone, address: s('address', 300), profession: s('profession', 120),
           college: s('college', 120), college_number: s('collegeNumber', 60),
           registration_required: input?.registrationRequired === true,
@@ -240,13 +241,94 @@ export default async function handler(req, res) {
           profile_data: profileData })
       });
       const rows = patch.ok ? await patch.json().catch(() => []) : [];
-      if (!patch.ok || !rows.length) return deny(502, 'La invitación salió, pero no se pudo dejar la cuenta aprobada. Revisa Solicitudes.');
+      if (!patch.ok || !rows.length) return deny(502, 'La invitación salió, pero no se pudo dejar la ficha pendiente de comprobar archivos. Revisa Solicitudes.');
       return sendWebResponse(new Response(JSON.stringify({
-        ok: true, invited, profileId: rows[0].id,
-        message: invited
-          ? name + ' ya está dado de alta como Especialista en la fuente única. Le ha llegado un correo para poner su contraseña y entrar.'
-          : name + ' ya tenía cuenta: queda dado de alta como Especialista y puede entrar con su contraseña de siempre.'
+        ok: true, invited, profileId: rows[0].id, pendingDocuments: true,
+        message: name + ' queda pendiente en Solicitudes: no está aprobado ni comprobado hasta verificar sus archivos en el servidor.'
       }), { status: 201, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }), res);
+    }
+
+
+    if (path === 'admin/direct-especialista/subir-documento' && req.method === 'POST') {
+      const deny = (status, error) => sendWebResponse(new Response(JSON.stringify({ error }), {
+        status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+      }), res);
+      if (!context.admin) return deny(403, 'Solo la administradora puede archivar documentos de alta directa.');
+      if (!await adminUnlocked(context.request, context.env)) return deny(423, 'Introduce tu código de fundadora en tu puerta de acceso.');
+      const profileId = String(input?.profileId || ''), kind = String(input?.kind || '');
+      if (!/^[0-9a-f-]{36}$/i.test(profileId)) return deny(400, 'Ficha no válida.');
+      if (!['identity','qualification','authorization','insurance','license','business'].includes(kind)) return deny(400, 'Tipo de documento no válido.');
+      const b64 = String(input?.base64 || '');
+      if (!b64 || b64.length > 12000000) return deny(400, 'Documento vacío o demasiado grande: PDF de hasta 8 MB.');
+      let bytes; try { bytes = Buffer.from(b64, 'base64'); } catch { return deny(400, 'Documento no válido.'); }
+      if (bytes.length < 5 || bytes.length > 8388608 || bytes.subarray(0, 5).toString('latin1') !== '%PDF-')
+        return deny(400, 'Cada documento debe ser un PDF válido de hasta 8 MB.');
+      const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
+      if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
+      const objectPath = profileId + '/' + kind + '.pdf';
+      const up = await fetch(context.config.url + '/storage/v1/object/scp-specialist-documents/' + objectPath, {
+        method: 'POST', cache: 'no-store',
+        headers: { ...serviceHeaders, 'Content-Type': 'application/pdf', 'x-upsert': 'true' }, body: bytes
+      });
+      if (!up.ok) return deny(502, 'No se pudo archivar el documento en el servidor. La ficha sigue pendiente.');
+      const ins = await fetch(context.config.url + '/rest/v1/specialist_documents?on_conflict=specialist_id,document_kind', {
+        method: 'POST', cache: 'no-store',
+        headers: { ...serviceHeaders, Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ specialist_id: profileId, document_kind: kind, object_path: objectPath,
+          file_name: String(input?.fileName || kind + '.pdf').slice(0, 160), mime_type: 'application/pdf', size_bytes: bytes.length })
+      });
+      if (!ins.ok) return deny(502, 'Archivo subido pero no registrado: la ficha sigue pendiente, sin aprobar.');
+      return sendWebResponse(new Response(JSON.stringify({ ok: true, kind }), { status: 201, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
+    }
+    if (path === 'admin/direct-especialista/confirmar-documentos' && req.method === 'POST') {
+      const deny = (status, error) => sendWebResponse(new Response(JSON.stringify({ error }), {
+        status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+      }), res);
+      if (!context.admin) return deny(403, 'Solo la administradora puede confirmar documentos.');
+      if (!await adminUnlocked(context.request, context.env)) return deny(423, 'Introduce tu código de fundadora en tu puerta de acceso.');
+      const profileId = String(input?.profileId || '');
+      if (!/^[0-9a-f-]{36}$/i.test(profileId)) return deny(400, 'Ficha no válida.');
+      const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
+      if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
+      const profUrl = new URL(context.config.url + '/rest/v1/profiles');
+      profUrl.searchParams.set('select', 'id,role,approval_status,is_verified,sector,requires_license,registration_required,profile_data');
+      profUrl.searchParams.set('id', 'eq.' + profileId); profUrl.searchParams.set('limit', '1');
+      const profRes = await fetch(profUrl, { headers: serviceHeaders, cache: 'no-store' });
+      const prof = profRes.ok ? (await profRes.json().catch(() => []))[0] : null;
+      if (!prof || prof.role !== 'ESPECIALISTA') return deny(404, 'Esa ficha de Especialista no existe.');
+      if (prof.approval_status === 'APPROVED' && prof.is_verified) return sendWebResponse(new Response(JSON.stringify({ ok: true, already: true, message: 'Ya estaba aprobado tras comprobar archivos en servidor.' }), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
+      if (prof.approval_status !== 'PENDING') return deny(409, 'La ficha no está pendiente: decídela en Solicitudes o Personas, no por esta vía.');
+      const required = ['identity','qualification','authorization','insurance'];
+      if (prof.requires_license) required.push('license');
+      const docsUrl = new URL(context.config.url + '/rest/v1/specialist_documents');
+      docsUrl.searchParams.set('select', 'document_kind,object_path,size_bytes,mime_type');
+      docsUrl.searchParams.set('specialist_id', 'eq.' + profileId);
+      const docsRes = await fetch(docsUrl, { headers: serviceHeaders, cache: 'no-store' });
+      if (!docsRes.ok) return deny(502, 'No pude comprobar los documentos en el servidor. No se aprueba a nadie.');
+      const docs = await docsRes.json().catch(() => []);
+      const listRes = await fetch(context.config.url + '/storage/v1/object/list/scp-specialist-documents', {
+        method: 'POST', headers: serviceHeaders, cache: 'no-store',
+        body: JSON.stringify({ prefix: profileId, limit: 100, offset: 0 })
+      });
+      if (!listRes.ok) return deny(502, 'No pude comprobar los archivos guardados. No se aprueba a nadie.');
+      const objects = await listRes.json().catch(() => []);
+      const objectNames = new Set((Array.isArray(objects) ? objects : []).filter(o => o && o.name && (o.metadata?.size > 0 || o.metadata?.mimetype)).map(o => o.name));
+      const missing = required.filter(kind => {
+        const row = docs.find(d => d.document_kind === kind);
+        return !row || row.object_path !== profileId + '/' + kind + '.pdf' || !(row.size_bytes > 0) || !objectNames.has(kind + '.pdf');
+      });
+      if (missing.length) return deny(409, 'Faltan archivos comprobados en servidor (' + missing.join(', ') + '): la ficha sigue pendiente, sin aprobar ni marcar comprobada.');
+      const patchUrl = new URL(context.config.url + '/rest/v1/profiles');
+      patchUrl.searchParams.set('id', 'eq.' + profileId);
+      patchUrl.searchParams.set('approval_status', 'eq.PENDING');
+      const profileData = { ...(prof.profile_data || {}), identidadEstado: 'archivos_comprobados_en_servidor', documentosComprobadosServidor: true,
+        atestacionFundadora: 'Archivos comprobados en servidor tras alta directa; proveedor profesional de identidad todavía no conectado.' };
+      delete profileData.identityNumber; delete profileData.cpDocumentoId; delete profileData.documentoId;
+      const patch = await fetch(patchUrl, { method: 'PATCH', headers: { ...serviceHeaders, Prefer: 'return=representation' }, cache: 'no-store',
+        body: JSON.stringify({ approval_status: 'APPROVED', is_verified: true, profile_data: profileData }) });
+      const rows = patch.ok ? await patch.json().catch(() => []) : [];
+      if (!patch.ok || !rows.length) return deny(502, 'Archivos comprobados, pero no se pudo aprobar la ficha. Revisa Solicitudes.');
+      return sendWebResponse(new Response(JSON.stringify({ ok: true, message: 'Documentos comprobados en servidor: Especialista aprobado en la fuente única.' }), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
     }
     const oldAdminAllowed = ['admin/unlock','admin/code-reset','admin/test-accounts','admin/signing/create'].includes(path) || path.startsWith('admin/test-accounts/');
     if (!oldAdminAllowed) {

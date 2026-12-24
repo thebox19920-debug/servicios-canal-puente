@@ -7,10 +7,11 @@ const sanidad = read('web/areas/sanidad.html');
 const security = read('api/_cp-security.js');
 const feed = read('api/portal-admin.js');
 const app = read('web/assets/scp-supabase-app.js');
-// Contratos: descarga pausada, sin entregar nombre viejo ni comisión
-assert.match(exp, /Descarga de contrato pausada/);
-assert.match(admin, /portal-template[^>]*disabled/);
-assert.match(admin, /descarga pausada hasta reescribirlo sin nombre viejo ni comisión/);
+// Contratos: única fuente Canal Puente, borrador descargable sin nombre viejo ni comisión
+assert.match(exp, /signingDocument/);
+assert.doesNotMatch(exp, /Descarga de contrato pausada|contract-packs/);
+assert.match(admin, /Descargar contrato borrador Canal Puente/);
+assert.match(admin, /cp-contratos-fuente/);
 // Textos sanidad/áreas honestos
 assert.doesNotMatch(sanidad, /Solicitar con pago protegido/);
 assert.doesNotMatch(sanidad, /perfiles verificados/);
