@@ -24,6 +24,54 @@ export default async function handler(req, res) {
           headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
         }), res);
       }
+      if (marketPath === 'notify-pending') {
+        // Aviso por correo a la administradora cuando una solicitud de registro
+        // queda PENDIENTE. Destino y clave SOLO por variables de entorno del
+        // servidor (CP_ADMIN_NOTIFY_EMAIL y RESEND_API_KEY): ningún valor en el
+        // código. Cuerpo mínimo: rol y hora, sin datos personales. Anti-duplicados:
+        // la marca en el propio perfil solo se reclama una vez (PATCH con filtro).
+        const deny = (status, error) => sendWebResponse(new Response(JSON.stringify({ error }), {
+          status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+        }), res);
+        if (req.method !== 'POST') return deny(405, 'Ruta no disponible.');
+        if (!context.user?.id) return deny(401, 'Inicia sesión para continuar.');
+        const resendKey = String(context.env.RESEND_API_KEY || '');
+        const destino = String(context.env.CP_ADMIN_NOTIFY_EMAIL || '').trim();
+        if (!resendKey || !destino) return deny(503, 'El aviso por correo a la administradora aún no está activado. Tu solicitud sí ha quedado guardada y pendiente en Administración.');
+        const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
+        if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
+        try { await applyCpSecurity(context.env.DB); if (await cpConsumeLimit(context.env.DB, 'notify-pending:' + context.user.id, 5)) return deny(429, 'Demasiados avisos seguidos. Tu solicitud está guardada; el aviso se enviará una sola vez.'); } catch { return deny(503, 'No se pudo preparar el aviso. Tu solicitud está guardada.'); }
+        const profRes = await fetch(context.config.url + '/rest/v1/profiles?id=eq.' + context.user.id + '&select=id,role,approval_status,profile_data', { headers: serviceHeaders, cache: 'no-store' });
+        const prof = profRes.ok ? (await profRes.json().catch(() => []))[0] : null;
+        if (!prof || !['TITULAR', 'ESPECIALISTA'].includes(prof.role)) return deny(409, 'Este aviso solo acompaña a solicitudes de Cliente o Especialista.');
+        if (prof.approval_status !== 'PENDING') return deny(409, 'Tu solicitud no está pendiente: no se envía aviso.');
+        if (prof.profile_data?.avisoCorreoEnviadoEl) return sendWebResponse(new Response(JSON.stringify({ ok: true, already: true }), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
+        const ahora = new Date();
+        const claimUrl = new URL(context.config.url + '/rest/v1/profiles');
+        claimUrl.searchParams.set('id', 'eq.' + context.user.id);
+        claimUrl.searchParams.set('approval_status', 'eq.PENDING');
+        claimUrl.searchParams.set('profile_data->>avisoCorreoEnviadoEl', 'is.null');
+        const claim = await fetch(claimUrl, { method: 'PATCH', headers: { ...serviceHeaders, Prefer: 'return=representation' }, cache: 'no-store',
+          body: JSON.stringify({ profile_data: { ...(prof.profile_data || {}), avisoCorreoEnviadoEl: ahora.toISOString(), avisoCorreoRol: prof.role } }) });
+        const claimed = claim.ok ? await claim.json().catch(() => []) : [];
+        if (!claimed.length) return sendWebResponse(new Response(JSON.stringify({ ok: true, already: true }), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
+        const rolTexto = prof.role === 'ESPECIALISTA' ? 'Especialista' : 'Cliente';
+        const horaTexto = ahora.toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'full', timeStyle: 'short' });
+        const send = await fetch('https://api.resend.com/emails', { method: 'POST', cache: 'no-store',
+          headers: { Authorization: 'Bearer ' + resendKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ from: String(context.env.CP_NOTIFY_FROM || 'Canal Puente <onboarding@resend.dev>'), to: [destino],
+            subject: 'Nueva solicitud pendiente de revisión en Canal Puente',
+            text: 'Hay una nueva solicitud pendiente de revisión en Canal Puente.\n\nTipo de solicitud: ' + rolTexto + '\nHora: ' + horaTexto + '\n\nEntra en tu panel de Administradora Canal Puente para revisarla.' }) });
+        if (!send.ok) {
+          // El envío falló: se retira la marca para que el aviso pueda salir en un reintento.
+          const backUrl = new URL(context.config.url + '/rest/v1/profiles');
+          backUrl.searchParams.set('id', 'eq.' + context.user.id);
+          const revertData = { ...(prof.profile_data || {}) }; delete revertData.avisoCorreoEnviadoEl; delete revertData.avisoCorreoRol;
+          await fetch(backUrl, { method: 'PATCH', headers: serviceHeaders, cache: 'no-store', body: JSON.stringify({ profile_data: revertData }) }).catch(() => {});
+          return deny(502, 'No se pudo enviar el aviso por correo. Tu solicitud está guardada y pendiente en Administración.');
+        }
+        return sendWebResponse(new Response(JSON.stringify({ ok: true, sent: true }), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
+      }
       if (['security/apply','safe-offers','safe-requests','my-orders','admin/data','order-cancel','order-action','order-test-pay','order-space','order-message','order-appointment','order-document','listing-action','application-resubmit','admin/decision','admin/doc-url'].includes(marketPath)) {
         const postRoutes=['order-cancel','order-action','order-test-pay','order-space','order-message','order-appointment','order-document','listing-action','application-resubmit','admin/decision','admin/doc-url'];
         if (postRoutes.includes(marketPath) ? req.method !== 'POST' : req.method !== 'GET') return sendWebResponse(new Response(JSON.stringify({ error: 'Ruta no disponible.' }), { status: 405, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
