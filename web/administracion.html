@@ -11,9 +11,9 @@
 <p class="cp-aviso-nota">Los avisos se actualizan solos cada 30 segundos. El botón «Comprobar ahora» solo actualiza el contador y la hora de esta caja, sin mover nada más.</p>
 </div><button type="button" id="cp-admin-refresh">Comprobar ahora</button></section>
 <nav class="cp-admin-nav" aria-label="Apartados de administración">
-<a href="#dar-de-alta"><strong>1</strong><span>Dar de alta</span><small>Especialista y Titular, directo</small></a>
+<a href="#dar-de-alta"><strong>1</strong><span>Dar de alta</span><small>Especialista y Cliente, directo</small></a>
 <a href="#solicitudes"><strong>2</strong><span>Solicitudes <b class="cp-contador" id="cp-count-solicitudes">…</b></span><small>Quién quiere entrar</small></a>
-<a href="#scp-marketplace-admin"><strong>3</strong><span>Anuncios y ofertas <b class="cp-contador" id="cp-count-anuncios">…</b></span><small>De Titulares y de Especialistas</small></a>
+<a href="#scp-marketplace-admin"><strong>3</strong><span>Anuncios y ofertas <b class="cp-contador" id="cp-count-anuncios">…</b></span><small>De Clientes y de Especialistas</small></a>
 <a href="#personas"><strong>4</strong><span>Personas <b class="cp-contador" id="cp-count-personas">…</b></span><small>Dentro, baja y bloqueo</small></a>
 <a href="#dinero"><strong>5</strong><span>Dinero</span><small>Suscripciones · cobros aún no conectados</small></a>
 </nav>
@@ -27,7 +27,7 @@
 <p>Primero llenas la casa: <strong>100 a 500 especialistas</strong> firmados. Después, los titulares.</p>
 <div class="cp-alta-botones">
 <button type="button" id="portal-open-invite" class="cp-alta-especialista" aria-expanded="true" aria-controls="portal-invite"><span>Dar de alta a un Especialista<small>Ofrece un servicio · su ficha está siempre debajo de este botón</small></span></button>
-<button type="button" id="cp-open-titular" class="cp-alta-titular-btn" aria-expanded="false" aria-controls="cp-alta-titular"><span>Dar de alta a un Titular<small>Busca un servicio · su ficha está siempre debajo de este botón</small></span></button>
+<button type="button" id="cp-open-titular" class="cp-alta-titular-btn" aria-expanded="false" aria-controls="cp-alta-titular"><span>Dar de alta a un Cliente<small>Busca un servicio · su ficha está siempre debajo de este botón</small></span></button>
 </div>
 <form id="portal-invite" class="notice cp-ficha cp-ficha-especialista">
 <div class="cp-ficha-cabecera"><div><p class="cp-paso">FICHA PRINCIPAL</p><h3>Alta de Especialista</h3><p>Ofrece un servicio. Completa en orden: <strong>1 persona responsable · 2 negocio · 3 contrato · 4 documentos</strong>.</p></div></div>
@@ -72,8 +72,8 @@
 </form>
 <section id="portal-real-registration-result" class="notice" hidden tabindex="-1" aria-live="polite"></section>
 <form id="cp-alta-titular" class="notice cp-ficha cp-ficha-titular" hidden>
-<div class="cp-ficha-cabecera"><div><p class="cp-paso">FICHA EQUIVALENTE</p><h3>Alta de Titular</h3><p>Busca un servicio. Completa en orden: <strong>1 persona · 2 contacto · 3 qué busca · 4 identidad · 5 normas</strong>. Su identidad queda pendiente de revisión: nadie queda verificado automáticamente.</p></div></div>
-<fieldset><legend>1. Persona Titular</legend>
+<div class="cp-ficha-cabecera"><div><p class="cp-paso">FICHA EQUIVALENTE</p><h3>Alta de Cliente</h3><p>Busca un servicio. Completa en orden: <strong>1 persona · 2 contacto · 3 qué busca · 4 identidad · 5 normas</strong>. Su identidad queda pendiente de revisión: nadie queda verificado automáticamente.</p></div></div>
+<fieldset><legend>1. Persona Cliente</legend>
 <label>Nombre<input name="firstName" required maxlength="80" autocomplete="given-name"></label>
 <label>Apellidos<input name="lastName" required maxlength="120" autocomplete="family-name"></label>
 <label>Ciudad o zona<input name="city" maxlength="100" autocomplete="address-level2"></label>
@@ -93,11 +93,11 @@
 <fieldset><legend>5. Normas de la casa</legend>
 <label class="cp-check"><input name="rulesAccepted" type="checkbox" required> La persona acepta las normas de Canal Puente y la privacidad.</label>
 <p>Al guardar, su cuenta nace aprobada y le llega un correo para poner su contraseña. No tiene que registrarse antes.</p></fieldset>
-<button type="submit" class="cp-boton-final">Dar de alta al Titular</button>
+<button type="submit" class="cp-boton-final">Dar de alta al Cliente</button>
 <p id="cp-alta-titular-status" role="status" aria-live="polite"></p></form>
 </section>
 <details class="portal-admin-section" id="solicitudes" open><summary>2 · Solicitudes: quién quiere entrar</summary>
-<p class="cp-grande">Aquí llegan <strong>automáticamente</strong> las personas que intentan darse de alta desde la página, como Titular o Especialista.</p>
+<p class="cp-grande">Aquí llegan <strong>automáticamente</strong> las personas que intentan darse de alta desde la página, como Cliente o Especialista.</p>
 <div class="cp-acciones">
 <div><strong>Dar de alta</strong><p>«Sí, entras.» Su cuenta queda activa.</p></div>
 <div><strong>Denegar</strong><p>«No entras.» Su solicitud se rechaza.</p></div>
@@ -107,21 +107,21 @@
 <div id="cp-solicitudes-reales"><p>Buscando solicitudes de la página…</p></div>
 <details class="cp-ejemplos-caja"><summary>Ver ejemplos inventados · PRUEBA</summary><p>Perfiles inventados para aprender. No tocan a nadie real.</p><div id="cp-ejemplos-solicitudes"></div></details>
 </details>
-<details class="portal-admin-section" id="scp-marketplace-admin"><summary>3 · Anuncios de Titulares y ofertas de Especialistas</summary>
-<p><strong>Anuncios de Titulares:</strong> lo que una persona pide. <strong>Ofertas de Especialistas:</strong> el servicio que un profesional ofrece. Son los mismos que salen en la página: aquí los aceptas y salen en Publicaciones, o los rechazas con motivo y no salen.</p>
+<details class="portal-admin-section" id="scp-marketplace-admin"><summary>3 · Anuncios de Clientes y ofertas de Especialistas</summary>
+<p><strong>Anuncios de Clientes:</strong> lo que una persona pide. <strong>Ofertas de Especialistas:</strong> el servicio que un profesional ofrece. Son los mismos que salen en la página: aquí los aceptas y salen en Publicaciones, o los rechazas con motivo y no salen.</p>
 <p><a class="button" href="/publicaciones.html" target="_top">Ver la página de anuncios</a> <button type="button" id="scp-marketplace-admin-load">Comprobar anuncios ahora</button></p>
 <p id="scp-marketplace-admin-status" class="scp-market__status" role="status" aria-live="polite"></p>
 <div id="scp-marketplace-admin-queue"><p>Buscando anuncios pendientes…</p></div>
 <details class="cp-ejemplos-caja"><summary>Ver ejemplos inventados · PRUEBA</summary><p>Así se verán cuando lleguen de verdad.</p><div id="cp-ejemplos-anuncios"></div></details>
 </details>
 <details class="portal-admin-section" id="personas"><summary>4 · Personas dentro</summary>
-<p><strong>Titular</strong> = busca un servicio. <strong>Especialista</strong> = ofrece un servicio.</p>
+<p><strong>Cliente</strong> = busca un servicio. <strong>Especialista</strong> = ofrece un servicio.</p>
 <h3>Personas reales <span class="cp-chip cp-chip--real">REAL</span></h3><div id="cp-personas-reales"><p>Buscando personas…</p></div>
 <details class="cp-ejemplos-caja"><summary>Ver ejemplos inventados · PRUEBA</summary><div id="cp-ejemplos-personas"></div></details>
 </details>
 <details class="portal-admin-section" id="dinero"><summary>5 · Dinero y suscripciones</summary>
 <p class="cp-aviso-honesto"><strong>Honesto:</strong> la custodia con dinero real todavía no está conectada. Aquí no se cobra ni se retiene dinero de verdad.</p>
-<h3>Suscripciones de Titulares</h3><div id="portal-admin-subs"><p>Todavía no hay suscripciones conectadas. Aquí no se cobra nada.</p></div>
+<h3>Suscripciones de Clientes</h3><div id="portal-admin-subs"><p>Todavía no hay suscripciones conectadas. Aquí no se cobra nada.</p></div>
 <h3>Suscripciones de Especialistas</h3><div id="portal-collaborator-subs"><p>Todavía no hay suscripciones conectadas. Precios por cerrar con tu ok.</p></div>
 <details><summary>Suscripciones pendientes de identificar</summary><div id="portal-unlinked-subs"></div></details>
 <p id="portal-admin-subscriptions" hidden></p></details>
@@ -129,12 +129,12 @@
 <section class="notice" id="resumen"><h3>Visitantes que aceptaron estadísticas</h3><p><strong>Tú no cuentas</strong> cuando entras identificada. Solo cuenta quien pulsó «Aceptar estadísticas»; por eso no es el total de entradas.</p><div id="portal-stats" class="portal-metrics" aria-live="polite">—</div></section>
 <details><summary>Solicitudes guardadas en el archivo anterior</summary><div id="portal-public-applications"></div><h3>Personas del archivo anterior · solo lectura</h3><div id="portal-access-requests"></div></details>
 <details><summary>Especialistas dados de alta · fichas completas</summary><div id="portal-active-specialists"></div></details>
-<details><summary>Titulares dados de alta · tabla</summary><div id="portal-users-table"></div></details>
+<details><summary>Clientes dados de alta · tabla</summary><div id="portal-users-table"></div></details>
 <details><summary>Especialistas pendientes de documentos y contratos</summary><div id="portal-collaborator-list"></div><div id="portal-admin-documents"></div><div id="portal-admin-contracts"></div><h3>Contratos pendientes de firma</h3><div id="portal-admin-drafts"></div></details>
-<details class="cp-pruebas"><summary>Pruebas · no son personas reales</summary><p><button type="button" id="portal-open-test">Crear Especialista de prueba</button> <a class="button" href="/prueba-alta-titular.html">Crear Titular de prueba</a></p><div id="portal-test-accounts"></div></details>
+<details class="cp-pruebas"><summary>Pruebas · no son personas reales</summary><p><button type="button" id="portal-open-test">Crear Especialista de prueba</button> <a class="button" href="/prueba-alta-titular.html">Crear Cliente de prueba</a></p><div id="portal-test-accounts"></div></details>
 <details><summary>Precios guardados</summary><div id="portal-rates"></div></details>
-<details><summary>Encargos y pagos registrados</summary><h3 id="portal-admin-cases">Servicios asignados y pagos</h3><p>Un encargo es un servicio concreto entre un Titular y un Especialista ya registrados. Registrarlo aquí no cobra dinero.</p>
-<form id="portal-case-create" class="notice"><label>Usuario Titular<select id="portal-client-select" name="clientId" required></select></label><label>Usuario Especialista activo<select id="portal-collaborator-select" name="collaboratorId" required></select></label><label>Servicio<input name="title" required maxlength="120"></label><label>Tipo de comprobación<select name="serviceKey"><option value="curetaje">Curetaje · 48 horas</option><option value="extraccion">Extracción · 7 días</option><option value="implante">Implante · mínimo 1 mes probando</option></select></label><label>Precio pactado, en euros<input name="amount" type="number" min="0.01" max="100000" step="0.01" required></label><button>Registrar encargo sin cobrar</button></form><div id="portal-all-cases"></div></details>
+<details><summary>Encargos y pagos registrados</summary><h3 id="portal-admin-cases">Servicios asignados y pagos</h3><p>Un encargo es un servicio concreto entre un Cliente y un Especialista ya registrados. Registrarlo aquí no cobra dinero.</p>
+<form id="portal-case-create" class="notice"><label>Usuario Cliente<select id="portal-client-select" name="clientId" required></select></label><label>Usuario Especialista activo<select id="portal-collaborator-select" name="collaboratorId" required></select></label><label>Servicio<input name="title" required maxlength="120"></label><label>Tipo de comprobación<select name="serviceKey"><option value="curetaje">Curetaje · 48 horas</option><option value="extraccion">Extracción · 7 días</option><option value="implante">Implante · mínimo 1 mes probando</option></select></label><label>Precio pactado, en euros<input name="amount" type="number" min="0.01" max="100000" step="0.01" required></label><button>Registrar encargo sin cobrar</button></form><div id="portal-all-cases"></div></details>
 <div id="cp-administracion-pendientes" hidden></div><p id="portal-completeness" hidden></p>
 </details>
 </section>

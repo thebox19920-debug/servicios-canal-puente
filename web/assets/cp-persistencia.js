@@ -6,7 +6,7 @@
   function leer(clave){try{return JSON.parse(localStorage.getItem(clave)||'null');}catch(e){return null;}}
   function guardar(clave,valor){try{localStorage.setItem(clave,JSON.stringify(valor));}catch(e){}}
 
-  // ---------- Cuenta Titular: Mis anuncios ----------
+  // ---------- Cuenta Cliente: Mis anuncios ----------
   var seccion=document.getElementById('anuncios');
   if(seccion){
     var CLAVE='cp-anuncios-titular-v1';
@@ -46,7 +46,7 @@
       art.innerHTML='<div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio de ejemplo · pendiente de revisión</span></div>'
         +'<div class="row"><small>Solicitud de servicio</small><span class="muted"></span></div>'
         +'<div class="person"><div class="pic" style="background-image:url(/assets/cuentas/foto-perfil-titular.jpg);background-size:cover;background-position:center"></div>'
-        +'<div><small>Publicado por</small><br><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad pendiente de revisión · Anuncio de ejemplo</div></div></div>'
+        +'<div><small>Publicado por</small><br><strong>María García López</strong><div class="muted">Cuenta Cliente</div><div class="trust">Identidad pendiente de revisión · Anuncio de ejemplo</div></div></div>'
         +'<h3></h3><p class="desc">Anuncio recién publicado desde tu cuenta. Tú marcas tu precio, tu disponibilidad y tus normas.</p>'
         +'<p class="meta">Presencial · Presupuesto: <strong></strong></p>'
         +'<div class="details"><div><small>Día y hora preferentes</small><span></span></div></div>'
@@ -116,10 +116,10 @@
   // ---------- Tramo 2: espacio compartido, citas, incidencias ----------
   // Chat, siguiente cita, incidencia, denuncia, escudo y firma dejan de
   // perderse al recargar. Solo este navegador hasta la base de datos real.
-  var esTitular=!!document.getElementById('chat-form-titular');
+  var esCliente=!!document.getElementById('chat-form-titular');
   var cajaChat=document.getElementById('chat-caja');
   if(cajaChat){
-    var CLAVE2=esTitular?'cp-espacio-titular-v1':'cp-espacio-especialista-v1';
+    var CLAVE2=esCliente?'cp-espacio-titular-v1':'cp-espacio-especialista-v1';
     var iniciales=cajaChat.querySelectorAll('.msg').length;
     var d2=leer(CLAVE2)||{};
     (d2.chat||[]).forEach(function(m){
@@ -139,7 +139,7 @@
     ponerEstado('estado-denuncia',d2.estadoDenuncia);
     ponerEstado('estado-presupuesto',d2.estadoPresupuesto);
     ponerEstado('estado-tras-visita',d2.estadoTrasVisita);
-    ponerEstado('estado-firma-titular',d2.estadoFirmaTitular);
+    ponerEstado('estado-firma-titular',d2.estadoFirmaCliente);
     if(d2.escudoActivo){
       ponerEstado('estado-suscripcion','🛡️ Ejemplo: escudo activado solo en esta cuenta ficticia · 7 €/mes de ejemplo, precio aún por cerrar con tu nivel Plata. Sirve para todos los sectores.');
       ponerEstado('estado-escudo','Ejemplo: escudo activado solo en esta cuenta ficticia · sin cobro ni renovación real.');
@@ -167,7 +167,7 @@
         estadoDenuncia:textoEstado('estado-denuncia'),
         estadoPresupuesto:textoEstado('estado-presupuesto'),
         estadoTrasVisita:textoEstado('estado-tras-visita'),
-        estadoFirmaTitular:textoEstado('estado-firma-titular'),
+        estadoFirmaCliente:textoEstado('estado-firma-titular'),
         escudoActivo:!!(document.getElementById('btn-suscribir')&&document.getElementById('btn-suscribir').disabled)
       });
     }

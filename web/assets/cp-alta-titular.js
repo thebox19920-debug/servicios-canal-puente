@@ -1,4 +1,4 @@
-/* Alta directa de Titular desde Administracion: ficha completa equivalente.
+/* Alta directa de Cliente desde Administracion: ficha completa equivalente.
    Aina rellena, la cuenta nace aprobada y le llega correo para su contrasena. */
 (()=>{'use strict';
 const open=document.getElementById('cp-open-titular'),form=document.getElementById('cp-alta-titular');

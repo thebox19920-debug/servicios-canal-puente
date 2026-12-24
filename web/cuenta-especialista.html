@@ -27,7 +27,7 @@
 .reiniciar-match{background:none;border:none;color:#b4d2ce;text-decoration:underline;font:600 16px Arial;cursor:pointer;padding:8px 0}
 .expulsion{border:3px solid #ffda8b;border-radius:22px;background:#701d37;color:#fff9e9;padding:20px 22px;margin:16px 0;font-size:21px;line-height:1.5}
 
-/* ===== Orden y claridad (2026-12-20), como la cuenta Titular fusionada:
+/* ===== Orden y claridad (2026-12-20), como la cuenta Cliente fusionada:
    Mi perfil claro, circuito numerado, secciones numeradas, letra grande,
    alto contraste, elegancia futurista creible. Colores de la casa. ===== */
 main{font-size:20px;line-height:1.55;overflow-wrap:anywhere}
@@ -123,8 +123,8 @@ table{font-size:19px}
 <div class="ruta-pasos">
 <button type="button" class="ruta-paso" data-ruta-panel data-panel="ofertas"><span class="ruta-num">1</span>Publica tu oferta<small>Precio cerrado y normas claras.</small></button>
 <a class="ruta-paso" href="/publicaciones.html"><span class="ruta-num">2</span>Espera la revisión<small>Administración acepta o rechaza. Solo aceptado sale en Publicaciones.</small></a>
-<button type="button" class="ruta-paso" data-ruta-panel data-panel="ofertas"><span class="ruta-num">3</span>Solicita enviar tu oferta<small>Tu identidad sigue protegida. Decide el Titular.</small></button>
-<button type="button" class="ruta-paso" data-ruta-panel data-panel="espacio"><span class="ruta-num">4</span>Recibe el aviso de match<small>Solo cuando el Titular pague en custodia de prueba.</small></button>
+<button type="button" class="ruta-paso" data-ruta-panel data-panel="ofertas"><span class="ruta-num">3</span>Solicita enviar tu oferta<small>Tu identidad sigue protegida. Decide el Cliente.</small></button>
+<button type="button" class="ruta-paso" data-ruta-panel data-panel="espacio"><span class="ruta-num">4</span>Recibe el aviso de match<small>Solo cuando el Cliente pague en custodia de prueba.</small></button>
 <button type="button" class="ruta-paso" data-ruta-panel data-panel="espacio"><span class="ruta-num">5</span>Entra al espacio compartido<small>Chat, citas y documentos tras el pago.</small></button>
 </div>
 <p class="ruta-estado">Ejemplo para probar: no hay dinero real. Identidad profesional y custodia real aún no están conectadas.</p>
@@ -189,7 +189,7 @@ Presupuesto del titular: <strong>700–1.100 €</strong> · Zona: Barcelona · 
 <p>El chat se abre solo después del pago en custodia que activa el match, con documentos, agenda y presupuesto en el mismo sitio. Sin pago no hay chat ni datos.</p>
 <div class="candado-chat" id="candado-chat"><strong>Bloqueado · Espacio compartido cerrado.</strong> Se abre solo cuando un titular pague tu oferta en custodia y te llegue el aviso de match pagado.</div>
 <div class="chat-cerrado" id="chat-zona" aria-hidden="true">
-<div class="chat" id="chat-caja"><p><strong>Titular:</strong> Quiero el presupuesto cerrado antes de empezar.</p><p class="yo">Tú: Claro, te lo dejo aquí firmado y con garantía.</p></div>
+<div class="chat" id="chat-caja"><p><strong>Cliente:</strong> Quiero el presupuesto cerrado antes de empezar.</p><p class="yo">Tú: Claro, te lo dejo aquí firmado y con garantía.</p></div>
 <p class="aviso">🛡️ Chat vigilado: no compartas teléfonos, correos ni WhatsApp. Fuera de Canal Puente tu cliente pierde su garantía y tú tu reputación.</p>
 <form id="chat-form"><label>Escribe tu mensaje<input id="chat-texto" placeholder="Escribe aquí…"></label>
 <button class="btn" type="submit">Enviar mensaje</button></form>
@@ -410,7 +410,7 @@ document.getElementById('firma-normas-especialista').addEventListener('submit',f
 
 // El pago es el match: el titular elige la oferta pagando en custodia y
 // al especialista le llega aqui el aviso de match pagado. Sin solicitud ni
-// aceptacion por separado. Lee el mismo estado que guarda la cuenta Titular:
+// aceptacion por separado. Lee el mismo estado que guarda la cuenta Cliente:
 // {solicitudes:[{grupo,codigo,especialista,importe,estado,titular}]}
 var CLAVE_MATCH='cp-match-circuito';
 function leerEstadoMatch(){

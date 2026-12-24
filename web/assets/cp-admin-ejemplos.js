@@ -2,18 +2,18 @@
    No se guardan, no son personas reales y no tocan cuentas de verdad. */
 (() => {
   const solicitudes = [
-    { nombre: 'María Ejemplo', rol: 'Titular · busca dentista', estado: 'ESPERANDO', detalle: 'DNI subido · foto en directo hecha · correo confirmado' },
+    { nombre: 'María Ejemplo', rol: 'Cliente · busca dentista', estado: 'ESPERANDO', detalle: 'DNI subido · foto en directo hecha · correo confirmado' },
     { nombre: 'Clínica Sonrisa Ejemplo', rol: 'Especialista · Odontología', estado: 'ESPERANDO', detalle: 'Colegiación subida · seguro subido · contrato sin firmar' },
-    { nombre: 'Ahmed Ejemplo', rol: 'Titular · busca abogado', estado: 'ESPERANDO', detalle: 'DNI subido · falta foto en directo' },
+    { nombre: 'Ahmed Ejemplo', rol: 'Cliente · busca abogado', estado: 'ESPERANDO', detalle: 'DNI subido · falta foto en directo' },
     { nombre: 'Lucía Ejemplo', rol: 'Especialista · Medicina privada', estado: 'PIDE BAJA', detalle: 'Ya estaba dentro y pide irse. Tú confirmas su baja.' },
   ];
   const anuncios = [
-    { titulo: 'Busco implante dental', quien: 'Titular de prueba', precio: 'Presupuesto: 900–1.200 €', estado: 'ESPERANDO TU SÍ' },
+    { titulo: 'Busco implante dental', quien: 'Cliente de prueba', precio: 'Presupuesto: 900–1.200 €', estado: 'ESPERANDO TU SÍ' },
     { titulo: 'Ofrezco limpieza dental', quien: 'Especialista de prueba', precio: 'Precio cerrado: 45 €', estado: 'ESPERANDO TU SÍ' },
-    { titulo: 'Busco abogado de familia', quien: 'Titular de prueba', precio: 'Presupuesto: 300–500 €', estado: 'PUBLICADO EN EJEMPLO' },
+    { titulo: 'Busco abogado de familia', quien: 'Cliente de prueba', precio: 'Presupuesto: 300–500 €', estado: 'PUBLICADO EN EJEMPLO' },
   ];
   const personas = [
-    { nombre: 'Sara Ejemplo', rol: 'Titular', estado: 'DENTRO', detalle: '1 anuncio activo · sin incidencias' },
+    { nombre: 'Sara Ejemplo', rol: 'Cliente', estado: 'DENTRO', detalle: '1 anuncio activo · sin incidencias' },
     { nombre: 'Despacho Ejemplo', rol: 'Especialista · Derecho', estado: 'DENTRO', detalle: '2 ofertas activas · 5 estrellas de ejemplo' },
     { nombre: 'Persona Bloqueada Ejemplo', rol: 'Especialista', estado: 'BLOQUEADA', detalle: 'Ejemplo de fraude confirmado: fuera del ecosistema' },
   ];

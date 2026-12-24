@@ -14,10 +14,10 @@ for(const fuera of ['Iniciar sesión','Membresías','Publica el servicio que bus
 for(const x of ['Administradora Canal Puente','Solicitudes','Anuncios y ofertas','Pruebas · no son personas reales','Tú no cuentas','Solo cuenta quien pulsó','cp-ejemplos-solicitudes','cp-admin-ejemplos.js']) assert(h.includes(x),x);
 const j=fs.readFileSync(new URL('../web/assets/cp-admin-ejemplos.js',import.meta.url),'utf8');
 for(const x of ['PRUEBA · INVENTADO','Dar de alta','Denegar','Dar de baja','Bloquear','nadie real']) assert(j.includes(x),x);
-for(const x of ['persistentes','Crear Usuario Titular ficticio','Publicaciones, conexiones y cobros']) assert(!h.includes(x),x);
+for(const x of ['persistentes','Crear Usuario Cliente ficticio','Publicaciones, conexiones y cobros']) assert(!h.includes(x),x);
 
 // diseno serio (nota de Aina 2026-12-24): sin dibujos infantiles, avisos por tipos y alta primero
-for(const x of ['cp-aviso-linea','Comprobar ahora','Administradora Canal Puente','Anuncios de Titulares y ofertas de Especialistas']) assert(h.includes(x),x);
+for(const x of ['cp-aviso-linea','Comprobar ahora','Administradora Canal Puente','Anuncios de Clientes y ofertas de Especialistas']) assert(h.includes(x),x);
 for(const fuera of ['cp-puente-luz','cp-nav-icono','cp-alta-icono','🔔']) assert(!h.includes(fuera), fuera);
 assert(h.indexOf('id="cp-admin-aviso"')<h.indexOf('id="dar-de-alta"'));
 for(const x of ['.cp-aviso','.cp-contador','.cp-ficha-cabecera','.cp-aviso-tipos']) assert(c.includes(x),x);

@@ -9,7 +9,7 @@
       campos: ['name','identityType','address','phone','email','profession','college','collegeNumber',
         'registrationRequired','businessName','businessLegalName','businessAddress','businessActivity',
         'registrationNumber','requiresLicense','sector','founderName','founderEmail'] },
-    { formId: 'cp-alta-titular', clave: 'cp-admin-borrador-titular-v1', nombre: 'Titular',
+    { formId: 'cp-alta-titular', clave: 'cp-admin-borrador-titular-v1', nombre: 'Cliente',
       campos: ['firstName','lastName','city','address','email','phone','contactPreference',
         'interestArea','serviceLocation','requestSummary','identityType','identityExpiry'] }
   ];
@@ -73,7 +73,7 @@
         if (!hayAlgo) { localStorage.removeItem(ficha.clave); return; }
         var datos = { v: 1, guardadoEn: Date.now(), campos: campos, documentosAdjuntos: adjuntos };
         localStorage.setItem(ficha.clave, JSON.stringify(datos));
-        aviso(form, 'Borrador de ' + ficha.nombre + ' guardado en este dispositivo a las ' + hora(datos.guardadoEn) + (ficha.nombre === 'Titular' ? '. Al volver, revisa los datos antes de dar el alta.' : '. No se guarda el número de identificación completo ni los documentos: al volver, escríbelo y adjunta otra vez los PDF.'), ficha.clave);
+        aviso(form, 'Borrador de ' + ficha.nombre + ' guardado en este dispositivo a las ' + hora(datos.guardadoEn) + (ficha.nombre === 'Cliente' ? '. Al volver, revisa los datos antes de dar el alta.' : '. No se guarda el número de identificación completo ni los documentos: al volver, escríbelo y adjunta otra vez los PDF.'), ficha.clave);
       } catch (e) { /* sin espacio o sin permiso: la ficha sigue funcionando */ }
     }
     function programar() { clearTimeout(temporizador); temporizador = setTimeout(guardar, 400); }
@@ -98,7 +98,7 @@
       if (restaurado) {
         FICHAS.forEach(function (otra) { if (otra.formId !== ficha.formId) { var of = document.getElementById(otra.formId); if (of) of.hidden = true; } });
         form.hidden = false;
-        aviso(form, 'He recuperado tu borrador de ' + ficha.nombre + ' de las ' + hora(previo.guardadoEn) + (ficha.nombre === 'Titular' ? '. Revisa los datos antes de dar el alta.' : '. Falta escribir el número de identificación completo y adjuntar otra vez los documentos PDF' + (previo.documentosAdjuntos && previo.documentosAdjuntos.length ? ' (' + previo.documentosAdjuntos.join(', ') + ')' : '') + '.'), ficha.clave);
+        aviso(form, 'He recuperado tu borrador de ' + ficha.nombre + ' de las ' + hora(previo.guardadoEn) + (ficha.nombre === 'Cliente' ? '. Revisa los datos antes de dar el alta.' : '. Falta escribir el número de identificación completo y adjuntar otra vez los documentos PDF' + (previo.documentosAdjuntos && previo.documentosAdjuntos.length ? ' (' + previo.documentosAdjuntos.join(', ') + ')' : '') + '.'), ficha.clave);
         form.dispatchEvent(new Event('change', { bubbles: true }));
       }
     }

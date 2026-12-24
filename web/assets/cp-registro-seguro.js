@@ -39,37 +39,42 @@
   function validar(d, hoy) {
     hoy = hoy || new Date();
     const errores = [];
+    const porCampo = {};
+    const falla = (campo, mensaje) => { errores.push(mensaje); (porCampo[campo] = porCampo[campo] || []).push(mensaje); };
     const nombre = String(d.nombre || '').trim(), apellidos = String(d.apellidos || '').trim();
-    if (nombre.length < 2) errores.push('Falta tu nombre.');
-    if (apellidos.split(/\s+/).filter(Boolean).length < 2) errores.push('Escribe tus dos apellidos.');
-    if (/\b(prueba|test|ejemplo|falso|fake|xxx+)\b/i.test(nombre + ' ' + apellidos)) errores.push('Escribe tu nombre real, sin palabras de prueba.');
-    if (!esFecha(d.fechaNacimiento)) errores.push('Escribe tu fecha de nacimiento.');
-    else if (edad(d.fechaNacimiento, hoy) < 18) errores.push('Debes ser mayor de edad (18 años) para registrarte.');
-    else if (edad(d.fechaNacimiento, hoy) > 110) errores.push('Revisa tu fecha de nacimiento.');
+    if (nombre.length < 2) falla('nombre', 'Falta tu nombre.');
+    if (apellidos.split(/\s+/).filter(Boolean).length < 2) falla('apellidos', 'Escribe tus dos apellidos.');
+    if (/\b(prueba|test|ejemplo|falso|fake|xxx+)\b/i.test(nombre + ' ' + apellidos)) falla('nombre', 'Escribe tu nombre real, sin palabras de prueba.');
+    if (!esFecha(d.fechaNacimiento)) falla('fechaNacimiento', 'En el campo de fecha de nacimiento hay que escribir una fecha de verdad (día, mes y año). Lo que hay ahora no es una fecha.');
+    else if (edad(d.fechaNacimiento, hoy) < 18) falla('fechaNacimiento', 'Debes ser mayor de edad (18 años) para registrarte. Revisa el campo de fecha de nacimiento.');
+    else if (edad(d.fechaNacimiento, hoy) > 110) falla('fechaNacimiento', 'Revisa el campo de fecha de nacimiento: esa fecha no puede ser.');
     const doc = validarDocumentoId(d.documentoId, d.tipoDocumento);
-    if (!doc.ok) errores.push(doc.error);
-    if (!esFecha(d.caducidadDocumento)) errores.push('Escribe la fecha de caducidad de tu documento.');
-    else if (new Date(d.caducidadDocumento + 'T23:59:59') < hoy) errores.push('Tu documento está caducado. Renuévalo antes de registrarte.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(d.correo || '').trim())) errores.push('Escribe un correo electrónico válido.');
+    if (!doc.ok) falla('documentoId', doc.error);
+    if (!esFecha(d.caducidadDocumento)) falla('caducidadDocumento', 'En el campo de caducidad del documento hay que escribir una fecha de verdad (día, mes y año).');
+    else if (new Date(d.caducidadDocumento + 'T23:59:59') < hoy) falla('caducidadDocumento', 'Tu documento está caducado. Renuévalo antes de registrarte.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(d.correo || '').trim())) falla('correo', 'En el campo de correo electrónico hay que escribir un correo electrónico válido, con @ y un dominio (por ejemplo, nombre@correo.es).');
     const tel = String(d.telefono || '').replace(/[\s-]/g, '');
-    if (!/^(\+34)?[6789]\d{8}$/.test(tel)) errores.push('Escribe un teléfono español válido de 9 cifras.');
-    if (String(d.direccion || '').trim().length < 8) errores.push('Escribe tu dirección completa.');
-    if (!d.docAnverso) errores.push('Falta la foto o PDF del anverso de tu documento.');
-    if (!d.docReverso) errores.push('Falta la foto o PDF del reverso de tu documento.');
-    for (const f of [d.docAnverso, d.docReverso]) {
-      if (f && f.size > 8 * 1024 * 1024) errores.push('Cada documento debe pesar menos de 8 MB.');
-      if (f && f.type && !/^(image\/(jpeg|png|webp)|application\/pdf)$/.test(f.type)) errores.push('El documento debe ser foto JPG/PNG o PDF.');
+    if (!/^(\+34)?[6789]\d{8}$/.test(tel)) falla('telefono', 'En el campo de teléfono hay que escribir un teléfono español válido de 9 cifras que empiece por 6, 7, 8 o 9.');
+    if (String(d.direccion || '').trim().length < 8) falla('direccion', 'Escribe tu dirección completa en el campo de dirección.');
+    if (!d.docAnverso) falla('docAnverso', 'Falta la foto o PDF del anverso de tu documento.');
+    if (!d.docReverso) falla('docReverso', 'Falta la foto o PDF del reverso de tu documento.');
+    for (const [campo, f] of [['docAnverso', d.docAnverso], ['docReverso', d.docReverso]]) {
+      if (f && f.size > 8 * 1024 * 1024) falla(campo, 'Cada documento debe pesar menos de 8 MB.');
+      if (f && f.type && !/^(image\/(jpeg|png|webp)|application\/pdf)$/.test(f.type)) falla(campo, 'El documento debe ser foto JPG/PNG o PDF.');
     }
-    if (d.docAnversoMeta || d.docReversoMeta) errores.push(...evaluarDocumentos(d.docAnversoMeta, d.docReversoMeta));
-    if (!d.selfieEnDirecto) errores.push('Falta tu selfie con la cámara en directo. No vale subir una foto guardada.');
+    if (d.docAnversoMeta || d.docReversoMeta) {
+      for (const m of evaluarDocumentos(d.docAnversoMeta, d.docReversoMeta))
+        falla(/reverso/i.test(m) ? 'docReverso' : 'docAnverso', m);
+    }
+    if (!d.selfieEnDirecto) falla('selfie', 'Falta tu selfie con la cámara en directo. No vale subir una foto guardada.');
     if (d.rol === 'especialista') {
       const exige = d.colegiacionExigida || d.sector === 'sanidad';
-      if (exige && String(d.colegio || '').trim().length < 3) errores.push('Escribe tu colegio profesional.');
-      if (exige && !/^[A-Za-z0-9/-]{3,30}$/.test(String(d.numeroColegiacion || '').trim())) errores.push('Escribe tu número de colegiación válido.');
-      if (String(d.negocio || '').trim().length < 2) errores.push('Falta el nombre de tu negocio o actividad.');
+      if (exige && String(d.colegio || '').trim().length < 3) falla('colegio', 'Escribe tu colegio profesional.');
+      if (exige && !/^[A-Za-z0-9/-]{3,30}$/.test(String(d.numeroColegiacion || '').trim())) falla('numeroColegiacion', 'Escribe tu número de colegiación válido.');
+      if (String(d.negocio || '').trim().length < 2) falla('negocio', 'Falta el nombre de tu negocio o actividad.');
     }
-    if (!d.aceptaNormas) errores.push('Acepta las normas de la casa y la privacidad para continuar.');
-    return { ok: errores.length === 0, errores, tipoDocumento: doc.tipo || null };
+    if (!d.aceptaNormas) falla('normas', 'Acepta las normas de la casa y la privacidad para continuar.');
+    return { ok: errores.length === 0, errores, erroresPorCampo: porCampo, tipoDocumento: doc.tipo || null };
   }
 
   /* Una foto cualquiera NO es un DNI. Heurística honesta en el navegador:
@@ -141,7 +146,7 @@
       });
     }
     const v = validar(d);
-    if (!v.ok) return { ok: false, errores: v.errores };
+    if (!v.ok) return { ok: false, errores: v.errores, erroresPorCampo: v.erroresPorCampo };
     const ext = await verificadorExterno();
     const registro = {
       rol: d.rol, estado: 'pendiente_revision', puedePublicar: false,
@@ -222,6 +227,27 @@
         if (stream) stream.getTracks().forEach(t => t.stop());
         video.hidden = true; estado.textContent = 'Selfie en directo recibido. Queda pendiente de revisión.';
       });
+      const NOMBRES_CAMPO = rol === 'titular'
+        ? { nombre:'firstName', apellidos:'lastName', telefono:'phone', correo:'cpCorreo', direccion:'cpDireccion', fechaNacimiento:'cpNacimiento', documentoId:'cpDocumentoId', caducidadDocumento:'cpCaducidad', docAnverso:'cpAnverso', docReverso:'cpReverso', normas:'privacyRead' }
+        : { nombre:'name', apellidos:'name', telefono:'phone', correo:'cpCorreo', direccion:'address', fechaNacimiento:'cpNacimiento', documentoId:'identityNumber', caducidadDocumento:'cpCaducidad', docAnverso:'cpAnverso', docReverso:'cpReverso', colegio:'college', numeroColegiacion:'collegeNumber', negocio:'businessName', normas:'privacyRead' };
+      const pintarErroresCampo = porCampo => {
+        form.querySelectorAll('[data-cp-error-campo]').forEach(n => n.remove());
+        form.querySelectorAll('[aria-invalid="true"]').forEach(n => n.removeAttribute('aria-invalid'));
+        let primero = null;
+        for (const [campo, mensajes] of Object.entries(porCampo || {})) {
+          const destino = campo === 'selfie' ? box.querySelector('[data-cp-selfie-estado]') : form.elements[NOMBRES_CAMPO[campo]];
+          if (!destino) continue;
+          const aviso = document.createElement('p');
+          aviso.setAttribute('data-cp-error-campo', campo);
+          aviso.setAttribute('role', 'alert');
+          aviso.style.cssText = 'color:#8c1030;font-weight:800;font-size:19px;margin:8px 0 0';
+          aviso.textContent = '⚠️ ' + mensajes.join(' ');
+          (destino.closest('label') || destino).after(aviso);
+          if (destino.setAttribute) destino.setAttribute('aria-invalid', 'true');
+          if (!primero) primero = aviso;
+        }
+        if (primero) primero.scrollIntoView({ block: 'center' });
+      };
       form.addEventListener('submit', async ev => {
         if (form.dataset.cpSeguroOk === '1') return; /* ya validado: sigue al servidor */
         ev.preventDefault(); ev.stopImmediatePropagation();
@@ -245,7 +271,7 @@
         };
         const r = await guardarPendiente(datos);
         const errBox = box.querySelector('[data-cp-errores]');
-        if (!r.ok) { errBox.textContent = 'Revisa esto: ' + r.errores.join(' '); errBox.scrollIntoView({ block: 'center' }); return; }
+        if (!r.ok) { pintarErroresCampo(r.erroresPorCampo); errBox.textContent = 'No se puede avanzar: hay campos mal. Cada aviso está junto al campo que tienes que corregir.'; return; }
         errBox.textContent = 'Guardando tu documento y tu selfie de forma privada para Administración…';
         try { await subirDocumentosIdentidad(datos, selfieBlob); }
         catch (e) { errBox.textContent = e.message || 'No se pudieron guardar tus documentos. Tu solicitud no se ha enviado.'; errBox.scrollIntoView({ block: 'center' }); return; }

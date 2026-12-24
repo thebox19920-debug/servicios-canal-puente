@@ -1,7 +1,8 @@
 import fs from 'node:fs';import path from 'node:path';
 const legalFooter=fs.readFileSync('components/legal-footer.html','utf8').trim();
 const shared=fs.readFileSync('components/header.html','utf8').trim();
-function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())walk(file);else if(file.endsWith('.html')){let html=fs.readFileSync(file,'utf8');if(/http-equiv="refresh"/i.test(html))continue;
+const INTERIOR=new Set(['registro.html','registrarme.html','mi-cuenta.html']);
+function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())walk(file);else if(file.endsWith('.html')){if(INTERIOR.has(entry.name))continue;let html=fs.readFileSync(file,'utf8');if(/http-equiv="refresh"/i.test(html))continue;
 html=html.replace(/<!--lp-header:start-->[\s\S]*?<!--lp-header:end-->/g,'');
 html=html.replace(/<header\b[\s\S]*?<\/header>/gi,'').replace(/<nav\b[^>]*class="[^"]*lex-multipage-nav[^"]*"[^>]*>[\s\S]*?<\/nav>/gi,'');
 html=html.replace(/<body\b[^>]*>/i,match=>match+'<!--lp-header:start-->'+shared+'<!--lp-header:end-->');

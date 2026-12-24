@@ -18,10 +18,10 @@ assert(app.includes("getElementById('cp-solicitudes-reales')")&&app.includes('so
 // Registro de la página llega al servidor, no se queda en el navegador
 assert(reg.includes('cpSeguroOk')&&reg.includes('form.requestSubmit()'));
 assert(app.includes("k.startsWith('cp')")&&app.includes('identidadEstado'));
-// Ficha Especialista protagonista y primera; Titular equivalente completa
+// Ficha Especialista protagonista y primera; Cliente equivalente completa
 assert(h.indexOf('id="portal-invite"')<h.indexOf('id="solicitudes"'));
-assert(h.indexOf('Alta de Especialista')<h.indexOf('Alta de Titular'));
-for(const x of ['FICHA PRINCIPAL','1. Persona responsable del negocio','2. Datos del negocio','4. Documentación del negocio','FICHA EQUIVALENTE','1. Persona Titular','2. Contacto','3. Qué busca','5. Normas de la casa'])assert(h.includes(x),x);
+assert(h.indexOf('Alta de Especialista')<h.indexOf('Alta de Cliente'));
+for(const x of ['FICHA PRINCIPAL','1. Persona responsable del negocio','2. Datos del negocio','4. Documentación del negocio','FICHA EQUIVALENTE','1. Persona Cliente','2. Contacto','3. Qué busca','5. Normas de la casa'])assert(h.includes(x),x);
 assert(!h.includes('<form id="portal-invite" class="notice" hidden>'));
 assert(tit.includes('interestArea')&&api.includes('requestSummary'));
 // Acciones claras y ejemplos separados

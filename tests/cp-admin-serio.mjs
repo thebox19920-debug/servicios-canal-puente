@@ -14,8 +14,8 @@ assert(h.includes('canal-puente-logo-orbital-iii.svg'));
 for(const x of ['solicitudes de alta','anuncios pendientes','incidencias','expedientes parados','Qué NO llega aquí','notificaciones al móvil todavía no están conectadas','WhatsApp','se actualizan solos cada 30 segundos','Comprobar ahora']) assert(h.includes(x),x);
 assert(!h.includes('Actualizar ahora'));
 // Apartado 3 separado y en llano
-assert(h.includes('Anuncios de Titulares y ofertas de Especialistas'));
-assert(h.includes('Anuncios de Titulares:</strong> lo que una persona pide'));
+assert(h.includes('Anuncios de Clientes y ofertas de Especialistas'));
+assert(h.includes('Anuncios de Clientes:</strong> lo que una persona pide'));
 assert(h.includes('Ofertas de Especialistas:</strong> el servicio que un profesional ofrece'));
 // Sin dibujos infantiles en la pagina de administracion
 for(const fuera of ['cp-puente-luz','cp-nav-icono','cp-alta-icono','cp-ficha-icono','🔔','🩺','🙋']) assert(!h.includes(fuera),fuera);

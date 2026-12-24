@@ -35,11 +35,11 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 <main>
 <p class="eyebrow">TU CUENTA CANAL PUENTE</p>
 <h1>Entra a tu Cuenta Canal Puente</h1>
-<p>Elige si eres Titular o Especialista, escribe tu correo y tu contraseña, y entra a tu panel.</p>
+<p>Elige si eres Cliente o Especialista, escribe tu correo y tu contraseña, y entra a tu panel.</p>
 <p style="font-size:22px;font-weight:800">Primero tu cuenta real, justo debajo. Las cuentas de prueba son ejemplos ficticios y van después.</p>
 <section class="card">
 <div class="roles" role="group" aria-label="Elige tu tipo de cuenta">
-<button type="button" id="rol-titular" aria-pressed="true">Soy Titular</button>
+<button type="button" id="rol-titular" aria-pressed="true">Soy Cliente</button>
 <button type="button" id="rol-especialista" aria-pressed="false">Soy Especialista</button>
 </div>
 <form id="acceso" novalidate>
@@ -56,10 +56,10 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 <p>Te llegará un enlace para poner tú tu contraseña nueva. Nadie te la pide por chat.</p>
 </form>
 </section>
-<section class="prueba-card titular-card" aria-label="Cuenta Titular de prueba">
-<h2>👤 Titular de prueba</h2>
+<section class="prueba-card titular-card" aria-label="Cuenta Cliente de prueba">
+<h2>👤 Cliente de prueba</h2>
 <div class="dato"><small>EJEMPLO FICTICIO</small>Datos inventados, sin dinero real</div>
-<button type="button" id="prueba-titular">Ver el ejemplo ficticio de Titular →</button>
+<button type="button" id="prueba-titular">Ver el ejemplo ficticio de Cliente →</button>
 </section>
 <section class="prueba-card especialista-card" aria-label="Cuenta Especialista de prueba">
 <h2>🩺 Especialista de prueba</h2>
@@ -68,7 +68,7 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 </section>
 <p>¿Aún no tienes cuenta? Crea la tuya:</p>
 <nav class="paths">
-<a class="titular" href="/registro.html?tipo=titular&solicitud=servicio">Quiero publicar una solicitud de servicio<span>Crear mi Cuenta Canal Puente Titular</span></a>
+<a class="titular" href="/registro.html?tipo=titular&solicitud=servicio">Quiero publicar una solicitud de servicio<span>Crear mi Cuenta Canal Puente Cliente</span></a>
 <a class="especialista" href="/registro.html?tipo=especialista">Quiero publicar mi oferta como especialista<span>Crear mi Cuenta Canal Puente Especialista</span></a>
 </nav>
 </main>
@@ -86,7 +86,7 @@ botonVer.onclick=()=>{const ver=campoClave.type==='password';campoClave.type=ver
 // Ejemplos ficticios: puerta de demostración, sin contraseña ni sesión real.
 // Ninguna clave va escrita en esta página; las cuentas de verdad entran
 // contra el servidor en el formulario de arriba.
-const EJEMPLO={'titular':{destino:'/cuenta-titular.html',nombre:'Titular'},'especialista':{destino:'/cuenta-especialista.html',nombre:'Especialista'}};
+const EJEMPLO={'titular':{destino:'/cuenta-titular.html',nombre:'Cliente'},'especialista':{destino:'/cuenta-especialista.html',nombre:'Especialista'}};
 function entrarEjemplo(rol){
  const cuenta=EJEMPLO[rol];if(!cuenta)return false;
  elegir(rol);
@@ -123,7 +123,7 @@ document.getElementById('acceso').addEventListener('submit',async e=>{
   let rolReal='';
   try{const {data:perfil}=await db.from('profiles').select('role,approval_status').eq('id',data.user.id).single();rolReal=String(perfil?.role||'').toLowerCase();}catch(_){}
   if(rolReal==='admin'){estado.textContent='Tu cuenta es de administradora: entra por tu puerta privada.';location.href='/butaina/';return;}
-  if(rolReal&&rolReal!==rol){estado.textContent='Cuenta reconocida. Tu cuenta es de '+(rolReal==='titular'?'Titular':'Especialista')+', no de '+(rol==='titular'?'Titular':'Especialista')+'. Te abro tu cuenta de verdad…';}
+  if(rolReal&&rolReal!==rol){estado.textContent='Cuenta reconocida. Tu cuenta es de '+(rolReal==='titular'?'Cliente':'Especialista')+', no de '+(rol==='titular'?'Cliente':'Especialista')+'. Te abro tu cuenta de verdad…';}
   else estado.textContent='Cuenta reconocida. Abriendo tu panel…';
   setTimeout(()=>{location.href=cpDestinoCuenta()},rolReal&&rolReal!==rol?1400:0);
  }catch(err){
