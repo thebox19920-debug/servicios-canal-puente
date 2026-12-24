@@ -71,7 +71,7 @@ body.lp-access-layout main .cp-boton-final{width:100%;min-height:78px;font-size:
 .cp-check{display:flex!important;gap:12px;align-items:flex-start}.cp-check input{flex:0 0 30px;margin-top:4px}
 .scp-market__card,.portal-item{border:2px solid rgba(0,46,46,.3);border-left:10px solid #c99612;border-radius:22px;background:#fff;color:#002e2e;padding:22px;margin:18px 0}
 .scp-market__card h3,.portal-item h3{margin-top:6px}
-.scp-market__tag{display:inline-block;border-radius:999px;background:#fff3cf;border:2px solid #c99612;color:#6b3a00;padding:6px 16px;font-weight:900;font-size:16px}
+.scp-market__tag{display:inline-block;border-radius:999px;background:#fff3cf;border:2px solid #c99612;color:#6b3a00;padding:6px 16px;font-weight:900;font-size:19px}
 .scp-market__blank{border:2px dashed rgba(0,46,46,.4);border-radius:18px;background:#fffdf4;padding:20px;font-weight:800}
 .scp-market__status{font-weight:900}
 .cp-acciones-persona{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.cp-acciones-persona button{margin:0}

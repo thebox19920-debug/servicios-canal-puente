@@ -1,7 +1,8 @@
 import { portalApi } from '../worker/portal.mjs';
 import { adminUnlocked } from '../worker/admin-access.mjs';
 import { portalContext, sendWebResponse, syncAdminProfile, configResponse } from './_portal-runtime.js';
-import { cpSafeRoute, cpContactLeak } from './_cp-security.js';
+import { createHash } from 'node:crypto';
+import { cpSafeRoute, cpContactLeak, cpConsumeLimit, applyCpSecurity } from './_cp-security.js';
 
 // Fuga de contacto antes del pago: mismo filtro único que el servidor seguro.
 const contactoEnTexto = cpContactLeak;
@@ -66,6 +67,22 @@ export default async function handler(req, res) {
     }
 
     const input = req.method === 'POST' && req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body) ? req.body : null;
+    // Contador durable por administradora en las rutas directas de este panel
+    // (antes no tenían ninguno): misma tabla y patrón que las rutas seguras.
+    // Devuelve la Response de error si toca parar, o null si se puede seguir.
+    // Falla cerrado: sin contador comprobado no hay efecto.
+    const adminLimit = async (actor, cap) => {
+      const fail = (status, error, extra = {}) => sendWebResponse(new Response(JSON.stringify({ error }), {
+        status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', ...extra }
+      }), res);
+      try {
+        await applyCpSecurity(context.env.DB);
+        if (await cpConsumeLimit(context.env.DB, actor, cap))
+          return fail(429, 'Demasiadas acciones seguidas. Espera unos minutos y vuelve a intentarlo.', { 'Retry-After': '600' });
+      } catch { return fail(503, 'No se pudo comprobar el límite. Inténtalo en unos minutos.'); }
+      return null;
+    };
+    const emailLimitKey = email => 'direct-invite-email:' + createHash('sha256').update(String(email || '').trim().toLowerCase()).digest('hex');
     if (path === 'admin/request-review' && req.method === 'POST') {
       const deny = (status, error) => sendWebResponse(new Response(JSON.stringify({ error }), {
         status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
@@ -75,6 +92,7 @@ export default async function handler(req, res) {
       const id = String(input?.id || ''), status = String(input?.status || ''), reason = String(input?.reason || '').trim().slice(0, 1500);
       if (!/^[0-9a-f-]{36}$/i.test(id) || !['PUBLISHED', 'REJECTED', 'PAUSED'].includes(status)) return deny(400, 'Anuncio o decisión no válidos.');
       if (status === 'REJECTED' && !reason) return deny(400, 'Escribe el motivo del rechazo: queda registrado y el anuncio no sale.');
+      { const limited = await adminLimit(`request-review:${context.user.id}`, 30); if (limited) return limited; }
       const db = context.env.DB;
       const found = await db.prepare('SELECT r.id,r.sector,r.status,r.budget_cents,r.paused_by,r.service_title,r.description,r.city,p.approval_status AS owner_status,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.id=?').bind(id).first();
       if (!found) return deny(404, 'Ese anuncio no existe.');
@@ -126,6 +144,7 @@ export default async function handler(req, res) {
         return deny(409, 'Ese correo ya es de un ' + (existingRole === 'ESPECIALISTA' ? 'Especialista' : 'perfil de Administración') + '. No lo convierto en Titular para no pisar su cuenta. Usa otro correo o decide primero su baja.');
       }
       if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
+      { const limited = await adminLimit(`direct-titular:${context.user.id}`, 30) || await adminLimit(emailLimitKey(email), 3); if (limited) return limited; }
       // Alta directa sin registro previo: invitacion por correo para poner su contrasena.
       let invited = false;
       const invite = await fetch(context.config.url + '/auth/v1/invite', {
@@ -191,6 +210,7 @@ export default async function handler(req, res) {
         return deny(409, 'Ese Especialista ya existe y no está aprobado (puede estar suspendido o pendiente). No lo reactivo sin que lo decidas en Solicitudes o Personas.');
       if (existingRole && existingRole !== 'ESPECIALISTA')
         return deny(409, 'Ese correo ya es de un ' + (existingRole === 'TITULAR' ? 'Titular' : 'perfil de Administración') + '. No lo convierto en Especialista para no pisar su cuenta.');
+      { const limited = await adminLimit(`direct-especialista:${context.user.id}`, 30) || await adminLimit(emailLimitKey(email), 3); if (limited) return limited; }
       let invited = false;
       const invite = await fetch(context.config.url + '/auth/v1/invite', {
         method: 'POST', headers: serviceHeaders, cache: 'no-store',
@@ -247,6 +267,7 @@ export default async function handler(req, res) {
       let bytes; try { bytes = Buffer.from(b64, 'base64'); } catch { return deny(400, 'Documento no válido.'); }
       if (bytes.length < 5 || bytes.length > 8388608 || bytes.subarray(0, 5).toString('latin1') !== '%PDF-')
         return deny(400, 'Cada documento debe ser un PDF válido de hasta 8 MB.');
+      { const limited = await adminLimit(`direct-doc:${context.user.id}:${profileId}`, 30) || await adminLimit(`direct-doc-user:${context.user.id}`, 200); if (limited) return limited; }
       const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
       if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
       const prof = await fetch(context.config.url + '/rest/v1/profiles?id=eq.' + profileId + '&select=role,approval_status', { cache: 'no-store', headers: serviceHeaders });
@@ -275,6 +296,7 @@ export default async function handler(req, res) {
       if (!await adminUnlocked(context.request, context.env)) return deny(423, 'Introduce tu código de fundadora en tu puerta de acceso.');
       const profileId = String(input?.profileId || '');
       if (!/^[0-9a-f-]{36}$/i.test(profileId)) return deny(400, 'Ficha no válida.');
+      { const limited = await adminLimit(`direct-confirm:${context.user.id}:${profileId}`, 10); if (limited) return limited; }
       const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
       if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
       const profUrl = new URL(context.config.url + '/rest/v1/profiles');

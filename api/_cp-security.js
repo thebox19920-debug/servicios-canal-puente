@@ -684,7 +684,7 @@ const json = (status, body, headers = {}) => new Response(JSON.stringify(body), 
 // administración. Upsert atómico con RETURNING, como adminAttempt.
 // Devuelve true si se supera el tope. Si el contador falla, lanza el error:
 // en escrituras se falla cerrado (503), nunca se escribe sin contar.
-async function cpConsumeLimit(db, actor, cap, now = Date.now()) {
+export async function cpConsumeLimit(db, actor, cap, now = Date.now()) {
   const windowId = Math.floor(now / 600000);
   const row = await db.prepare(`INSERT INTO portal_admin_attempts AS r(actor_id,window_id,attempts)
     VALUES (?,?,1) ON CONFLICT(actor_id) DO UPDATE SET
@@ -692,7 +692,7 @@ async function cpConsumeLimit(db, actor, cap, now = Date.now()) {
       window_id=excluded.window_id RETURNING r.attempts`).bind(actor, windowId).first();
   return Number(row?.attempts || 0) > cap;
 }
-const cpLimitError = () => json(429,
+export const cpLimitError = () => json(429,
   { error: 'Demasiadas escrituras seguidas. Espera unos minutos y vuelve a intentarlo.' },
   { 'Retry-After': '600' });
 // Cursores opacos de paginación del espacio: base64url de JSON {c,i} o {s,i}.
@@ -1209,7 +1209,11 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
   if (marketPath === 'admin/data') {
     if (!context.admin) return json(403, { error: 'Solo la administradora puede ver estos datos.' });
     if (!await adminUnlocked(context.request, context.env)) return json(423, { error: 'Introduce tu código de fundadora en tu puerta de acceso.' });
-    const page = Math.min(50, Math.max(0, parseInt(new URL(context.request.url).searchParams.get('page') || '0', 10) || 0));
+    // Lectura pesada: contador durable por administradora (la pantalla refresca
+    // sola cada 30 s; el tope deja margen de sobra y frena un bucle sin fin).
+    try { if (await cpConsumeLimit(db, `admin-data:${context.user.id}`, 120)) return cpLimitError(); }
+    catch { return json(503, { error: 'No se pudo comprobar el límite de lecturas. Inténtalo en unos minutos.' }); }
+    const page = Math.min(20, Math.max(0, parseInt(new URL(context.request.url).searchParams.get('page') || '0', 10) || 0));
     const offset = page * 500;
     const all = async sql => (await db.prepare(sql).bind(offset).all()).results;
     const count = async table => Number((await db.prepare(`SELECT count(*)::int AS n FROM ${table}`).first())?.n || 0);
