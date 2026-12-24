@@ -24,7 +24,10 @@ function labelInput(text,name,type='text',required=true){const l=make('label',''
 function showResult(target,title,copy,linkText,href){if(!target)return;target.replaceChildren();target.append(make('h3','',title),make('p','',copy));if(linkText&&href){const a=make('a','lp-entry-button',linkText);a.href=href;target.append(a)}target.hidden=false}
 function loginForm(parent,{mode='login',role=null,redirect=true}={}){
   const wrap=make('section','lp-supabase-auth');
-  const heading=make('h2','',mode==='signup'?'Crea tu cuenta Canal Puente':'Entra a tu Cuenta Canal Puente');
+  /* La pantalla de crear cuenta nombra el perfil elegido (orden de Aina, 2026-12-24):
+     «Crea tu cuenta de Cliente» o «Crea tu cuenta de Especialista», nunca un formulario sin rol. */
+  const roleName=role==='ESPECIALISTA'?'Especialista':role==='TITULAR'?'Cliente':null;
+  const heading=make('h2','',mode==='signup'?(roleName?'Crea tu cuenta de '+roleName:'Crea tu cuenta Canal Puente'):'Entra a tu Cuenta Canal Puente');
   const form=make('form','lp-form-grid');
   const email=labelInput('Correo electrónico','email','email');email.querySelector('input').autocomplete='email';
   const password=labelInput('Contraseña','password','password');password.querySelector('input').minLength=8;
@@ -32,7 +35,7 @@ function loginForm(parent,{mode='login',role=null,redirect=true}={}){
   const button=make('button','lp-entry-button lp-submit-button',mode==='signup'?'Crear cuenta y continuar':'Entrar a mi cuenta');button.type='submit';
   const helper=make('p','lp-privacy-note','Esta es la cuenta Canal Puente de correo y contraseña. Canal Puente no ve ni almacena tu contraseña.');
   const feedback=make('p','lp-form-status');feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
-  const toggle=make('button','lp-back-link',mode==='signup'?'Ya tengo cuenta · Iniciar sesión':'Crear una cuenta Canal Puente');toggle.type='button';
+  const toggle=make('button','lp-back-link',mode==='signup'?'Ya tengo cuenta · Iniciar sesión':(roleName?'Crea tu cuenta de '+roleName:'Crear una cuenta Canal Puente'));toggle.type='button';
   if(!role)toggle.hidden=true;
   form.append(email,password);if(mode==='signup')form.append(confirm);form.append(helper,button,feedback,toggle);wrap.append(heading,form);parent.append(wrap);
   toggle.addEventListener('click',()=>{wrap.remove();loginForm(parent,{mode:mode==='signup'?'login':'signup',role,redirect})});
@@ -64,7 +67,8 @@ async function registrationPage(){
   const t=roleParam,role=roleFor(t);choice.hidden=true;holder.hidden=t!=='titular';specialist.hidden=t!=='especialista';auth.hidden=true;
   if($('registration-assurance'))$('registration-assurance').hidden=true;if($('registration-security-note'))$('registration-security-note').hidden=true;
   if($('registration-heading'))$('registration-heading').textContent=t==='titular'?'Crea tu cuenta de forma segura y gratuita':'Registro de Usuario Especialista';
-  if($('registration-intro'))$('registration-intro').textContent=t==='titular'?'Regístrate mediante un proceso de verificación de identidad que garantiza la seguridad y la protección de tus datos personales. Tu solicitud llegará a Administración y quedará pendiente hasta su revisión.':'Solicita el alta profesional. Tu cuenta solo se activa cuando Canal Puente revisa y aprueba la solicitud.';
+  if($('registration-auth-heading'))$('registration-auth-heading').textContent=t==='titular'?'Crea tu cuenta de Cliente':'Crea tu cuenta de Especialista';
+  if($('registration-intro'))$('registration-intro').textContent=t==='titular'?'Regístrate mediante un proceso de verificación de identidad que garantiza la seguridad y la protección de tus datos personales. Tu solicitud llegará a Administración y quedará pendiente de revisión: la revisamos en un máximo de 12 horas.':'Solicita el alta profesional. Tu solicitud llega a Administración y queda pendiente de revisión: la revisamos en un máximo de 12 horas. Tu cuenta solo se activa cuando Canal Puente la apruebe.';
   const serviceFields=$('holder-service-request');if(serviceFields){serviceFields.hidden=!(t==='titular'&&requestedService);for(const n of ['interestArea','serviceLocation','requestSummary','requestBudget','requestUrgency']){const f=holder?.querySelector(`[name="${n}"]`);if(f)f.required=t==='titular'&&requestedService}}
   const user=await currentUser().catch(()=>null);
   if(!user){auth.hidden=false;const area=$('registration-auth');const anchor=$('registration-signin');if(anchor){anchor.addEventListener('click',e=>e.preventDefault(),{once:true});anchor.hidden=true}if(!area.querySelector('.lp-supabase-auth'))loginForm(area,{mode:'signup',role,redirect:false});
@@ -98,22 +102,17 @@ async function finishRegistration(t,user=null){
   const {data:profile,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;
   if(!profile){setStatus('No encontramos el perfil Canal Puente de esta cuenta. Cierra sesión y vuelve a iniciar el registro.');return}
   if(profile.role!==role){
-    /* Aviso pequeño SIN tapar el registro (orden de Aina, 2026-12-24): el formulario
-       del rol elegido se ve entero aunque la sesión sea de otro perfil. */
+    /* Sin textos de sesión dentro del registro (orden de Aina, 2026-12-24):
+       el formulario del rol elegido se ve entero y la página no habla de la
+       cuenta que esté abierta; arriba solo queda el botón Salir discreto.
+       El envío sí exige la cuenta de este perfil: si se intenta enviar con
+       otra cuenta, el aviso nombra solo el perfil que hace falta. */
     auth.hidden=true;holder.hidden=t!=='titular';specialist.hidden=t!=='especialista';
     const formX=t==='titular'?$('holder-application'):$('specialist-application');
     if(formX){cpIdNotice(formX);formX.hidden=false;
-      if(formX.dataset.cpRoleGuard!=='ready'){formX.dataset.cpRoleGuard='ready';formX.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();setStatus('Tu sesión actual es de '+roleLabel(profile.role)+'. Para enviar este formulario, cierra sesión y entra con la cuenta de este perfil.')},true)}
+      if(formX.dataset.cpRoleGuard!=='ready'){formX.dataset.cpRoleGuard='ready';formX.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();setStatus('Para enviar esta solicitud entra con una cuenta de '+roleLabel(role)+'. Arriba tienes el botón «Salir» para cambiar de cuenta.')},true)}
     }
-    const flow=t==='titular'?holder:specialist;
-    if(flow&&!$('cp-role-notice')){
-      const n=make('p','portal-note','Tu sesión actual es de '+roleLabel(profile.role)+'. Estás viendo el formulario completo de '+roleLabel(role)+': para enviarlo, entra con la cuenta de este perfil.');
-      n.id='cp-role-notice';
-      const out=make('button','lp-back-link','Cerrar sesión y cambiar de cuenta');out.type='button';
-      out.addEventListener('click',async()=>{await db.auth.signOut();location.replace('/registro.html?tipo='+t)});
-      n.append(document.createElement('br'),out);flow.prepend(n);
-    }
-    setStatus('Formulario de '+roleLabel(role)+' visible. Tu sesión actual es de '+roleLabel(profile.role)+'.');
+    setStatus('');
     return;
   }
   auth.hidden=true;holder.hidden=t!=='titular';specialist.hidden=t!=='especialista';
@@ -132,7 +131,7 @@ async function submitHolder(e){e.preventDefault();const form=e.currentTarget,but
   const {error}=await db.from('profiles').update(update).eq('id',user.id);if(error)throw error;
   const cpRequest=(requestedService&&v.requestSummary&&v.interestArea)?{sector:v.interestArea,title:v.interestArea==='otros'?'Solicitud inicial Canal Puente':areaLabel(v.interestArea),description:v.requestSummary,urgency:v.requestUrgency||'UNDER_24H',scheduledFor:v.requestScheduledFor||null,city:v.serviceLocation||'Pendiente de concretar',budgetCents:Math.round(Number(v.requestBudget)*100),share:v.requestShare==='on'}:null;
   const cpReenvio=await cpApiPost('application-resubmit',{identityExpiry:v.cpCaducidad||'',request:cpRequest});
-  form.hidden=true;showResult($('holder-result'),cpReenvio.resubmitted?'Solicitud reenviada a Administración':'Solicitud enviada a Administración',(cpReenvio.message+' ')+'Tu alta y tu anuncio quedan pendientes de revisión en Administración Canal Puente. Si la administradora acepta el anuncio, saldrá en Publicaciones; si lo rechaza con motivo, no saldrá. No se ha contratado ni cobrado ningún servicio.','Consultar mi cuenta Canal Puente',cpCuentaUrl());setStatus('Solicitud de Usuario Cliente enviada a Administración: pendiente de revisión.');
+  form.hidden=true;showResult($('holder-result'),cpReenvio.resubmitted?'Solicitud reenviada a Administración':'Solicitud enviada a Administración',(cpReenvio.message+' ')+'Tu alta y tu anuncio quedan pendientes de revisión en Administración Canal Puente: la revisamos en un máximo de 12 horas. Si la administradora acepta el anuncio, saldrá en Publicaciones; si lo rechaza con motivo, no saldrá. No se ha contratado ni cobrado ningún servicio.','Consultar mi cuenta Canal Puente',cpCuentaUrl());setStatus('Solicitud de Usuario Cliente enviada a Administración: pendiente de revisión.');
  }catch(err){setStatus(err.message)}finally{button.disabled=false;form.dataset.cpSeguroOk=''}}
 async function submitSpecialist(e){e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]');button.disabled=true;setStatus('Guardando el perfil y los documentos privados en Supabase…');try{const user=await currentUser();
   const v=values(form);if(cpCheckId(v.identityType,v.identityNumber)===false)throw Error('Revisa el número y la letra de control.');v.registrationRequired=form.elements.registrationRequired.checked;v.requiresLicense=form.elements.requiresLicense.checked;
@@ -144,7 +143,7 @@ async function submitSpecialist(e){e.preventDefault();const form=e.currentTarget
   const {error}=await db.from('profiles').update(update).eq('id',user.id);if(error)throw error;
   for(const {file,kind}of uploads){const path=`${user.id}/${kind}.pdf`,{error:upError}=await db.storage.from('scp-specialist-documents').upload(path,file,{contentType:'application/pdf',upsert:true});if(upError)throw upError;const {error:metaError}=await db.from('specialist_documents').upsert({specialist_id:user.id,document_kind:kind,object_path:path,file_name:file.name,mime_type:'application/pdf',size_bytes:file.size},{onConflict:'specialist_id,document_kind'});if(metaError)throw metaError}
   const cpReenvioEsp=await cpApiPost('application-resubmit',{identityExpiry:v.cpCaducidad||''});
-  form.hidden=true;showResult($('specialist-result'),cpReenvioEsp.resubmitted?'Solicitud reenviada a Administración':'Solicitud de colaboración guardada',(cpReenvioEsp.message+' ')+'El expediente y las acreditaciones están guardados de forma privada. Canal Puente debe revisar y aprobar el perfil antes de que puedas publicar ofertas.','Consultar mi cuenta Canal Puente',cpCuentaUrl());setStatus('Solicitud de Usuario Especialista guardada.');
+  form.hidden=true;showResult($('specialist-result'),cpReenvioEsp.resubmitted?'Solicitud reenviada a Administración':'Solicitud de colaboración guardada',(cpReenvioEsp.message+' ')+'El expediente y las acreditaciones están guardados de forma privada. La solicitud queda pendiente de revisión: la revisamos en un máximo de 12 horas. Canal Puente debe revisar y aprobar el perfil antes de que puedas publicar ofertas.','Consultar mi cuenta Canal Puente',cpCuentaUrl());setStatus('Solicitud de Usuario Especialista guardada.');
  }catch(err){setStatus(err.message+' Si algún archivo ya se ha guardado, conserva los datos y vuelve a enviar los documentos pendientes.')}finally{button.disabled=false;form.dataset.cpSeguroOk=''}}
 
 function addLoginForm(parent){if(!parent||parent.querySelector('.lp-supabase-auth'))return;loginForm(parent,{mode:'login',redirect:true})}

@@ -7,9 +7,12 @@ const css = readFileSync('web/assets/lexpuente-registration.css', 'utf8');
 let fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
 // 1) Con sesión de otro perfil ya NO se sustituye el formulario por el bloque «otro perfil»
+//    y dentro del registro NO se habla de la sesión (orden de Aina, 2026-12-24 13:52):
+//    fuera el aviso «Tu sesión actual es de administración…» y cualquier texto de sesión.
 ok(!app.includes("showResult(auth,'La cuenta tiene otro perfil"), 'sigue el bloque de otro perfil tapando el registro');
-ok(app.includes('cp-role-notice'), 'falta el aviso pequeño de rol');
-ok(/profile\.role!==role\)\{[\s\S]{0,900}formX\.hidden=false/.test(app), 'el aviso de rol no muestra el formulario');
+ok(!app.includes('cp-role-notice'), 'sigue el aviso de rol/sesión dentro del registro');
+ok(!app.includes('Tu sesión actual'), 'sigue el texto «Tu sesión actual» en el registro');
+ok(/profile\.role!==role\)\{[\s\S]{0,900}formX\.hidden=false/.test(app), 'con otra cuenta abierta el formulario del rol elegido no se muestra');
 // 2) Sin sesión también se ve el formulario completo
 ok(app.includes('formLibre.hidden=false'), 'sin sesión el formulario sigue oculto');
 // 3) Logo único sobre banda verde oscura en ambos flujos

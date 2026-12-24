@@ -5,12 +5,14 @@ for(const x of ['fotoSolicitud','fotoOferta','foto-feed-sol-dental.jpg','foto-fe
   assert(pub.includes(x),x);
 for(const g of ['cp-solicitud-','cp-oferta-','cp-servicio-','cp-sector-','cp-ciudad-plataforma'])
   assert(!pub.includes(g),'fuera foto generada '+g);
-// Sin plazo de revision de 48 horas laborables en ningun JS
-for(const f of ['web/assets/lexpuente-registration.js','web/assets/lexpuente-portal.js']){
-  const js=fs.readFileSync(f,'utf8');
-  assert(!js.includes('48 horas laborables'),f);
-  assert(js.includes('sin plazo prometido')||js.includes('no tiene plazo prometido'),f);
-}
+// Sin plazo de revision de 48 horas laborables en ningun JS.
+// Registro: el plazo pasa a ser «máximo de 12 horas» (orden de Aina, 2026-12-24).
+const regJsDup=fs.readFileSync('web/assets/lexpuente-registration.js','utf8');
+assert(!regJsDup.includes('48 horas laborables'),'registro: 48 horas laborables');
+assert(regJsDup.includes('máximo de 12 horas'),'registro: falta el plazo de 12 horas');
+const portalJsDup=fs.readFileSync('web/assets/lexpuente-portal.js','utf8');
+assert(!portalJsDup.includes('48 horas laborables'),'portal: 48 horas laborables');
+assert(portalJsDup.includes('sin plazo prometido')||portalJsDup.includes('no tiene plazo prometido'),'portal: frase de plazo');
 // Duplicados por directorio fuera y redirects a la pagina unica
 const cfg=JSON.parse(fs.readFileSync('vercel.json','utf8'));
 const red=cfg.redirects.map(r=>r.source+'->'+r.destination);
