@@ -202,3 +202,55 @@ body.cp-luminoso main>header{
 body.cp-luminoso main>header h1{color:var(--cp-crema)}
 body.cp-luminoso main>header small{color:var(--cp-dorado);font-size:17px;letter-spacing:.08em;text-transform:uppercase}
 body.cp-luminoso main>header p{color:var(--cp-crema)}
+
+/* ---------- Áreas individuales: mismo sistema serio ----------
+   Las páginas de área traen su propio estilo en línea; estas
+   reglas lo llevan al sistema único sin tocar su cabezal. */
+body.cp-area header{box-shadow:none}
+body.cp-area .lp{border-radius:var(--cp-radio)}
+body.cp-area .hero{
+  background:var(--cp-verde-noche);
+  border-bottom:3px solid var(--cp-dorado);
+}
+body.cp-area .kicker,
+body.cp-area .catalog-entry .eyebrow,
+body.cp-area .catalog-entry .lex-pill,
+body.cp-area .catalog-entry .lex-offer-tag{font-size:16px}
+body.cp-area .service p,
+body.cp-area .intro p,
+body.cp-area .catalog-entry>p{font-size:19px;line-height:1.55}
+body.cp-area .service,
+body.cp-area .cta,
+body.cp-area .catalog-entry .catalog-item,
+body.cp-area .catalog-entry .lex-price-item,
+body.cp-area .catalog-entry .lex-detail,
+body.cp-area .catalog-entry .lex-tariff-group,
+body.cp-area .catalog-entry .lex-biz-grid article,
+body.cp-area .catalog-entry .lex-ngo-panels article,
+body.cp-area .catalog-entry .lex-biz-pricing,
+body.cp-area .catalog-entry .lex-ngo-animals{border-radius:12px;box-shadow:none}
+body.cp-area .back,
+body.cp-area .action,
+body.cp-area .otherlinks a,
+body.cp-area .catalog-entry .catalog-buttons a{
+  min-height:56px;font-size:19px;
+  display:inline-flex;align-items:center;
+}
+body.cp-area footer{font-size:17px}
+
+/* ---------- Contacto: tarjeta y canales al sistema serio ---------- */
+body.lp-contact-page main .contact-card{border-radius:12px;box-shadow:none}
+body.lp-contact-page main .contact-card label{font-size:16px}
+body.lp-contact-page main .contact-card input,
+body.lp-contact-page main .contact-card textarea{font-size:19px;min-height:56px;border-radius:10px}
+body.lp-contact-page main .contact p,
+body.lp-contact-page main .lp-social-section p{font-size:19px;line-height:1.55}
+body.lp-contact-page main .eyebrow{font-size:16px}
+body.lp-contact-page main button.cta{min-height:56px;font-size:19px;border-radius:var(--cp-radio)}
+body.lp-contact-page main .lex-page-breadcrumb{font-size:17px}
+body.lp-contact-page footer small{font-size:16px}
+
+/* ---------- Legales: letra de lectura seria y grande ---------- */
+body.cp-legal main p,body.cp-legal main li{font-size:19px;line-height:1.6}
+body.cp-legal main .muted{font-size:19px}
+body.cp-legal footer{font-size:17px}
