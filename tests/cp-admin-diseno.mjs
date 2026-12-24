@@ -1,0 +1,9 @@
+import fs from 'node:fs';import assert from 'node:assert';
+const h=fs.readFileSync(new URL('../web/administracion.html',import.meta.url),'utf8');
+const c=fs.readFileSync(new URL('../web/assets/cp-administracion-diseno.css',import.meta.url),'utf8');
+assert(h.includes('cp-administracion-diseno.css?v=20261224-admin-interior'));
+assert(c.includes('body.lp-access-layout main'));
+assert(c.includes('#002e2e')&&c.includes('#fff9e9')&&c.includes('#ffda8b'));
+assert(c.includes('font-size:20px')&&c.includes('min-height:64px'));
+assert(!c.includes('lex-organized-header')&&!c.toLowerCase().includes('carousel'));
+console.log('cp-admin-diseno ok');

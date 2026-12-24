@@ -1,0 +1,24 @@
+/* Administración interior: mismo mundo visual que la página actual.
+   Solo main: no toca cabezal ni carrusel. Letra grande y alto contraste. */
+body.lp-access-layout main{box-sizing:border-box;width:min(1180px,100%);margin:0 auto;padding:28px 18px 56px;background:#002e2e;color:#fff9e9;font-size:20px;line-height:1.55}
+body.lp-access-layout main *,body.lp-access-layout main *::before,body.lp-access-layout main *::after{box-sizing:border-box}
+body.lp-access-layout main .eyebrow{color:#ffda8b;font-size:18px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+body.lp-access-layout main h1{color:#fff9e9;font-size:clamp(42px,7vw,72px);line-height:1.05;margin:8px 0 18px}
+body.lp-access-layout main h2{color:#ffda8b;font-size:clamp(28px,4vw,38px);line-height:1.2}
+body.lp-access-layout main h3{color:#fff9e9;font-size:26px}
+body.lp-access-layout main p,body.lp-access-layout main li,body.lp-access-layout main label{font-size:20px;line-height:1.55}
+body.lp-access-layout main #portal-status{border:2px solid #ffda8b;border-radius:16px;padding:16px 20px;background:#063b3b;color:#fff9e9;font-weight:700}
+body.lp-access-layout main .notice,body.lp-access-layout main details.portal-admin-section,body.lp-access-layout main fieldset{border:2px solid rgba(255,218,139,.75);border-radius:20px;background:#063b3b;color:#fff9e9;padding:22px;margin:22px 0;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+body.lp-access-layout main details.portal-admin-section>summary{cursor:pointer;color:#ffda8b;font-size:26px;font-weight:900;line-height:1.3;padding:6px 0}
+body.lp-access-layout main input,body.lp-access-layout main select,body.lp-access-layout main textarea{width:100%;min-height:60px;margin-top:8px;border:3px solid #ffda8b;border-radius:14px;background:#fff;color:#002e2e;font-size:20px;line-height:1.4;padding:13px 16px}
+body.lp-access-layout main input[type=checkbox],body.lp-access-layout main input[type=radio]{width:30px;height:30px;min-height:30px;vertical-align:middle;accent-color:#ffda8b}
+body.lp-access-layout main button,body.lp-access-layout main .button{display:inline-flex;align-items:center;justify-content:center;min-height:64px;margin:10px 8px 10px 0;border:3px solid #ffda8b;border-radius:16px;background:#ffda8b;color:#002e2e;font-size:21px;font-weight:900;line-height:1.25;padding:14px 22px;text-decoration:none;cursor:pointer}
+body.lp-access-layout main button:hover,body.lp-access-layout main .button:hover{background:#fff9e9}
+body.lp-access-layout main button:focus-visible,body.lp-access-layout main .button:focus-visible,body.lp-access-layout main a:focus-visible,body.lp-access-layout main input:focus-visible,body.lp-access-layout main select:focus-visible,body.lp-access-layout main textarea:focus-visible,body.lp-access-layout main summary:focus-visible{outline:4px solid #fff;outline-offset:3px}
+body.lp-access-layout main a{color:#ffda8b;font-weight:800;text-underline-offset:4px}
+body.lp-access-layout main table{width:100%;border-collapse:collapse;font-size:19px}
+body.lp-access-layout main th,body.lp-access-layout main td{border:1px solid rgba(255,218,139,.65);padding:12px;text-align:left;vertical-align:top}
+body.lp-access-layout main th{background:#002e2e;color:#ffda8b}
+body.lp-access-layout main .portal-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;font-size:22px;font-weight:800}
+body.lp-access-layout main canvas{max-width:100%;background:#fff;border:3px solid #ffda8b;border-radius:16px}
+@media(max-width:640px){body.lp-access-layout main{padding:20px 12px 44px;font-size:19px}body.lp-access-layout main .notice,body.lp-access-layout main details.portal-admin-section,body.lp-access-layout main fieldset{padding:18px 14px}body.lp-access-layout main button,body.lp-access-layout main .button{width:100%;margin-right:0}}
