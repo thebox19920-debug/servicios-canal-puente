@@ -96,7 +96,7 @@ table{font-size:19px}
 <h1>Dra. Isabel Soler</h1>
 <p class="quien">Especialista de ejemplo · Dentista de implantes · Puente Dental · colegiación pendiente de revisión</p>
 <p>Tu base de datos seria en un solo puente: fichas, historia, agenda, planes, caja, tienda y reputación. Suscripción clara para todos los sectores y cero comisiones.</p>
-<ul class="perfil-resumen"><li><strong>⭐ 4,9</strong><span>mi reputación</span></li><li><strong>Plata</strong><span>mi nivel de ventas</span></li><li><strong>0 %</strong><span>comisiones</span></li></ul>
+<ul class="perfil-resumen"><li><strong>⭐ 4,9</strong><span>reputación de ejemplo</span></li><li><strong>Plata</strong><span>nivel de ejemplo</span></li><li><strong>0 %</strong><span>comisiones</span></li></ul>
 <label class="btn" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" for="input-foto-perfil" style="cursor:pointer">📷 Cambiar mi foto de perfil</label>
 <input id="input-foto-perfil" type="file" accept="image/*" class="oculto">
 <p class="estado" id="estado-foto"></p>
@@ -117,6 +117,18 @@ table{font-size:19px}
 <button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'">Cerrar sesión</button>
 </section>
 
+<section class="ruta-principal" aria-label="Empieza aquí">
+<p class="eyebrow">EMPIEZA AQUÍ</p><h2>Tu camino, paso a paso</h2>
+<p>Toca un paso. Una cosa cada vez.</p>
+<div class="ruta-pasos">
+<button type="button" class="ruta-paso" data-ruta-panel data-panel="ofertas"><span class="ruta-num">1</span>Publica tu oferta<small>Precio cerrado y normas claras.</small></button>
+<a class="ruta-paso" href="/publicaciones.html"><span class="ruta-num">2</span>Espera la revisión<small>Administración acepta o rechaza. Solo aceptado sale en Publicaciones.</small></a>
+<button type="button" class="ruta-paso" data-ruta-panel data-panel="ofertas"><span class="ruta-num">3</span>Solicita enviar tu oferta<small>Tu identidad sigue protegida. Decide el Titular.</small></button>
+<button type="button" class="ruta-paso" data-ruta-panel data-panel="espacio"><span class="ruta-num">4</span>Recibe el aviso de match<small>Solo cuando el Titular pague en custodia de prueba.</small></button>
+<button type="button" class="ruta-paso" data-ruta-panel data-panel="espacio"><span class="ruta-num">5</span>Entra al espacio compartido<small>Chat, citas y documentos tras el pago.</small></button>
+</div>
+<p class="ruta-estado">Ejemplo para probar: no hay dinero real. Identidad profesional y custodia real aún no están conectadas.</p>
+</section>
 <section class="circuito" aria-label="Tu circuito, en orden">
 <h2>Cómo funciona tu circuito en cinco pasos</h2>
 <p class="circuito-nota">Siempre los mismos cinco pasos, en este orden. Sin saltos.</p>
@@ -158,7 +170,7 @@ table{font-size:19px}
 <button class="btn granate" type="submit">Publicar mi primera oferta</button>
 <p class="estado" id="estado-oferta"></p></form>
 <div class="card oculto" id="oferta-publicada"><h3>⏳ Tu primera oferta está guardada y pendiente en Administración</h3><p id="oferta-resumen"></p>
-<p>Al completar esta primera venta dentro, se desbloquea publicar visitas y sumas nivel de ventas, reputación y tienda más barata.</p></div>
+<p>Al completar esta primera venta dentro, se desbloquea publicar visitas y sumas nivel de ventas y reputación.</p></div>
 <div class="card" style="margin-top:22px"><h3>💛 Anuncios compatibles: solicita enviar tu oferta</h3>
 <p>Puedes <strong>solicitar enviar tu oferta</strong> a un anuncio compatible, pero <strong>no decides tú: decide el titular, que es quien paga</strong>. Tu solicitud le llega a su bandeja «Alguien te ha solicitado match» con tu identidad protegida y tu precio. Solo si él toca «Solicitar match» y paga en custodia se activa el match, se revelan los datos y se abre el espacio compartido. Sin su pago, no hay datos ni match.</p>
 <div style="border-top:1px solid #002e2e33;padding-top:14px">

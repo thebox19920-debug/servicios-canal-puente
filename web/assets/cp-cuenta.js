@@ -1,7 +1,7 @@
 // Cuenta Canal Puente: navegación por secciones y acciones de prueba.
-document.querySelectorAll('nav.menu button').forEach(function(b){
+document.querySelectorAll('nav.menu button,[data-ruta-panel]').forEach(function(b){
   b.addEventListener('click',function(){
-    document.querySelectorAll('nav.menu button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    document.querySelectorAll('nav.menu button,[data-ruta-panel]').forEach(function(x){x.setAttribute('aria-pressed','false')});
     b.setAttribute('aria-pressed','true');
     document.querySelectorAll('section.panel').forEach(function(s){s.classList.remove('activo')});
     var p=document.getElementById(b.dataset.panel); if(p){p.classList.add('activo');p.scrollIntoView({behavior:'smooth',block:'start'});}
@@ -24,7 +24,7 @@ document.querySelectorAll('.estrellas').forEach(function(caja){
 var inc=document.getElementById('incidencia-form');
 if(inc){inc.addEventListener('submit',function(e){e.preventDefault();decir('estado-incidencia','Incidencia registrada. El dinero queda en custodia, sin liberar, hasta revisarla. Te avisaremos de cada paso.');inc.reset();});}
 var cita=document.getElementById('cita-form');
-if(cita){cita.addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('cita-que').value,c=document.getElementById('cita-cuando').value;var li=document.createElement('li');li.textContent=q+' — '+c;document.getElementById('lista-citas').appendChild(li);decir('estado-cita','Cita añadida a tu agenda y aviso programado.');cita.reset();});}
+if(cita){cita.addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('cita-que').value,c=document.getElementById('cita-cuando').value;var li=document.createElement('li');li.textContent=q+' — '+c;document.getElementById('lista-citas').appendChild(li);decir('estado-cita','Cita añadida a tu agenda. Los avisos al móvil aún no están conectados.');cita.reset();});}
 // Contador 24 horas de coincidencias
 var cuenta=document.getElementById('contador-24h');
 if(cuenta){var fin=Date.now()+23*3600*1000+59*60000;setInterval(function(){var r=Math.max(0,fin-Date.now());var h=Math.floor(r/3600000),m=Math.floor(r%3600000/60000),s=Math.floor(r%60000/1000);cuenta.textContent=h+' h '+m+' min '+s+' s para elegiros';},1000);}
