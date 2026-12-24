@@ -1,6 +1,4 @@
 import { portalApi } from '../worker/portal.mjs';
-import { marketApi } from '../worker/marketplace.mjs';
-import { ensureModuleASchema } from '../worker/module-a-schema.mjs';
 import { adminUnlocked } from '../worker/admin-access.mjs';
 import { portalContext, sendWebResponse, syncAdminProfile, configResponse } from './_portal-runtime.js';
 import { cpSafeRoute, cpContactLeak } from './_cp-security.js';
@@ -45,7 +43,7 @@ export default async function handler(req, res) {
         try {
           const offs = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND o.expires_at>now() AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified AND NOT p.is_canary ORDER BY o.created_at DESC LIMIT 100").all()).results;
           for (const o of offs) { if (contactoEnTexto(o.sector + ' ' + o.service_title + ' ' + o.city)) continue; items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at }); }
-        } catch {}
+        } catch { return sendWebResponse(new Response(JSON.stringify({ error: 'Publicaciones no está disponible ahora. Vuelve a intentarlo en unos minutos.' }), { status: 502, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res); }
         // Una sola fuente de verdad: Supabase. La tabla antigua no sale en Publicaciones.
         return sendWebResponse(new Response(JSON.stringify({ items, visibility: 'Solo anuncios aceptados en Administración Canal Puente.' }), {
           status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
@@ -56,17 +54,6 @@ export default async function handler(req, res) {
         status: 409,
         headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
       }), res);
-      const marketUrl = new URL(context.request.url);
-      marketUrl.pathname = '/api/marketplace/' + marketPath;
-      marketUrl.searchParams.delete('__scp_market');
-      const method = context.request.method;
-      const marketRequest = new Request(marketUrl, {
-        method,
-        headers: context.request.headers,
-        ...(method === 'GET' || method === 'HEAD' ? {} : { body: await context.request.arrayBuffer() })
-      });
-      await ensureModuleASchema(context.env.DB);
-      return sendWebResponse(await marketApi(marketRequest, context.env), res);
     }
     const path = url.searchParams.get('__scp_path') || '';
     if (!/^admin\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/i.test(path)) {
@@ -87,7 +74,6 @@ export default async function handler(req, res) {
       if (!/^[0-9a-f-]{36}$/i.test(id) || !['PUBLISHED', 'REJECTED', 'PAUSED'].includes(status)) return deny(400, 'Anuncio o decisión no válidos.');
       if (status === 'REJECTED' && !reason) return deny(400, 'Escribe el motivo del rechazo: queda registrado y el anuncio no sale.');
       const db = context.env.DB;
-      try { await db.prepare("ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS admin_review_note TEXT NOT NULL DEFAULT ''").run(); } catch {}
       const found = await db.prepare('SELECT r.id,r.sector,r.status,r.budget_cents,r.paused_by,r.service_title,r.description,r.city,p.approval_status AS owner_status,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.id=?').bind(id).first();
       if (!found) return deny(404, 'Ese anuncio no existe.');
       if (status === 'PUBLISHED' && !found.budget_cents) return deny(409, 'Falta el presupuesto cerrado: no puede salir en inicio sin precio.');

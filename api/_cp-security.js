@@ -88,6 +88,19 @@ const DDL = [
    end $$`,
   `update public.scp_marketplace_cases set scp_fee_cents=0, specialist_price_cents=total_price_cents where scp_fee_cents<>0`,
   `alter table public.service_requests alter column share_with_verified set default false`,
+  // Perfiles: solo propio o Administración (antes solo constaba en schema obsoleto).
+  `alter table public.profiles enable row level security`,
+  `drop policy if exists profiles_read_self_or_admin on public.profiles`,
+  `create policy profiles_read_self_or_admin on public.profiles for select to authenticated
+     using (id=(select auth.uid()) or (select public.is_scp_admin()))`,
+  `drop policy if exists profiles_update_self on public.profiles`,
+  `create policy profiles_update_self on public.profiles for update to authenticated
+     using (id=(select auth.uid()) and role in ('TITULAR'::public.scp_user_role,'ESPECIALISTA'::public.scp_user_role))
+     with check (id=(select auth.uid()) and role in ('TITULAR'::public.scp_user_role,'ESPECIALISTA'::public.scp_user_role))`,
+  `revoke all on public.profiles from anon`,
+  `revoke insert, update, delete on public.profiles from authenticated`,
+  `grant select on public.profiles to authenticated`,
+  `grant update (display_name,first_name,last_name,phone,contact_preference,identity_type,address,profession,college,college_number,registration_required,business_name,legal_name,tax_id,business_address,business_activity,sector,license_number,requires_license,profile_data) on public.profiles to authenticated`,
   `drop policy if exists events_read_participants_or_admin on public.service_order_events`,
   `create policy events_read_participants_or_admin on public.service_order_events for select to authenticated
      using ((select public.is_scp_admin()) or (event_type <> 'ADMIN_NOTE' and exists (
@@ -269,6 +282,19 @@ const DDL = [
      using (bucket_id='scp-specialist-documents' and (storage.foldername(name))[1]=(select auth.uid())::text)
      with check (bucket_id='scp-specialist-documents' and (storage.foldername(name))[1]=(select auth.uid())::text)`,
   // Incidencia antes del pago: la nota no la lee la otra parte (solo Administración).
+  // Perfiles: solo propio o Administración (antes solo constaba en schema obsoleto).
+  `alter table public.profiles enable row level security`,
+  `drop policy if exists profiles_read_self_or_admin on public.profiles`,
+  `create policy profiles_read_self_or_admin on public.profiles for select to authenticated
+     using (id=(select auth.uid()) or (select public.is_scp_admin()))`,
+  `drop policy if exists profiles_update_self on public.profiles`,
+  `create policy profiles_update_self on public.profiles for update to authenticated
+     using (id=(select auth.uid()) and role in ('TITULAR'::public.scp_user_role,'ESPECIALISTA'::public.scp_user_role))
+     with check (id=(select auth.uid()) and role in ('TITULAR'::public.scp_user_role,'ESPECIALISTA'::public.scp_user_role))`,
+  `revoke all on public.profiles from anon`,
+  `revoke insert, update, delete on public.profiles from authenticated`,
+  `grant select on public.profiles to authenticated`,
+  `grant update (display_name,first_name,last_name,phone,contact_preference,identity_type,address,profession,college,college_number,registration_required,business_name,legal_name,tax_id,business_address,business_activity,sector,license_number,requires_license,profile_data) on public.profiles to authenticated`,
   `drop policy if exists events_read_participants_or_admin on public.service_order_events`,
   `create policy events_read_participants_or_admin on public.service_order_events for select to authenticated
      using ((select public.is_scp_admin()) or (event_type <> 'ADMIN_NOTE' and exists (

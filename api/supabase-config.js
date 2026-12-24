@@ -14,19 +14,20 @@ res.setHeader('Cache-Control','no-store');res.setHeader('X-Robots-Tag','noindex,
 const generic={ok:true,estado:'pedido',mensaje:'Pedido recibido. Si ese correo es el de tu cuenta de administradora, te llegará un enlace seguro. Revisa también correo no deseado o spam.'};
 if(req.method!=='POST'||!req.headers['content-type']?.startsWith('application/json'))return res.status(405).json({ok:false,estado:'metodo',mensaje:'No se pudo pedir el enlace.'});
 const email=String(req.body?.email||'').trim().toLowerCase();
-const hitKey=email+'|'+String(req.headers['x-forwarded-for']||'').split(',')[0];const lastHit=recoveryHits.get(hitKey)||0;if(Date.now()-lastHit<600000)return res.status(429).json({ok:false,estado:'limite',mensaje:'Ya se pidió un enlace hace poco. Revisa tu correo y espera 10 minutos antes de pedir otro.'});recoveryHits.set(hitKey,Date.now());
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return res.status(400).json({ok:false,estado:'correo',mensaje:'Escribe primero el correo de tu cuenta de administradora.'});
+const hitKey='recovery:'+createHash('sha256').update(email+'|'+String(req.headers['x-forwarded-for']||'').split(',')[0].trim()).digest('hex');
+let pool=null;
+if(process.env.SUPABASE_DB_URL){try{pool=new Pool({connectionString:process.env.SUPABASE_DB_URL,max:1,connectionTimeoutMillis:4000,ssl:{rejectUnauthorized:false}});const windowId=Math.floor(Date.now()/600000);const hit=await pool.query('insert into public.portal_admin_attempts (actor_id,window_id,attempts) values ($1,$2,1) on conflict (actor_id) do update set attempts=case when public.portal_admin_attempts.window_id=$2 then public.portal_admin_attempts.attempts+1 else 1 end,window_id=$2 returning attempts',[hitKey,windowId]);if(Number(hit.rows[0]?.attempts||0)>1){await pool.end().catch(()=>{});return res.status(429).json({ok:false,estado:'limite',mensaje:'Ya se pidió un enlace hace poco. Revisa tu correo y espera 10 minutos antes de pedir otro.'})}}catch{if(pool)await pool.end().catch(()=>{});pool=null}}
+if(!pool){const lastHit=recoveryHits.get(hitKey)||0;if(Date.now()-lastHit<600000)return res.status(429).json({ok:false,estado:'limite',mensaje:'Ya se pidió un enlace hace poco. Revisa tu correo y espera 10 minutos antes de pedir otro.'});if(recoveryHits.size>1000)recoveryHits.clear();recoveryHits.set(hitKey,Date.now())}
 const url=(process.env.SUPABASE_URL||'').replace(/\/$/,''),anon=process.env.SUPABASE_ANON_KEY||'',service=process.env.SUPABASE_SERVICE_ROLE_KEY||'';
-if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!anon||!service){console.error('cp_recovery_config_missing');return res.status(503).json({ok:false,estado:'servidor',mensaje:'La recuperación no está conectada en el servidor. Avísame y lo arreglo.'})}
+if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!anon||!service){console.error('cp_recovery_config_missing');if(pool)await pool.end().catch(()=>{});return res.status(503).json({ok:false,estado:'servidor',mensaje:'La recuperación no está conectada en el servidor. Avísame y lo arreglo.'})}
 const serviceHeaders={apikey:service,Authorization:'Bearer '+service};
 const founderEmails=new Set(String(process.env.SCP_FOUNDER_ADMIN_EMAILS||process.env.SCP_FOUNDER_ADMIN_EMAIL||'thebox19920@gmail.com,thebox1992@gmail.com').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean));
 const isFounder=founderEmails.has(email);
-let pool=null;
 try{
- let profiles=[],profilesStatus=0,adminHint='';
- if(process.env.SUPABASE_DB_URL){
-  pool=new Pool({connectionString:process.env.SUPABASE_DB_URL,max:1,connectionTimeoutMillis:4000,ssl:{rejectUnauthorized:false}});
-  try{const result=await pool.query('select id,email,role,approval_status from public.profiles where lower(email)=lower($1) limit 1',[email]);profiles=result.rows;profilesStatus=200;if(!profiles.length){const admins=await pool.query("select email from public.profiles where role::text='ADMIN' and approval_status::text in ('APPROVED','APROBADO') order by created_at limit 1");const adminEmail=String(admins.rows[0]?.email||'').toLowerCase();if(adminEmail.includes('@')){const [name,domain]=adminEmail.split('@');adminHint=name.slice(0,2)+'***@'+domain}}}catch{profilesStatus=503}
+ let profiles=[],profilesStatus=0;
+ if(pool){
+  try{const result=await pool.query('select id,email,role,approval_status from public.profiles where lower(email)=lower($1) limit 1',[email]);profiles=result.rows;profilesStatus=200}catch{profilesStatus=503}
  }
  const profilesResponse={ok:profilesStatus===200,status:profilesStatus};
  const adminProfile=Array.isArray(profiles)?profiles.find(p=>String(p.email||'').trim().toLowerCase()===email):null;const adminMatch=!!adminProfile&&String(adminProfile.role||'').toUpperCase()==='ADMIN'&&['APPROVED','APROBADO'].includes(String(adminProfile.approval_status||'').toUpperCase());
