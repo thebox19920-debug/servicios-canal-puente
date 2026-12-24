@@ -838,8 +838,9 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       db.prepare('SELECT id,title,starts_at,place,is_test,created_at FROM order_appointments WHERE order_id=? ORDER BY starts_at').bind(order.id).all(),
       db.prepare('SELECT id,title,note,is_test,created_at FROM order_documents WHERE order_id=? ORDER BY created_at').bind(order.id).all()
     ]);
+    const safeMessages = messages.results.map(m => contactLeak(m.body) ? { ...m, body: 'Mensaje oculto por el chat vigilado: contenía datos de contacto o identidad.' } : m);
     return json(200, { ok: true, isTest: !['HELD_IN_ESCROW','RELEASED'].includes(order.financial_status),
-      messages: messages.results, appointments: appointments.results, documents: documents.results });
+      messages: safeMessages, appointments: appointments.results, documents: documents.results });
   }
   if (['order-message','order-appointment','order-document'].includes(marketPath)) {
     const order = await orderForMe(input.orderId);
@@ -849,7 +850,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     if (marketPath === 'order-message') {
       const body = String(input.body || '').trim().slice(0, 2000);
       if (!body) return json(400, { error: 'Escribe un mensaje.' });
-      const prev = (await db.prepare('SELECT body FROM order_messages WHERE order_id=? AND author_id=? ORDER BY created_at DESC LIMIT 3').bind(order.id, context.user.id).all()).results.map(r => r.body).join(' ');
+      const prev = (await db.prepare('SELECT body FROM order_messages WHERE order_id=? ORDER BY created_at DESC LIMIT 10').bind(order.id).all()).results.map(r => r.body).join(' ');
       if (contactLeak(body) || contactLeak(prev + ' ' + body)) return json(400, { error: 'Chat vigilado: no compartas teléfono, correo, WhatsApp ni redes. Todo queda dentro de Canal Puente.' });
       await db.prepare('INSERT INTO order_messages(order_id,author_id,author_role,body,is_test) VALUES(?,?,?,?,?)')
         .bind(order.id, context.user.id, me.role, body, isTest).run();

@@ -204,20 +204,20 @@ Presupuesto del titular: <strong>700–1.100 €</strong> · Zona: Barcelona · 
 <button class="btn granate" id="btn-codigo-cliente">Comprobar código y abrir historia</button>
 <p class="estado" id="estado-codigo-cliente"></p>
 <h3>🚨 Urgencia sin el paciente presente</h3>
-<p>Si es una urgencia de verdad y el paciente no puede estar, puedes abrir solo su resumen vital (alergias y medicación), nunca su historia entera. Escribe el motivo: queda registrado con fecha y hora, al paciente le llega un aviso a su móvil y Canal Puente lo revisa.</p>
+<p>Si es una urgencia de verdad y el paciente no puede estar, puedes abrir solo su resumen vital (alergias y medicación), nunca su historia entera. Escribe el motivo: queda registrado con fecha y hora, queda registrado en su cuenta y Canal Puente lo revisa (el aviso al móvil todavía no está conectado).</p>
 <label>Motivo de la urgencia<input id="motivo-urgencia" placeholder="Ej.: reacción alérgica en el sillón"></label>
 <button class="btn" id="btn-urgencia">Abrir solo el resumen vital por urgencia</button>
 <p class="estado" id="estado-urgencia"></p></div>
 <div class="tabla-scroll"><table><tr><th>Cliente</th><th>Tratamiento</th><th>Estado</th><th></th></tr>
-<tr><td>Cliente A</td><td>Implante, fase 2</td><td>En garantía, probando el diente</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: historia, radiografías, plan, presupuesto y documentos del Cliente A.">Abrir ficha</button></td></tr>
-<tr><td>Cliente B</td><td>Higiene y revisión</td><td>Terminado, liberar a las 48 h</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: historia y plan del Cliente B.">Abrir ficha</button></td></tr>
-<tr><td>Cliente C</td><td>Ortodoncia, plan mensual</td><td>Plan en curso</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="Ficha abierta: plan y pagos del Cliente C.">Abrir ficha</button></td></tr></table></div>
+<tr><td>Cliente A</td><td>Implante, fase 2</td><td>En garantía, probando el diente</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="EJEMPLO: así se vería la ficha abierta del Cliente A. Todavía no se abre ninguna ficha real.">Abrir ficha</button></td></tr>
+<tr><td>Cliente B</td><td>Higiene y revisión</td><td>Terminado, liberar a las 48 h</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="EJEMPLO: así se vería la ficha abierta del Cliente B. Todavía no se abre ninguna ficha real.">Abrir ficha</button></td></tr>
+<tr><td>Cliente C</td><td>Ortodoncia, plan mensual</td><td>Plan en curso</td><td><button class="btn" data-accion="estado-ficha" data-mensaje="EJEMPLO: así se vería la ficha abierta del Cliente C. Todavía no se abre ninguna ficha real.">Abrir ficha</button></td></tr></table></div>
 <p class="estado" id="estado-ficha"></p>
 <div class="grid">
 <div class="card"><h3>Planes y presupuestos</h3><p>Presupuesto cerrado antes de empezar, con versiones conservadas.</p>
-<button class="btn" data-accion="estado-plan" data-mensaje="Nuevo plan creado y listo para compartir en el espacio compartido.">Crear plan</button><p class="estado" id="estado-plan"></p></div>
-<div class="card"><h3>Documentos</h3><p>Consentimientos, garantías y Laboratorios Puente conectados.</p>
-<button class="btn" data-accion="estado-docs" data-mensaje="Documentos y pedidos a laboratorio guardados en cada ficha.">Ver documentos</button><p class="estado" id="estado-docs"></p></div>
+<button class="btn" data-accion="estado-plan" data-mensaje="EJEMPLO: así se vería un plan nuevo listo para compartir. Todavía no se crea ningún plan real.">Crear plan</button><p class="estado" id="estado-plan"></p></div>
+<div class="card"><h3>Documentos</h3><p>Consentimientos, garantías y Laboratorios Puente: próximamente, todavía sin proveedor firmado.</p>
+<button class="btn" data-accion="estado-docs" data-mensaje="EJEMPLO: así se verían los documentos guardados en cada ficha. Todavía no se guarda ningún documento real.">Ver documentos</button><p class="estado" id="estado-docs"></p></div>
 </div>
 <div class="regla"><h3>📄 Presupuesto obligatorio tras cada visita</h3>
 <p style="font-size:20px">Por protocolo le dices al paciente todo lo que tiene —aunque haya venido por un blanqueamiento: caries, puente, brackets y derivaciones— y le haces presupuesto. <strong>Ese presupuesto lo subes obligatoriamente a Canal Puente</strong>, entero, antes de tratar nada nuevo.</p>

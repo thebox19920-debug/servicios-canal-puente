@@ -588,7 +588,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <section class="panel" id="historia"><h2><span class="seccion-num">5</span>Mi historia</h2>
 <p class="grande" style="font-size:24px">Tú ves solo lo tuyo, con máxima confidencialidad.</p>
 <div class="candado"><h3>🔒 Tu historia solo se abre dentro, con tu Tarjeta Canal Puente</h3>
-<p>En cada visita, el especialista solo puede abrir tu historia escaneando el QR de tu Tarjeta Canal Puente o con el código de visita que te llega a tu móvil en esa visita y tú le enseñas. Sin ti presente y sin tu código de esa visita, no se abre: ni radiografías, ni tratamientos, ni documentos. El código cambia cada 60 segundos y caduca, así que una foto vieja no sirve. Tú controlas quién entra.</p><p>🚨 <strong>Urgencia de verdad:</strong> si no puedes estar presente, el especialista puede abrir solo tu resumen vital (alergias y medicación) desde dentro de Canal Puente, escribiendo el motivo. Queda registrado con fecha y hora, queda registrado en tu cuenta (aviso al móvil todavía no conectado) y Canal Puente lo revisa. Nunca tu historia entera sin ti.</p>
+<p>En cada visita, el especialista solo puede abrir tu historia escaneando el QR de tu Tarjeta Canal Puente o con el código de visita que ves en tu tarjeta en esa visita y se lo enseñas. Sin ti presente y sin tu código de esa visita, no se abre: ni radiografías, ni tratamientos, ni documentos. El código cambia cada 60 segundos y caduca, así que una foto vieja no sirve. Tú controlas quién entra.</p><p>🚨 <strong>Urgencia de verdad:</strong> si no puedes estar presente, el especialista puede abrir solo tu resumen vital (alergias y medicación) desde dentro de Canal Puente, escribiendo el motivo. Queda registrado con fecha y hora, queda registrado en tu cuenta (aviso al móvil todavía no conectado) y Canal Puente lo revisa. Nunca tu historia entera sin ti.</p>
 <label>Tu código de visita de ahora (está en tu tarjeta, cambia cada 60 segundos)<input id="codigo-historia" inputmode="numeric" placeholder="6 números"></label>
 <button class="btn granate" id="btn-abrir-historia">Abrir mi historia con mi código</button>
 <p class="estado" id="estado-historia"></p></div>
@@ -612,7 +612,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p style="font-size:20px">María García López · Antigüedad: <strong>8 meses</strong> · Servicios dentro: <strong>6</strong> · Puntos: <strong>1.240</strong></p>
 <p style="font-size:20px">🛡️ Sin escudo, tu devolución de hoy: <strong style="color:#ffda8b">50 %</strong> · Con escudo: <strong style="color:#ffda8b">100 %</strong></p>
 <p>Tu código de visita de ahora: <strong id="codigo-visita-actual" style="font-size:34px;color:#ffda8b;letter-spacing:3px">······</strong><br><span id="codigo-caduca">Cambia cada 60 segundos y caduca: una foto vieja no abre nada.</span></p>
-</div><div><div class="qr-real" id="qr-real" role="img" aria-label="Código QR real de tu Tarjeta Canal Puente: el especialista lo escanea en la visita para abrir tu historia solo contigo presente"></div><p class="qr-pie">QR real de tu tarjeta<br>El especialista lo escanea en la visita</p></div></div>
+</div><div><div class="qr-real" id="qr-real" role="img" aria-label="Código QR de ejemplo de tu Tarjeta Canal Puente: el especialista lo escanea en la visita para abrir tu historia solo contigo presente"></div><p class="qr-pie">QR de ejemplo de tu tarjeta<br>El especialista lo escanea en la visita</p></div></div>
 <p>Progreso a Oro: 1.240 de 2.000 puntos</p><div class="progreso"><i style="width:62%"></i></div></div>
 <div class="niveles">
 <div class="nivel-card"><h3>🥉 Bronce</h3><p>Al entrar: escudo orientativo 7 €/mes (sin cobro todavía), garantía estándar y tu historia protegida dentro.</p></div>
@@ -682,7 +682,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <li><strong>Confirmas tu presupuesto:</strong> el especialista debe subir a Canal Puente todo presupuesto que te dé en la visita. Tú confirmas en tu móvil si es todo el presupuesto que te dieron. Si te dieron otro mayor fuera, lo denuncias: eso es doble presupuesto y se sanciona.</li>
 <li><strong>Denunciar paga más que picar:</strong> si te ofrecen un descuento por hacerlo fuera y lo denuncias con el presupuesto, ganas +500 puntos, subida de nivel más cerca y escudo gratis durante 3 meses. Chivar te sale más rentable que picar.</li>
 <li><strong>Fuera no sale más barato:</strong> el especialista no puede ofrecerte fuera un precio más barato que dentro para el mismo servicio.</li>
-<li><strong>Tu historia, solo contigo presente:</strong> solo se abre dentro escaneando el QR de tu Tarjeta Canal Puente o con el código de visita que te llega a tu móvil en esa visita. El código cambia cada 60 segundos y caduca. Sin ti y sin tu código, no se abre. En una urgencia sin ti, solo tu resumen vital, con motivo registrado y aviso a tu móvil.</li>
+<li><strong>Tu historia, solo contigo presente:</strong> solo se abre dentro escaneando el QR de tu Tarjeta Canal Puente o con el código de visita que ves en tu tarjeta en esa visita. El código cambia cada 60 segundos y caduca. Sin ti y sin tu código, no se abre. En una urgencia sin ti, solo tu resumen vital, con motivo registrado y aviso a tu móvil.</li>
 <li><strong>Segunda opinión, solo dentro:</strong> en incidencias serias con mediación; la paga el culpable.</li>
 <li><strong>Cierre confirmado por ti:</strong> al terminar, el especialista sube la prueba del resultado y tú confirmas el cierre en tu móvil. El dinero no se libera hasta tu confirmación y hasta pasar la garantía completa del servicio; nunca por fases.</li>
 <li><strong>Termómetro de retorno:</strong> si los clientes de un especialista siguen volviendo dentro de Canal Puente, ese especialista sube en el buscador y en tus perfiles sugeridos. Si sus clientes desaparecen, baja poco a poco. Sin acusar ni espiar a nadie: solo cuenta quién vuelve dentro.</li>
@@ -1113,7 +1113,7 @@ document.getElementById('btn-cambiar-cita').addEventListener('click',function(){
   t.focus();t.scrollIntoView({behavior:'smooth',block:'center'});
   decir('estado-cita','Mensaje preparado en el chat: revísalo y pulsa Enviar. La nueva cita la confirma tu especialista.');
 });
-// Tarjeta: QR real escaneable y código de visita que rota cada 60 segundos
+// Tarjeta: QR de ejemplo escaneable y código de visita que rota cada 60 segundos
 function pintarTarjeta(){
   var qr=qrcode(0,'M');
   qr.addData(CPTarjeta.contenidoQR());

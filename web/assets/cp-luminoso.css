@@ -71,3 +71,20 @@ body.cp-luminoso dialog .matchpanel,body.cp-luminoso dialog .panel,body.cp-lumin
 /* Publicaciones: botones y filtros claros con letra oscura, nunca oscuro sobre oscuro. */
 body.cp-luminoso main button:not(.cta),body.cp-luminoso main select{background:#fff!important;color:#002e2e!important;border:2px solid #002e2e!important}
 body.cp-luminoso main button[aria-pressed="true"],body.cp-luminoso main .filtro-activo{background:#ffda8b!important;color:#002e2e!important}
+
+/* Tramo 2026-12-24: fondos oscuros fuera de la lista blanca quedaban con texto oscuro encima. */
+body.cp-luminoso main .lp-form-section,body.cp-luminoso main .lp-security-note,
+body.cp-luminoso main .lp-result-card,body.cp-luminoso main .lp-login-explainer,
+body.cp-luminoso main .nivel-card.actual,body.cp-luminoso main .solicitud-match,
+body.cp-luminoso main .aviso,body.cp-luminoso main .ruta-estado{background:#fff!important;color:#002e2e!important}
+body.cp-luminoso main .lp-form-section *,body.cp-luminoso main .lp-security-note *,
+body.cp-luminoso main .lp-result-card *,body.cp-luminoso main .lp-login-explainer *,
+body.cp-luminoso main .nivel-card.actual *,body.cp-luminoso main .solicitud-match *{color:#002e2e!important}
+body.cp-luminoso main .msg.ella,body.cp-luminoso main .movil .noti{background:#eef6f2!important;color:#002e2e!important}
+body.cp-luminoso main .orbit{background:#ffda8b!important;color:#002e2e!important}
+body.cp-luminoso main .scp-market__eyebrow,body.cp-luminoso main .scp-market__status{color:#7a5a00!important;font-size:17px!important}
+body.cp-luminoso main .scp-market__stages li,body.cp-luminoso main .scp-market__muted{font-size:17px!important}
+body.cp-luminoso main .end,body.cp-luminoso main .mid{font-size:18px!important}
+body.cp-luminoso .lp-legal-footer{font-size:17px!important}
+body.cp-luminoso .lp-legal-footer a{color:#7a5a00!important}
+body.cp-luminoso header .logo small,body.cp-luminoso footer a{color:#7a5a00!important}

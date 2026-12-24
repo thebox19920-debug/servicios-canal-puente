@@ -1,15 +1,17 @@
 import {createHash,timingSafeEqual} from 'node:crypto'
 import {Pool} from 'pg'
 const recoveryHits=new Map();
+const clientIp=req=>String(req.headers['x-real-ip']||'').trim()||String(req.headers['x-forwarded-for']||'').split(',').map(x=>x.trim()).filter(Boolean).pop()||'';
 async function adminRecovery(req,res){
 res.setHeader('Cache-Control','no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');
 const generic={ok:true,estado:'pedido',mensaje:'Pedido recibido. Si ese correo es el de tu cuenta de administradora, te llegará un enlace seguro. Revisa también correo no deseado o spam.'};
 if(req.method!=='POST'||!req.headers['content-type']?.startsWith('application/json'))return res.status(405).json({ok:false,estado:'metodo',mensaje:'No se pudo pedir el enlace.'});
+const originA=String(req.headers.origin||'');if(originA&&originA!=='https://servicios-canal-puente-pi.vercel.app'&&!originA.startsWith('https://servicios-canal-puente-'))return res.status(403).json({ok:false,estado:'origen',mensaje:'Solicitud no permitida.'});
 const email=String(req.body?.email||'').trim().toLowerCase();
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return res.status(400).json({ok:false,estado:'correo',mensaje:'Escribe primero el correo de tu cuenta de administradora.'});
-const hitKey='recovery:'+createHash('sha256').update(email+'|'+String(req.headers['x-forwarded-for']||'').split(',')[0].trim()).digest('hex');
+const clientIpA=clientIp(req);const hitKey='recovery:'+createHash('sha256').update(email+'|'+clientIpA).digest('hex');const ipKey='recovery-ip:'+createHash('sha256').update(clientIpA).digest('hex');
 let pool=null;
-if(process.env.SUPABASE_DB_URL){try{pool=new Pool({connectionString:process.env.SUPABASE_DB_URL,max:1,connectionTimeoutMillis:4000,ssl:{rejectUnauthorized:false}});const windowId=Math.floor(Date.now()/600000);const hit=await pool.query('insert into public.portal_admin_attempts (actor_id,window_id,attempts) values ($1,$2,1) on conflict (actor_id) do update set attempts=case when public.portal_admin_attempts.window_id=$2 then public.portal_admin_attempts.attempts+1 else 1 end,window_id=$2 returning attempts',[hitKey,windowId]);if(Number(hit.rows[0]?.attempts||0)>1){await pool.end().catch(()=>{});return res.status(429).json({ok:false,estado:'limite',mensaje:'Ya se pidió un enlace hace poco. Revisa tu correo y espera 10 minutos antes de pedir otro.'})}}catch{if(pool)await pool.end().catch(()=>{});pool=null}}
+if(process.env.SUPABASE_DB_URL){try{pool=new Pool({connectionString:process.env.SUPABASE_DB_URL,max:1,connectionTimeoutMillis:4000,ssl:{rejectUnauthorized:false}});const windowId=Math.floor(Date.now()/600000);const hit=await pool.query('insert into public.portal_admin_attempts (actor_id,window_id,attempts) values ($1,$2,1) on conflict (actor_id) do update set attempts=case when public.portal_admin_attempts.window_id=$2 then public.portal_admin_attempts.attempts+1 else 1 end,window_id=$2 returning attempts',[hitKey,windowId]);const ipHit=await pool.query('insert into public.portal_admin_attempts (actor_id,window_id,attempts) values ($1,$2,1) on conflict (actor_id) do update set attempts=case when public.portal_admin_attempts.window_id=$2 then public.portal_admin_attempts.attempts+1 else 1 end,window_id=$2 returning attempts',[ipKey,windowId]);if(Number(hit.rows[0]?.attempts||0)>1||Number(ipHit.rows[0]?.attempts||0)>5){await pool.end().catch(()=>{});return res.status(429).json({ok:false,estado:'limite',mensaje:'Ya se pidió un enlace hace poco. Revisa tu correo y espera 10 minutos antes de pedir otro.'})}}catch{if(pool)await pool.end().catch(()=>{});pool=null}}
 if(!pool){const lastHit=recoveryHits.get(hitKey)||0;if(Date.now()-lastHit<600000)return res.status(429).json({ok:false,estado:'limite',mensaje:'Ya se pidió un enlace hace poco. Revisa tu correo y espera 10 minutos antes de pedir otro.'});if(recoveryHits.size>1000)recoveryHits.clear();recoveryHits.set(hitKey,Date.now())}
 const url=(process.env.SUPABASE_URL||'').replace(/\/$/,''),anon=process.env.SUPABASE_ANON_KEY||'',service=process.env.SUPABASE_SERVICE_ROLE_KEY||'';
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!anon||!service){console.error('cp_recovery_config_missing');if(pool)await pool.end().catch(()=>{});return res.status(503).json({ok:false,estado:'servidor',mensaje:'La recuperación no está conectada en el servidor. Avísame y lo arreglo.'})}
@@ -37,7 +39,7 @@ try{
  }
  let confirmed=!!(authUser?.email_confirmed_at||authUser?.confirmed_at);
  console.log('cp_recovery_check',JSON.stringify({adminMatch,authUser:!!authUser,confirmed,authStatus,profilesStatus:profilesResponse.status,isFounder}));
- if(authStatus>=500||(!profilesResponse.ok&&!authUser&&!isFounder))return res.status(502).json({ok:false,estado:'servidor_'+profilesResponse.status+'_'+authStatus,mensaje:'No se pudo comprobar tu cuenta en Supabase. Avísame y lo arreglo.'});
+ if(authStatus>=500||(!profilesResponse.ok&&!authUser&&!isFounder))return res.status(502).json({ok:false,estado:'servidor',mensaje:'No se pudo comprobar tu cuenta en Supabase. Avísame y lo arreglo.'});
  const redirect='https://servicios-canal-puente-pi.vercel.app/butaina/';
  if(isFounder){
   let invited=false;
@@ -86,7 +88,7 @@ if(req.method!=='POST'||!req.headers['content-type']?.startsWith('application/js
 const origin=String(req.headers.origin||'');if(origin&&origin!=='https://servicios-canal-puente-pi.vercel.app'&&!origin.startsWith('https://servicios-canal-puente-'))return res.status(403).json({ok:false,estado:'origen',mensaje:'Solicitud no permitida.'});
 const email=String(req.body?.email||'').trim().toLowerCase();
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return res.status(400).json({ok:false,estado:'correo',mensaje:'Escribe el correo de tu cuenta para enviarte el enlace.'});
-const ip=String(req.headers['x-forwarded-for']||'').split(',')[0].trim();
+const ip=clientIp(req);
 let pool=null;
 try{
  if(process.env.SUPABASE_DB_URL){pool=new Pool({connectionString:process.env.SUPABASE_DB_URL,max:1,connectionTimeoutMillis:4000,ssl:{rejectUnauthorized:false}});const windowId=Math.floor(Date.now()/600000);

@@ -185,14 +185,22 @@ function privateBucket(url, service, db) {
   };
 }
 
+function bodyLimitFor(req) {
+  // La ruta de documentos de Administración admite base64 grande; el resto, el tope del portal de archivos (8 MB).
+  return String(req.url || '').includes('subir-documento') ? 14_000_000 : 9_000_000;
+}
 async function incomingBytes(req) {
+  const limit = bodyLimitFor(req);
+  const declared = Number(req.headers?.['content-length'] || 0);
+  if (declared > limit) { const e = new Error('body-too-large'); e.status = 413; throw e; }
   if (req.body !== undefined && req.body !== null) {
-    if (Buffer.isBuffer(req.body) || req.body instanceof Uint8Array) return Buffer.from(req.body);
-    if (typeof req.body === 'string') return Buffer.from(req.body);
-    return Buffer.from(JSON.stringify(req.body));
+    const buf = Buffer.isBuffer(req.body) || req.body instanceof Uint8Array ? Buffer.from(req.body)
+      : Buffer.from(typeof req.body === 'string' ? req.body : JSON.stringify(req.body));
+    if (buf.length > limit) { const e = new Error('body-too-large'); e.status = 413; throw e; }
+    return buf;
   }
-  const chunks = [];
-  for await (const chunk of req) chunks.push(Buffer.from(chunk));
+  const chunks = []; let total = 0;
+  for await (const chunk of req) { const b = Buffer.from(chunk); total += b.length; if (total > limit) { const e = new Error('body-too-large'); e.status = 413; throw e; } chunks.push(b); }
   return Buffer.concat(chunks);
 }
 
@@ -272,7 +280,9 @@ export async function portalContext(req, { allowNoSession = false } = {}) {
     headers.set('oai-authenticated-user-id', user.id);
     headers.set('oai-authenticated-user-email', email);
   }
-  const bytes = await incomingBytes(req);
+  let bytes;
+  try { bytes = await incomingBytes(req); }
+  catch (error) { if (error?.status === 413) return { response: json(413, { error: 'Solicitud demasiado grande.' }) }; throw error; }
   const request = webRequest(req, headers, bytes);
   for (const [name, value] of headers.entries()) {
     if (name === 'oai-authenticated-user-id' || name === 'oai-authenticated-user-email') request.headers.set(name, value);

@@ -36,7 +36,7 @@ async function testAccountsApi(req,env){
  try{
  if(path==='/api/test-accounts/login'&&req.method==='POST'){
  const input=await testBody(req,2048),username=String(input.username||'').trim().toUpperCase(),password=String(input.password||'');
- const actor='test-login:'+await testMAC(env,req.headers.get('CF-Connecting-IP')||'unknown'),windowId=Math.floor(Date.now()/900000);
+ const actor='test-login:'+await testMAC(env,(req.headers.get('x-real-ip')||String(req.headers.get('X-Forwarded-For')||'').split(',').map(x=>x.trim()).filter(Boolean).pop()||'unknown')),windowId=Math.floor(Date.now()/900000);
  await env.DB.prepare('INSERT INTO portal_admin_attempts(actor_id,window_id,attempts) VALUES (?,?,1) ON CONFLICT(actor_id) DO UPDATE SET attempts=CASE WHEN window_id=excluded.window_id THEN attempts+1 ELSE 1 END,window_id=excluded.window_id').bind(actor,windowId).run();
  const attempts=await env.DB.prepare('SELECT attempts FROM portal_admin_attempts WHERE actor_id=?').bind(actor).first();if(attempts?.attempts>10)return testJSON({error:'Demasiados intentos. Espera 15 minutos.'},429);
  const userActor='test-login-user:'+await testMAC(env,username),userWindow=Math.floor(Date.now()/900000);
