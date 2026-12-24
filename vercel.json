@@ -64,6 +64,271 @@
       "source": "/instalar",
       "destination": "/instalar.html",
       "permanent": false
+    },
+    {
+      "source": "/agenda",
+      "destination": "/agenda.html",
+      "permanent": false
+    },
+    {
+      "source": "/agenda/",
+      "destination": "/agenda.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas-de-actividad",
+      "destination": "/areas-de-actividad.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas-de-actividad/",
+      "destination": "/areas-de-actividad.html",
+      "permanent": false
+    },
+    {
+      "source": "/contacto",
+      "destination": "/contacto.html",
+      "permanent": false
+    },
+    {
+      "source": "/contacto/",
+      "destination": "/contacto.html",
+      "permanent": false
+    },
+    {
+      "source": "/introduccion",
+      "destination": "/introduccion.html",
+      "permanent": false
+    },
+    {
+      "source": "/introduccion/",
+      "destination": "/introduccion.html",
+      "permanent": false
+    },
+    {
+      "source": "/nuestro-valor",
+      "destination": "/nuestro-valor.html",
+      "permanent": false
+    },
+    {
+      "source": "/nuestro-valor/",
+      "destination": "/nuestro-valor.html",
+      "permanent": false
+    },
+    {
+      "source": "/presentacion",
+      "destination": "/presentacion.html",
+      "permanent": false
+    },
+    {
+      "source": "/presentacion/",
+      "destination": "/presentacion.html",
+      "permanent": false
+    },
+    {
+      "source": "/quienes-somos",
+      "destination": "/quienes-somos.html",
+      "permanent": false
+    },
+    {
+      "source": "/quienes-somos/",
+      "destination": "/quienes-somos.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios",
+      "destination": "/servicios.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/",
+      "destination": "/servicios.html",
+      "permanent": false
+    },
+    {
+      "source": "/tienda",
+      "destination": "/tienda.html",
+      "permanent": false
+    },
+    {
+      "source": "/tienda/",
+      "destination": "/tienda.html",
+      "permanent": false
+    },
+    {
+      "source": "/asociacion",
+      "destination": "/asociacion.html",
+      "permanent": false
+    },
+    {
+      "source": "/asociacion/",
+      "destination": "/asociacion.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/academia",
+      "destination": "/areas/academia.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/academia/",
+      "destination": "/areas/academia.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/animales",
+      "destination": "/areas/animales.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/animales/",
+      "destination": "/areas/animales.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/tramites",
+      "destination": "/areas/tramites.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/tramites/",
+      "destination": "/areas/tramites.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/vivienda",
+      "destination": "/areas/vivienda.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/vivienda/",
+      "destination": "/areas/vivienda.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/comunica",
+      "destination": "/comunica.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/comunica/",
+      "destination": "/comunica.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/sanidad",
+      "destination": "/areas/sanidad.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/sanidad/",
+      "destination": "/areas/sanidad.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/bienestar",
+      "destination": "/areas/sanidad.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas/bienestar/",
+      "destination": "/areas/sanidad.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/acompanamiento-presencial-interpretacion",
+      "destination": "/servicios/acompanamiento-presencial-interpretacion.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/acompanamiento-presencial-interpretacion/",
+      "destination": "/servicios/acompanamiento-presencial-interpretacion.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/analisis-documental",
+      "destination": "/servicios/analisis-documental.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/analisis-documental/",
+      "destination": "/servicios/analisis-documental.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/citas-previas-asistencia-digital",
+      "destination": "/servicios/citas-previas-asistencia-digital.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/citas-previas-asistencia-digital/",
+      "destination": "/servicios/citas-previas-asistencia-digital.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/coordinacion-profesionales-especializados",
+      "destination": "/servicios/coordinacion-profesionales-especializados.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/coordinacion-profesionales-especializados/",
+      "destination": "/servicios/coordinacion-profesionales-especializados.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/preparacion-expedientes-completos",
+      "destination": "/servicios/preparacion-expedientes-completos.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/preparacion-expedientes-completos/",
+      "destination": "/servicios/preparacion-expedientes-completos.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/redaccion-escritos-comunicaciones",
+      "destination": "/servicios/redaccion-escritos-comunicaciones.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/redaccion-escritos-comunicaciones/",
+      "destination": "/servicios/redaccion-escritos-comunicaciones.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/solicitudes-tramites-administrativos",
+      "destination": "/servicios/solicitudes-tramites-administrativos.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios/solicitudes-tramites-administrativos/",
+      "destination": "/servicios/solicitudes-tramites-administrativos.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios_catalogo_anterior",
+      "destination": "/areas-de-actividad.html",
+      "permanent": false
+    },
+    {
+      "source": "/servicios_catalogo_anterior/",
+      "destination": "/areas-de-actividad.html",
+      "permanent": false
+    },
+    {
+      "source": "/comprobar-version",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/comprobar-version/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/comprobar-version.html",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [
