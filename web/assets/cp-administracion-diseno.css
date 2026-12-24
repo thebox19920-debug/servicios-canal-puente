@@ -125,3 +125,52 @@ body.lp-access-layout main details.portal-admin-section{border-top:10px solid #f
 @media(max-width:640px){.cp-puente-luz{gap:8px;font-size:17px}.cp-puente-luz span{padding:8px 12px}.cp-puente-luz b{font-size:34px}
 .cp-alta-botones button{min-height:104px}.cp-alta-icono{flex-basis:62px;width:62px;height:62px;font-size:34px}
 .cp-nav-icono{font-size:42px}}
+
+/* === CENTRO DE MANDO 2026-12-24 noche: elegante de verdad ===
+   Oscuro verde petróleo, cristal, dorado fino. Nada de bloques crema
+   ni colores arcoíris. Claridad: número, icono y una frase por zona. */
+body.lp-access-layout{background:radial-gradient(1000px 520px at 50% -160px,rgba(255,218,139,.20),transparent 60%),radial-gradient(800px 600px at 100% 30%,rgba(0,120,120,.35),transparent 60%),linear-gradient(180deg,#003333,#002424 55%,#001a1a) fixed,#002424}
+body.lp-access-layout main{width:min(1080px,100%);padding-top:28px}
+body.lp-access-layout main .cp-admin-logo{width:min(300px,70vw)}
+body.lp-access-layout main .eyebrow{color:#ffda8b;letter-spacing:.42em;font-size:15px}
+body.lp-access-layout main h1{font-size:clamp(38px,6vw,62px);letter-spacing:.01em}
+body.lp-access-layout main .cp-admin-intro{font-size:23px;color:#e9f2ee;font-weight:600}
+.cp-puente-luz{margin-top:26px}
+.cp-puente-luz span{background:rgba(255,249,233,.06);border:1px solid rgba(255,218,139,.55);color:#fff9e9;backdrop-filter:blur(6px)}
+body.lp-access-layout main #portal-status{background:rgba(255,249,233,.07);border:1px solid rgba(255,218,139,.55);box-shadow:none;font-size:19px}
+/* Tarjetas oscuras de cristal con filo dorado */
+body.lp-access-layout main .notice,body.lp-access-layout main details.portal-admin-section,body.lp-access-layout main fieldset{background:linear-gradient(165deg,rgba(255,249,233,.09),rgba(255,249,233,.04));border:1px solid rgba(255,218,139,.38);border-top:1px solid rgba(255,218,139,.38);border-radius:28px;color:#fff9e9;box-shadow:0 24px 54px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,249,233,.14);backdrop-filter:blur(8px)}
+body.lp-access-layout main h2,body.lp-access-layout main h3{color:#ffda8b;font-family:"DM Sans",Arial,sans-serif;font-weight:900;letter-spacing:.01em}
+body.lp-access-layout main details.portal-admin-section>summary{color:#fff9e9;font-family:"DM Sans",Arial,sans-serif;font-weight:900;border-bottom:1px solid rgba(255,218,139,.28)}
+body.lp-access-layout main details.portal-admin-section>summary::after{color:#ffda8b}
+#solicitudes,#scp-marketplace-admin,#personas{border-top-color:rgba(255,218,139,.38)}
+body.lp-access-layout main p,body.lp-access-layout main li,body.lp-access-layout main label{color:#f2f7f4}
+body.lp-access-layout main a{color:#ffda8b}
+body.lp-access-layout main .cp-admin-ayuda{background:rgba(255,218,139,.14);color:#fff9e9;border-left-color:#ffda8b}
+/* Alta: la estrella, dos puertas grandes */
+body.lp-access-layout main .cp-alta-directa{background:linear-gradient(155deg,rgba(255,218,139,.20),rgba(255,249,233,.06) 55%);border:2px solid #ffda8b;box-shadow:0 0 44px rgba(255,218,139,.22),0 30px 64px rgba(0,0,0,.45)}
+body.lp-access-layout main .cp-alta-directa h2::before{content:""}
+.cp-alta-icono{background:rgba(0,36,36,.55);box-shadow:0 0 0 2px rgba(255,218,139,.8)}
+body.lp-access-layout main button.cp-alta-especialista{background:linear-gradient(145deg,#0a5c5c,#003b3b);color:#fff9e9;border:2px solid #ffda8b}
+body.lp-access-layout main button.cp-alta-titular-btn{background:linear-gradient(145deg,#ffe9b0,#f0bd45);color:#002424;border:2px solid #ffe9b0}
+/* Mapa: 5 puertas oscuras iguales, sin arcoíris */
+.cp-admin-nav{gap:14px}
+.cp-admin-nav a{background:linear-gradient(165deg,rgba(255,249,233,.10),rgba(255,249,233,.04));border:1px solid rgba(255,218,139,.42);border-top:1px solid rgba(255,218,139,.42);color:#fff9e9;box-shadow:0 18px 40px rgba(0,0,0,.4);backdrop-filter:blur(8px)}
+.cp-admin-nav a::before{display:none}
+.cp-admin-nav a:hover{border-color:#ffda8b;box-shadow:0 22px 46px rgba(0,0,0,.48),0 0 26px rgba(255,218,139,.20)}
+.cp-admin-nav strong{background:#ffda8b;color:#002424;box-shadow:none}
+.cp-admin-nav span{color:#fff9e9}
+.cp-admin-nav small{color:#cfe0da}
+/* Leyenda y acciones oscuras */
+.cp-leyenda>div,.cp-acciones>div{background:rgba(255,249,233,.06);border:1px solid rgba(255,218,139,.34);border-top:1px solid rgba(255,218,139,.34);color:#fff9e9;box-shadow:none}
+.cp-acciones strong{color:#ffda8b}
+.cp-chip--espera{background:transparent;color:#ffda8b;border-color:#ffda8b}
+/* Ejemplos: oscuros con borde dorado discontinuo */
+.cp-ejemplo{background:rgba(0,36,36,.55);border:2px dashed rgba(255,218,139,.75);color:#fff9e9;box-shadow:none}
+.cp-ejemplo h4,.cp-ejemplo p{color:#fff9e9}
+/* Botones y métricas */
+body.lp-access-layout main button,body.lp-access-layout main .button{background:linear-gradient(180deg,#ffe9b0,#f5c451);border-color:#ffe9b0;color:#002424;box-shadow:0 12px 28px rgba(0,0,0,.38)}
+.portal-metrics>div{background:rgba(0,36,36,.6);border:1px solid rgba(255,218,139,.5)}
+body.lp-access-layout main table{background:rgba(255,249,233,.96);color:#002424}
+body.lp-access-layout main td{color:#002424}
+@media(max-width:640px){.cp-admin-nav{grid-template-columns:1fr 1fr}.cp-admin-nav a:last-child{grid-column:1/-1}}

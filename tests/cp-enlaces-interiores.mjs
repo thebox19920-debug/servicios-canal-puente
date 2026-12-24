@@ -1,0 +1,10 @@
+import fs from 'node:fs';import assert from 'node:assert';
+const v=JSON.parse(fs.readFileSync('vercel.json','utf8'));
+const red=new Set(v.redirects.map(r=>r.source));
+assert(red.has('/areas/')&&red.has('/instalar'),'enlaces interiores sin destino');
+assert(fs.existsSync('web/instalar.html')&&fs.existsSync('web/areas-de-actividad.html'));
+const admin=fs.readFileSync('web/administracion.html','utf8');
+assert(admin.includes('centro-mando'),'admin sin diseno nuevo');
+const css=fs.readFileSync('web/assets/cp-administracion-diseno.css','utf8');
+assert(css.includes('CENTRO DE MANDO'),'css centro de mando');
+console.log('ok enlaces y centro de mando');

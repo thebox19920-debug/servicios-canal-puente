@@ -49,6 +49,21 @@
       "source": "/planes",
       "destination": "/planes.html",
       "permanent": false
+    },
+    {
+      "source": "/areas/",
+      "destination": "/areas-de-actividad.html",
+      "permanent": false
+    },
+    {
+      "source": "/areas",
+      "destination": "/areas-de-actividad.html",
+      "permanent": false
+    },
+    {
+      "source": "/instalar",
+      "destination": "/instalar.html",
+      "permanent": false
     }
   ],
   "rewrites": [
