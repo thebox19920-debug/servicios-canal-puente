@@ -80,7 +80,13 @@ const DDL = [
          add constraint scp_marketplace_cases_fee_zero_check check (scp_fee_cents = 0);
      end if;
    end $$`,
-  `update public.scp_marketplace_cases set scp_fee_cents=0, specialist_price_cents=total_price_cents where scp_fee_cents<>0`
+  `update public.scp_marketplace_cases set scp_fee_cents=0, specialist_price_cents=total_price_cents where scp_fee_cents<>0`,
+  `alter table public.service_requests alter column share_with_verified set default false`,
+  `drop policy if exists events_read_participants_or_admin on public.service_order_events`,
+  `create policy events_read_participants_or_admin on public.service_order_events for select to authenticated
+     using ((select public.is_scp_admin()) or (event_type <> 'ADMIN_NOTE' and exists (
+       select 1 from public.service_orders o where o.id = order_id and
+       (o.titular_id = (select auth.uid()) or o.specialist_id = (select auth.uid())))))`
 ];
 
 const FUNCTIONS = [

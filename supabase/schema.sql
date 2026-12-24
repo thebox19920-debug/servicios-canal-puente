@@ -75,7 +75,7 @@ create table if not exists public.service_requests (
   postal_code text not null default '',
   budget_cents bigint,
   currency char(3) not null default 'EUR',
-  share_with_verified boolean not null default true,
+  share_with_verified boolean not null default false,
   status public.scp_listing_status not null default 'DRAFT',
   response_due_at timestamptz,
   created_at timestamptz not null default now(),
@@ -552,8 +552,9 @@ create policy orders_read_admin on public.service_orders for select to authentic
   using ((select public.is_scp_admin()));
 drop policy if exists events_read_participants_or_admin on public.service_order_events;
 create policy events_read_participants_or_admin on public.service_order_events for select to authenticated
-  using (exists (select 1 from public.service_orders o where o.id = order_id and
-    (o.titular_id = (select auth.uid()) or o.specialist_id = (select auth.uid()) or (select public.is_scp_admin()))));
+  using ((select public.is_scp_admin()) or (event_type <> 'ADMIN_NOTE' and exists (
+    select 1 from public.service_orders o where o.id = order_id and
+    (o.titular_id = (select auth.uid()) or o.specialist_id = (select auth.uid())))));
 drop policy if exists documents_read_owner_or_admin on public.specialist_documents;
 create policy documents_read_owner_or_admin on public.specialist_documents for select to authenticated
   using (specialist_id = (select auth.uid()) or (select public.is_scp_admin()));

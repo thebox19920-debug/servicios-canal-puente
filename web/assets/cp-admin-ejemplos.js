@@ -26,10 +26,10 @@
       <p><strong>${esc(x.rol || x.quien)}</strong></p>
       <p>${esc(x.detalle || x.precio)}</p>
       ${botones ? `<div class="cp-ejemplo-botones">
-        <button type="button" data-accion="✅ Alta de ejemplo: entraría">✅ Dar de alta</button>
-        <button type="button" data-accion="🚫 Denegado de ejemplo: no entraría">🚫 Denegar</button>
-        <button type="button" data-accion="⬇️ Baja de ejemplo: saldría">⬇️ Dar de baja</button>
-        <button type="button" data-accion="⛔ Bloqueo de ejemplo: fuera sin volver">⛔ Bloquear</button>
+        <button type="button" data-accion="✅ Alta de ejemplo: entraría">✅ Dar de alta (ejemplo)</button>
+        <button type="button" data-accion="🚫 Denegado de ejemplo: no entraría">🚫 Denegar (ejemplo)</button>
+        <button type="button" data-accion="⬇️ Baja de ejemplo: saldría">⬇️ Dar de baja (ejemplo)</button>
+        <button type="button" data-accion="⛔ Bloqueo de ejemplo: fuera sin volver">⛔ Bloquear (ejemplo)</button>
       </div><p class="cp-ejemplo-resultado" role="status" aria-live="polite"></p>` : ''}
     </article>`;
   }

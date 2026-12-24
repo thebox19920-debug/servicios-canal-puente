@@ -69,7 +69,7 @@
 </form>
 <section id="portal-real-registration-result" class="notice" hidden tabindex="-1" aria-live="polite"></section>
 <form id="cp-alta-titular" class="notice cp-ficha cp-ficha-titular" hidden>
-<div class="cp-ficha-cabecera"><span class="cp-ficha-icono" aria-hidden="true">🙋</span><div><p class="cp-paso">FICHA EQUIVALENTE</p><h3>Alta de Titular</h3><p>Busca un servicio. Completa en orden: <strong>1 persona · 2 contacto · 3 qué busca · 4 normas</strong>.</p></div></div>
+<div class="cp-ficha-cabecera"><span class="cp-ficha-icono" aria-hidden="true">🙋</span><div><p class="cp-paso">FICHA EQUIVALENTE</p><h3>Alta de Titular</h3><p>Busca un servicio. Completa en orden: <strong>1 persona · 2 contacto · 3 qué busca · 4 identidad · 5 normas</strong>. Su identidad queda pendiente de revisión: nadie queda verificado automáticamente.</p></div></div>
 <fieldset><legend>1. Persona Titular</legend>
 <label>Nombre<input name="firstName" required maxlength="80" autocomplete="given-name"></label>
 <label>Apellidos<input name="lastName" required maxlength="120" autocomplete="family-name"></label>
@@ -83,7 +83,11 @@
 <label>Servicio o sector que busca<select name="interestArea"><option value="">Elige un sector</option><option value="salud">Odontología y medicina privada</option><option value="tramites">Derecho y trámites</option><option value="academia">Academia</option><option value="vivienda">Vivienda e inmobiliaria</option><option value="bienestar">Bienestar</option><option value="otros">Otro servicio</option></select></label>
 <label>Zona donde busca el servicio<input name="serviceLocation" maxlength="120" placeholder="Ciudad o barrio"></label>
 <label>Qué necesita, en pocas palabras<textarea name="requestSummary" maxlength="1000" rows="4" placeholder="Ejemplo: busca implante dental en Barcelona"></textarea></label></fieldset>
-<fieldset><legend>4. Normas de la casa</legend>
+<fieldset><legend>4. Identidad (revisión de Administración)</legend>
+<label>Tipo de documento<select name="identityType"><option value="">Elige</option><option>DNI</option><option>NIE</option><option>Pasaporte</option><option>Otro documento oficial</option></select></label>
+<label>Caducidad del documento<input name="identityExpiry" type="date"></label>
+<p>No escribas aquí el número completo del documento. Anverso, reverso y selfie llegan por el registro seguro; en alta directa quedan pendientes de revisión.</p></fieldset>
+<fieldset><legend>5. Normas de la casa</legend>
 <label class="cp-check"><input name="rulesAccepted" type="checkbox" required> La persona acepta las normas de Canal Puente y la privacidad.</label>
 <p>Al guardar, su cuenta nace aprobada y le llega un correo para poner su contraseña. No tiene que registrarse antes.</p></fieldset>
 <button type="submit" class="cp-boton-final">✅ Dar de alta al Titular</button>

@@ -21,7 +21,7 @@ assert(app.includes("k.startsWith('cp')")&&app.includes('identidadEstado'));
 // Ficha Especialista protagonista y primera; Titular equivalente completa
 assert(h.indexOf('id="portal-invite"')<h.indexOf('id="solicitudes"'));
 assert(h.indexOf('Alta de Especialista')<h.indexOf('Alta de Titular'));
-for(const x of ['FICHA PRINCIPAL','1. Persona responsable del negocio','2. Datos del negocio','4. Documentación del negocio','FICHA EQUIVALENTE','1. Persona Titular','2. Contacto','3. Qué busca','4. Normas de la casa'])assert(h.includes(x),x);
+for(const x of ['FICHA PRINCIPAL','1. Persona responsable del negocio','2. Datos del negocio','4. Documentación del negocio','FICHA EQUIVALENTE','1. Persona Titular','2. Contacto','3. Qué busca','5. Normas de la casa'])assert(h.includes(x),x);
 assert(!h.includes('<form id="portal-invite" class="notice" hidden>'));
 assert(tit.includes('interestArea')&&api.includes('requestSummary'));
 // Acciones claras y ejemplos separados

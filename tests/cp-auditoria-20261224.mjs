@@ -28,7 +28,7 @@ assert.ok(security.includes("financial_status IN ('HELD_IN_ESCROW','RELEASED')")
 assert.ok(!security.includes('public_name FROM specialist_offers'));
 assert.ok(app.includes("cpApi('safe-offers')") && app.includes("cpApi('safe-requests')"));
 assert.ok(app.includes("cpApi('my-orders')") && app.includes("cpApi('admin/data')"));
-assert.ok(app.includes('share_with_verified:true'));
+assert.ok(app.includes("share_with_verified:v.requestShare==='on'"));
 assert.ok(portal.includes("share_with_verified=CASE WHEN ?='PUBLISHED' THEN true"));
 assert.ok(portal.includes('No lo convierto en Titular'));
 assert.ok(registro.includes('subirDocumentosIdentidad'));

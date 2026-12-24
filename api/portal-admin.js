@@ -35,7 +35,7 @@ export default async function handler(req, res) {
       if (publicFeed) {
         const db = context.env.DB, items = [];
         try {
-          const reqs = (await db.prepare("SELECT id,sector,service_title,description,city,budget_cents,created_at FROM service_requests WHERE status='PUBLISHED' ORDER BY created_at DESC LIMIT 100").all()).results;
+          const reqs = (await db.prepare("SELECT id,sector,service_title,description,city,budget_cents,created_at FROM service_requests WHERE status='PUBLISHED' AND share_with_verified ORDER BY created_at DESC LIMIT 100").all()).results;
           for (const r of reqs) items.push({ id: r.id, kind: 'demand', title: r.service_title, sector: r.sector, city: r.city, details: r.description, priceCents: r.budget_cents, createdAt: r.created_at });
         } catch {}
         try {
@@ -105,15 +105,23 @@ export default async function handler(req, res) {
       for (const [key, max] of [['firstName',80],['lastName',120],['address',300],['contactPreference',40],['interestArea',80],['serviceLocation',120],['requestSummary',1000]])
         extra[key] = String(input?.[key] || '').trim().slice(0, max);
       extra.rulesAccepted = input?.rulesAccepted === true;
+      extra.identidadEstado = 'pendiente_revision';
+      extra.identityType = String(input?.identityType || '').trim().slice(0, 40);
+      extra.identityExpiry = String(input?.identityExpiry || '').trim().slice(0, 20);
       if (!name || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return deny(400, 'Escribe nombre, correo y teléfono del Titular.');
+      if (input?.rulesAccepted !== true) return deny(400, 'La persona debe aceptar las normas de Canal Puente y la privacidad antes del alta.');
       const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
       const existingUrl = new URL(context.config.url + '/rest/v1/profiles');
       existingUrl.searchParams.set('select', 'role,approval_status');
       existingUrl.searchParams.set('email', 'eq.' + email);
       existingUrl.searchParams.set('limit', '1');
       const existingRes = await fetch(existingUrl, { headers: serviceHeaders, cache: 'no-store' });
-      const existingRows = existingRes.ok ? await existingRes.json().catch(() => []) : [];
+      if (!existingRes.ok) return deny(502, 'No pude comprobar si ese correo ya existe. No he dado de alta a nadie.');
+      const existingRows = await existingRes.json().catch(() => []);
       const existingRole = existingRows[0]?.role || '';
+      if (existingRole === 'TITULAR' && existingRows[0]?.approval_status && existingRows[0].approval_status !== 'APPROVED') {
+        return deny(409, 'Ese Titular ya existe y no está aprobado (puede estar suspendido o pendiente). No lo reactivo sin que lo decidas en Solicitudes.');
+      }
       if (existingRole && existingRole !== 'TITULAR') {
         return deny(409, 'Ese correo ya es de un ' + (existingRole === 'ESPECIALISTA' ? 'Especialista' : 'perfil de Administración') + '. No lo convierto en Titular para no pisar su cuenta. Usa otro correo o decide primero su baja.');
       }

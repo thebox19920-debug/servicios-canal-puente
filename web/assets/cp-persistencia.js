@@ -43,10 +43,10 @@
       var btnNuevo=document.getElementById('btn-nuevo');
       if(!btnNuevo||document.getElementById(a.id))return;
       var art=document.createElement('article');art.className='ad';art.id=a.id;
-      art.innerHTML='<div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio verificado</span></div>'
+      art.innerHTML='<div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio de ejemplo · pendiente de revisión</span></div>'
         +'<div class="row"><small>Solicitud de servicio</small><span class="muted"></span></div>'
         +'<div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div>'
-        +'<div><small>Publicado por</small><br><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad comprobada · Anuncio verificado</div></div></div>'
+        +'<div><small>Publicado por</small><br><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad pendiente de revisión · Anuncio de ejemplo</div></div></div>'
         +'<h3></h3><p class="desc">Anuncio recién publicado desde tu cuenta. Tú marcas tu precio, tu disponibilidad y tus normas.</p>'
         +'<p class="meta">Presencial · Presupuesto: <strong></strong></p>'
         +'<div class="details"><div><small>Día y hora preferentes</small><span></span></div></div>'
@@ -54,7 +54,7 @@
         +'<div class="acciones"><button class="btn" data-alternar="'+a.id+'">Desactivar anuncio</button></div>'
         +'<p class="estado" id="estado-'+a.id.replace('ad-','')+'"></p>';
       art.querySelectorAll('.row .muted')[1].textContent=
-        (a.sector&&a.sector!=='Anuncio verificado')?a.sector:'';
+        (a.sector&&a.sector!=='Anuncio de ejemplo · pendiente de revisión')?a.sector:'';
       art.querySelector('h3').textContent=a.titulo||'';
       art.querySelector('.meta strong').textContent=a.precio||'';
       art.querySelector('.details span').textContent=a.dispo||'';
@@ -141,9 +141,9 @@
     ponerEstado('estado-tras-visita',d2.estadoTrasVisita);
     ponerEstado('estado-firma-titular',d2.estadoFirmaTitular);
     if(d2.escudoActivo){
-      ponerEstado('estado-suscripcion','🛡️ Tu escudo Canal Puente: ACTIVO · 5,50 €/mes con tu nivel Plata. Sirve para todos los sectores.');
+      ponerEstado('estado-suscripcion','🛡️ Tu escudo Canal Puente: ACTIVO · 7 €/mes de ejemplo, precio aún por cerrar con tu nivel Plata. Sirve para todos los sectores.');
       ponerEstado('estado-escudo','Escudo activado. Con incidencia verificada, devolución del 100 %.');
-      ponerEstado('aviso-escudo','🛡️ Tu escudo está activo: 5,50 €/mes con tu nivel Plata, se renueva el día 1.');
+      ponerEstado('aviso-escudo','🛡️ Tu escudo está activo: 7 €/mes de ejemplo, precio aún por cerrar con tu nivel Plata, se renueva el día 1.');
       var bs=document.getElementById('btn-suscribir');
       if(bs){bs.textContent='✓ Escudo activo';bs.disabled=true;}
     }
@@ -194,7 +194,7 @@
       formInc.addEventListener('submit',function(ev){
         ev.preventDefault();
         var ta2=formInc.querySelector('textarea');
-        ponerEstado('estado-incidencia','✅ Incidencia abierta y registrada. El dinero queda retenido en custodia sin liberarse hasta revisarla con pruebas de ambas partes: corrección, cambio de especialista o devolución.');
+        ponerEstado('estado-incidencia','EJEMPLO: incidencia anotada solo en este navegador. No se ha enviado ni se ha retenido dinero real.');
         var d3=leer(CLAVE2)||{};d3.incidenciaTexto=ta2?ta2.value:'';
         d3.estadoIncidencia=textoEstado('estado-incidencia');guardar(CLAVE2,d3);
       });

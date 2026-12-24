@@ -9,7 +9,7 @@ document.querySelectorAll('nav.menu button,[data-ruta-panel]').forEach(function(
 });
 function decir(id,texto){var e=document.getElementById(id);if(e)e.textContent=texto;}
 document.querySelectorAll('[data-accion]').forEach(function(b){
-  b.addEventListener('click',function(){decir(b.dataset.accion,b.dataset.mensaje||'Hecho.');});
+  b.addEventListener('click',function(){decir(b.dataset.accion,'(Ejemplo, no se ha hecho de verdad) '+(b.dataset.mensaje||'Hecho.'));});
 });
 var chatForm=document.getElementById('chat-form');
 if(chatForm){chatForm.addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('chat-texto');if(!t.value.trim())return;var p=document.createElement('p');p.className='yo';p.textContent='Tú: '+t.value;document.getElementById('chat-caja').appendChild(p);t.value='';});}
@@ -22,7 +22,7 @@ document.querySelectorAll('.estrellas').forEach(function(caja){
   });
 });
 var inc=document.getElementById('incidencia-form');
-if(inc){inc.addEventListener('submit',function(e){e.preventDefault();decir('estado-incidencia','Incidencia registrada. El dinero queda en custodia, sin liberar, hasta revisarla. Te avisaremos de cada paso.');inc.reset();});}
+if(inc){inc.addEventListener('submit',function(e){e.preventDefault();decir('estado-incidencia','EJEMPLO: incidencia anotada solo en este navegador. No se ha enviado ni se ha retenido dinero real.');inc.reset();});}
 var cita=document.getElementById('cita-form');
 if(cita){cita.addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('cita-que').value,c=document.getElementById('cita-cuando').value;var li=document.createElement('li');li.textContent=q+' — '+c;document.getElementById('lista-citas').appendChild(li);decir('estado-cita','Cita añadida a tu agenda. Los avisos al móvil aún no están conectados.');cita.reset();});}
 // Contador 24 horas de coincidencias

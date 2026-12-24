@@ -14,7 +14,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
  const payload={name:[g('firstName'),g('lastName')].filter(Boolean).join(' '),firstName:g('firstName'),lastName:g('lastName'),
   email:g('email'),phone:g('phone'),city:g('city'),address:g('address'),contactPreference:g('contactPreference'),
   interestArea:g('interestArea'),serviceLocation:g('serviceLocation'),requestSummary:g('requestSummary'),
-  rulesAccepted:form.elements.rulesAccepted.checked};
+  identityType:g('identityType'),identityExpiry:g('identityExpiry'),rulesAccepted:form.elements.rulesAccepted.checked};
  btn.disabled=true;status.textContent='Dando de alta…';
  try{
   const session=await window.SCP_SUPABASE?.auth.getSession();
