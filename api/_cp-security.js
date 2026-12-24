@@ -734,7 +734,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
         WHERE r.status='PUBLISHED' AND r.expires_at>now() AND r.share_with_verified AND p.role='TITULAR' AND p.approval_status='APPROVED' AND p.is_canary=?
         ORDER BY r.created_at DESC LIMIT 200`).bind(!!me.is_canary).all()).results;
     const mySectors=new Set([me.sector, me.profile_data?.sector, me.profile_data?.area].filter(Boolean).map(x=>String(x).toLowerCase()));
-    try{const offs=(await db.prepare('SELECT DISTINCT sector FROM specialist_offers WHERE specialist_id=?').bind(me.id).all()).results;for(const o of offs)if(o.sector)mySectors.add(String(o.sector).toLowerCase())}catch{}
+    try{const offs=(await db.prepare("SELECT DISTINCT sector FROM specialist_offers WHERE specialist_id=? AND status='PUBLISHED'").bind(me.id).all()).results;for(const o of offs)if(o.sector)mySectors.add(String(o.sector).toLowerCase())}catch{}
     return json(200, { items: rows.filter(r => !contactLeak([r.sector,r.service_title,r.city,r.time_window].join(' '))).map(r => {
       if(!mySectors.has(String(r.sector||'').toLowerCase())) return { ...r, description: 'Descripción completa solo para especialistas de tu sector. Identidad protegida hasta el pago.' };
       return contactLeak(r.description) ? { ...r, description: 'Descripción retenida por Administración: llevaba datos de contacto. Identidad protegida hasta el pago.' } : r;

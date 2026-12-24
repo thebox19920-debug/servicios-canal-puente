@@ -27,7 +27,7 @@ async function portalCaseEvents(env,id){return (await env.DB.prepare('SELECT cas
 
 async function portalApi(req,env,pathOverride=null){
  const url=new URL(req.url),path=typeof pathOverride==='string'?pathOverride:url.pathname.slice('/api/portal/'.length),who=portalIdentity(req),admin=portalIsAdmin(req,env);
- if(!who)return portalJSON({error:'Inicia sesión con ChatGPT para acceder.',signIn:'/signin-with-chatgpt?return_to=%2Fmi-cuenta.html'},401);
+ if(!who)return portalJSON({error:'Inicia sesión para acceder.',signIn:'/signin-with-chatgpt?return_to=%2Fmi-cuenta.html'},401);
  if(!env.DB)return portalJSON({error:'El área privada no está disponible ahora.'},503);
  if(!['GET','POST'].includes(req.method))return portalJSON({error:'Método no permitido.'},405);
  if(req.method==='POST'&&(req.headers.get('Origin')!==url.origin||!/^application\/(json|pdf)(?:;|$)|^image\/(jpeg|png)(?:;|$)/i.test(req.headers.get('Content-Type')||'')))return portalJSON({error:'Solicitud no permitida.'},403);
@@ -48,7 +48,7 @@ async function portalApi(req,env,pathOverride=null){
  let profile=await env.DB.prepare('SELECT id,email,name,role,status,created_at FROM portal_users WHERE id=?').bind(who.id).first();
  if(profile)profile.status=portalEffectiveStatus(profile,accessDecision);
  const scpProfile=await syncScpUserProfile(env,who,profile,admin,profile?.status||null);
- if(path==='me'&&req.method==='GET'){const appObject=await env.BUCKET?.get('portal/applications/'+encodeURIComponent(who.email)+'.json');const application=appObject?await appObject.json():null;return portalJSON({identity:who,admin,adminUnlocked:admin?await adminUnlocked(req,env):false,profile:profile||null,scpProfile,application,authentication:'chatgpt',paymentsEnabled:false,clinicalUploadsEnabled:false});}
+ if(path==='me'&&req.method==='GET'){const appObject=await env.BUCKET?.get('portal/applications/'+encodeURIComponent(who.email)+'.json');const application=appObject?await appObject.json():null;return portalJSON({identity:who,admin,adminUnlocked:admin?await adminUnlocked(req,env):false,profile:profile||null,scpProfile,application,authentication:'supabase',paymentsEnabled:false,clinicalUploadsEnabled:false});}
  if(path==='register'&&req.method==='POST'){
   const input=await portalBody(req,20000),profileType=input.profileType,fields=input.fields||{};
   if(input.privacyRead!==true||!['titular','especialista'].includes(profileType))return portalJSON({error:'Confirma la lectura de privacidad y elige un tipo de perfil.'},400);

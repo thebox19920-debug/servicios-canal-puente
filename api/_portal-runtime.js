@@ -216,7 +216,7 @@ export async function portalContext(req, { allowNoSession = false } = {}) {
   if (!token && !allowNoSession) return { response: json(401, { authenticated: false, error: 'Inicia sesión para continuar.' }) };
   let config;
   try { config = requiredConfig(); }
-  catch (error) { return { response: json(503, { error: error.message }) }; }
+  catch (error) { return { response: json(503, { error: 'Servicio no disponible ahora. Vuelve a intentarlo en unos minutos.' }) }; }
 
   if (token) {
     if (token.length > 8192) return { response: json(401, { authenticated: false, error: 'La sesión no es válida.' }) };
@@ -316,5 +316,5 @@ export function configResponse(res, error) {
   res.statusCode = 503;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   for (const [name, value] of Object.entries(PRIVATE_HEADERS)) res.setHeader(name, value);
-  res.end(JSON.stringify({ error: error?.message || 'Backend privado no disponible.' }));
+  res.end(JSON.stringify({ error: 'Backend privado no disponible.' }));
 }
