@@ -489,7 +489,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
          FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id
         WHERE o.status='PUBLISHED' AND o.expires_at>now() AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified AND p.is_canary=?
         ORDER BY o.created_at DESC LIMIT 200`).bind(!!me.is_canary).all()).results;
-    return json(200, { items: rows });
+    return json(200, { items: rows.filter(o => !contactLeak([o.sector,o.service_title,o.city,JSON.stringify(o.availability_slots||[])].join(' '))) });
   }
   if (marketPath === 'safe-requests') {
     if (!approved || me.role !== 'ESPECIALISTA' || !me.is_verified) return json(403, { error: 'Solo un Especialista aceptado por Administración puede ver demandas compartidas.' });
@@ -498,7 +498,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
          FROM service_requests r JOIN profiles p ON p.id=r.titular_id
         WHERE r.status='PUBLISHED' AND r.expires_at>now() AND r.share_with_verified AND p.role='TITULAR' AND p.approval_status='APPROVED' AND p.is_canary=?
         ORDER BY r.created_at DESC LIMIT 200`).bind(!!me.is_canary).all()).results;
-    return json(200, { items: rows.map(r => contactLeak(r.service_title + ' ' + r.description + ' ' + r.city) ? { ...r, description: 'Descripción retenida por Administración: llevaba datos de contacto. Identidad protegida hasta el pago.' } : r) });
+    return json(200, { items: rows.filter(r => !contactLeak([r.sector,r.service_title,r.city,r.time_window].join(' '))).map(r => contactLeak(r.description) ? { ...r, description: 'Descripción retenida por Administración: llevaba datos de contacto. Identidad protegida hasta el pago.' } : r) });
   }
   if (marketPath === 'my-orders') {
     const rows = (await db.prepare(
@@ -529,6 +529,35 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       .bind(order.id, context.user.id).run();
     return json(200, { ok: true, message: 'Solicitud cancelada sin pagar. El anuncio queda libre.' });
   }
+  if (marketPath === 'order-action') {
+    const order = await orderForMe(input.orderId);
+    if (!order) return json(404, { error: 'No se encuentra ese expediente.' });
+    const to = String(input.status || '');
+    const note = String(input.note || '').trim().slice(0, 1500);
+    const paid = ['HELD_IN_ESCROW','RELEASED'].includes(order.financial_status);
+    const soyTitular = order.titular_id === context.user.id;
+    const soyEspecialista = order.specialist_id === context.user.id;
+    const reglas = {
+      ACEPTADO: { desde: ['VISTO'], quien: soyEspecialista, pago: true },
+      EN_CURSO: { desde: ['ACEPTADO'], quien: soyEspecialista, pago: true },
+      ENTREGADO: { desde: ['EN_CURSO'], quien: soyEspecialista, pago: true },
+      CONFORMIDAD_OK: { desde: ['ENTREGADO'], quien: soyTitular, pago: true },
+      INCIDENCIA: { desde: ['VISTO','ACEPTADO','EN_CURSO','ENTREGADO'], quien: soyTitular || soyEspecialista, pago: false }
+    };
+    const regla = reglas[to];
+    if (!regla) return json(400, { error: 'Acción no válida.' });
+    if (!regla.quien) return json(403, { error: 'Esa acción no te corresponde en este expediente.' });
+    if (!regla.desde.includes(order.status)) return json(409, { error: 'El expediente no está en el paso anterior. Vuelve a mirarlo.' });
+    if (regla.pago && !paid) return json(409, { error: 'Sin pago retenido en custodia no se puede avanzar. La custodia real todavía no está conectada.' });
+    if (to === 'INCIDENCIA' && !note) return json(400, { error: 'Escribe qué ha pasado para comunicar la incidencia.' });
+    if (note && contactLeak(note)) return json(400, { error: 'No pongas teléfono, correo, WhatsApp ni redes en la nota. Todo queda dentro de Canal Puente.' });
+    const done = await db.prepare(`UPDATE service_orders SET status=? WHERE id=? AND status=?`).bind(to, order.id, order.status).run();
+    if (!done.meta?.changes) return json(409, { error: 'El expediente cambió mientras lo guardabas. Vuelve a mirarlo.' });
+    await db.prepare(`INSERT INTO service_order_events(order_id,actor_id,event_type,from_status,to_status,note) VALUES(?,?,'STATUS_CHANGED',?,?,?)`)
+      .bind(order.id, context.user.id, order.status, to, note || null).run();
+    return json(200, { ok: true, message: to === 'INCIDENCIA' ? 'Incidencia enviada a Canal Puente. El dinero no se libera mientras se revisa.' : 'Paso guardado en tu expediente.' });
+  }
+
   if (marketPath === 'order-test-pay') {
     const order = await orderForMe(input.orderId);
     if (!order || order.titular_id !== context.user.id) return json(404, { error: 'No se encuentra ese expediente.' });
@@ -624,6 +653,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       if (item.paused_by === 'ADMIN') return json(409, { error: 'Lo dio de baja Administración: solo Administración puede reactivarlo.' });
       if (!['OWNER','EXPIRY'].includes(item.paused_by || '') && !item.expired_at)
         return json(409, { error: 'No consta quién lo pausó. Debe revisarlo Administración antes de reactivar.' });
+      if (contactLeak([item.sector,item.service_title,item.description,item.city,item.time_window,JSON.stringify(item.availability_slots||[])].join(' '))) { await db.prepare(`UPDATE ${table} SET status='PENDING_REVIEW',paused_by='',expires_at=NULL WHERE id=? AND ${ownerCol}=? AND status='PAUSED'`).bind(id, context.user.id).run(); return json(409, { error: 'Tu anuncio llevaba datos de contacto: ha vuelto a revisión de Administración y no sale hasta que lo acepte.' }); }
       const share = kind === 'request' ? ',share_with_verified=true' : '';
       const done = await db.prepare(`UPDATE ${table} SET status='PUBLISHED',paused_by='',published_at=now(),expires_at=now()+interval '24 hours',expired_at=NULL${share} WHERE id=? AND ${ownerCol}=? AND status='PAUSED' AND paused_by IN ('OWNER','EXPIRY')`).bind(id, context.user.id).run();
       if (!done.meta?.changes) return json(409, { error: 'El anuncio cambió o lo dio de baja Administración. Edítalo para enviarlo a revisión.' });
@@ -813,7 +843,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     if (!await adminUnlocked(context.request, context.env)) return json(423, { error: 'Introduce tu código de fundadora en tu puerta de acceso.' });
     const all = async sql => (await db.prepare(sql).all()).results;
     const [profiles, offers, requests, orders, specialistDocs, identityDocs, reviews, events] = await Promise.all([
-      all('SELECT * FROM profiles ORDER BY created_at DESC LIMIT 500'),
+      all('SELECT * FROM profiles ORDER BY (approval_status=\'PENDING\') DESC, coalesce(updated_at,created_at) DESC LIMIT 500'),
       all('SELECT o.*,p.is_canary AS owner_canary FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id ORDER BY o.created_at DESC LIMIT 500'),
       all('SELECT r.*,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id ORDER BY r.created_at DESC LIMIT 500'),
       all(`SELECT o.*,

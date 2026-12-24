@@ -28,8 +28,8 @@ export default async function handler(req, res) {
           headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
         }), res);
       }
-      if (['security/apply','safe-offers','safe-requests','my-orders','admin/data','order-cancel','order-test-pay','order-space','order-message','order-appointment','order-document','listing-action','application-resubmit','admin/decision','admin/doc-url'].includes(marketPath)) {
-        const postRoutes=['order-cancel','order-test-pay','order-space','order-message','order-appointment','order-document','listing-action','application-resubmit','admin/decision','admin/doc-url'];
+      if (['security/apply','safe-offers','safe-requests','my-orders','admin/data','order-cancel','order-action','order-test-pay','order-space','order-message','order-appointment','order-document','listing-action','application-resubmit','admin/decision','admin/doc-url'].includes(marketPath)) {
+        const postRoutes=['order-cancel','order-action','order-test-pay','order-space','order-message','order-appointment','order-document','listing-action','application-resubmit','admin/decision','admin/doc-url'];
         if (postRoutes.includes(marketPath) ? req.method !== 'POST' : req.method !== 'GET') return sendWebResponse(new Response(JSON.stringify({ error: 'Ruta no disponible.' }), { status: 405, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
         return sendWebResponse(await cpSafeRoute(context, marketPath, adminUnlocked), res);
       }

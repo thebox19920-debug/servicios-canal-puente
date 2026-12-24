@@ -9,7 +9,7 @@ assert(c.includes('#fff9e9')&&c.includes('background:#fff')&&c.includes('font-si
 assert(!c.includes('backdrop-filter')&&!c.includes('rgba(255,249,233,.06)'));
 // Aviso y contadores vivos dentro del botón, sin prometer notificaciones al móvil
 for(const x of ['cp-admin-aviso','cp-admin-alert-text','cp-count-solicitudes','cp-count-anuncios','cp-count-personas','cp-admin-refresh','notificaciones al móvil todavía no están conectadas'])assert(h.includes(x),x);
-assert(app.includes("setCount('cp-count-solicitudes',pending.length)"));
+assert(app.includes("setCount('cp-count-solicitudes',pending.filter(p=>!p.is_canary).length)")) // canarios aparte, no cuentan;
 assert(app.includes('cp-hay-avisos')&&app.includes('30000'));
 // Solicitudes reales en su apartado, no dentro de anuncios
 assert(h.indexOf('id="cp-solicitudes-reales"')>h.indexOf('id="solicitudes"'));

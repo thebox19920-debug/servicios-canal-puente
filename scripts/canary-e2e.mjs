@@ -26,7 +26,7 @@ for (const [name,path,token] of [
   ['marketplace listings antiguo cerrado','/api/marketplace/listings',titular],
 ]) { r=await call(path,{token}); check(name,[401,403,409].includes(r.status),String(r.status)); check(name+' sin especialistas',!leak(r.data)); }
 if (!titular || !especialista) {
-  console.log('CANARIO PARCIAL: faltan tokens canario en entorno; no se inventan cuentas ni contraseñas.');
+  console.log('CANARIO PARCIAL: faltan tokens canario en entorno; no se inventan cuentas ni contraseñas.'); if(process.env.CP_CANARY_FULL==='1') fail.push('faltan tokens canario para E2E completo denegar-reenviar-aviso');
 } else {
   r=await call('/api/marketplace/safe-offers',{token:titular});
   check('safe-offers titular canario',r.status===200,String(r.status));

@@ -34,15 +34,16 @@
       box = document.createElement('p');
       box.setAttribute('data-cp-borrador-aviso', '1');
       box.setAttribute('role', 'status');
-      box.style.cssText = 'font-size:19px;line-height:1.5;background:#fff3cd;color:#002e2e;border:2px solid #b8860b;border-radius:14px;padding:14px;margin:12px 0';
+      box.style.cssText = 'font-size:20px;line-height:1.5;background:#fff3cd;color:#002e2e;border:2px solid #b8860b;border-radius:14px;padding:14px;margin:12px 0';
       form.insertBefore(box, form.firstChild);
     }
     box.textContent = texto + ' ';
     var b = document.createElement('button');
     b.type = 'button'; b.textContent = 'Borrar borrador';
-    b.style.cssText = 'min-height:56px;font-size:19px;font-weight:800;padding:10px 18px;border-radius:12px';
+    b.style.cssText = 'min-height:64px;font-size:20px;font-weight:800;padding:10px 18px;border-radius:12px';
     b.addEventListener('click', function () {
       try { localStorage.removeItem(clave); } catch (e) {}
+      var f = box.closest('form'); if (f) f.dataset.cpBorradorBorrado = '1';
       box.remove();
     });
     box.appendChild(b);
@@ -52,8 +53,10 @@
     var form = document.getElementById(ficha.formId);
     if (!form) return;
     var temporizador = null;
+    var borradoExpreso = false;
 
     function guardar() {
+      if (borradoExpreso || form.dataset.cpBorradorBorrado === '1') return;
       var campos = {}, hayAlgo = false, adjuntos = [];
       ficha.campos.forEach(function (nombre) {
         if (PROHIBIDO.test(nombre)) return;
@@ -70,12 +73,11 @@
         if (!hayAlgo) { localStorage.removeItem(ficha.clave); return; }
         var datos = { v: 1, guardadoEn: Date.now(), campos: campos, documentosAdjuntos: adjuntos };
         localStorage.setItem(ficha.clave, JSON.stringify(datos));
-        aviso(form, 'Borrador de ' + ficha.nombre + ' guardado en este dispositivo a las ' + hora(datos.guardadoEn) +
-          '. No se guarda el número de identificación completo ni los documentos: al volver, escríbelo y adjunta otra vez los PDF.', ficha.clave);
+        aviso(form, 'Borrador de ' + ficha.nombre + ' guardado en este dispositivo a las ' + hora(datos.guardadoEn) + (ficha.nombre === 'Titular' ? '. Al volver, revisa los datos antes de dar el alta.' : '. No se guarda el número de identificación completo ni los documentos: al volver, escríbelo y adjunta otra vez los PDF.'), ficha.clave);
       } catch (e) { /* sin espacio o sin permiso: la ficha sigue funcionando */ }
     }
     function programar() { clearTimeout(temporizador); temporizador = setTimeout(guardar, 400); }
-    form.addEventListener('input', programar);
+    form.addEventListener('input', function () { borradoExpreso = false; programar(); });
     form.addEventListener('change', programar);
     window.addEventListener('pagehide', guardar);
     document.addEventListener('visibilitychange', function () { if (document.hidden) guardar(); });
@@ -94,9 +96,9 @@
         }
       });
       if (restaurado) {
+        FICHAS.forEach(function (otra) { if (otra.formId !== ficha.formId) { var of = document.getElementById(otra.formId); if (of) of.hidden = true; } });
         form.hidden = false;
-        aviso(form, 'He recuperado tu borrador de ' + ficha.nombre + ' de las ' + hora(previo.guardadoEn) +
-          '. Falta escribir el número de identificación completo y adjuntar otra vez los documentos PDF.', ficha.clave);
+        aviso(form, 'He recuperado tu borrador de ' + ficha.nombre + ' de las ' + hora(previo.guardadoEn) + (ficha.nombre === 'Titular' ? '. Revisa los datos antes de dar el alta.' : '. Falta escribir el número de identificación completo y adjuntar otra vez los documentos PDF' + (previo.documentosAdjuntos && previo.documentosAdjuntos.length ? ' (' + previo.documentosAdjuntos.join(', ') + ')' : '') + '.'), ficha.clave);
         form.dispatchEvent(new Event('change', { bubbles: true }));
       }
     }

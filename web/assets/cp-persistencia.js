@@ -141,8 +141,8 @@
     ponerEstado('estado-tras-visita',d2.estadoTrasVisita);
     ponerEstado('estado-firma-titular',d2.estadoFirmaTitular);
     if(d2.escudoActivo){
-      ponerEstado('estado-suscripcion','🛡️ Tu escudo Canal Puente: ACTIVO · 7 €/mes de ejemplo, precio aún por cerrar con tu nivel Plata. Sirve para todos los sectores.');
-      ponerEstado('estado-escudo','Escudo activado. Con incidencia verificada, devolución del 100 %.');
+      ponerEstado('estado-suscripcion','🛡️ Ejemplo: escudo activado solo en esta cuenta ficticia · 7 €/mes de ejemplo, precio aún por cerrar con tu nivel Plata. Sirve para todos los sectores.');
+      ponerEstado('estado-escudo','Ejemplo: escudo activado solo en esta cuenta ficticia · sin cobro ni renovación real.');
       ponerEstado('aviso-escudo','🛡️ Tu escudo está activo: 7 €/mes de ejemplo, precio aún por cerrar con tu nivel Plata, se renueva el día 1.');
       var bs=document.getElementById('btn-suscribir');
       if(bs){bs.textContent='✓ Escudo activo';bs.disabled=true;}
