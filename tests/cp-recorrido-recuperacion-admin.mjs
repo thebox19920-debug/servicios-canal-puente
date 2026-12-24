@@ -32,8 +32,8 @@ assert.match(portalUi, /select\.append\(o\);l\.append\(select\)/);
 assert.match(portalUi, /Archivo anterior cerrado/);
 // Recuperación Titular/Especialista completa y en español
 assert.match(login, /He olvidado mi contraseña/);
-assert.match(login, /resetPasswordForEmail/);
-assert.match(login, /\/recuperar\.html/);
+assert.match(login, /cpRecovery=general/); // recuperación general vía servidor con límite (sustituye la llamada directa)
+assert.match(read('api/supabase-config.js'), /recuperar\.html/); // destino del enlace: ahora lo fija el servidor
 assert.match(recuperar, /Pon tu contraseña nueva/);
 assert.match(recuperar, /Ver mis contraseñas/);
 assert.match(recuperar, /updateUser/);

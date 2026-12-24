@@ -136,14 +136,12 @@ document.getElementById('form-olvido').addEventListener('submit',async e=>{
   e.preventDefault();
   const correo=document.getElementById('correo-olvido').value.replace(/\s+/g,'').toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){estado.textContent='Escribe el correo de tu cuenta para enviarte el enlace.';return;}
-  const cfg=window.SCP_SUPABASE_CONFIG;
-  if(!window.supabase||!cfg||!cfg.SUPABASE_URL){estado.textContent='La conexión segura aún no cargó. Espera unos segundos y prueba otra vez.';return;}
   estado.textContent='Enviando el enlace seguro a tu correo…';
-  const db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
-  const {error}=await db.auth.resetPasswordForEmail(correo,{redirectTo:location.origin+'/recuperar.html'});
-  estado.textContent=error
-    ? 'No se pudo enviar ahora. Revisa el correo y prueba otra vez en un momento.'
-    : '✅ Si ese correo tiene cuenta Canal Puente, te llegará un enlace seguro para poner tu contraseña nueva. Mira también la carpeta de correo no deseado.';
+  try{
+    const r=await fetch('/api/supabase-config?cpRecovery=general',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:correo})});
+    const d=await r.json().catch(()=>({}));
+    estado.textContent=d.mensaje||(r.ok?'✅ Si ese correo tiene cuenta Canal Puente, te llegará un enlace seguro para poner tu contraseña nueva. Mira también la carpeta de correo no deseado.':'No se pudo enviar ahora. Prueba otra vez en un momento.');
+  }catch(_){estado.textContent='No se pudo enviar ahora. Prueba otra vez en un momento.';}
 });
 </script>
 <script async src="/api/supabase-config"></script>

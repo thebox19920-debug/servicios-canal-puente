@@ -7,7 +7,7 @@ const memberJson=(data,status=200,headers={})=>new Response(JSON.stringify(data)
 const memberCookie=req=>req.headers.get('cookie')?.match(/(?:^|;\s*)lp_membership_paypal=([a-f0-9-]{36})/)?.[1]||'';
 const memberKey=id=>'memberships/paypal/subscriptions/'+id+'.json';
 const memberSessionKey=id=>'memberships/paypal/sessions/'+id+'.json';
-const memberReady=env=>!!(env.PAYPAL_MEMBERSHIPS_ENABLED==='true'&&['live','sandbox'].includes(env.PAYPAL_ENVIRONMENT)&&env.PAYPAL_CLIENT_ID&&env.PAYPAL_CLIENT_SECRET&&env.PAYPAL_MEMBERSHIPS_WEBHOOK_ID&&env.BUCKET);
+const memberReady=env=>!!(env.PAYPAL_MEMBERSHIPS_ENABLED==='true'&&env.SCP_PRICES_APPROVED==='true'&&['live','sandbox'].includes(env.PAYPAL_ENVIRONMENT)&&env.PAYPAL_CLIENT_ID&&env.PAYPAL_CLIENT_SECRET&&env.PAYPAL_MEMBERSHIPS_WEBHOOK_ID&&env.BUCKET);
 const memberPlanId=(env,choice)=>env[choice.env]||'';
 const memberPlanValid=id=>/^P-[A-Z0-9]{24}$/.test(id);
 let memberToken;

@@ -79,8 +79,35 @@ try{
  return res.json(generic);
 }catch(error){console.error('cp_recovery_error',String(error?.name||'error'));return res.status(502).json({ok:false,estado:'servidor',mensaje:'No se pudo conectar con Supabase para enviar el enlace. Avísame y lo arreglo.'})}finally{if(pool)await pool.end().catch(()=>{})}
 }
+async function generalRecovery(req,res){
+res.setHeader('Cache-Control','no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');
+const generic={ok:true,estado:'pedido',mensaje:'Pedido recibido. Si ese correo tiene cuenta Canal Puente, te llegará un enlace seguro para poner tu contraseña nueva. Revisa también correo no deseado o spam.'};
+if(req.method!=='POST'||!req.headers['content-type']?.startsWith('application/json'))return res.status(405).json({ok:false,estado:'metodo',mensaje:'No se pudo pedir el enlace.'});
+const origin=String(req.headers.origin||'');if(origin&&origin!=='https://servicios-canal-puente-pi.vercel.app'&&!origin.startsWith('https://servicios-canal-puente-'))return res.status(403).json({ok:false,estado:'origen',mensaje:'Solicitud no permitida.'});
+const email=String(req.body?.email||'').trim().toLowerCase();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return res.status(400).json({ok:false,estado:'correo',mensaje:'Escribe el correo de tu cuenta para enviarte el enlace.'});
+const ip=String(req.headers['x-forwarded-for']||'').split(',')[0].trim();
+let pool=null;
+try{
+ if(process.env.SUPABASE_DB_URL){pool=new Pool({connectionString:process.env.SUPABASE_DB_URL,max:1,connectionTimeoutMillis:4000,ssl:{rejectUnauthorized:false}});const windowId=Math.floor(Date.now()/600000);
+  for(const [prefix,value,cap] of [['general-recovery:',email+'|'+ip,1],['general-recovery-ip:',ip,5]]){const key=prefix+createHash('sha256').update(value).digest('hex');const hit=await pool.query('insert into public.portal_admin_attempts (actor_id,window_id,attempts) values ($1,$2,1) on conflict (actor_id) do update set attempts=case when public.portal_admin_attempts.window_id=$2 then public.portal_admin_attempts.attempts+1 else 1 end,window_id=$2 returning attempts',[key,windowId]);if(Number(hit.rows[0]?.attempts||0)>cap)return res.status(429).json({ok:false,estado:'limite',mensaje:'Ya se pidió un enlace hace poco. Revisa tu correo y espera 10 minutos antes de pedir otro.'})}}
+}catch{if(pool)await pool.end().catch(()=>{});pool=null}
+if(!pool){const key='general:'+createHash('sha256').update(email+'|'+ip).digest('hex');const lastHit=recoveryHits.get(key)||0;if(Date.now()-lastHit<600000)return res.status(429).json({ok:false,estado:'limite',mensaje:'Ya se pidió un enlace hace poco. Revisa tu correo y espera 10 minutos antes de pedir otro.'});if(recoveryHits.size>1000)recoveryHits.clear();recoveryHits.set(key,Date.now())}
+const url=(process.env.SUPABASE_URL||'').replace(/\/$/,''),anon=process.env.SUPABASE_ANON_KEY||'';
+if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!anon){console.error('cp_general_recovery_config_missing');return res.status(503).json({ok:false,estado:'servidor',mensaje:'La recuperación no está conectada en el servidor. Avísame y lo arreglo.'})}
+try{
+ const recover=await fetch(url+'/auth/v1/recover?redirect_to='+encodeURIComponent('https://servicios-canal-puente-pi.vercel.app/recuperar.html'),{method:'POST',headers:{apikey:anon,'Content-Type':'application/json'},body:JSON.stringify({email}),signal:AbortSignal.timeout(5000)});
+ const detail=await recover.json().catch(()=>({}));const code=String(detail.error_code||detail.code||'').slice(0,80);
+ console.log('cp_general_recovery_send',JSON.stringify({status:recover.status,code}));
+ if(recover.status===429||code.includes('rate'))return res.status(429).json({ok:false,estado:'limite',mensaje:'Se han pausado los correos de recuperación por demasiados intentos. Espera una hora y pulsa una sola vez.'});
+ // Respuesta genérica también si el correo no tiene cuenta: no revelar si existe.
+ return res.json(generic);
+}catch(error){console.error('cp_general_recovery_error',String(error?.name||'error'));return res.status(502).json({ok:false,estado:'servidor',mensaje:'No se pudo conectar para enviar el enlace. Avísame y lo arreglo.'})}
+finally{if(pool)await pool.end().catch(()=>{})}
+}
 export default async function handler(req, res) {
   if(req.method==='POST' && req.query?.cpRecovery==='admin')return adminRecovery(req,res);
+  if(req.method==='POST' && req.query?.cpRecovery==='general')return generalRecovery(req,res);
   res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('X-Content-Type-Options', 'nosniff');
