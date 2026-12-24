@@ -19,7 +19,7 @@ async function signingApi(req,env,path,who,admin){
  if(!env.BUCKET)return signingJSON({error:'Archivo privado no disponible.'},503);
  if(path==='signing/list'&&req.method==='GET')return signingJSON(await signingList(env,who.email,admin));
  let input;if(req.method==='POST'){const raw=await req.text();if(raw.length>180000)return signingJSON({error:'Solicitud demasiado grande.'},413);try{input=JSON.parse(raw)}catch{return signingJSON({error:'Solicitud no válida.'},400)}}
- if(path==='admin/signing/create'&&req.method==='POST'){
+ if(path==='admin/signing/create'&&req.method==='POST'){return signingJSON({error:'Firma definitiva pausada: contrato Canal Puente en borrador pendiente de revisión legal y precios aprobados. Descarga el borrador desde Administración.'},409);
  const email=String(input.email||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email===who.email)return signingJSON({error:'Indica el correo propio del especialista; no puede ser tu cuenta de administración.'},400);
  if(!await env.DB.prepare('SELECT email FROM portal_collaborators WHERE email=?').bind(email).first())return signingJSON({error:'Guarda primero la ficha pendiente.'},409);
  if(!identityFormat(input.identityType,input.identityNumber))return signingJSON({error:'Revisa el formato del documento de identidad. Esto no verifica quién es su titular.'},400);

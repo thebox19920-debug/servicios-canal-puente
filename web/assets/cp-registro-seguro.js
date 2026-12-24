@@ -162,10 +162,6 @@
     if (!db) throw new Error('No se pudo conectar con el servidor seguro. Tu solicitud no se ha enviado.');
     const { data: { session } } = await db.auth.getSession();
     if (!session?.access_token) throw new Error('Inicia sesión para enviar tus documentos de forma privada.');
-    const prep = await fetch('/api/marketplace/security/apply', {
-      headers: { Authorization: 'Bearer ' + session.access_token }, cache: 'no-store', credentials: 'same-origin'
-    });
-    if (!prep.ok) throw new Error('El servidor seguro no está listo. Tu solicitud no se ha enviado.');
     const { data: { user }, error: userError } = await db.auth.getUser();
     if (userError || !user) throw new Error('No se pudo comprobar tu cuenta para guardar los documentos.');
     const ext = f => f.type === 'application/pdf' ? 'pdf' : f.type === 'image/png' ? 'png' : f.type === 'image/webp' ? 'webp' : 'jpg';

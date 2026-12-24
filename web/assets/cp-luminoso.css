@@ -22,7 +22,7 @@ body.cp-luminoso main button,body.cp-luminoso main .btn,body.cp-luminoso main .b
 /* Contraste: superficies claras con texto oscuro siempre legible (auditoría 2026-12-24). */
 body.cp-luminoso main article *,body.cp-luminoso main .card *,body.cp-luminoso main .notice *,
 body.cp-luminoso main .scp-market__card *,body.cp-luminoso main .portal-item *{color:#002e2e!important}
-body.cp-luminoso main article small,body.cp-luminoso main .type{color:#7a5a00!important;font-size:15px!important}
+body.cp-luminoso main article small,body.cp-luminoso main .type{color:#7a5a00!important;font-size:17px!important}
 body.cp-luminoso main .status{color:#005c33!important;font-size:18px!important;font-weight:800}
 body.cp-luminoso main .pending{color:#7a5a00!important}
 body.cp-luminoso main time{color:#005c33!important}
@@ -57,3 +57,10 @@ body.cp-luminoso main .portal-progress li{background:#fff!important;color:#002e2
 body.cp-luminoso main .portal-progress li[data-state="current"]{background:#ffda8b!important}
 body.cp-luminoso main a{min-height:56px;font-size:19px}
 body.cp-luminoso main #cp-cuenta-secciones a{display:inline-flex;align-items:center;min-height:64px;font-size:21px;font-weight:800;margin:6px}
+
+/* Cuentas ejemplo: bloques oscuros blanqueados, texto oscuro legible. */
+body.cp-luminoso main .mi-perfil,body.cp-luminoso main .circuito,body.cp-luminoso main .estado-espacio,
+body.cp-luminoso main .chatbox{background:#fff!important;color:#002e2e!important;border:2px solid #d8b95c!important;border-radius:22px!important}
+body.cp-luminoso main .mi-perfil *,body.cp-luminoso main .circuito *,body.cp-luminoso main .estado-espacio *,
+body.cp-luminoso main .chatbox *{color:#002e2e!important;font-size:18px!important}
+body.cp-luminoso main .mi-perfil h1,body.cp-luminoso main .mi-perfil h2{font-size:30px!important}
