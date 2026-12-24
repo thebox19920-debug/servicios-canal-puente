@@ -3,7 +3,7 @@ const pub=fs.readFileSync('web/publicaciones.html','utf8');
 // Variantes de foto por servicio en el mismo mundo
 for(const f of ['cp-servicio-ortodoncia.webp','cp-servicio-implantes.webp','cp-servicio-herencias.webp','cp-servicio-consulta.webp'])
   assert(fs.existsSync('web/assets/anuncios/'+f),f);
-for(const x of ['servicioFoto','cp-servicio-ortodoncia','cp-servicio-implantes','cp-servicio-herencias','cp-servicio-consulta','fotoDe','fotoReal(a.sector,(a.title'])
+for(const x of ['fotoSolicitud','fotoOferta','cp-solicitud-dental','cp-oferta-dental','cp-solicitud-juridico','cp-oferta-juridico','cp-solicitud-salud','cp-oferta-salud','fotoDeTipo','fotoReal(a.kind,a.sector'])
   assert(pub.includes(x),x);
 // Sin plazo de revision de 48 horas laborables en ningun JS
 for(const f of ['web/assets/lexpuente-registration.js','web/assets/lexpuente-portal.js']){
