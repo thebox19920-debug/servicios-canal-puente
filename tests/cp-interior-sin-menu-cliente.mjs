@@ -22,6 +22,8 @@ for (const f of ['registro.html', 'registrarme.html', 'cuenta-titular.html', 'cu
   const h = read(f);
   assert.ok(!/Titular/.test(h), f + ': sin «Titular» visible');
 }
+assert.ok(!read('administracion.html').includes('los titulares'), 'Administración: sin «los titulares» en minúscula');
+assert.ok(read('administracion.html').includes('Después, los clientes.'), 'Administración: «Después, los clientes»');
 assert.ok(read('iniciar-sesion.html').includes('Cliente de prueba'), 'acceso ficticio de Cliente');
 assert.ok(read('iniciar-sesion.html').includes('Especialista de prueba'), 'acceso ficticio de Especialista');
 assert.ok(read('cuenta-titular.html').includes('Espacio compartido'), 'barriga Cliente: espacio compartido');
