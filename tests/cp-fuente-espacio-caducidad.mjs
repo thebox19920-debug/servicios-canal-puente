@@ -10,8 +10,8 @@ const pubs = read('web/publicaciones.html');
 const schema = read('supabase/schema.sql');
 
 // Una sola fuente de verdad
-assert.match(admin, /Archivo histórico de solo lectura/);
-assert.match(admin, /una sola fuente de verdad/i);
+assert.match(admin, /Archivo histórico · Solo consulta/);
+assert.match(admin, /Aquí no se decide nada/);
 assert.match(adminApi, /Panel antiguo cerrado[\s\S]*solo lectura/);
 assert.match(portalApi, /Panel antiguo cerrado[\s\S]*solo lectura/);
 assert.doesNotMatch(adminApi, /FROM scp_marketplace_listings/);

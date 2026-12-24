@@ -234,3 +234,20 @@ body.lp-access-layout main button.cp-alta-titular-btn[aria-expanded="true"]{outl
  .cp-aviso-tipos{grid-template-columns:1fr}
  .cp-alta-botones{position:static}
 }
+
+/* === Auditoría de diseño 2026-12-24: fuera la causa infantil ===
+   Radios sobrios 8–12px en todo el panel, fuera bordes de puntos (dashed)
+   y fuera degradados. Se conservan letra 20–21px y botones de 64px. */
+body.lp-access-layout main .notice,body.lp-access-layout main details.portal-admin-section,
+body.lp-access-layout main fieldset,.cp-aviso,.cp-admin-nav a,.cp-leyenda>div,.cp-acciones>div,
+.scp-market__card,.portal-item,.cp-ejemplo,.portal-metrics>div{border-radius:10px!important}
+body.lp-access-layout main button,body.lp-access-layout main .button,
+body.lp-access-layout main input,body.lp-access-layout main select,body.lp-access-layout main textarea,
+body.lp-access-layout main #portal-status{border-radius:10px!important}
+.cp-chip,.cp-contador,.cp-admin-nav strong{border-radius:8px!important}
+.cp-alta-botones,.cp-alta-botones button{border-radius:10px!important}
+.cp-ejemplos-caja,.cp-modo-prueba,.scp-market__blank{border-style:solid!important}
+.cp-chip--prueba{border:2px solid #7a5a00!important}
+.cp-aviso-linea{font-size:21px!important;margin:10px 0}
+.cp-aviso-tipos{display:none}
+body.lp-access-layout main *{background-image:none!important}

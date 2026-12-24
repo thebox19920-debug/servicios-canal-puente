@@ -5,14 +5,11 @@
 <p id="portal-status" role="status" aria-live="polite">Comprobando tu acceso…</p>
 <div id="portal-login" class="notice" hidden><h2>Entra por tu puerta privada</h2><p>Con tu correo, tu contraseña y tu código de fundadora.</p><a class="button" href="/butaina/" target="_top">Entrar en mi botón administradora</a></div>
 <section id="portal-admin" hidden>
-<section class="cp-aviso" id="cp-admin-aviso" aria-live="polite"><div class="cp-aviso-cuerpo"><h2>Avisos para ti</h2><p id="cp-admin-alert-text">Buscando novedades de la página…</p>
-<div class="cp-aviso-tipos">
-<div><strong>1 · Solicitudes de alta</strong><p>Personas que intentan darse de alta desde la página, como Titular o como Especialista. Te esperan en el apartado 2.</p></div>
-<div><strong>2 · Anuncios pendientes</strong><p>Anuncios de Titulares y ofertas de Especialistas que esperan tu sí o tu no. Están en el apartado 3.</p></div>
-<div><strong>3 · Incidencias</strong><p>Problemas que un cliente o un especialista escribe dentro de su servicio contratado. Se ven en Expedientes, en esta misma pantalla.</p></div>
-<div><strong>4 · Expedientes parados</strong><p>Servicios ya aceptados que llevan tiempo sin avanzar. También se ven en Expedientes.</p></div>
-</div>
-<p class="cp-aviso-nota"><strong>Qué NO llega aquí:</strong> las notificaciones al móvil todavía no están conectadas, y tampoco llega ningún aviso por WhatsApp. Nadie te avisa fuera de esta pantalla; tienes que entrar a mirar. Los avisos se actualizan solos cada 30 segundos y la hora de la última actualización sale en el texto de arriba.</p></div><button type="button" id="cp-admin-refresh">Comprobar ahora</button></section>
+<section class="cp-aviso" id="cp-admin-aviso" aria-live="polite"><div class="cp-aviso-cuerpo"><h2>Avisos para ti</h2><p class="cp-aviso-linea"><strong>Qué llega aquí:</strong> solicitudes de alta, anuncios pendientes, incidencias que escriben clientes y especialistas dentro de su servicio, y expedientes parados.</p>
+<p class="cp-aviso-linea"><strong>Qué NO llega aquí:</strong> las notificaciones al móvil todavía no están conectadas y tampoco llega ningún aviso por WhatsApp. Tienes que entrar a mirar.</p>
+<p id="cp-admin-alert-text" class="cp-aviso-linea">Buscando novedades de la página…</p>
+<p class="cp-aviso-nota">Los avisos se actualizan solos cada 30 segundos. El botón «Comprobar ahora» solo actualiza el contador y la hora de esta caja, sin mover nada más.</p>
+</div><button type="button" id="cp-admin-refresh">Comprobar ahora</button></section>
 <nav class="cp-admin-nav" aria-label="Apartados de administración">
 <a href="#dar-de-alta"><strong>1</strong><span>Dar de alta</span><small>Especialista y Titular, directo</small></a>
 <a href="#solicitudes"><strong>2</strong><span>Solicitudes <b class="cp-contador" id="cp-count-solicitudes">…</b></span><small>Quién quiere entrar</small></a>
@@ -128,8 +125,7 @@
 <h3>Suscripciones de Especialistas</h3><div id="portal-collaborator-subs"><p>Todavía no hay suscripciones conectadas. Precios por cerrar con tu ok.</p></div>
 <details><summary>Suscripciones pendientes de identificar</summary><div id="portal-unlinked-subs"></div></details>
 <p id="portal-admin-subscriptions" hidden></p></details>
-<details class="portal-admin-section cp-archivo"><summary>Archivo y gestión avanzada</summary>
-<p><strong>Archivo histórico de solo lectura.</strong> Aquí no se decide a nadie: una sola fuente de verdad arriba, en Solicitudes y Personas. Lo importante de cada día está en los apartados 1 a 5.</p>
+<details class="portal-admin-section cp-archivo"><summary>Archivo histórico · Solo consulta. Aquí no se decide nada.</summary>
 <section class="notice" id="resumen"><h3>Visitantes que aceptaron estadísticas</h3><p><strong>Tú no cuentas</strong> cuando entras identificada. Solo cuenta quien pulsó «Aceptar estadísticas»; por eso no es el total de entradas.</p><div id="portal-stats" class="portal-metrics" aria-live="polite">—</div></section>
 <details><summary>Solicitudes guardadas en el archivo anterior</summary><div id="portal-public-applications"></div><h3>Personas del archivo anterior · solo lectura</h3><div id="portal-access-requests"></div></details>
 <details><summary>Especialistas dados de alta · fichas completas</summary><div id="portal-active-specialists"></div></details>

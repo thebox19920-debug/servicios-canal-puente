@@ -17,7 +17,7 @@ for(const x of ['PRUEBA · INVENTADO','Dar de alta','Denegar','Dar de baja','Blo
 for(const x of ['persistentes','Crear Usuario Titular ficticio','Publicaciones, conexiones y cobros']) assert(!h.includes(x),x);
 
 // diseno serio (nota de Aina 2026-12-24): sin dibujos infantiles, avisos por tipos y alta primero
-for(const x of ['cp-aviso-tipos','Comprobar ahora','Administradora Canal Puente','Anuncios de Titulares y ofertas de Especialistas']) assert(h.includes(x),x);
+for(const x of ['cp-aviso-linea','Comprobar ahora','Administradora Canal Puente','Anuncios de Titulares y ofertas de Especialistas']) assert(h.includes(x),x);
 for(const fuera of ['cp-puente-luz','cp-nav-icono','cp-alta-icono','🔔']) assert(!h.includes(fuera), fuera);
 assert(h.indexOf('id="cp-admin-aviso"')<h.indexOf('id="dar-de-alta"'));
 for(const x of ['.cp-aviso','.cp-contador','.cp-ficha-cabecera','.cp-aviso-tipos']) assert(c.includes(x),x);

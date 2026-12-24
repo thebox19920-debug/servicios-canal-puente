@@ -11,7 +11,7 @@ assert(!h.includes('Administrador Canal Puente'));
 // Logo verdadero Orbital III sin redibujar
 assert(h.includes('canal-puente-logo-orbital-iii.svg'));
 // Avisos por tipos y honestidad sobre lo que NO llega
-for(const x of ['Solicitudes de alta','Anuncios pendientes','Incidencias','Expedientes parados','Qué NO llega aquí','notificaciones al móvil todavía no están conectadas','WhatsApp','se actualizan solos cada 30 segundos','Comprobar ahora']) assert(h.includes(x),x);
+for(const x of ['solicitudes de alta','anuncios pendientes','incidencias','expedientes parados','Qué NO llega aquí','notificaciones al móvil todavía no están conectadas','WhatsApp','se actualizan solos cada 30 segundos','Comprobar ahora']) assert(h.includes(x),x);
 assert(!h.includes('Actualizar ahora'));
 // Apartado 3 separado y en llano
 assert(h.includes('Anuncios de Titulares y ofertas de Especialistas'));
