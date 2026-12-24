@@ -41,11 +41,14 @@ export default async function handler(req, res) {
         // Lectura pura: sin escrituras de caducidad al leer el feed.
         try {
           let offs;
-          try { offs = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND o.expires_at>now() AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified AND NOT p.is_canary ORDER BY o.created_at DESC LIMIT 100").all()).results; }
-          catch { // Reserva sin la columna canario: si el cierre de base de datos
-            // aun no se aplico en produccion, el feed sirve igual sin ese filtro
-            // en vez de caerse con un 502. Nunca sirve caducadas ni sin aceptar.
-            offs = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND o.expires_at>now() AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified ORDER BY o.created_at DESC LIMIT 100").all()).results; }
+          const feedSql = extra => "SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified " + extra + " ORDER BY o.created_at DESC LIMIT 100";
+          try { offs = (await db.prepare(feedSql("AND o.expires_at>now() AND NOT p.is_canary")).all()).results; }
+          catch { try { offs = (await db.prepare(feedSql("AND o.expires_at>now()")).all()).results; }
+          catch { // Ultima reserva: sin columnas nuevas (canario/caducidad); la
+            // caducidad se filtra aqui en memoria. El feed no se cae por un 502
+            // solo porque el cierre de BD aun no se aplico en produccion.
+            const todas = (await db.prepare(feedSql("")).all()).results;
+            offs = todas.filter(o => !o.expires_at || new Date(o.expires_at) > new Date()); } }
           for (const o of offs) { if (contactoEnTexto(o.sector + ' ' + o.service_title + ' ' + o.city)) continue; items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at }); }
         } catch { return sendWebResponse(new Response(JSON.stringify({ error: 'Publicaciones no está disponible ahora. Vuelve a intentarlo en unos minutos.' }), { status: 502, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res); }
         // Una sola fuente de verdad: Supabase. La tabla antigua no sale en Publicaciones.
