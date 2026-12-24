@@ -9,7 +9,7 @@ assert.ok(reg.includes('Crea tu cuenta de forma segura y gratuita'));
 assert.ok(reg.includes('Regístrate mediante un proceso de verificación de identidad que garantiza la seguridad y la protección de tus datos personales.'));
 assert.ok(reg.includes('name="requestBudget"')&&reg.includes('name="requestUrgency"'),'anuncio inicial con presupuesto y urgencia');
 assert.ok(app.includes('⭐ FICHA ESPECIALISTA')&&app.includes('FICHA TITULAR'),'fichas Administración');
-assert.ok(app.includes('Solicitar match y pagar en custodia de prueba'));
+assert.ok(app.includes('Solicitar match'));
 assert.ok(!app.includes('offer.public_name||offer.service_title'),'candidatos sin nombre antes del pago');
 assert.ok(app.includes("cpApi('safe-offers')"),'candidatos solo datos seguros por ruta de servidor');
 assert.ok(app.includes('Identidad protegida hasta el pago'));

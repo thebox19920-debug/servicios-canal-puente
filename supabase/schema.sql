@@ -18,7 +18,7 @@ do $$ begin
   create type public.scp_request_urgency as enum ('UNDER_24H', 'SCHEDULED');
 exception when duplicate_object then null; end $$;
 do $$ begin
-  create type public.scp_order_status as enum ('VISTO', 'ACEPTADO', 'EN_CURSO', 'ENTREGADO', 'CONFORMIDAD_OK', 'INCIDENCIA');
+  create type public.scp_order_status as enum ('VISTO', 'ACEPTADO', 'EN_CURSO', 'ENTREGADO', 'CONFORMIDAD_OK', 'INCIDENCIA', 'CANCELADO');
 exception when duplicate_object then null; end $$;
 do $$ begin
   create type public.scp_financial_status as enum ('UNPAID', 'HELD_IN_ESCROW', 'RELEASED', 'REFUNDED_100', 'REFUNDED_90');
@@ -78,6 +78,9 @@ create table if not exists public.service_requests (
   share_with_verified boolean not null default false,
   status public.scp_listing_status not null default 'DRAFT',
   response_due_at timestamptz,
+  published_at timestamptz,
+  expires_at timestamptz,
+  expired_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint request_schedule_check check (
@@ -106,6 +109,9 @@ create table if not exists public.specialist_offers (
   description text not null,
   status public.scp_listing_status not null default 'PENDING_REVIEW',
   admin_review_note text not null default '',
+  published_at timestamptz,
+  expires_at timestamptz,
+  expired_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint offer_fixed_fee_check check (fixed_fee_cents > 0),
@@ -116,7 +122,7 @@ create table if not exists public.specialist_offers (
 
 create table if not exists public.service_orders (
   id uuid primary key default gen_random_uuid(),
-  request_id uuid not null unique references public.service_requests(id) on delete restrict,
+  request_id uuid not null references public.service_requests(id) on delete restrict,
   offer_id uuid not null references public.specialist_offers(id) on delete restrict,
   titular_id uuid not null references public.profiles(id) on delete restrict,
   specialist_id uuid not null references public.profiles(id) on delete restrict,
@@ -134,6 +140,10 @@ create table if not exists public.service_orders (
   payment_reference text not null default '',
   paid_at timestamptz,
   financial_updated_at timestamptz,
+  payment_due_at timestamptz,
+  cancelled_at timestamptz,
+  test_paid_at timestamptz,
+  test_payment_reference text not null default '',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint order_total_check check (total_cents > 0),
@@ -179,6 +189,26 @@ create table if not exists public.specialist_reviews (
   created_at timestamptz not null default now()
 );
 
+create unique index if not exists service_orders_one_live_request_idx on public.service_orders(request_id) where status<>'CANCELADO';
+create table if not exists public.order_messages (
+  id uuid primary key default gen_random_uuid(), order_id uuid not null references public.service_orders(id) on delete cascade,
+  author_id uuid not null references public.profiles(id) on delete restrict, author_role public.scp_user_role not null,
+  body text not null check (char_length(trim(body)) between 1 and 2000), is_test boolean not null default false,
+  created_at timestamptz not null default now());
+create table if not exists public.order_appointments (
+  id uuid primary key default gen_random_uuid(), order_id uuid not null references public.service_orders(id) on delete cascade,
+  created_by uuid not null references public.profiles(id) on delete restrict,
+  title text not null check (char_length(trim(title)) between 1 and 160), starts_at timestamptz not null,
+  place text not null default '', is_test boolean not null default false, created_at timestamptz not null default now());
+create table if not exists public.order_documents (
+  id uuid primary key default gen_random_uuid(), order_id uuid not null references public.service_orders(id) on delete cascade,
+  uploaded_by uuid not null references public.profiles(id) on delete restrict,
+  title text not null check (char_length(trim(title)) between 1 and 160), note text not null default '',
+  is_test boolean not null default false, created_at timestamptz not null default now());
+create table if not exists public.admin_decisions (
+  id uuid primary key default gen_random_uuid(), profile_id uuid not null references public.profiles(id) on delete cascade,
+  actor_id uuid references public.profiles(id) on delete set null, from_status public.scp_profile_status,
+  to_status public.scp_profile_status not null, reason text not null default '', created_at timestamptz not null default now());
 create index if not exists service_requests_owner_created_idx on public.service_requests (titular_id, created_at desc);
 create index if not exists service_requests_match_idx on public.service_requests (status, sector, city, urgency);
 create index if not exists specialist_offers_owner_created_idx on public.specialist_offers (specialist_id, created_at desc);
@@ -353,13 +383,13 @@ begin
   insert into public.service_orders (
     request_id, offer_id, titular_id, specialist_id, service_title,
     titular_display_name, specialist_display_name, total_cents, scp_fee_cents, specialist_net_cents,
-    status, financial_status
+    status, financial_status, payment_due_at
   ) values (
     v_req.id, v_offer.id, v_req.titular_id, v_offer.specialist_id, v_offer.service_title,
     '', '', v_offer.fixed_fee_cents, 0, v_offer.fixed_fee_cents,
-    'VISTO'::public.scp_order_status, 'UNPAID'::public.scp_financial_status
+    'VISTO'::public.scp_order_status, 'UNPAID'::public.scp_financial_status, now()+interval '24 hours'
   ) returning * into v_order;
-  update public.service_requests set status = 'MATCHED'::public.scp_listing_status where id = v_req.id;
+  -- Solicitar no consume el anuncio.
   insert into public.service_order_events (order_id, actor_id, event_type, to_status, note)
     values (v_order.id, (select auth.uid()), 'STATUS_CHANGED', 'VISTO'::public.scp_order_status, 'Match solicitado. Pago pendiente; identidad protegida y espacio compartido cerrado.');
   return v_order.id;
@@ -470,6 +500,11 @@ begin
     paid_at = case when p_new_financial_status = 'HELD_IN_ESCROW'::public.scp_financial_status then now() else paid_at end,
     financial_updated_at = now()
   where id = p_order_id returning * into v_order;
+  if p_new_financial_status = 'HELD_IN_ESCROW'::public.scp_financial_status then
+    update public.service_requests set status='MATCHED' where id=v_order.request_id;
+    update public.service_orders set status='CANCELADO',cancelled_at=now()
+      where request_id=v_order.request_id and id<>v_order.id and financial_status='UNPAID' and status<>'CANCELADO';
+  end if;
   insert into public.service_order_events (order_id, actor_id, event_type, from_financial_status, to_financial_status, note)
     values (p_order_id, null, 'FINANCIAL_CHANGED', v_old, p_new_financial_status, left(coalesce(p_note,''), 2000));
   return v_order;

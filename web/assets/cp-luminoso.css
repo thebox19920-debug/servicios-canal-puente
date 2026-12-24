@@ -1,0 +1,21 @@
+/* Canal Puente luminoso: crema, letra grande, botones grandes. No toca cabezal ni carrusel. */
+body.cp-luminoso{background:#fff9e9!important;color:#002e2e!important;font-size:20px;line-height:1.55}
+body.cp-luminoso main{background:#fff9e9!important;color:#002e2e!important;font-size:20px;line-height:1.55}
+body.cp-luminoso main p,body.cp-luminoso main li,body.cp-luminoso main label,body.cp-luminoso main small,
+body.cp-luminoso main .muted,body.cp-luminoso main .desc,body.cp-luminoso main .details{color:#234f4c!important;font-size:19px!important;line-height:1.55!important}
+body.cp-luminoso main h1,body.cp-luminoso main h2,body.cp-luminoso main h3,body.cp-luminoso main h4,body.cp-luminoso main h5{color:#002e2e!important}
+body.cp-luminoso main article,body.cp-luminoso main section.panel,body.cp-luminoso main .card,body.cp-luminoso main .portal-item,
+body.cp-luminoso main .scp-market__card,body.cp-luminoso main .notice,body.cp-luminoso main .specialist-section,
+body.cp-luminoso main .specialist-metric,body.cp-luminoso main .ad,body.cp-luminoso main .normas{
+  background:#fff!important;color:#002e2e!important;border:2px solid #d8b95c!important;border-radius:22px!important;box-shadow:0 10px 28px #002e2e1f!important}
+body.cp-luminoso main input,body.cp-luminoso main textarea,body.cp-luminoso main select{
+  background:#fff!important;color:#002e2e!important;font-size:20px!important;min-height:62px!important;padding:14px!important;border:2px solid #002e2e!important;border-radius:14px!important}
+body.cp-luminoso main button,body.cp-luminoso main .btn,body.cp-luminoso main .button,body.cp-luminoso main summary{
+  min-height:64px!important;font-size:21px!important;font-weight:800!important;padding:15px 24px!important;border-radius:16px!important;cursor:pointer}
+body.cp-luminoso main button:focus-visible,body.cp-luminoso main a:focus-visible,body.cp-luminoso main input:focus-visible,
+body.cp-luminoso main textarea:focus-visible,body.cp-luminoso main select:focus-visible{outline:4px solid #b8860b!important;outline-offset:3px}
+body.cp-luminoso main input[type="checkbox"]{width:30px!important;height:30px!important;min-height:30px!important;accent-color:#002e2e}
+body.cp-luminoso .cp-espacio-expediente{background:#fffdf4;border:3px solid #b8860b;border-radius:22px;padding:22px;margin:18px 0}
+body.cp-luminoso .cp-espacio-chat{background:#eef6f2;border-radius:16px;padding:16px;margin:14px 0}
+@media(max-width:680px){body.cp-luminoso main{padding-left:14px!important;padding-right:14px!important}
+body.cp-luminoso main button,body.cp-luminoso main .btn,body.cp-luminoso main .button{width:100%;margin:8px 0!important}}

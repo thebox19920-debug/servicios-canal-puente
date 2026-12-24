@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administrador Canal Puente</title><meta property="og:site_name" content="Canal Puente: plataforma integral de servicios"><meta property="og:title" content="Canal Puente: plataforma integral de servicios"><meta property="og:image" content="https://servicios-canal-puente-pi.vercel.app/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Canal Puente: plataforma integral de servicios"><meta name="twitter:image" content="https://servicios-canal-puente-pi.vercel.app/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii"><link rel="stylesheet" href="/assets/lexpuente-portal.css"><link rel="stylesheet" href="/assets/scp-marketplace.css?v=20261120-circuitos"><link rel="stylesheet" href="/assets/cp-administracion-diseno.css?v=20261224-contraste-auditoria"></head><body class="lp-access-layout"><main>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administrador Canal Puente</title><meta property="og:site_name" content="Canal Puente: plataforma integral de servicios"><meta property="og:title" content="Canal Puente: plataforma integral de servicios"><meta property="og:image" content="https://servicios-canal-puente-pi.vercel.app/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Canal Puente: plataforma integral de servicios"><meta name="twitter:image" content="https://servicios-canal-puente-pi.vercel.app/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii"><link rel="stylesheet" href="/assets/lexpuente-portal.css"><link rel="stylesheet" href="/assets/scp-marketplace.css?v=20261120-circuitos"><link rel="stylesheet" href="/assets/cp-administracion-diseno.css?v=20261224-fuente-unica"></head><body class="lp-access-layout"><main>
 <img class="cp-admin-logo" src="/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii" alt="Canal Puente, plataforma integral de servicios">
 <p class="eyebrow">Tu botón privado · Solo tú</p><h1>Administrador Canal Puente</h1>
 <p class="cp-admin-intro">Aquí decides tú: quién entra, qué anuncio sale y quién queda fuera.</p>
@@ -9,9 +9,9 @@
 <section class="cp-aviso" id="cp-admin-aviso" aria-live="polite"><span class="cp-aviso-icono" aria-hidden="true">🔔</span><div><h2>Avisos para ti</h2><p id="cp-admin-alert-text">Buscando solicitudes nuevas de la página…</p><p class="cp-aviso-nota">Este aviso vive dentro de tu botón. Las notificaciones al móvil todavía no están conectadas.</p></div><button type="button" id="cp-admin-refresh">↻ Actualizar ahora</button></section>
 <nav class="cp-admin-nav" aria-label="Apartados de administración">
 <a href="#dar-de-alta"><em class="cp-nav-icono" aria-hidden="true">➕</em><strong>1</strong><span>Dar de alta</span><small>Especialista y Titular, directo</small></a>
-<a href="#solicitudes"><em class="cp-nav-icono" aria-hidden="true">📥</em><strong>2</strong><span>Solicitudes <b class="cp-contador" id="cp-count-solicitudes">0</b></span><small>Quién quiere entrar</small></a>
-<a href="#scp-marketplace-admin"><em class="cp-nav-icono" aria-hidden="true">📣</em><strong>3</strong><span>Anuncios y ofertas <b class="cp-contador" id="cp-count-anuncios">0</b></span><small>Aprobar o rechazar</small></a>
-<a href="#personas"><em class="cp-nav-icono" aria-hidden="true">👥</em><strong>4</strong><span>Personas <b class="cp-contador" id="cp-count-personas">0</b></span><small>Dentro, baja y bloqueo</small></a>
+<a href="#solicitudes"><em class="cp-nav-icono" aria-hidden="true">📥</em><strong>2</strong><span>Solicitudes <b class="cp-contador" id="cp-count-solicitudes">…</b></span><small>Quién quiere entrar</small></a>
+<a href="#scp-marketplace-admin"><em class="cp-nav-icono" aria-hidden="true">📣</em><strong>3</strong><span>Anuncios y ofertas <b class="cp-contador" id="cp-count-anuncios">…</b></span><small>Aprobar o rechazar</small></a>
+<a href="#personas"><em class="cp-nav-icono" aria-hidden="true">👥</em><strong>4</strong><span>Personas <b class="cp-contador" id="cp-count-personas">…</b></span><small>Dentro, baja y bloqueo</small></a>
 <a href="#dinero"><em class="cp-nav-icono" aria-hidden="true">💰</em><strong>5</strong><span>Dinero</span><small>Suscripciones y cobros</small></a>
 </nav>
 <div class="cp-leyenda" aria-label="Cómo leer esta pantalla">
@@ -104,28 +104,28 @@
 <div id="cp-solicitudes-reales"><p>Buscando solicitudes de la página…</p></div>
 <details class="cp-ejemplos-caja"><summary>Ver ejemplos inventados · PRUEBA</summary><p>Perfiles inventados para aprender. No tocan a nadie real.</p><div id="cp-ejemplos-solicitudes"></div></details>
 </details>
-<details class="portal-admin-section" id="scp-marketplace-admin" open><summary>3 · Anuncios y ofertas de la página</summary>
+<details class="portal-admin-section" id="scp-marketplace-admin"><summary>3 · Anuncios y ofertas de la página</summary>
 <p>Los mismos anuncios que la gente publica en la página. Aquí los aceptas y salen en inicio, o los rechazas con motivo y no salen.</p>
 <p><a class="button" href="/publicaciones.html" target="_top">Ver la página de anuncios</a> <button type="button" id="scp-marketplace-admin-load">↻ Actualizar anuncios</button></p>
 <p id="scp-marketplace-admin-status" class="scp-market__status" role="status" aria-live="polite"></p>
 <div id="scp-marketplace-admin-queue"><p>Buscando anuncios pendientes…</p></div>
 <details class="cp-ejemplos-caja"><summary>Ver ejemplos inventados · PRUEBA</summary><p>Así se verán cuando lleguen de verdad.</p><div id="cp-ejemplos-anuncios"></div></details>
 </details>
-<details class="portal-admin-section" id="personas" open><summary>4 · Personas dentro</summary>
+<details class="portal-admin-section" id="personas"><summary>4 · Personas dentro</summary>
 <p><strong>Titular</strong> = busca un servicio. <strong>Especialista</strong> = ofrece un servicio.</p>
 <h3>Personas reales <span class="cp-chip cp-chip--real">REAL</span></h3><div id="cp-personas-reales"><p>Buscando personas…</p></div>
 <details class="cp-ejemplos-caja"><summary>Ver ejemplos inventados · PRUEBA</summary><div id="cp-ejemplos-personas"></div></details>
 </details>
-<details class="portal-admin-section" id="dinero" open><summary>5 · Dinero y suscripciones</summary>
+<details class="portal-admin-section" id="dinero"><summary>5 · Dinero y suscripciones</summary>
 <p class="cp-aviso-honesto"><strong>Honesto:</strong> la custodia con dinero real todavía no está conectada. Aquí no se cobra ni se retiene dinero de verdad.</p>
 <h3>Suscripciones de Titulares</h3><div id="portal-admin-subs"></div>
 <h3>Suscripciones de Especialistas</h3><div id="portal-collaborator-subs"></div>
 <details><summary>Suscripciones pendientes de identificar</summary><div id="portal-unlinked-subs"></div></details>
 <p id="portal-admin-subscriptions" hidden></p></details>
 <details class="portal-admin-section cp-archivo"><summary>Archivo y gestión avanzada</summary>
-<p>Solo entra aquí cuando lo necesites. Lo importante de cada día está arriba, en los apartados 1 a 5.</p>
+<p><strong>Archivo histórico de solo lectura.</strong> Aquí no se decide a nadie: una sola fuente de verdad arriba, en Solicitudes y Personas. Lo importante de cada día está en los apartados 1 a 5.</p>
 <section class="notice" id="resumen"><h3>Visitas a tu página</h3><p><strong>Tú no cuentas</strong> cuando entras identificada. Solo cuenta quien pulsó «Aceptar estadísticas»; por eso no es el total de entradas.</p><div id="portal-stats" class="portal-metrics" aria-live="polite">—</div></section>
-<details><summary>Solicitudes guardadas en el archivo anterior</summary><div id="portal-public-applications"></div><h3>Dar de baja o bloquear en el archivo anterior</h3><div id="portal-access-requests"></div></details>
+<details><summary>Solicitudes guardadas en el archivo anterior</summary><div id="portal-public-applications"></div><h3>Personas del archivo anterior · solo lectura</h3><div id="portal-access-requests"></div></details>
 <details><summary>Especialistas dados de alta · fichas completas</summary><div id="portal-active-specialists"></div></details>
 <details><summary>Titulares dados de alta · tabla</summary><div id="portal-users-table"></div></details>
 <details><summary>Especialistas pendientes de documentos y contratos</summary><div id="portal-collaborator-list"></div><div id="portal-admin-documents"></div><div id="portal-admin-contracts"></div><h3>Contratos pendientes de firma</h3><div id="portal-admin-drafts"></div></details>

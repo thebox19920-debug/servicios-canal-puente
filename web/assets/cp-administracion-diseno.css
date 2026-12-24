@@ -181,3 +181,8 @@ body.lp-access-layout main .cp-acciones-persona button{flex:1 1 240px;min-height
  body.lp-access-layout main input[type=file]::file-selector-button{display:block;width:100%;min-height:64px;margin:0 0 12px;font-size:20px}
  body.lp-access-layout main .cp-acciones-persona button{flex-basis:100%;width:100%}
 }
+
+/* Una sola fuente de verdad: el archivo no decide. */
+.cp-archivo #portal-access-requests button,.cp-archivo #portal-access-requests label,
+.cp-archivo #portal-public-applications button,.cp-archivo #portal-active-specialists form{display:none!important}
+.cp-archivo{opacity:.96}

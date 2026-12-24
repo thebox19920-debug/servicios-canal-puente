@@ -14,6 +14,11 @@ export default async function handler(req, res) {
         headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
       }), res);
     }
+    if (path === 'admin/access') {
+      return sendWebResponse(new Response(JSON.stringify({ error: 'El archivo anterior es solo lectura. Decide en Solicitudes o Personas: una sola fuente de verdad.' }), {
+        status: 409, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+      }), res);
+    }
     const input = req.method === 'POST' && req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body) ? req.body : null;
     const response = await portalApi(context.request, context.env);
     if (response.ok && path === 'admin/access' && input) {
