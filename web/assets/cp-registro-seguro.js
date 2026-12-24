@@ -12,8 +12,13 @@
   const norm = v => String(v == null ? '' : v).trim().toUpperCase().replace(/[\s-]/g, '');
 
   function letraDNI(num) { return LETRAS[Number(num) % 23]; }
-  function validarDocumentoId(valor) {
+  function validarDocumentoId(valor, tipo) {
     const v = norm(valor);
+    if (tipo === 'Pasaporte' || tipo === 'Otro documento oficial') {
+      return /^[A-Z0-9]{6,20}$/.test(v)
+        ? { ok: true, tipo }
+        : { ok: false, error: 'Escribe el número de tu pasaporte o documento oficial (6 a 20 letras y números, sin espacios).' };
+    }
     let m = v.match(/^(\d{8})([A-Z])$/);
     if (m) return letraDNI(m[1]) === m[2] ? { ok: true, tipo: 'DNI' } : { ok: false, error: 'La letra del DNI no coincide con el número. Revísala.' };
     m = v.match(/^([XYZ])(\d{7})([A-Z])$/);
@@ -41,7 +46,7 @@
     if (!esFecha(d.fechaNacimiento)) errores.push('Escribe tu fecha de nacimiento.');
     else if (edad(d.fechaNacimiento, hoy) < 18) errores.push('Debes ser mayor de edad (18 años) para registrarte.');
     else if (edad(d.fechaNacimiento, hoy) > 110) errores.push('Revisa tu fecha de nacimiento.');
-    const doc = validarDocumentoId(d.documentoId);
+    const doc = validarDocumentoId(d.documentoId, d.tipoDocumento);
     if (!doc.ok) errores.push(doc.error);
     if (!esFecha(d.caducidadDocumento)) errores.push('Escribe la fecha de caducidad de tu documento.');
     else if (new Date(d.caducidadDocumento + 'T23:59:59') < hoy) errores.push('Tu documento está caducado. Renuévalo antes de registrarte.');
@@ -152,6 +157,36 @@
     return { ok: true, registro };
   }
 
+  async function subirDocumentosIdentidad(datos, selfieBlob) {
+    const db = typeof window !== 'undefined' && window.SCP_SUPABASE;
+    if (!db) throw new Error('No se pudo conectar con el servidor seguro. Tu solicitud no se ha enviado.');
+    const { data: { session } } = await db.auth.getSession();
+    if (!session?.access_token) throw new Error('Inicia sesión para enviar tus documentos de forma privada.');
+    const prep = await fetch('/api/marketplace/security/apply', {
+      headers: { Authorization: 'Bearer ' + session.access_token }, cache: 'no-store', credentials: 'same-origin'
+    });
+    if (!prep.ok) throw new Error('El servidor seguro no está listo. Tu solicitud no se ha enviado.');
+    const { data: { user }, error: userError } = await db.auth.getUser();
+    if (userError || !user) throw new Error('No se pudo comprobar tu cuenta para guardar los documentos.');
+    const ext = f => f.type === 'application/pdf' ? 'pdf' : f.type === 'image/png' ? 'png' : f.type === 'image/webp' ? 'webp' : 'jpg';
+    const piezas = [
+      ['identity_front', datos.docAnverso],
+      ['identity_back', datos.docReverso],
+      ['selfie', selfieBlob ? new File([selfieBlob], 'selfie-en-directo.jpg', { type: 'image/jpeg' }) : null]
+    ];
+    for (const [kind, file] of piezas) {
+      if (!file) throw new Error('Falta un documento de identidad o el selfie en directo.');
+      const path = user.id + '/' + kind + '-' + Date.now() + '-' + crypto.randomUUID() + '.' + ext(file);
+      const { error: upError } = await db.storage.from('cp-identity-documents').upload(path, file, { contentType: file.type, upsert: false });
+      if (upError) throw new Error('No se pudo guardar tu documento de forma privada. Tu solicitud no se ha enviado.');
+      const { error: metaError } = await db.from('identity_documents').insert({
+        profile_id: user.id, document_kind: kind, object_path: path,
+        file_name: file.name || kind, mime_type: file.type, size_bytes: file.size
+      });
+      if (metaError) throw new Error('Tu documento se guardó pero no llegó a Administración. Tu solicitud no se ha enviado; inténtalo otra vez.');
+    }
+  }
+
   function init() {
     const add = (form, rol) => {
       if (!form || form.dataset.cpSeguro) return; form.dataset.cpSeguro = '1';
@@ -173,7 +208,7 @@
         '<p data-cp-errores role="alert"></p>';
       const submit = form.querySelector('button[type="submit"]');
       form.insertBefore(box, submit);
-      let selfieHuella = null, stream = null;
+      let selfieHuella = null, selfieBlob = null, stream = null;
       const video = box.querySelector('[data-cp-video]'), estado = box.querySelector('[data-cp-selfie-estado]');
       box.querySelector('[data-cp-camara]').addEventListener('click', async () => {
         try {
@@ -186,6 +221,7 @@
       box.querySelector('[data-cp-foto]').addEventListener('click', async () => {
         const c = document.createElement('canvas'); c.width = video.videoWidth || 320; c.height = video.videoHeight || 240;
         c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
+        selfieBlob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.82));
         selfieHuella = await huella(c.toDataURL('image/jpeg', 0.7).slice(0, 200000));
         if (stream) stream.getTracks().forEach(t => t.stop());
         video.hidden = true; estado.textContent = 'Selfie en directo recibido. Queda pendiente de revisión.';
@@ -198,14 +234,14 @@
         const datos = rol === 'titular' ? {
           rol, nombre: g('firstName'), apellidos: g('lastName'), telefono: g('phone'),
           correo: g('cpCorreo'), direccion: g('cpDireccion'), fechaNacimiento: g('cpNacimiento'),
-          documentoId: g('cpDocumentoId'), caducidadDocumento: g('cpCaducidad'),
+          documentoId: g('cpDocumentoId'), tipoDocumento: 'DNI/NIE', caducidadDocumento: g('cpCaducidad'),
           docAnverso: file('cpAnverso'), docReverso: file('cpReverso'),
           selfieEnDirecto: !!selfieHuella, selfieHuella, aceptaNormas: form.elements.privacyRead.checked
         } : {
           rol, nombre: (g('name') || '').split(/\s+/)[0], apellidos: (g('name') || '').split(/\s+/).slice(1).join(' '),
           telefono: g('phone'), correo: g('cpCorreo'),
           direccion: g('address'), fechaNacimiento: g('cpNacimiento'),
-          documentoId: g('identityNumber'), caducidadDocumento: g('cpCaducidad'),
+          documentoId: g('identityNumber'), tipoDocumento: g('identityType'), caducidadDocumento: g('cpCaducidad'),
           docAnverso: file('cpAnverso'), docReverso: file('cpReverso'),
           selfieEnDirecto: !!selfieHuella, selfieHuella, aceptaNormas: form.elements.privacyRead.checked,
           colegio: g('college'), numeroColegiacion: g('collegeNumber'),
@@ -214,7 +250,10 @@
         const r = await guardarPendiente(datos);
         const errBox = box.querySelector('[data-cp-errores]');
         if (!r.ok) { errBox.textContent = 'Revisa esto: ' + r.errores.join(' '); errBox.scrollIntoView({ block: 'center' }); return; }
-        errBox.textContent = 'Datos revisados. Enviando tu solicitud a Canal Puente: quedará PENDIENTE en Administración. Tu documento aún no está verificado ni aceptado como válido y no podrás publicar fuera hasta verificar tu identidad.';
+        errBox.textContent = 'Guardando tu documento y tu selfie de forma privada para Administración…';
+        try { await subirDocumentosIdentidad(datos, selfieBlob); }
+        catch (e) { errBox.textContent = e.message || 'No se pudieron guardar tus documentos. Tu solicitud no se ha enviado.'; errBox.scrollIntoView({ block: 'center' }); return; }
+        errBox.textContent = 'Documentos guardados de forma privada. Enviando tu solicitud a Canal Puente: quedará PENDIENTE en Administración. Tu documento aún no está verificado ni aceptado como válido y no podrás publicar fuera hasta que Administración lo revise.';
         form.dataset.cpSeguroOk = '1';
         form.requestSubmit();
       }, true);

@@ -3,6 +3,7 @@ import { marketApi } from '../worker/marketplace.mjs';
 import { ensureModuleASchema } from '../worker/module-a-schema.mjs';
 import { adminUnlocked } from '../worker/admin-access.mjs';
 import { portalContext, sendWebResponse, syncAdminProfile, configResponse } from './_portal-runtime.js';
+import { cpSafeRoute } from './_cp-security.js';
 
 export default async function handler(req, res) {
   try {
@@ -21,6 +22,10 @@ export default async function handler(req, res) {
           headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
         }), res);
       }
+      if (['security/apply','safe-offers','safe-requests','my-orders','admin/data'].includes(marketPath)) {
+        if (req.method !== 'GET') return sendWebResponse(new Response(JSON.stringify({ error: 'Ruta no disponible.' }), { status: 405, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
+        return sendWebResponse(await cpSafeRoute(context, marketPath, adminUnlocked), res);
+      }
       if (marketPath.startsWith('admin/') && !context.admin) {
         return sendWebResponse(new Response(JSON.stringify({ error: 'Solo la administradora puede realizar esta acción.' }), {
           status: 403,
@@ -34,11 +39,11 @@ export default async function handler(req, res) {
           for (const r of reqs) items.push({ id: r.id, kind: 'demand', title: r.service_title, sector: r.sector, city: r.city, details: r.description, priceCents: r.budget_cents, createdAt: r.created_at });
         } catch {}
         try {
-          const offs = (await db.prepare("SELECT id,sector,service_title,description,city,fixed_fee_cents,public_name,created_at FROM specialist_offers WHERE status='PUBLISHED' ORDER BY created_at DESC LIMIT 100").all()).results;
+          const offs = (await db.prepare("SELECT id,sector,service_title,description,city,fixed_fee_cents,created_at FROM specialist_offers WHERE status='PUBLISHED' ORDER BY created_at DESC LIMIT 100").all()).results;
           for (const o of offs) items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: o.description, priceCents: o.fixed_fee_cents, createdAt: o.created_at });
         } catch {}
         try {
-          const rows = (await db.prepare("SELECT id,kind,title,sector,city,details,fixed_price_cents,public_name,created_at FROM scp_marketplace_listings WHERE status='published' ORDER BY created_at DESC LIMIT 100").all()).results;
+          const rows = (await db.prepare("SELECT id,kind,title,sector,city,details,fixed_price_cents,created_at FROM scp_marketplace_listings WHERE status='published' ORDER BY created_at DESC LIMIT 100").all()).results;
           for (const r of rows) items.push({ id: r.id, kind: r.kind, title: r.title, sector: r.sector, city: r.city, details: r.details, priceCents: r.fixed_price_cents, createdAt: r.created_at });
         } catch {}
         return sendWebResponse(new Response(JSON.stringify({ items, visibility: 'Solo anuncios aceptados en Administración Canal Puente.' }), {
@@ -80,8 +85,8 @@ export default async function handler(req, res) {
       const found = await db.prepare('SELECT id,status,budget_cents FROM service_requests WHERE id=?').bind(id).first();
       if (!found) return deny(404, 'Ese anuncio no existe.');
       if (status === 'PUBLISHED' && !found.budget_cents) return deny(409, 'Falta el presupuesto cerrado: no puede salir en inicio sin precio.');
-      await db.prepare('UPDATE service_requests SET status=?,admin_review_note=?,updated_at=CURRENT_TIMESTAMP WHERE id=?')
-        .bind(status, status === 'REJECTED' ? reason : '', id).run();
+      await db.prepare("UPDATE service_requests SET status=?,admin_review_note=?,share_with_verified=CASE WHEN ?='PUBLISHED' THEN true ELSE share_with_verified END,updated_at=CURRENT_TIMESTAMP WHERE id=?")
+        .bind(status, status === 'REJECTED' ? reason : '', status, id).run();
       return sendWebResponse(new Response(JSON.stringify({ ok: true, status, message: status === 'PUBLISHED' ? 'Anuncio aceptado: ya sale en inicio.' : status === 'PAUSED' ? 'Anuncio dado de baja: ya no sale en inicio.' : 'Anuncio rechazado con motivo registrado. No sale.' }), {
         status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
       }), res);
@@ -102,6 +107,16 @@ export default async function handler(req, res) {
       extra.rulesAccepted = input?.rulesAccepted === true;
       if (!name || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return deny(400, 'Escribe nombre, correo y teléfono del Titular.');
       const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
+      const existingUrl = new URL(context.config.url + '/rest/v1/profiles');
+      existingUrl.searchParams.set('select', 'role,approval_status');
+      existingUrl.searchParams.set('email', 'eq.' + email);
+      existingUrl.searchParams.set('limit', '1');
+      const existingRes = await fetch(existingUrl, { headers: serviceHeaders, cache: 'no-store' });
+      const existingRows = existingRes.ok ? await existingRes.json().catch(() => []) : [];
+      const existingRole = existingRows[0]?.role || '';
+      if (existingRole && existingRole !== 'TITULAR') {
+        return deny(409, 'Ese correo ya es de un ' + (existingRole === 'ESPECIALISTA' ? 'Especialista' : 'perfil de Administración') + '. No lo convierto en Titular para no pisar su cuenta. Usa otro correo o decide primero su baja.');
+      }
       if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
       // Alta directa sin registro previo: invitacion por correo para poner su contrasena.
       let invited = false;
@@ -118,6 +133,7 @@ export default async function handler(req, res) {
       // Su cuenta nace aprobada: no espera revision.
       const patchUrl = new URL(context.config.url + '/rest/v1/profiles');
       patchUrl.searchParams.set('email', 'eq.' + email);
+      patchUrl.searchParams.set('role', 'eq.TITULAR');
       const patch = await fetch(patchUrl, {
         method: 'PATCH', headers: { ...serviceHeaders, Prefer: 'return=representation' }, cache: 'no-store',
         body: JSON.stringify({ role: 'TITULAR', approval_status: 'APPROVED', display_name: name, first_name: extra.firstName, last_name: extra.lastName, phone, contact_preference: extra.contactPreference, address: extra.address, profile_data: { ciudad: city, altaDirecta: true, ...extra } })

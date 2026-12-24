@@ -11,7 +11,7 @@ assert.ok(reg.includes('name="requestBudget"')&&reg.includes('name="requestUrgen
 assert.ok(app.includes('⭐ FICHA ESPECIALISTA')&&app.includes('FICHA TITULAR'),'fichas Administración');
 assert.ok(app.includes('Solicitar match y pagar en custodia de prueba'));
 assert.ok(!app.includes('offer.public_name||offer.service_title'),'candidatos sin nombre antes del pago');
-assert.ok(app.includes("select('id,sector,service_title,city,fixed_fee_cents,availability_slots,status,created_at')"),'candidatos solo datos seguros');
+assert.ok(app.includes("cpApi('safe-offers')"),'candidatos solo datos seguros por ruta de servidor');
 assert.ok(app.includes('Identidad protegida hasta el pago'));
 assert.ok(app.includes('Espacio compartido cerrado. Sin pago en custodia'));
 assert.ok(app.includes('Pagar en custodia de prueba (sin dinero real)'));

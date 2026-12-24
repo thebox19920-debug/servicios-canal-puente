@@ -4,7 +4,7 @@ const red=new Set(v.redirects.map(r=>r.source));
 assert(red.has('/areas/')&&red.has('/instalar'),'enlaces interiores sin destino');
 assert(fs.existsSync('web/instalar.html')&&fs.existsSync('web/areas-de-actividad.html'));
 const admin=fs.readFileSync('web/administracion.html','utf8');
-assert(admin.includes('clara-dinamica'),'admin sin diseno nuevo');
+assert(admin.includes('contraste-auditoria'),'admin sin diseno nuevo');
 const css=fs.readFileSync('web/assets/cp-administracion-diseno.css','utf8');
 assert(css.includes('claro, luminoso y dinámico'),'css claro luminoso');
 console.log('ok enlaces y admin clara');

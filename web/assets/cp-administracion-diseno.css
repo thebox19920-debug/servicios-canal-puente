@@ -104,3 +104,80 @@ body.lp-access-layout main button[data-tone=wine]{background:#fff;color:#8c1d18;
  .cp-puente-luz{gap:8px;font-size:17px}.cp-puente-luz span{padding:8px 12px}.cp-puente-luz b{font-size:32px}
  body.lp-access-layout main button,body.lp-access-layout main .button{width:100%;margin-right:0}
 }
+
+/* Tramo A · contraste: ningún texto invisible en Administración.
+   Gana a los estilos antiguos (dorado pálido sobre crema, tarjetas oscuras). */
+body.lp-access-layout main .eyebrow,body.lp-access-layout main .cp-paso{color:#5c4300!important;font-size:18px!important}
+body.lp-access-layout main #portal-invite legend,body.lp-access-layout main #cp-alta-titular legend{color:#002e2e!important;font-size:26px!important}
+body.lp-access-layout main small,body.lp-access-layout main #portal-invite small,body.lp-access-layout main .scp-market__muted,body.lp-access-layout main .cp-aviso-nota,body.lp-access-layout main .cp-admin-nav small{color:#1d4542!important;font-size:19px!important;line-height:1.5!important}
+body.lp-access-layout main .portal-note,body.lp-access-layout main .scp-market__notice,body.lp-access-layout main .scp-market__status,body.lp-access-layout main [role=status],body.lp-access-layout main [role=alert]{color:#002e2e!important;background:#fff3cf!important;border:2px solid #7a5a00!important;border-radius:16px;padding:14px 18px;font-size:20px!important;font-weight:800;line-height:1.5}
+body.lp-access-layout main #portal-status{background:#fff!important}
+body.lp-access-layout main .notice,body.lp-access-layout main .portal-item,body.lp-access-layout main .scp-market__card,body.lp-access-layout main .scp-market__admin-review,body.lp-access-layout main #portal-real-registration-result{background:#fff!important;color:#002e2e!important}
+body.lp-access-layout main .portal-item *,body.lp-access-layout main .scp-market__card *,body.lp-access-layout main .scp-market__admin-review *,body.lp-access-layout main #portal-real-registration-result *{color:#002e2e!important}
+body.lp-access-layout main .portal-item .scp-market__tag,body.lp-access-layout main .scp-market__card .scp-market__tag{color:#5c4300!important;background:#fff3cf!important}
+body.lp-access-layout main dl{display:grid;grid-template-columns:minmax(180px,.8fr) 1.4fr;gap:10px 18px;background:#fffdf4;border:2px solid rgba(0,46,46,.3);border-radius:18px;padding:18px}
+body.lp-access-layout main dt{font-weight:900;color:#002e2e!important;font-size:19px}
+body.lp-access-layout main dd{margin:0;color:#173f3d!important;font-size:19px;overflow-wrap:anywhere}
+body.lp-access-layout main .contract-scroll,body.lp-access-layout main #portal-contract-styled{border:3px solid #002e2e;border-radius:18px;background:#fff!important;color:#002e2e!important;padding:22px;max-height:520px;overflow:auto;font-size:20px;line-height:1.6}
+body.lp-access-layout main .contract-scroll *,body.lp-access-layout main #portal-contract-styled *{color:#002e2e!important;background:transparent!important}
+body.lp-access-layout main input[type=file]{min-height:76px;padding:18px;font-size:20px;background:#fff9e9!important;color:#002e2e!important}
+body.lp-access-layout main input[type=file]::file-selector-button{min-height:56px;border:2px solid #002e2e;border-radius:999px;background:#ffda8b;color:#002e2e;font-size:20px;font-weight:900;padding:10px 22px;margin-right:16px;cursor:pointer}
+body.lp-access-layout main summary{color:#002e2e!important;font-size:22px;font-weight:900}
+body.lp-access-layout main .cp-chip{font-size:18px!important}
+body.lp-access-layout main table{font-size:19px!important}
+body.lp-access-layout main td,body.lp-access-layout main th{font-size:19px!important}
+@media(max-width:760px){body.lp-access-layout main dl{grid-template-columns:1fr}body.lp-access-layout main input[type=file]::file-selector-button{width:100%;margin:0 0 12px}}
+
+/* === Alto contraste Administración: mata dorados pálidos heredados === */
+body.lp-access-layout main #portal-invite legend,
+body.lp-access-layout main .cp-ficha legend{background:#ffda8b;color:#002e2e;border:2px solid #002e2e;border-radius:999px;padding:10px 20px;font-size:25px;font-weight:900;line-height:1.3}
+body.lp-access-layout main #portal-invite small,
+body.lp-access-layout main .cp-ficha small{display:block;color:#173f3d;font-size:19px;font-weight:700;line-height:1.55;margin:10px 0}
+body.lp-access-layout main .scp-market__status:not(:empty),
+body.lp-access-layout main #portal-invite-status:not(:empty),
+body.lp-access-layout main #cp-alta-titular-status:not(:empty),
+body.lp-access-layout main #portal-identity-status:not(:empty),
+body.lp-access-layout main #portal-real-sign-feedback:not(:empty),
+body.lp-access-layout main #portal-real-drawing-status:not(:empty){background:#fff7e6;color:#002e2e;border:3px solid #002e2e;border-left:10px solid #b3261e;border-radius:16px;padding:16px 20px;font-size:21px;font-weight:900;line-height:1.5}
+body.lp-access-layout main .scp-market__blank{color:#002e2e;font-size:20px;line-height:1.55}
+body.lp-access-layout main .scp-market__muted{color:#33514f;font-size:19px;line-height:1.55}
+body.lp-access-layout main .portal-progress li{background:#fff;color:#002e2e;border:2px solid #002e2e;border-radius:14px;padding:16px;font-size:20px;font-weight:800}
+body.lp-access-layout main .portal-progress li[data-state="current"]{background:#5a2033;color:#ffe7b5}
+body.lp-access-layout main .portal-progress li[data-state="done"]{background:#21523e;color:#f7e4b5}
+body.lp-access-layout main #portal-real-registration-result{background:#fff;color:#002e2e;border:3px solid #002e2e}
+body.lp-access-layout main #portal-real-registration-result h2{color:#002e2e;font-size:clamp(30px,4vw,40px)}
+body.lp-access-layout main #portal-real-registration-result p{color:#173f3d;font-size:21px}
+body.lp-access-layout main #portal-real-registration-result .portal-item{background:#fffdf4;color:#002e2e;border:2px solid #002e2e}
+body.lp-access-layout main .specialist-section,
+body.lp-access-layout main .specialist-notice,
+body.lp-access-layout main .specialist-metric{background:#fffdf4;color:#002e2e;border:2px solid #002e2e;border-radius:20px;box-shadow:none}
+body.lp-access-layout main .specialist-section>summary{display:flex;align-items:center;min-height:64px;cursor:pointer;color:#002e2e;font-size:22px;font-weight:900;line-height:1.35}
+body.lp-access-layout main .specialist-section h2,body.lp-access-layout main .specialist-section h3,
+body.lp-access-layout main .specialist-section h4,body.lp-access-layout main .specialist-metric span,
+body.lp-access-layout main .specialist-metric strong,body.lp-access-layout main .specialist-details dt{color:#002e2e}
+body.lp-access-layout main .specialist-section p,body.lp-access-layout main .specialist-section li,
+body.lp-access-layout main .specialist-section dd,body.lp-access-layout main .specialist-metric small{color:#173f3d;font-size:20px;line-height:1.55}
+body.lp-access-layout main .specialist-section dt{font-size:20px;font-weight:900;margin-top:14px}
+body.lp-access-layout main .specialist-section dd{margin:2px 0 0;overflow-wrap:anywhere}
+body.lp-access-layout main .specialist-section a{color:#005f5f;font-size:20px;font-weight:900;text-decoration:underline}
+body.lp-access-layout main #portal-contract-styled.contract-scroll{background:#fff;color:#002e2e;border:3px solid #002e2e;border-radius:20px;max-height:650px;overflow:auto;padding:26px;margin:18px 0}
+body.lp-access-layout main #portal-contract-styled:empty{display:none}
+body.lp-access-layout main .lp-contract-paper{background:#fff;color:#002e2e;font-size:20px;line-height:1.65;overflow-wrap:anywhere}
+body.lp-access-layout main .lp-contract-paper p,body.lp-access-layout main .lp-contract-paper li,
+body.lp-access-layout main .lp-contract-paper td{color:#002e2e;font-size:20px;line-height:1.65}
+body.lp-access-layout main .lp-contract-paper table{font-size:19px}
+body.lp-access-layout main .lp-contract-paper th{background:#002e2e;color:#ffda8b;font-size:19px}
+body.lp-access-layout main input[type=file]{min-height:76px;padding:14px;font-size:20px;color:#002e2e;background:#fff}
+body.lp-access-layout main input[type=file]::file-selector-button{min-height:60px;padding:14px 26px;margin-right:16px;border:2px solid #002e2e;border-radius:999px;background:#002e2e;color:#fff;font-size:21px;font-weight:900;cursor:pointer}
+body.lp-access-layout main .cp-acciones-persona button{flex:1 1 240px;min-height:68px;font-size:21px}
+@media(max-width:760px){
+ body.lp-access-layout main #portal-invite legend,body.lp-access-layout main .cp-ficha legend{font-size:23px;padding:10px 16px}
+ body.lp-access-layout main #portal-invite small,body.lp-access-layout main .cp-ficha small{font-size:19px}
+ body.lp-access-layout main .scp-market__status:not(:empty),body.lp-access-layout main #portal-invite-status:not(:empty),
+ body.lp-access-layout main #cp-alta-titular-status:not(:empty){font-size:20px;padding:14px 16px}
+ body.lp-access-layout main #portal-contract-styled.contract-scroll{max-height:60vh;padding:18px 16px}
+ body.lp-access-layout main .lp-contract-paper,body.lp-access-layout main .lp-contract-paper p,
+ body.lp-access-layout main .lp-contract-paper li,body.lp-access-layout main .lp-contract-paper td{font-size:19px}
+ body.lp-access-layout main input[type=file]::file-selector-button{display:block;width:100%;min-height:64px;margin:0 0 12px;font-size:20px}
+ body.lp-access-layout main .cp-acciones-persona button{flex-basis:100%;width:100%}
+}

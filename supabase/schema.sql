@@ -329,7 +329,7 @@ $$;
 
 create or replace function public.create_service_order(p_request_id uuid, p_offer_id uuid)
 returns uuid language plpgsql security definer set search_path = '' as $$
-declare v_req public.service_requests; v_offer public.specialist_offers; v_titular public.profiles; v_specialist public.profiles; v_order public.service_orders;
+declare v_req public.service_requests; v_offer public.specialist_offers; v_order public.service_orders;
 begin
   if (select auth.uid()) is null then raise exception 'Inicia sesión para conectar el servicio.'; end if;
   select * into v_req from public.service_requests where id = p_request_id for update;
@@ -339,7 +339,7 @@ begin
   if not public.is_scp_active_user(v_req.titular_id, 'TITULAR'::public.scp_user_role) then raise exception 'El perfil Titular debe estar aprobado.'; end if;
   if v_req.status <> 'PUBLISHED'::public.scp_listing_status or not v_req.share_with_verified then raise exception 'La demanda no está publicada para especialistas.'; end if;
   if v_offer.status <> 'PUBLISHED'::public.scp_listing_status or not public.is_scp_active_user(v_offer.specialist_id, 'ESPECIALISTA'::public.scp_user_role) then
-    raise exception 'La oferta no está publicada por un especialista verificado.';
+    raise exception 'La oferta no está publicada por un especialista aceptado por Administración.';
   end if;
   if v_offer.sector <> v_req.sector or lower(trim(v_offer.city)) <> lower(trim(v_req.city)) then raise exception 'No coincide el sector y la ciudad.'; end if;
   if v_req.budget_cents is null or v_offer.fixed_fee_cents > v_req.budget_cents then raise exception 'La tarifa supera el presupuesto cerrado.'; end if;
@@ -350,16 +350,14 @@ begin
   if v_req.urgency = 'SCHEDULED'::public.scp_request_urgency and v_offer.available_until is not null and v_req.scheduled_for > v_offer.available_until then
     raise exception 'La fecha solicitada queda fuera de la disponibilidad de la oferta.';
   end if;
-  select * into v_titular from public.profiles where id = v_req.titular_id;
-  select * into v_specialist from public.profiles where id = v_offer.specialist_id;
   insert into public.service_orders (
     request_id, offer_id, titular_id, specialist_id, service_title,
-    titular_display_name, specialist_display_name, total_cents, status, financial_status
+    titular_display_name, specialist_display_name, total_cents, scp_fee_cents, specialist_net_cents,
+    status, financial_status
   ) values (
     v_req.id, v_offer.id, v_req.titular_id, v_offer.specialist_id, v_offer.service_title,
-    coalesce(nullif(v_titular.display_name, ''), v_titular.first_name || ' ' || v_titular.last_name),
-    coalesce(nullif(v_offer.public_name, ''), nullif(v_specialist.business_name, ''), v_specialist.display_name),
-    v_offer.fixed_fee_cents, 'VISTO'::public.scp_order_status, 'UNPAID'::public.scp_financial_status
+    '', '', v_offer.fixed_fee_cents, 0, v_offer.fixed_fee_cents,
+    'VISTO'::public.scp_order_status, 'UNPAID'::public.scp_financial_status
   ) returning * into v_order;
   update public.service_requests set status = 'MATCHED'::public.scp_listing_status where id = v_req.id;
   insert into public.service_order_events (order_id, actor_id, event_type, to_status, note)
@@ -462,13 +460,13 @@ begin
   if p_new_financial_status = 'REFUNDED_90'::public.scp_financial_status and exists (
     select 1 from public.profiles p where p.id = v_order.titular_id and p.is_subscribed
   ) then raise exception 'La cuenta tiene membresía activa; comprueba el porcentaje aplicable.'; end if;
-  if p_new_financial_status = 'RELEASED'::public.scp_financial_status and (p_scp_fee_cents is null or p_scp_fee_cents < 0 or p_scp_fee_cents > v_order.total_cents) then raise exception 'Configura la comisión SCP antes de liquidar.'; end if;
+  if coalesce(p_scp_fee_cents, 0) <> 0 then raise exception 'Canal Puente cobra cero comisiones: la comisión debe ser 0.'; end if;
   update public.service_orders set financial_status = p_new_financial_status,
     financial_amount_cents = p_confirmed_amount_cents,
     refund_amount_cents = case when p_new_financial_status in ('REFUNDED_100'::public.scp_financial_status, 'REFUNDED_90'::public.scp_financial_status) then p_confirmed_amount_cents else refund_amount_cents end,
     payment_provider = left(coalesce(p_provider,''), 60), payment_reference = left(coalesce(p_payment_reference,''), 200),
-    scp_fee_cents = case when p_new_financial_status = 'RELEASED'::public.scp_financial_status then p_scp_fee_cents else scp_fee_cents end,
-    specialist_net_cents = case when p_new_financial_status = 'RELEASED'::public.scp_financial_status then total_cents - p_scp_fee_cents else specialist_net_cents end,
+    scp_fee_cents = 0,
+    specialist_net_cents = total_cents,
     paid_at = case when p_new_financial_status = 'HELD_IN_ESCROW'::public.scp_financial_status then now() else paid_at end,
     financial_updated_at = now()
   where id = p_order_id returning * into v_order;
@@ -525,31 +523,21 @@ create policy profiles_update_self on public.profiles for update to authenticate
   with check (id = (select auth.uid()) and role in ('TITULAR'::public.scp_user_role, 'ESPECIALISTA'::public.scp_user_role));
 
 drop policy if exists requests_read_own_shared_or_admin on public.service_requests;
-create policy requests_read_own_shared_or_admin on public.service_requests for select to authenticated
-  using (
-    titular_id = (select auth.uid())
-    or (select public.is_scp_admin())
-    or (status = 'PUBLISHED'::public.scp_listing_status and share_with_verified
-        and (select public.is_scp_active_user((select auth.uid()), 'ESPECIALISTA'::public.scp_user_role)))
-  );
+drop policy if exists requests_read_own_or_admin on public.service_requests;
+create policy requests_read_own_or_admin on public.service_requests for select to authenticated
+  using (titular_id = (select auth.uid()) or (select public.is_scp_admin()));
 drop policy if exists requests_insert_titular on public.service_requests;
 create policy requests_insert_titular on public.service_requests for insert to authenticated
   with check (
     titular_id = (select auth.uid())
     and exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'TITULAR'::public.scp_user_role)
-    and (status = 'DRAFT'::public.scp_listing_status
-         or (status = 'PUBLISHED'::public.scp_listing_status and (select public.is_scp_active_user((select auth.uid()), 'TITULAR'::public.scp_user_role))))
+    and status in ('DRAFT'::public.scp_listing_status, 'PENDING_REVIEW'::public.scp_listing_status)
   );
 
 drop policy if exists offers_read_public_verified_owner_or_admin on public.specialist_offers;
-create policy offers_read_public_verified_owner_or_admin on public.specialist_offers for select to authenticated
-  using (
-    specialist_id = (select auth.uid())
-    or (select public.is_scp_admin())
-    or (status = 'PUBLISHED'::public.scp_listing_status
-        and (select public.is_scp_active_user(specialist_id, 'ESPECIALISTA'::public.scp_user_role))
-        and (select public.is_scp_active_user((select auth.uid()), 'TITULAR'::public.scp_user_role)))
-  );
+drop policy if exists offers_read_owner_or_admin on public.specialist_offers;
+create policy offers_read_owner_or_admin on public.specialist_offers for select to authenticated
+  using (specialist_id = (select auth.uid()) or (select public.is_scp_admin()));
 drop policy if exists offers_insert_specialist on public.specialist_offers;
 create policy offers_insert_specialist on public.specialist_offers for insert to authenticated
   with check (
@@ -559,8 +547,9 @@ create policy offers_insert_specialist on public.specialist_offers for insert to
   );
 
 drop policy if exists orders_read_participants_or_admin on public.service_orders;
-create policy orders_read_participants_or_admin on public.service_orders for select to authenticated
-  using (titular_id = (select auth.uid()) or specialist_id = (select auth.uid()) or (select public.is_scp_admin()));
+drop policy if exists orders_read_admin on public.service_orders;
+create policy orders_read_admin on public.service_orders for select to authenticated
+  using ((select public.is_scp_admin()));
 drop policy if exists events_read_participants_or_admin on public.service_order_events;
 create policy events_read_participants_or_admin on public.service_order_events for select to authenticated
   using (exists (select 1 from public.service_orders o where o.id = order_id and
@@ -591,7 +580,7 @@ grant select on public.profiles, public.service_requests, public.specialist_offe
   public.specialist_reviews to authenticated;
 -- El perfil propio puede editar sus datos, pero no cambiar role, aprobación, membresía ni verificación.
 grant update (display_name, first_name, last_name, phone, contact_preference, identity_type,
-  identity_number, address, profession, college, college_number, registration_required,
+  address, profession, college, college_number, registration_required,
   business_name, legal_name, tax_id, business_address, business_activity, sector,
   license_number, requires_license, profile_data) on public.profiles to authenticated;
 grant insert on public.service_requests, public.specialist_offers, public.specialist_documents,

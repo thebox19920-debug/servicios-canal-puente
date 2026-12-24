@@ -540,7 +540,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 
 <h3>Documentos y presupuesto</h3>
 <div class="card"><p>📄 Presupuesto cerrado: <strong>1.050 €</strong> · 📄 Consentimiento informado · 📄 Garantía por escrito</p>
-<button class="btn" data-accion="estado-doc" data-mensaje="Documentos guardados en vuestro espacio compartido, con versiones conservadas.">Ver y firmar documentos</button>
+<button class="btn" data-accion="estado-doc" data-mensaje="EJEMPLO: documentos guardados en vuestro espacio compartido, con versiones conservadas.">Ver y firmar documentos</button>
 <p class="estado" id="estado-doc"></p></div></section>
 
 <section class="panel" id="dinero"><h2><span class="seccion-num">4</span>Mi dinero y mi escudo</h2>
@@ -576,7 +576,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="estado" id="estado-escudo" style="color:#91efca"></p></div></div>
 <div class="escala"><h3>🩺 Segunda opinión en incidencias serias, solo dentro</h3>
 <p style="font-size:20px">Si hay una incidencia seria dentro de Canal Puente y nadie admite el error, se puede pedir una segunda opinión en mediación. <strong>La paga el culpable</strong>, no Canal Puente de sus beneficios.</p>
-<button class="btn granate" data-accion="estado-segunda-opinion" data-mensaje="✅ Segunda opinión pedida para mediación. Solo procede en incidencias serias y la paga el culpable.">Pedir segunda opinión en mediación</button>
+<button class="btn granate" data-accion="estado-segunda-opinion" data-mensaje="EJEMPLO: segunda opinión pedida para mediación. Solo procede en incidencias serias y la paga el culpable.">Pedir segunda opinión en mediación</button>
 <p class="estado" id="estado-segunda-opinion"></p></div>
 <h3>¿Algo ha ido mal?</h3>
 <form id="incidencia-form"><label>Cuéntanos la incidencia<textarea required placeholder="Qué ha pasado, con calma y detalle…"></textarea></label>
@@ -646,8 +646,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="escala"><h3>✅ Cierre confirmado por ti en tu móvil</h3>
 <p style="font-size:20px">Cuando el servicio termina, el especialista sube a Canal Puente la <strong>prueba del resultado</strong> y el cierre queda en tu cuenta. <strong>El dinero no se libera hasta que tú confirmes el cierre</strong> y pase la garantía de ese servicio: nada de liberar por fases.</p>
 <p class="hoy">📱 Cierre pendiente de tu confirmación:<br>Prueba del resultado subida por tu especialista dentro de Canal Puente.<br><strong>¿El servicio está terminado y conforme?</strong></p>
-<button class="btn" data-accion="estado-cierre" data-mensaje="✅ Cierre confirmado por ti en tu móvil. El dinero sigue en custodia hasta pasar la garantía completa del servicio; solo entonces se libera.">✅ Sí, confirmo el cierre</button>
-<button class="btn granate" data-accion="estado-cierre" data-mensaje="⛔ Cierre no confirmado. Tu dinero sigue retenido en custodia, sin liberar, y Canal Puente revisa la prueba del resultado contigo.">⛔ No, todavía no está conforme</button>
+<button class="btn" data-accion="estado-cierre" data-mensaje="EJEMPLO: cierre confirmado por ti en tu móvil. El dinero sigue en custodia hasta pasar la garantía completa del servicio; solo entonces se libera.">✅ Sí, confirmo el cierre</button>
+<button class="btn granate" data-accion="estado-cierre" data-mensaje="EJEMPLO: cierre no confirmado. Tu dinero sigue retenido en custodia, sin liberar, y Canal Puente revisa la prueba del resultado contigo.">⛔ No, todavía no está conforme</button>
 <p class="estado" id="estado-cierre"></p></div>
 
 <div class="normas"><h3 style="color:#ffda8b;font-size:26px">🏆 Denunciar te sale más rentable que picar</h3>
@@ -1226,4 +1226,4 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
 });
 })();
 
-</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-espacio-compartido.js?v=20261222noche"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20261223"></script></body></html>
+</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-espacio-compartido.js?v=20261222noche"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20261223"></script><script>document.getElementById('incidencia-form')?.addEventListener('submit',function(e){e.preventDefault();document.getElementById('estado-incidencia').textContent='EJEMPLO: así se abriría tu incidencia en mediación y el dinero seguiría retenido. En esta cuenta de prueba no se guarda ni se envía nada.';});</script></body></html>
