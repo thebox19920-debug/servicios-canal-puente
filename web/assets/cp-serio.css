@@ -1,0 +1,157 @@
+/* ============================================================
+   Canal Puente · Sistema serio «Primera diapositiva»
+   Referencia visual fijada por Aina (2026-12-24): su primera
+   diapositiva. Fondo verde petróleo profundo, titular serif
+   crema, dorado, puente dorado iluminado sobre agua al
+   atardecer, personas reales hablando, botones dorados grandes
+   y la frase «Un puente se construye desde las dos orillas».
+   NO se aplica al cabezal ni al carrusel: intocables.
+   ============================================================ */
+:root{
+  --cp-verde:#002e2e;
+  --cp-verde-profundo:#012222;
+  --cp-verde-noche:#001b1b;
+  --cp-crema:#fff9e9;
+  --cp-dorado:#ffda8b;
+  --cp-dorado-fuerte:#e9bc55;
+  --cp-serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --cp-radio:10px;
+}
+
+/* ---------- Banda mundo diapositiva 1 (portada, bajo el carrusel) ---------- */
+.cp-mundo{
+  position:relative;
+  background:
+    linear-gradient(100deg,rgba(0,27,27,.96) 0%,rgba(0,46,46,.88) 46%,rgba(0,46,46,.35) 78%,rgba(0,27,27,.25) 100%),
+    url("/assets/puente-atardecer-lexpuente.webp") center 62%/cover no-repeat,
+    var(--cp-verde-noche);
+  color:var(--cp-crema);
+  padding:clamp(40px,6vw,84px) clamp(18px,5vw,72px);
+  border-top:3px solid var(--cp-dorado);
+  border-bottom:3px solid var(--cp-dorado);
+}
+.cp-mundo-inner{max-width:1180px;margin:0 auto}
+.cp-mundo h2{
+  font-family:var(--cp-serif);
+  font-weight:700;
+  font-size:clamp(42px,6vw,76px);
+  line-height:1.05;
+  color:var(--cp-crema);
+  margin:0 0 10px;
+  letter-spacing:.01em;
+}
+.cp-mundo .cp-mundo-sub{
+  font-family:var(--cp-serif);
+  font-weight:700;
+  font-size:clamp(26px,3.4vw,42px);
+  line-height:1.2;
+  color:var(--cp-dorado);
+  margin:0 0 18px;
+}
+.cp-mundo p{
+  font-size:clamp(19px,2vw,23px);
+  line-height:1.55;
+  max-width:640px;
+  margin:0 0 14px;
+  color:var(--cp-crema);
+}
+.cp-mundo .cp-mundo-cta{
+  font-size:19px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--cp-dorado);
+  margin:26px 0 14px;
+}
+.cp-mundo .cp-mundo-botones{display:flex;flex-wrap:wrap;gap:16px}
+.cp-mundo .cp-mundo-botones a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:64px;padding:14px 30px;
+  background:linear-gradient(180deg,#ffe3a1,var(--cp-dorado-fuerte));
+  color:#14342a;
+  font-size:21px;font-weight:800;
+  border-radius:var(--cp-radio);
+  border:2px solid #c9973f;
+  text-decoration:none;
+}
+.cp-mundo .cp-mundo-botones a:hover{filter:brightness(1.05)}
+.cp-mundo .cp-mundo-frase{
+  font-family:var(--cp-serif);font-style:italic;
+  font-size:clamp(20px,2.4vw,27px);
+  color:var(--cp-dorado);
+  margin:30px 0 0;
+}
+@media(max-width:760px){
+  .cp-mundo .cp-mundo-botones a{width:100%;font-size:20px}
+}
+
+/* ---------- Secciones de portada bajo el carrusel: nivel serio ---------- */
+body.lp-elegant-home main section.lp-authority,
+body.lp-elegant-home main section.lp-dual-shield,
+body.lp-elegant-home main section.scp-architecture,
+body.lp-elegant-home main section.scp-prueba-b-promise,
+body.lp-elegant-home main section.scp-prueba-b-roles,
+body.lp-elegant-home main section.scp-prueba-b-areas,
+body.lp-elegant-home main section.lp-brand-cover{
+  background:var(--cp-crema);
+  color:#123c33;
+}
+body.lp-elegant-home main section.lp-authority h2,
+body.lp-elegant-home main section.lp-dual-shield h2,
+body.lp-elegant-home main section.scp-architecture h2,
+body.lp-elegant-home main section.scp-prueba-b-promise h2,
+body.lp-elegant-home main section.scp-prueba-b-roles h2,
+body.lp-elegant-home main section.scp-prueba-b-areas h2,
+body.lp-elegant-home main section.lp-brand-cover h2{
+  font-family:var(--cp-serif);
+  color:var(--cp-verde);
+}
+body.lp-elegant-home main section p,
+body.lp-elegant-home main section li{font-size:19px;line-height:1.55}
+body.lp-elegant-home main section article,
+body.lp-elegant-home main section .lp-authority-grid article{
+  border-radius:var(--cp-radio)!important;
+  border:1.5px solid #b98c2e;
+  box-shadow:none!important;
+  background:#fffdf4;
+}
+body.lp-elegant-home main a[class*="cta"],
+body.lp-elegant-home main section button{
+  border-radius:var(--cp-radio)!important;
+  min-height:56px;
+  font-size:19px;
+}
+
+/* ---------- Páginas luminosas: fuera infantil, nivel empresa ---------- */
+body.cp-luminoso{
+  --cp-radio:10px;
+}
+body.cp-luminoso h1,body.cp-luminoso h2{
+  font-family:var(--cp-serif);
+  color:var(--cp-verde);
+}
+body.cp-luminoso button,
+body.cp-luminoso .cta,
+body.cp-luminoso a.btn{
+  border-radius:var(--cp-radio)!important;
+  min-height:56px;
+  font-size:19px;
+  box-shadow:none!important;
+}
+body.cp-luminoso article,
+body.cp-luminoso .card,
+body.cp-luminoso section{
+  border-radius:var(--cp-radio)!important;
+  box-shadow:none!important;
+}
+body.cp-luminoso article,body.cp-luminoso .card{border-style:solid}
+body.cp-luminoso p,body.cp-luminoso li{font-size:19px;line-height:1.55}
+body.cp-luminoso small{font-size:16px}
+
+/* Banda superior de página luminosa en verde profundo, como la diapositiva */
+body.cp-luminoso main>header{
+  background:linear-gradient(100deg,var(--cp-verde-noche),var(--cp-verde) 70%);
+  color:var(--cp-crema);
+  border-bottom:3px solid var(--cp-dorado);
+  border-radius:0!important;
+}
+body.cp-luminoso main>header h1{color:var(--cp-crema)}
+body.cp-luminoso main>header small{color:var(--cp-dorado);font-size:17px;letter-spacing:.08em;text-transform:uppercase}
+body.cp-luminoso main>header p{color:var(--cp-crema)}
