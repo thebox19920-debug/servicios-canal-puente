@@ -99,6 +99,10 @@ function entrarEjemplo(rol){
 // Sin auto-redirección: la cuenta real siempre accesible.
 document.getElementById('prueba-titular').onclick=()=>entrarEjemplo('titular');
 document.getElementById('prueba-especialista').onclick=()=>entrarEjemplo('especialista');
+// Anuncio elegido en Publicaciones: se guarda en este dispositivo para que no se pierda al entrar.
+const cpQ=new URLSearchParams(location.search);let cpElegidoLogin=null;
+try{const id=cpQ.get('anuncio');if(id){cpElegidoLogin={id,tipo:cpQ.get('tipo')||''};const v=JSON.stringify(cpElegidoLogin);try{localStorage.setItem('cp-anuncio-elegido',v)}catch{}try{sessionStorage.setItem('cp-anuncio-elegido',v)}catch{}}else{cpElegidoLogin=JSON.parse(localStorage.getItem('cp-anuncio-elegido')||sessionStorage.getItem('cp-anuncio-elegido')||'null')}}catch{}
+const cpDestinoCuenta=()=>cpElegidoLogin&&cpElegidoLogin.id?('/mi-cuenta.html?anuncio='+encodeURIComponent(cpElegidoLogin.id)+(cpElegidoLogin.tipo?'&tipo='+encodeURIComponent(cpElegidoLogin.tipo):'')):'/mi-cuenta.html';
 document.getElementById('acceso').addEventListener('submit',async e=>{
  e.preventDefault();
  const correo=document.getElementById('correo').value.replace(/\s+/g,'').toLowerCase();
@@ -121,7 +125,7 @@ document.getElementById('acceso').addEventListener('submit',async e=>{
   if(rolReal==='admin'){estado.textContent='Tu cuenta es de administradora: entra por tu puerta privada.';location.href='/butaina/';return;}
   if(rolReal&&rolReal!==rol){estado.textContent='Cuenta reconocida. Tu cuenta es de '+(rolReal==='titular'?'Titular':'Especialista')+', no de '+(rol==='titular'?'Titular':'Especialista')+'. Te abro tu cuenta de verdad…';}
   else estado.textContent='Cuenta reconocida. Abriendo tu panel…';
-  setTimeout(()=>{location.href='/mi-cuenta.html'},rolReal&&rolReal!==rol?1400:0);
+  setTimeout(()=>{location.href=cpDestinoCuenta()},rolReal&&rolReal!==rol?1400:0);
  }catch(err){
   const m=String(err&&err.message||err);
   if(/invalid|credentials|password/i.test(m)){estado.textContent='Correo o contraseña no reconocidos. Revisa los datos o crea tu cuenta abajo.';return}

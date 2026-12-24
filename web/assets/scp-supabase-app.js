@@ -16,9 +16,9 @@ function setStatus(text,id='portal-status'){safe($(id),text)}
 function make(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 // Anuncio elegido en Publicaciones: no se pierde al entrar, recargar ni esperar aprobación.
 const cpElegido=(()=>{const q=new URLSearchParams(location.search),id=q.get('anuncio'),tipo=q.get('tipo');
-  try{if(id)sessionStorage.setItem('cp-anuncio-elegido',JSON.stringify({id,tipo:tipo||''}));
-  return JSON.parse(sessionStorage.getItem('cp-anuncio-elegido')||'null')}catch{return id?{id,tipo:tipo||''}:null}})();
-const cpBorrarElegido=()=>{try{sessionStorage.removeItem('cp-anuncio-elegido')}catch{}};
+  try{if(id){const v=JSON.stringify({id,tipo:tipo||''});try{localStorage.setItem('cp-anuncio-elegido',v)}catch{}try{sessionStorage.setItem('cp-anuncio-elegido',v)}catch{}}
+  return JSON.parse(localStorage.getItem('cp-anuncio-elegido')||sessionStorage.getItem('cp-anuncio-elegido')||'null')}catch{return id?{id,tipo:tipo||''}:null}})();
+const cpBorrarElegido=()=>{try{localStorage.removeItem('cp-anuncio-elegido')}catch{}try{sessionStorage.removeItem('cp-anuncio-elegido')}catch{}};
 const cpCuentaUrl=()=>cpElegido?.id?('/mi-cuenta.html?anuncio='+encodeURIComponent(cpElegido.id)+(cpElegido.tipo?'&tipo='+encodeURIComponent(cpElegido.tipo):'')):'/mi-cuenta.html';
 function labelInput(text,name,type='text',required=true){const l=make('label','',text),i=make('input');i.name=name;i.type=type;i.required=required;if(type==='password')i.autocomplete='current-password';l.append(i);return l}
 function showResult(target,title,copy,linkText,href){if(!target)return;target.replaceChildren();target.append(make('h3','',title),make('p','',copy));if(linkText&&href){const a=make('a','lp-entry-button',linkText);a.href=href;target.append(a)}target.hidden=false}
@@ -93,12 +93,12 @@ async function finishRegistration(t,user=null){
   user=user||await currentUser();if(!user){auth.hidden=false;return}
   const {data:profile,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;
   if(!profile){setStatus('No encontramos el perfil Canal Puente de esta cuenta. Cierra sesión y vuelve a iniciar el registro.');return}
-  if(profile.role!==role){auth.hidden=false;showResult(auth,'La cuenta tiene otro perfil Canal Puente','Cada cuenta conserva el perfil elegido en su registro. Inicia sesión con la cuenta adecuada o contacta con Canal Puente.','Entrar en Mi cuenta Canal Puente','/mi-cuenta.html');return}
+  if(profile.role!==role){auth.hidden=false;showResult(auth,'La cuenta tiene otro perfil Canal Puente','Cada cuenta conserva el perfil elegido en su registro. Inicia sesión con la cuenta adecuada o contacta con Canal Puente.','Entrar en Mi cuenta Canal Puente',cpCuentaUrl());return}
   auth.hidden=true;holder.hidden=t!=='titular';specialist.hidden=t!=='especialista';
   const form=t==='titular'?$('holder-application'):$('specialist-application'),result=t==='titular'?$('holder-result'):$('specialist-result');
   const target=$(t==='titular'?'holder-account-email':'specialist-account-email');safe(target,'Cuenta identificada: '+user.email);
   if(profile.approval_status==='APPROVED'&&(t==='titular'||profile.is_verified)){
-    form.hidden=true;showResult(result,'Tu perfil ya está activo','Ya puedes acceder a las funciones disponibles para tu cuenta.','Ir a Mi cuenta Canal Puente','/mi-cuenta.html');return;
+    form.hidden=true;showResult(result,'Tu perfil ya está activo','Ya puedes acceder a las funciones disponibles para tu cuenta.','Ir a Mi cuenta Canal Puente',cpCuentaUrl());return;
   }
   if(form){cpIdNotice(form);form.hidden=false;if(form.dataset.supabaseHandler!=='ready'){form.addEventListener('submit',t==='titular'?submitHolder:submitSpecialist);form.dataset.supabaseHandler='ready'}}
   safe(status,profile.approval_status==='PENDING'?'Tu solicitud está pendiente de revisión. Puedes completar los datos y documentos.':'Completa los datos para enviar o actualizar tu solicitud.');
@@ -110,7 +110,7 @@ async function submitHolder(e){e.preventDefault();const form=e.currentTarget,but
   const {error}=await db.from('profiles').update(update).eq('id',user.id);if(error)throw error;
   const cpRequest=(requestedService&&v.requestSummary&&v.interestArea)?{sector:v.interestArea,title:v.interestArea==='otros'?'Solicitud inicial Canal Puente':areaLabel(v.interestArea),description:v.requestSummary,urgency:v.requestUrgency||'UNDER_24H',scheduledFor:v.requestScheduledFor||null,city:v.serviceLocation||'Pendiente de concretar',budgetCents:Math.round(Number(v.requestBudget)*100),share:v.requestShare==='on'}:null;
   const cpReenvio=await cpApiPost('application-resubmit',{identityExpiry:v.cpCaducidad||'',request:cpRequest});
-  form.hidden=true;showResult($('holder-result'),cpReenvio.resubmitted?'Solicitud reenviada a Administración':'Solicitud enviada a Administración',(cpReenvio.message+' ')+'Tu alta y tu anuncio quedan pendientes de revisión en Administración Canal Puente. Si la administradora acepta el anuncio, saldrá en Publicaciones; si lo rechaza con motivo, no saldrá. No se ha contratado ni cobrado ningún servicio.','Consultar mi cuenta Canal Puente','/mi-cuenta.html');setStatus('Solicitud de Usuario Titular enviada a Administración: pendiente de revisión.');
+  form.hidden=true;showResult($('holder-result'),cpReenvio.resubmitted?'Solicitud reenviada a Administración':'Solicitud enviada a Administración',(cpReenvio.message+' ')+'Tu alta y tu anuncio quedan pendientes de revisión en Administración Canal Puente. Si la administradora acepta el anuncio, saldrá en Publicaciones; si lo rechaza con motivo, no saldrá. No se ha contratado ni cobrado ningún servicio.','Consultar mi cuenta Canal Puente',cpCuentaUrl());setStatus('Solicitud de Usuario Titular enviada a Administración: pendiente de revisión.');
  }catch(err){setStatus(err.message)}finally{button.disabled=false;form.dataset.cpSeguroOk=''}}
 async function submitSpecialist(e){e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]');button.disabled=true;setStatus('Guardando el perfil y los documentos privados en Supabase…');try{const user=await currentUser();
   const v=values(form);if(cpCheckId(v.identityType,v.identityNumber)===false)throw Error('Revisa el número y la letra de control.');v.registrationRequired=form.elements.registrationRequired.checked;v.requiresLicense=form.elements.requiresLicense.checked;
@@ -122,7 +122,7 @@ async function submitSpecialist(e){e.preventDefault();const form=e.currentTarget
   const {error}=await db.from('profiles').update(update).eq('id',user.id);if(error)throw error;
   for(const {file,kind}of uploads){const path=`${user.id}/${kind}.pdf`,{error:upError}=await db.storage.from('scp-specialist-documents').upload(path,file,{contentType:'application/pdf',upsert:true});if(upError)throw upError;const {error:metaError}=await db.from('specialist_documents').upsert({specialist_id:user.id,document_kind:kind,object_path:path,file_name:file.name,mime_type:'application/pdf',size_bytes:file.size},{onConflict:'specialist_id,document_kind'});if(metaError)throw metaError}
   const cpReenvioEsp=await cpApiPost('application-resubmit',{identityExpiry:v.cpCaducidad||''});
-  form.hidden=true;showResult($('specialist-result'),cpReenvioEsp.resubmitted?'Solicitud reenviada a Administración':'Solicitud de colaboración guardada',(cpReenvioEsp.message+' ')+'El expediente y las acreditaciones están guardados de forma privada. Canal Puente debe revisar y aprobar el perfil antes de que puedas publicar ofertas.','Consultar mi cuenta Canal Puente','/mi-cuenta.html');setStatus('Solicitud de Usuario Especialista guardada.');
+  form.hidden=true;showResult($('specialist-result'),cpReenvioEsp.resubmitted?'Solicitud reenviada a Administración':'Solicitud de colaboración guardada',(cpReenvioEsp.message+' ')+'El expediente y las acreditaciones están guardados de forma privada. Canal Puente debe revisar y aprobar el perfil antes de que puedas publicar ofertas.','Consultar mi cuenta Canal Puente',cpCuentaUrl());setStatus('Solicitud de Usuario Especialista guardada.');
  }catch(err){setStatus(err.message+' Si algún archivo ya se ha guardado, conserva los datos y vuelve a enviar los documentos pendientes.')}finally{button.disabled=false;form.dataset.cpSeguroOk=''}}
 
 function addLoginForm(parent){if(!parent||parent.querySelector('.lp-supabase-auth'))return;loginForm(parent,{mode:'login',redirect:true})}
@@ -130,7 +130,7 @@ async function loginPage(){const user=await currentUser().catch(()=>null);if(use
 
 function appendProfileDetails(target,items){if(!target)return;target.replaceChildren();const dl=make('dl');for(const [k,v]of items){if(!String(v||'').trim())continue;dl.append(make('dt','',k),make('dd','',v))}target.append(dl)}
 async function loadMyAccount(){const status=$('portal-status'),login=$('portal-login'),account=$('portal-account');let user;try{user=await currentUser()}catch(e){setStatus(e.message);return}
-  if(!user){if(login)login.hidden=false;addLoginForm(login);setStatus('Inicia sesión con la cuenta de correo y contraseña vinculada a tu perfil Canal Puente.');return}
+  if(!user){if(login){login.hidden=false;const entrar=login.querySelector('a[href="/iniciar-sesion.html"]');if(entrar&&cpElegido?.id)entrar.href='/iniciar-sesion.html?anuncio='+encodeURIComponent(cpElegido.id)+(cpElegido.tipo?'&tipo='+encodeURIComponent(cpElegido.tipo):'')}addLoginForm(login);setStatus('Inicia sesión con la cuenta de correo y contraseña vinculada a tu perfil Canal Puente.');return}
   const profile=await getMyProfile(user);if(!profile){setStatus('No hay perfil Canal Puente asociado. Empieza desde «Publica el servicio que buscas» o «Publica los servicios que ofreces».');if(login)login.hidden=false;return}
   if(login)login.hidden=true;if(account)account.hidden=false;authNavigation();
   if(cpElegido?.id&&!document.getElementById('cp-anuncio-elegido-banda')){const banda=make('section','notice');banda.id='cp-anuncio-elegido-banda';

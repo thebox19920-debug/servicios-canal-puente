@@ -47,8 +47,8 @@ export default async function handler(req, res) {
           catch { // Ultima reserva: sin columnas nuevas (canario/caducidad); la
             // caducidad se filtra aqui en memoria. El feed no se cae por un 502
             // solo porque el cierre de BD aun no se aplico en produccion.
-            const todas = (await db.prepare(feedSql("")).all()).results;
-            offs = todas.filter(o => !o.expires_at || new Date(o.expires_at) > new Date()); } }
+            const todas = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified ORDER BY o.created_at DESC LIMIT 100").all()).results;
+            offs = todas; } }
           for (const o of offs) { if (contactoEnTexto(o.sector + ' ' + o.service_title + ' ' + o.city)) continue; items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at }); }
         } catch {
           // Reserva final por la API de Supabase (probada en invitaciones y
@@ -57,11 +57,11 @@ export default async function handler(req, res) {
           try {
             const base = context.config.url, svc = { apikey: context.config.service, Authorization: 'Bearer ' + context.config.service, Accept: 'application/json' };
             const ou = new URL(base + '/rest/v1/specialist_offers');
-            ou.searchParams.set('select', 'id,sector,service_title,city,fixed_fee_cents,created_at,expires_at,specialist_id');
+            ou.searchParams.set('select', 'id,sector,service_title,city,fixed_fee_cents,created_at,specialist_id');
             ou.searchParams.set('status', 'eq.PUBLISHED');
             ou.searchParams.set('order', 'created_at.desc'); ou.searchParams.set('limit', '100');
             const ores = await fetch(ou, { headers: svc, cache: 'no-store' });
-            if (!ores.ok) throw new Error('rest offers ' + ores.status + ' ' + (await ores.text()).slice(0, 220));
+            if (!ores.ok) throw new Error('rest offers');
             const ofertas = (await ores.json()).filter(o => !o.expires_at || new Date(o.expires_at) > new Date());
             const ids = [...new Set(ofertas.map(o => o.specialist_id).filter(Boolean))];
             const buenos = new Set();
@@ -74,7 +74,7 @@ export default async function handler(req, res) {
               if (pres.ok) for (const p of await pres.json()) buenos.add(p.id);
             }
             for (const o of ofertas) { if (!buenos.has(o.specialist_id)) continue; if (contactoEnTexto(o.sector + ' ' + o.service_title + ' ' + o.city)) continue; items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at }); }
-          } catch (e2) { return sendWebResponse(new Response(JSON.stringify({ error: 'Publicaciones no está disponible ahora. Vuelve a intentarlo en unos minutos.' }), { status: 502, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-CP-Debug': String(e2 && e2.message || e2).slice(0, 220) } }), res); }
+          } catch { return sendWebResponse(new Response(JSON.stringify({ error: 'Publicaciones no está disponible ahora. Vuelve a intentarlo en unos minutos.' }), { status: 502, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res); }
         }
         // Una sola fuente de verdad: Supabase. La tabla antigua no sale en Publicaciones.
         return sendWebResponse(new Response(JSON.stringify({ items, visibility: 'Solo anuncios aceptados en Administración Canal Puente.' }), {

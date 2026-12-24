@@ -35,7 +35,7 @@ function renderPendingStatus(profile,application){
  const pending=document.createElement('section');pending.className='notice portal-pending-status';
  const h=document.createElement('h2'),p=document.createElement('p'),steps=document.createElement('ol'),a=document.createElement('a'),refresh=document.createElement('button');
  h.textContent='Solicitud enviada · pendiente de revisión';
- p.textContent='Tu perfil todavía no está activo. Canal Puente revisará la solicitud antes de habilitar el panel completo. Este estado se consulta aquí; el plazo objetivo es de hasta 48 horas laborables.';
+ p.textContent='Tu perfil todavía no está activo. Canal Puente revisará la solicitud antes de habilitar el panel completo. Este estado se consulta aquí; la revisión es manual y no tiene plazo prometido.';
  steps.className='portal-progress';
  const labels=['Cuenta identificada','Solicitud guardada','Revisión manual de Canal Puente','Panel de Usuario Titular o Usuario Especialista habilitado'];
  labels.forEach((label,index)=>{const li=document.createElement('li');li.textContent=(index+1)+'. '+label;li.dataset.state=index<2?'done':index===2?'current':'waiting';if(index===2)li.setAttribute('aria-current','step');steps.append(li)});
