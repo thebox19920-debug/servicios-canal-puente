@@ -43,7 +43,7 @@ assert.match(pubs, /expiresAt/);
 assert.match(app, /Pausar/); assert.match(app, /Reactivar 24 horas/); assert.match(app, /Editar/);
 
 // Diseño luminoso grande
-for (const f of ['web/mi-cuenta.html','web/registro.html','web/publicaciones.html','web/cuenta-titular.html','web/cuenta-especialista.html']) {
+for (const f of ['web/publicaciones.html']) { // restaurado 2026-12-24: registro/cuentas vuelven a su formato de antes de hoy por orden de Aina
   const html = read(f);
   assert.match(html, /cp-luminoso/, f);
 }

@@ -10,7 +10,8 @@ ok(!css.includes('dashed'),'cp-serio no debe usar dashed');
 ok(idx.includes('cp-mundo')&&idx.includes('Un puente se construye desde las dos orillas'),'portada sin banda mundo diapositiva 1');
 ok(idx.includes('Busco un servicio')&&idx.includes('Ofrezco un servicio'),'portada sin botones dorados de la diapositiva');
 ok(idx.includes('cp-serio.css'),'index sin enlazar cp-serio');
-for(const p of ['publicaciones','mi-cuenta','cuenta-titular','cuenta-especialista','iniciar-sesion','areas-de-actividad','tienda']){
+// 2026-12-24: cuentas/iniciar-sesion/mi-cuenta restauradas a su formato por orden de Aina; cp-serio queda en estas:
+for(const p of ['publicaciones','areas-de-actividad','tienda']){
   ok(readFileSync(`web/${p}.html`,'utf8').includes('cp-serio.css'),`${p} sin cp-serio`);
 }
 console.log('cp-serio-diapositiva1 OK');

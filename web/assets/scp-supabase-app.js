@@ -67,7 +67,11 @@ async function registrationPage(){
   if($('registration-intro'))$('registration-intro').textContent=t==='titular'?'Regístrate mediante un proceso de verificación de identidad que garantiza la seguridad y la protección de tus datos personales. Tu solicitud llegará a Administración y quedará pendiente hasta su revisión.':'Solicita el alta profesional. Tu cuenta solo se activa cuando Canal Puente revisa y aprueba la solicitud.';
   const serviceFields=$('holder-service-request');if(serviceFields){serviceFields.hidden=!(t==='titular'&&requestedService);for(const n of ['interestArea','serviceLocation','requestSummary','requestBudget','requestUrgency']){const f=holder?.querySelector(`[name="${n}"]`);if(f)f.required=t==='titular'&&requestedService}}
   const user=await currentUser().catch(()=>null);
-  if(!user){auth.hidden=false;const area=$('registration-auth');const anchor=$('registration-signin');if(anchor){anchor.addEventListener('click',e=>e.preventDefault(),{once:true});anchor.hidden=true}if(!area.querySelector('.lp-supabase-auth'))loginForm(area,{mode:'signup',role,redirect:false});safe(status,'Crea una cuenta con correo y contraseña para continuar con el registro Canal Puente.');return}
+  if(!user){auth.hidden=false;const area=$('registration-auth');const anchor=$('registration-signin');if(anchor){anchor.addEventListener('click',e=>e.preventDefault(),{once:true});anchor.hidden=true}if(!area.querySelector('.lp-supabase-auth'))loginForm(area,{mode:'signup',role,redirect:false});
+    /* Sin sesión también se ve el formulario completo (orden de Aina, 2026-12-24):
+       crear la cuenta es el paso 1 y el formulario ya está a la vista debajo. */
+    const formLibre=$(t==='titular'?'holder-application':'specialist-application');if(formLibre)formLibre.hidden=false;
+    safe(status,'Crea una cuenta con correo y contraseña para continuar. El formulario completo ya se ve debajo: al crear tu cuenta podrás enviarlo.');return}
   await finishRegistration(t,user);
 }
 function cpCheckId(type,raw){
@@ -93,7 +97,25 @@ async function finishRegistration(t,user=null){
   user=user||await currentUser();if(!user){auth.hidden=false;return}
   const {data:profile,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;
   if(!profile){setStatus('No encontramos el perfil Canal Puente de esta cuenta. Cierra sesión y vuelve a iniciar el registro.');return}
-  if(profile.role!==role){auth.hidden=false;showResult(auth,'La cuenta tiene otro perfil Canal Puente','Cada cuenta conserva el perfil elegido en su registro. Inicia sesión con la cuenta adecuada o contacta con Canal Puente.','Entrar en Mi cuenta Canal Puente',cpCuentaUrl());return}
+  if(profile.role!==role){
+    /* Aviso pequeño SIN tapar el registro (orden de Aina, 2026-12-24): el formulario
+       del rol elegido se ve entero aunque la sesión sea de otro perfil. */
+    auth.hidden=true;holder.hidden=t!=='titular';specialist.hidden=t!=='especialista';
+    const formX=t==='titular'?$('holder-application'):$('specialist-application');
+    if(formX){cpIdNotice(formX);formX.hidden=false;
+      if(formX.dataset.cpRoleGuard!=='ready'){formX.dataset.cpRoleGuard='ready';formX.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();setStatus('Tu sesión actual es de '+roleLabel(profile.role)+'. Para enviar este formulario, cierra sesión y entra con la cuenta de este perfil.')},true)}
+    }
+    const flow=t==='titular'?holder:specialist;
+    if(flow&&!$('cp-role-notice')){
+      const n=make('p','portal-note','Tu sesión actual es de '+roleLabel(profile.role)+'. Estás viendo el formulario completo de '+roleLabel(role)+': para enviarlo, entra con la cuenta de este perfil.');
+      n.id='cp-role-notice';
+      const out=make('button','lp-back-link','Cerrar sesión y cambiar de cuenta');out.type='button';
+      out.addEventListener('click',async()=>{await db.auth.signOut();location.replace('/registro.html?tipo='+t)});
+      n.append(document.createElement('br'),out);flow.prepend(n);
+    }
+    setStatus('Formulario de '+roleLabel(role)+' visible. Tu sesión actual es de '+roleLabel(profile.role)+'.');
+    return;
+  }
   auth.hidden=true;holder.hidden=t!=='titular';specialist.hidden=t!=='especialista';
   const form=t==='titular'?$('holder-application'):$('specialist-application'),result=t==='titular'?$('holder-result'):$('specialist-result');
   const target=$(t==='titular'?'holder-account-email':'specialist-account-email');safe(target,'Cuenta identificada: '+user.email);

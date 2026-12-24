@@ -2,90 +2,90 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Mi Cuenta Canal Puente Especialista</title>
 <link rel="stylesheet" href="/assets/cp-cuenta.css"><style>
-.escala{border:3px solid #ffda8b;border-radius:10px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0}
+.escala{border:3px solid #ffda8b;border-radius:26px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0}
 .escala h3{font:normal clamp(26px,3.4vw,38px) Georgia;margin:4px 0 10px;color:#fff9e9}
 .escala .tramos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}
-.escala .tramo{border:2px solid #66b2ac;border-radius:12px;padding:18px;background:#ffffff12}
+.escala .tramo{border:2px solid #66b2ac;border-radius:20px;padding:18px;background:#ffffff12}
 .escala .tramo.actual{border-color:#ffda8b;background:#ffda8b;color:#002e2e}
 .escala .porcentaje{font-size:44px;font-weight:900;line-height:1;color:#ffda8b}
 .escala .tramo.actual .porcentaje{color:#701d37}
-.normas{border:2px solid #ffda8b;border-radius:10px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0}.normas li{font-size:19px;line-height:1.55;margin:12px 0}.normas strong{color:#ffda8b}
-.regla{border:3px solid #701d37;border-radius:10px;background:#fff3f5;padding:22px;margin:16px 0}
-.bloqueada{border:3px solid #701d37;border-radius:10px;background:#f3e8ec;padding:22px;margin:16px 0;opacity:.96}
-.progreso{height:22px;background:#002e2e22;border:2px solid #002e2e;border-radius:10px;overflow:hidden}.progreso i{display:block;height:100%;background:linear-gradient(90deg,#b87333,#c0c0c0,#ffda8b)}
-.fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.fase{border:2px solid #002e2e;border-radius:12px;padding:18px;background:#fff}.fase.hecha{border-color:#147a4d}.fase.custodia{border-color:#b8860b;background:#fff8df}.fase .importe{font-size:32px;font-weight:900}
+.normas{border:2px solid #ffda8b;border-radius:26px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0}.normas li{font-size:19px;line-height:1.55;margin:12px 0}.normas strong{color:#ffda8b}
+.regla{border:3px solid #701d37;border-radius:22px;background:#fff3f5;padding:22px;margin:16px 0}
+.bloqueada{border:3px dashed #701d37;border-radius:22px;background:#f3e8ec;padding:22px;margin:16px 0;opacity:.96}
+.progreso{height:22px;background:#002e2e22;border:2px solid #002e2e;border-radius:999px;overflow:hidden}.progreso i{display:block;height:100%;background:linear-gradient(90deg,#b87333,#c0c0c0,#ffda8b)}
+.fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.fase{border:2px solid #002e2e;border-radius:20px;padding:18px;background:#fff}.fase.hecha{border-color:#147a4d}.fase.custodia{border-color:#b8860b;background:#fff8df}.fase .importe{font-size:32px;font-weight:900}
 .oculto{display:none!important}
-.firma-normas{border:3px solid #ffda8b;border-radius:10px;background:#fff9e9;color:#002e2e;padding:24px;margin:16px 0}
+.firma-normas{border:3px solid #ffda8b;border-radius:26px;background:#fff9e9;color:#002e2e;padding:24px;margin:16px 0}
 .firma-normas label{display:flex;gap:14px;align-items:flex-start;font-size:21px;font-weight:800;line-height:1.45;cursor:pointer}
 .firma-normas input[type=checkbox]{width:34px;height:34px;flex:none;margin-top:2px;accent-color:#701d37}
 .firma-normas .estado{font-size:19px;font-weight:800}
-.solicitud-match{border:3px solid #ffda8b;border-radius:10px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0;font-size:20px;line-height:1.55}
+.solicitud-match{border:3px solid #ffda8b;border-radius:26px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0;font-size:20px;line-height:1.55}
 .solicitud-match h3{margin:0 0 10px;font:normal clamp(26px,3.4vw,36px) Georgia;color:#ffda8b}
 .solicitud-match ol{margin:10px 0;padding-left:28px}.solicitud-match li{margin:8px 0}
 .solicitud-match .paso-ok{color:#91efca;font-weight:800}.solicitud-match .paso-espera{color:#ffda8b;font-weight:800}
 .solicitud-match .btn{font-size:21px;padding:16px 26px;margin:8px 10px 0 0;min-height:60px}
 .reiniciar-match{background:none;border:none;color:#b4d2ce;text-decoration:underline;font:600 16px Arial;cursor:pointer;padding:8px 0}
-.expulsion{border:3px solid #ffda8b;border-radius:10px;background:#701d37;color:#fff9e9;padding:20px 22px;margin:16px 0;font-size:21px;line-height:1.5}
+.expulsion{border:3px solid #ffda8b;border-radius:22px;background:#701d37;color:#fff9e9;padding:20px 22px;margin:16px 0;font-size:21px;line-height:1.5}
 
 /* ===== Orden y claridad (2026-12-20), como la cuenta Titular fusionada:
    Mi perfil claro, circuito numerado, secciones numeradas, letra grande,
    alto contraste, elegancia futurista creible. Colores de la casa. ===== */
 main{font-size:20px;line-height:1.55;overflow-wrap:anywhere}
-main *{box-sizing:border-box;min-width:0}
+main *{animation:none!important;transition:none!important}
 main p,main li,main label,main .estado{font-size:clamp(20px,1.35vw,22px);line-height:1.55}
 main button,main .btn{min-height:62px;height:auto;cursor:pointer;white-space:normal;font-size:21px;padding:14px 22px}
 main :focus-visible{outline:4px solid #ffda8b;outline-offset:2px;box-shadow:0 0 0 7px #002e2e}
 main input,main textarea,main select{max-width:100%;font-size:20px;padding:12px;border-radius:12px}
 main input[type=checkbox]{width:34px;height:34px}
-.mi-perfil{position:relative;border:2px solid #ffda8b;border-radius:10px;padding:30px 28px 24px;margin:6px 0 22px;background:linear-gradient(150deg,#004040 0%,#002e2e 55%,#3d0f20 130%);box-shadow:none;overflow:hidden}
-.mi-perfil::before{content:"";position:absolute;inset:-45% -20% auto auto;width:520px;height:520px;border-radius:50%;background:none;pointer-events:none}
+.mi-perfil{padding:24px 18px}
+.mi-perfil::before{content:"";position:absolute;inset:-45% -20% auto auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#ffda8b2e 0%,transparent 65%);pointer-events:none}
 .mi-perfil-etiqueta{position:relative;color:#ffda8b;font-weight:900;letter-spacing:3px;font-size:18px;margin:0 0 18px}
 .perfil{display:flex;gap:24px;align-items:center;flex-wrap:wrap;position:relative;margin:0}
-.perfil-figura{margin:0;text-align:center;flex:none}
+.perfil-figura{margin:0 auto}
 .perfil-figura figcaption{margin-top:12px;font-size:18px;font-weight:800;color:#fff9e9;max-width:200px}
-.perfil-foto{width:170px;height:170px;border-radius:50%;border:5px solid #ffda8b;outline:none;background-color:#16595a;background-size:cover;background-position:center;flex:none;box-shadow:none}
-.perfil-datos{flex:1;min-width:260px}
+.perfil-foto{width:140px;height:140px}
+.perfil-datos{text-align:center}
 .perfil-datos h1{color:#fff9e9;margin:2px 0}
 .perfil .quien{color:#ffda8b;font-weight:800;font-size:20px}
-.perfil-resumen{display:flex;gap:12px;flex-wrap:wrap;list-style:none;margin:16px 0;padding:0}
-.perfil-resumen li{background:#fff9e914;border:1px solid #ffda8b88;border-radius:12px;padding:10px 18px;text-align:center;min-width:110px;font-size:16px}
+.perfil-resumen{justify-content:center}
+.perfil-resumen li{background:#fff9e914;border:1px solid #ffda8b88;border-radius:16px;padding:10px 18px;text-align:center;min-width:110px;font-size:16px}
 .perfil-resumen strong{display:block;font-size:26px;color:#ffda8b;line-height:1.15}
 .perfil-resumen span{font-size:15px;font-weight:700;color:#fff9e9}
 .perfil-fondo{position:relative;border-top:1px solid #ffda8b55;margin-top:22px;padding-top:18px}
 .perfil-fondo h2{font-size:22px;color:#ffda8b;margin:0 0 4px}
 .perfil-fondo p{margin:4px 0 10px}
 .fondos{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
-.fondos button{width:86px;height:76px;min-height:76px;border-radius:12px;border:3px solid #fff9e9;cursor:pointer;color:#fff9e9;font:800 14px Arial;padding:6px}
+.fondos button{width:86px;height:76px;min-height:76px;border-radius:18px;border:3px solid #fff9e9;cursor:pointer;color:#fff9e9;font:800 14px Arial;padding:6px}
 .fondos button[aria-pressed="true"]{border-color:#ffda8b;outline:3px solid #ffda8b;outline-offset:2px}
-.cerrar-sesion{display:inline-block;min-height:54px;padding:12px 26px;margin:14px 0 4px;border:2px solid #ffda8b;border-radius:10px;background:transparent;color:#fff9e9;font:700 19px Arial;cursor:pointer}
+.cerrar-sesion{display:inline-block;min-height:54px;padding:12px 26px;margin:14px 0 4px;border:2px solid #ffda8b;border-radius:999px;background:transparent;color:#fff9e9;font:700 19px Arial;cursor:pointer}
 .cerrar-sesion:hover,.cerrar-sesion:focus{background:#701d37}
-.circuito{border:2px solid #ffda8b;border-radius:10px;background:linear-gradient(150deg,#003636,#002e2e);padding:24px 26px;margin:0 0 8px;box-shadow:none}
+.circuito{border:2px solid #ffda8b;border-radius:26px;background:linear-gradient(150deg,#003636,#002e2e);padding:24px 26px;margin:0 0 8px;box-shadow:0 18px 45px #0006}
 .circuito h2{color:#ffda8b;margin:0 0 4px}
 .circuito .circuito-nota{margin:0 0 16px;font-size:19px;color:#e8f2ef}
 .circuito ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;list-style:none;margin:0;padding:0}
-.circuito li{background:#fff9e9;color:#002e2e;border-radius:12px;padding:16px 14px 14px;font-size:19px;font-weight:800;line-height:1.35}
+.circuito li{background:#fff9e9;color:#002e2e;border-radius:18px;padding:16px 14px 14px;font-size:19px;font-weight:800;line-height:1.35}
 .circuito li .paso-num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#701d37;color:#fff9e9;font-size:20px;font-weight:900;margin-bottom:8px;border:2px solid #ffda8b}
 .circuito li small{display:block;font-weight:600;font-size:16px;color:#334f4d;margin-top:4px}
 .circuito li.cerrado{background:#d9e2e0;color:#334f4d}
 .secciones-titulo{margin:26px 0 0;color:#ffda8b}
 .secciones-nota{margin:4px 0 0;font-size:19px;color:#e8f2ef}
 nav.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
-nav.menu button{display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left;padding:16px 18px;border-radius:12px}
+nav.menu button{display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left;padding:16px 18px;border-radius:16px}
 nav.menu .num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#701d37;color:#fff9e9;font-size:17px;font-weight:900;border:2px solid #ffda8b}
 nav.menu button[aria-pressed="true"] .num{background:#002e2e;color:#ffda8b}
-nav.menu button.espacio-apagado{opacity:.62;filter:grayscale(.6);border-style:solid}
+nav.menu button.espacio-apagado{opacity:.62;filter:grayscale(.6);border-style:dashed}
 section.panel>h2{display:flex;align-items:center;gap:14px;border-bottom:3px solid #ffda8b;padding-bottom:14px;margin-bottom:18px}
 .seccion-num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#701d37;color:#fff9e9;font-size:22px;font-weight:900;border:2px solid #ffda8b}
-.estado-espacio{border:2px solid #ffda8b;border-radius:12px;background:#002e2e;color:#fff9e9;padding:16px 20px;margin:14px 0 4px;font-size:20px;line-height:1.5;font-weight:700}
+.estado-espacio{border:2px dashed #ffda8b;border-radius:18px;background:#002e2e;color:#fff9e9;padding:16px 20px;margin:14px 0 4px;font-size:20px;line-height:1.5;font-weight:700}
 .estado-espacio.activo{border-style:solid;border-color:#91efca}
 .estado-espacio strong{color:#ffda8b}
-.candado-chat{border:3px solid #701d37;border-radius:10px;background:#fff3f5;padding:20px 22px;margin:14px 0;font-size:20px;line-height:1.5}
+.candado-chat{border:3px dashed #701d37;border-radius:22px;background:#fff3f5;padding:20px 22px;margin:14px 0;font-size:20px;line-height:1.5}
 .chat-cerrado{filter:blur(5px) grayscale(.7);opacity:.55;pointer-events:none;user-select:none}
 .tabla-scroll{overflow-x:auto}
 table{font-size:19px}
 @media(max-width:680px){main{padding:10px}.mi-perfil{padding:24px 18px}.perfil-figura{margin:0 auto}.perfil-datos{text-align:center}.perfil-resumen{justify-content:center}.perfil-foto{width:140px;height:140px}section.panel{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){main *{animation:none!important;transition:none!important}}
-</style><link rel="stylesheet" href="/assets/cp-luminoso.css?v=20261224"><link rel="stylesheet" href="/assets/cp-serio.css?v=20261224-serio2"></head><body class="cp-luminoso">
+</style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
 <section class="mi-perfil" aria-label="Mi perfil">

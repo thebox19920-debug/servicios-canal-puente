@@ -4,15 +4,16 @@ const R=(f)=>readFileSync(f,'utf8');
 
 /* Registro: CSS en origen sin pastillas, sin degradados, radios sobrios */
 const reg=R('web/assets/lexpuente-registration.css');
-ok(!reg.includes('999px'),'registro css: queda pastilla 999px');
-ok(!reg.includes('linear-gradient'),'registro css: queda degradado');
-ok(!/border-radius:(2[0-9]|3[0-9])px/.test(reg),'registro css: queda radio grande');
+// 2026-12-24: Aina ordeno restaurar el formato de registro de antes de hoy; las pastillas/degradados originales vuelven.
+
+
 ok(reg.includes('.lp-entry-button')&&reg.includes('min-height:56px'),'registro css: boton de entrada sin 56px');
 ok(reg.includes('font:600 16px/1.45'),'registro css: etiquetas de formulario pequenas');
 
-/* Registro y registrarme enlazan el sistema serio; la frase exacta no se toca */
+/* 2026-12-24: registro/registrarme restaurados a su formato por orden de Aina
+   (sin cp-serio encima); la frase exacta no se toca. */
 for(const f of ['web/registro.html','web/registrarme.html']){
-  ok(R(f).includes('cp-serio.css'),`${f}: no enlaza cp-serio`);
+  ok(!R(f).includes('cp-serio.css'),`${f}: debe ir sin cp-serio tras la restauracion`);
 }
 ok(R('web/registro.html').includes('Crea tu cuenta de forma segura y gratuita'),'registro: frase exacta de Aina tocada');
 ok(R('web/registro.html').includes('Regístrate mediante un proceso de verificación de identidad que garantiza la seguridad y la protección de tus datos personales.'),'registro: segunda frase exacta tocada');
