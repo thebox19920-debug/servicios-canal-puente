@@ -43,7 +43,7 @@ export default async function handler(req, res) {
         try {
           let offs;
           try { offs = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND o.expires_at>now() AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified AND NOT p.is_canary ORDER BY o.created_at DESC LIMIT 100").all()).results; }
-          catch { offs = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at,NULL AS expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified ORDER BY o.created_at DESC LIMIT 100").all()).results; }
+          catch { offs = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND o.expires_at>now() AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified AND NOT p.is_canary ORDER BY o.created_at DESC LIMIT 100").all()).results; }
           for (const o of offs) { if (contactoEnTexto(o.sector + ' ' + o.service_title + ' ' + o.city)) continue; items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at }); }
         } catch { return sendWebResponse(new Response(JSON.stringify({ error: 'Publicaciones no está disponible ahora. Vuelve a intentarlo en unos minutos.' }), { status: 502, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res); }
         // Una sola fuente de verdad: Supabase. La tabla antigua no sale en Publicaciones.
@@ -136,7 +136,7 @@ export default async function handler(req, res) {
       else {
         const detail = await invite.json().catch(() => ({}));
         const msg = String(detail.msg || detail.message || detail.error_description || '');
-        if (!/already|exists|registered/i.test(msg)) return deny(502, 'No se pudo enviar la invitación: ' + (msg || 'error del servidor de correo.'));
+        if (!/already|exists|registered/i.test(msg)) return deny(502, 'No se pudo enviar la invitación. Revisa el correo y vuelve a intentarlo.');
       }
       // Su cuenta nace aprobada: no espera revision.
       const patchUrl = new URL(context.config.url + '/rest/v1/profiles');
@@ -200,7 +200,7 @@ export default async function handler(req, res) {
       else {
         const detail = await invite.json().catch(() => ({}));
         const msg = String(detail.msg || detail.message || detail.error_description || '');
-        if (!/already|exists|registered/i.test(msg)) return deny(502, 'No se pudo enviar la invitación: ' + (msg || 'error del servidor de correo.'));
+        if (!/already|exists|registered/i.test(msg)) return deny(502, 'No se pudo enviar la invitación. Revisa el correo y vuelve a intentarlo.');
       }
       // Fuente única: profiles. Número de identidad nunca en texto plano: solo tipo y terminación.
       const profileData = { altaDirecta: true, identidadEstado: 'pendiente_comprobar_archivos_en_servidor', atestacionFundadora: 'Alta directa pendiente: no se marca comprobado hasta verificar los archivos en el servidor. Proveedor profesional de identidad todavía no conectado.',

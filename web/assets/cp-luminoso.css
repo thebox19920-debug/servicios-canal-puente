@@ -92,3 +92,17 @@ body.cp-luminoso header .logo small,body.cp-luminoso footer a{color:#7a5a00!impo
 /* Enlaces de texto dentro de párrafos y listas: dorado oscuro legible sobre
    crema (auditoría páginas de prueba 2026-12-24). Los enlaces-botón no se tocan. */
 body.cp-luminoso main p a:not(.button):not(.btn):not(.cta),body.cp-luminoso main li a:not(.button):not(.btn):not(.cta){color:#7a5a00!important}
+
+/* Tramo 2026-12-24 (diseño): dorados pálidos y letra pequeña cazados en
+   Publicaciones, Registro y Mi cuenta. Solo páginas cp-luminoso. */
+body.cp-luminoso main small{color:#7a5a00!important}
+body.cp-luminoso main .orbit b{color:#002e2e!important}
+body.cp-luminoso main .orbit small{color:#7a5a00!important}
+body.cp-luminoso main .lp-account-chip{background:#fff9e9!important;color:#002e2e!important;border:2px solid #002e2e}
+body.cp-luminoso main .lp-choice-kicker{font-size:17px!important;color:#7a5a00!important}
+body.cp-luminoso main .portal-file{color:#7a5a00!important}
+body.cp-luminoso main .eyebrow{font-size:17px!important}
+body.cp-luminoso main .badge{font-size:16px!important}
+body.cp-luminoso main table{font-size:19px!important}
+body.cp-luminoso main button,body.cp-luminoso main select{font-size:19px!important}
+body.cp-luminoso main .extra button{min-height:56px!important;padding:12px 18px!important}

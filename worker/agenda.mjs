@@ -9,6 +9,8 @@ function agendaSlots(day,now,hours){if(!agendaValidDay(day,now))return [];const 
 async function agendaHash(value){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function agendaOwner(request){const raw=request.headers.get('Cookie')?.match(/(?:^|;\s*)lp-agenda=([a-f0-9]{64})(?:;|$)/)?.[1];const token=raw||[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join('');return {token,cookie:raw?null:`lp-agenda=${token}; Path=/api/agenda; HttpOnly; Secure; SameSite=Strict; Max-Age=15552000`}}
 async function agendaApi(request,env,now=Date.now()){
+ // Cerrada en su propia entrada (tramo 2026-12-24): sin puerta propia activa.
+ return agendaJson({error:'Agenda antigua cerrada.'},410);
  const u=new URL(request.url),path=u.pathname;
  if(request.method!=='GET'&&(request.method!=='POST'||request.headers.get('Origin')!==u.origin))return agendaJson({error:'Solicitud no permitida.'},403);
  const hours=agendaHours(env),enabled=Object.values(hours).some(a=>a.length>0)&&!!env.DB;

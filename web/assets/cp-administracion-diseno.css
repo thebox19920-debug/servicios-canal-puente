@@ -188,3 +188,8 @@ body.lp-access-layout main .cp-acciones-persona button{flex:1 1 240px;min-height
 .cp-archivo{opacity:.96}
 
 #portal-case-create,#portal-collaborator-list form{display:none!important}
+
+/* Tramo 2026-12-24: el <small> dentro del botón oscuro de alta de Especialista
+   quedaba oscuro sobre oscuro; y los desplegables internos, zona pulsable grande. */
+body.lp-access-layout main button.cp-alta-especialista small{color:#ffda8b!important}
+body.lp-access-layout main summary{min-height:64px}

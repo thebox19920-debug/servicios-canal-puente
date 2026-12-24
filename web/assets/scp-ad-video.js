@@ -10,7 +10,7 @@
     { start: 5.2, end: 10.4, text: 'Conectamos Usuarios Titulares con Usuarios Especialistas de distintos sectores.' },
     { start: 10.4, end: 15.6, text: 'Encuentra opciones de salud, trámites, vivienda, formación, bienestar y mucho más.' },
     { start: 15.6, end: 20.8, text: 'Te orientamos para elegir el servicio que mejor encaja contigo.' },
-    { start: 20.8, end: 26, text: 'Te acompañamos con atención cercana, información clara y garantías.' },
+    { start: 20.8, end: 26, text: 'Te acompañamos con atención cercana, información clara y acompañamiento en cada paso.' },
     { start: 26, end: 31.3, text: 'Canal Puente. Cuéntanos qué necesitas y da el siguiente paso.' }
   ];
 

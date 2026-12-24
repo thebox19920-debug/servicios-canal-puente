@@ -809,6 +809,8 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     if (!order) return json(404, { error: 'No se encuentra ese expediente.' });
     if (order.financial_status !== 'UNPAID' || order.status === 'CANCELADO')
       return json(409, { error: 'Solo se puede cancelar una solicitud sin pagar.' });
+    try { if (await cpConsumeLimit(db, `order-cancel:${context.user.id}`, 30)) return cpLimitError(); }
+    catch { return json(503, { error: 'No se pudo comprobar el límite. Inténtalo en unos minutos.' }); }
     const cancelled = await db.prepare(`UPDATE service_orders SET status='CANCELADO',cancelled_at=now() WHERE id=? AND financial_status='UNPAID' AND status<>'CANCELADO'`).bind(order.id).run();
     if (!cancelled.meta?.changes) return json(409, { error: 'El expediente cambió mientras lo cancelabas. Vuelve a mirarlo.' });
     await db.prepare(`INSERT INTO service_order_events(order_id,actor_id,event_type,from_status,to_status,note)
@@ -838,6 +840,8 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     if (regla.pago && !paid) return json(409, { error: 'Sin pago retenido en custodia no se puede avanzar. La custodia real todavía no está conectada.' });
     if (to === 'INCIDENCIA' && !note) return json(400, { error: 'Escribe qué ha pasado para comunicar la incidencia.' });
     if (note && contactLeak(note)) return json(400, { error: 'No pongas teléfono, correo, WhatsApp ni redes en la nota. Todo queda dentro de Canal Puente.' });
+    try { if (await cpConsumeLimit(db, `order-action:${context.user.id}`, 30)) return cpLimitError(); }
+    catch { return json(503, { error: 'No se pudo comprobar el límite. Inténtalo en unos minutos.' }); }
     const done = await db.prepare(`UPDATE service_orders SET status=? WHERE id=? AND status=?`).bind(to, order.id, order.status).run();
     if (!done.meta?.changes) return json(409, { error: 'El expediente cambió mientras lo guardabas. Vuelve a mirarlo.' });
     await db.prepare(`INSERT INTO service_order_events(order_id,actor_id,event_type,from_status,to_status,note) VALUES(?,?,'STATUS_CHANGED',?,?,?)`)
@@ -914,9 +918,17 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     const msgRows = [...msgPage.rows].reverse();
     const docRows = [...docPage.rows].reverse();
     const safeMessages = msgRows.map(m => contactLeak(m.body) ? { ...m, body: 'Mensaje oculto por el chat vigilado: contenía datos de contacto o identidad.' } : m);
+    // Citas y documentos también se re-filtran al leer (tramo 2026-12-24):
+    // una fila insertada saltándose el servidor no puede colar contacto.
+    const safeAppointments = apptPage.rows.map(a => ({ ...a,
+      title: contactLeak(a.title) ? 'Cita oculta por el chat vigilado: contenía datos de contacto o identidad.' : a.title,
+      place: contactLeak(a.place) ? 'Lugar oculto por el chat vigilado.' : a.place }));
+    const safeDocuments = docRows.map(d => ({ ...d,
+      title: contactLeak(d.title) ? 'Documento oculto por el chat vigilado: contenía datos de contacto o identidad.' : d.title,
+      note: contactLeak(d.note) ? 'Nota oculta por el chat vigilado.' : d.note }));
     const lastOf = rows => rows[rows.length - 1];
     return json(200, { ok: true, isTest: !['HELD_IN_ESCROW','RELEASED'].includes(order.financial_status),
-      messages: safeMessages, appointments: apptPage.rows, documents: docRows,
+      messages: safeMessages, appointments: safeAppointments, documents: safeDocuments,
       page: { pageSize,
         hasMore: { messages: msgPage.hasMore, appointments: apptPage.hasMore, documents: docPage.hasMore },
         next: {
@@ -987,6 +999,10 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     if (!/^[0-9a-f-]{36}$/i.test(id)) return json(400, { error: 'Anuncio no válido.' });
     const item = await db.prepare(`SELECT * FROM ${table} WHERE id=? AND ${ownerCol}=?`).bind(id, context.user.id).first();
     if (!item) return json(404, { error: 'No se encuentra tu anuncio.' });
+    if (input.action === 'pause' || input.action === 'reactivate') {
+      try { if (await cpConsumeLimit(db, `listing-toggle:${context.user.id}`, 20)) return cpLimitError(); }
+      catch { return json(503, { error: 'No se pudo comprobar el límite. Inténtalo en unos minutos.' }); }
+    }
     if (input.action === 'pause') {
       if (item.status !== 'PUBLISHED') return json(409, { error: 'Solo se puede pausar un anuncio publicado.' });
       const done = await db.prepare(`UPDATE ${table} SET status='PAUSED',paused_by='OWNER',expired_at=NULL WHERE id=? AND ${ownerCol}=? AND status='PUBLISHED'`).bind(id, context.user.id).run();
@@ -1083,6 +1099,8 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     if (!context.admin) return json(403, { error: 'Solo la administradora puede decidir.' });
     if (!await adminUnlocked(context.request, context.env)) return json(423, { error: 'Introduce tu código de fundadora en tu puerta de acceso. Nunca lo pongas por chat.' });
     if (marketPath === 'admin/doc-url') {
+      try { if (await cpConsumeLimit(db, `admin-doc-url:${context.user.id}`, 30)) return cpLimitError(); }
+      catch { return json(503, { error: 'No se pudo comprobar el límite. Inténtalo en unos minutos.' }); }
       const bucket = String(input.bucket || ''), path = String(input.path || '');
       if (!['cp-identity-documents','scp-specialist-documents'].includes(bucket) || !/^[0-9a-f-]{36}\/[A-Za-z0-9._-]+$/i.test(path))
         return json(400, { error: 'Documento no válido.' });

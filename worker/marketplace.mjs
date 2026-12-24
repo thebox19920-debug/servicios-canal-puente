@@ -23,6 +23,10 @@ async function marketRefreshDemandMatches(env,demand){const offers=(await env.DB
 const workflowForCase=record=>record.payment_status==='held'?record.status==='in_progress'?'EN_CURSO':record.status==='holder_validation'?'VALIDACION_TITULAR':record.status==='closed'?'CERRADO':'HELD_IN_ESCROW':record.status==='awaiting_payment'?'PAGO_PENDIENTE':record.status==='incident'?'INCIDENCIA_REPORTADA':record.status==='rejected'?'CANCELADO':'CONEXION_CONFIRMADA';
 async function listingPublic(row,env){if(!await marketIsVerifiedSpecialist(env,row.owner_id))return null;const spec=await marketListingSpec(env,row.id);return {id:row.id,kind:row.kind,title:row.title,sector:row.sector,city:row.city,details:row.details,availability:row.availability,priceCents:row.fixed_price_cents,name:'Especialista aceptado por Administración · identidad protegida hasta el pago',verified:false,locationKey:spec?.location_key||'',timeSlotKey:spec?.time_slot_key||'',createdAt:row.created_at}}
 async function marketApi(req,env){
+ // Sistema antiguo cerrado en su propia entrada (tramo 2026-12-24): el feed
+ // seguro vive en api/portal-admin.js; esta función no debe servir datos
+ // aunque cambie el orden del router.
+ return marketJSON({error:'Sistema antiguo cerrado. Usa Publicaciones y tu cuenta Canal Puente: una sola fuente de verdad.'},410);
  const url=new URL(req.url),path=url.pathname.slice('/api/marketplace/'.length),method=req.method,who=marketIdentity(req);
  if(!env.DB)return marketJSON({error:'El área de publicaciones no está disponible ahora.'},503);
  if(!['GET','POST'].includes(method))return marketJSON({error:'Método no permitido.'},405);
