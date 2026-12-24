@@ -45,7 +45,7 @@
       var art=document.createElement('article');art.className='ad';art.id=a.id;
       art.innerHTML='<div class="row"><span class="status">● Pendiente de conexión</span><span class="muted">Anuncio de ejemplo · pendiente de revisión</span></div>'
         +'<div class="row"><small>Solicitud de servicio</small><span class="muted"></span></div>'
-        +'<div class="person"><div class="pic" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:0% 0%"></div>'
+        +'<div class="person"><div class="pic" style="background-image:url(/assets/cuentas/foto-perfil-titular.jpg);background-size:cover;background-position:center"></div>'
         +'<div><small>Publicado por</small><br><strong>María García López</strong><div class="muted">Cuenta Titular</div><div class="trust">Identidad pendiente de revisión · Anuncio de ejemplo</div></div></div>'
         +'<h3></h3><p class="desc">Anuncio recién publicado desde tu cuenta. Tú marcas tu precio, tu disponibilidad y tus normas.</p>'
         +'<p class="meta">Presencial · Presupuesto: <strong></strong></p>'
