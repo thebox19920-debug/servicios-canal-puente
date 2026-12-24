@@ -18,8 +18,8 @@ async function visitorConsent(request,env){
 async function statisticsApi(request,env,now=Date.now()){
  if(request.method!=='GET')return statsJSON({error:'Método no permitido'},405);
  if(!request.headers.get('oai-authenticated-user-id'))return statsJSON({error:'Inicia sesión para ver tus estadísticas.',signIn:'/signin-with-chatgpt?return_to=%2Festadisticas.html'},401);
- if(!statsOwner(request,env))return statsJSON({error:'Este panel está reservado a la propietaria de LEXPUENTE.'},403);
- if(!await adminUnlocked(request,env))return statsJSON({error:'Primero introduce tu código en Acceso LEXPUENTE.',codeRequired:true,url:'/acceso-scp.html'},423);
+ if(!statsOwner(request,env))return statsJSON({error:'Este panel está reservado a la propietaria de Canal Puente.'},403);
+ if(!await adminUnlocked(request,env))return statsJSON({error:'Primero introduce tu código en Acceso Canal Puente.',codeRequired:true,url:'/acceso-scp.html'},423);
  if(!env.DB)return statsJSON({error:'Las estadísticas todavía no están disponibles.'},503);
  try{const today=statsDay(now),date=new Date(today+'T12:00:00Z'),weekday=(date.getUTCDay()+6)%7,week=statsOffsetDay(today,-weekday),month=today.slice(0,7)+'-01',year=today.slice(0,4)+'-01-01';
  const results=await env.DB.batch([today,week,month,year].map(first=>env.DB.prepare("SELECT COUNT(DISTINCT page_path) AS total FROM site_pageviews WHERE page_path LIKE 'visitor:%' AND local_day >= ? AND local_day <= ?").bind(first,today)));

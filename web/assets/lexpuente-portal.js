@@ -122,7 +122,7 @@ input.altaDirecta=result;
 const noSubidos=[];
 const aBase64=async file=>{const buf=new Uint8Array(await file.arrayBuffer());let bin='';for(let i=0;i<buf.length;i+=32768)bin+=String.fromCharCode(...buf.subarray(i,i+32768));return btoa(bin)};
 for(const [key,kind]of files){const file=f.elements[key]?.files[0];if(!file||!result.profileId)continue;
- if(!['identity','qualification','authorization','insurance','license','business'].includes(kind)){continue}
+ if(!['identity','qualification','authorization','insurance','license','business','contract','catalogue'].includes(kind)){continue}
  try{await api('admin/direct-especialista/subir-documento',{profileId:result.profileId,kind,fileName:file.name,base64:await aBase64(file)})}catch{noSubidos.push(kind)}}
 if(noSubidos.length){$('portal-invite-status').textContent='Ficha pendiente en Solicitudes: estos documentos NO se archivaron todavía: '+noSubidos.join(', ')+'. No está aprobado ni comprobado.';input.altaDirecta={...result,message:'Ficha pendiente en Solicitudes: faltan documentos por archivar. No está aprobado ni comprobado.'}}
 else{try{const conf=await api('admin/direct-especialista/confirmar-documentos',{profileId:result.profileId});input.altaDirecta={...result,message:conf.message||'Documentos comprobados en servidor: Especialista aprobado.'}}catch(e){input.altaDirecta={...result,message:'Ficha pendiente en Solicitudes: el servidor no confirmó los archivos. No está aprobado ni comprobado. '+(e.message||'')}}}

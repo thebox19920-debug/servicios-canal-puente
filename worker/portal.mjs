@@ -139,7 +139,7 @@ async function portalApi(req,env,pathOverride=null){
   return new Response(draft.bytes,{headers:{...portalHeaders,'Content-Type':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','Content-Disposition':'attachment; filename="Canal-Puente-contrato-borrador-'+draft.sector+'_rellenado.docx"','X-Contract-State':'draft'}});
  }
  if(path.startsWith('admin/contract-drafts/')&&req.method==='GET'){
-  const id=path.slice('admin/contract-drafts/'.length);if(!/^[a-f0-9-]{36}$/.test(id))return portalJSON({error:'Documento no encontrado.'},404);const object=await env.BUCKET?.get('portal/contract-drafts/'+id+'.docx');if(!object)return portalJSON({error:'Documento no encontrado.'},404);return new Response(object.body,{headers:{...portalHeaders,'Content-Type':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','Content-Disposition':'attachment; filename="Canal-Puente-contrato-borrador-rellenado.docx"'}});
+  const id=path.slice('admin/contract-drafts/'.length);if(!/^[a-f0-9-]{36}$/.test(id))return portalJSON({error:'Documento no encontrado.'},404);const metaObj=await env.BUCKET?.get('portal/contract-drafts/'+id+'.json');const meta=metaObj?await metaObj.json().catch(()=>null):null;if(!meta||meta.version!=='cp-borrador-1')return portalJSON({error:'Documento antiguo retirado: genera el borrador Canal Puente vigente desde Administración.'},409);const object=await env.BUCKET?.get('portal/contract-drafts/'+id+'.docx');if(!object)return portalJSON({error:'Documento no encontrado.'},404);return new Response(object.body,{headers:{...portalHeaders,'Content-Type':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','Content-Disposition':'attachment; filename="Canal-Puente-contrato-borrador-rellenado.docx"'}});
  }
  if(path==='admin/documents'&&req.method==='POST'){
   const email=(url.searchParams.get('collaborator')||'').toLowerCase(),kind=url.searchParams.get('kind');
@@ -200,7 +200,7 @@ async function portalApi(req,env,pathOverride=null){
   const id=path.slice(10);if(!/^[a-f0-9-]{36}$/.test(id))return portalJSON({error:'Documento no encontrado.'},404);
   const document=await env.DB.prepare('SELECT collaborator_email,object_key FROM portal_contracts WHERE id=?').bind(id).first();if(!document||(!admin&&(profile.role!=='collaborator'||profile.status!=='active'||document.collaborator_email!==who.email)))return portalJSON({error:'Documento no encontrado.'},404);
   const object=await env.BUCKET?.get(document.object_key);if(!object)return portalJSON({error:'Documento no disponible.'},404);
-  return new Response(object.body,{headers:{...portalHeaders,'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="contrato-lexpuente.pdf"','Content-Security-Policy':"sandbox; default-src 'none'"}});
+  return new Response(object.body,{headers:{...portalHeaders,'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="contrato-canal-puente.pdf"','Content-Security-Policy':"sandbox; default-src 'none'"}});
  }
  if((path==='cases/progress'||path==='admin/cases/progress')&&req.method==='POST'){
   const input=await portalBody(req),record=await env.DB.prepare('SELECT * FROM portal_cases WHERE id=?').bind(input.caseId||'').first();

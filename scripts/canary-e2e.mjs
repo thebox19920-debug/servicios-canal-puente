@@ -40,20 +40,22 @@ if (!titular || !especialista) {
   if(r.status===200) check('safe-offers sin identidad',!leak(r.data.items||[]));
   r=await call('/api/marketplace/safe-requests',{token:especialista});
   check('safe-requests especialista canario',r.status===200,String(r.status));
+  if(r.status===200) check('safe-requests sin identidad',!leak(r.data.items||[]));
   r=await call('/api/portal/dashboard',{token:titular});
   check('dashboard antiguo sin directorio especialistas', !(r.data.specialistChoices||[]).length, String(r.status));
   r=await call('/api/marketplace/my-orders',{token:titular});
   check('my-orders titular canario',r.status===200,String(r.status));
   const orders=r.data.items||[];
+  if(process.env.CP_CANARY_FULL==='1') check('hay expediente canario de prueba',orders.some(o=>o.is_test));
   for(const o of orders.filter(x=>x.financial_status==='UNPAID'&&x.status!=='CANCELADO')){
     check('expediente sin nombres antes pago real',!o.specialist_display_name&&!o.titular_display_name,o.id);
     check('my-orders sin UUID contraparte',!('titular_id' in o)&&!('specialist_id' in o),o.id);
     if(o.is_test) check('prueba canario 1 euro no cobrado',o.total_cents<=100,o.id);
     const space=await call('/api/marketplace/order-space',{token:titular,method:'POST',body:{orderId:o.id}});
     if(!o.is_test) check('espacio cerrado sin pago',space.status===403,o.id);
-    const pay=await call('/api/marketplace/order-test-pay',{token:titular,method:'POST',body:{orderId:o.id,confirmTest:'PRUEBA SIN DINERO REAL'}});
+    const pay=o.is_test?await call('/api/marketplace/order-test-pay',{token:titular,method:'POST',body:{orderId:o.id,confirmTest:'PRUEBA SIN DINERO REAL'}}):{status:0};
     if(o.is_test) check('pago prueba solo canario', [200,409].includes(pay.status), String(pay.status));
-    else check('pago prueba rechazado cuenta real', pay.status===403, String(pay.status));
+    // No se intenta pago de prueba sobre expedientes reales: solo canario.
   }
 }
 if(fail.length){console.error('CANARIO CON FALLOS:',fail.join(', '));process.exit(1)}

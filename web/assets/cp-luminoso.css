@@ -64,3 +64,6 @@ body.cp-luminoso main .chatbox{background:#fff!important;color:#002e2e!important
 body.cp-luminoso main .mi-perfil *,body.cp-luminoso main .circuito *,body.cp-luminoso main .estado-espacio *,
 body.cp-luminoso main .chatbox *{color:#002e2e!important;font-size:18px!important}
 body.cp-luminoso main .mi-perfil h1,body.cp-luminoso main .mi-perfil h2{font-size:30px!important}
+
+/* Diálogo Publicaciones: paneles claros, nunca texto oscuro sobre oscuro. */
+body.cp-luminoso dialog .matchpanel,body.cp-luminoso dialog .panel,body.cp-luminoso dialog .chatmsg,body.cp-luminoso dialog .protect,body.cp-luminoso dialog .circle{background:#fff!important;color:#002e2e!important;border:2px solid #d8b95c!important}

@@ -34,5 +34,5 @@ assert.match(security,/revoke insert,update,delete on public\.order_messages/);
 assert.doesNotMatch(app,/service_order_events'\)\.select\('\*'\)/);
 assert.match(app,/order\.is_test/);
 // Canario E2E atacando fugas
-for(const x of ['admin/dashboard cerrado','admin/queue cerrado','safe-offers sin identidad','pago prueba rechazado cuenta real','espacio cerrado sin pago']) assert.match(canary,new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+for(const x of ['admin/dashboard cerrado','admin/queue cerrado','safe-offers sin identidad','No se intenta pago de prueba sobre expedientes reales','espacio cerrado sin pago']) assert.match(canary,new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
 console.log('cp-p0-antiguo-canario OK');

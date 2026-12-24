@@ -16,7 +16,7 @@ async function agendaApi(request,env,now=Date.now()){
   const day=u.searchParams.get('date')||agendaDay(now);if(!agendaValidDay(day,now))return agendaJson({error:'Elige una fecha válida dentro de los próximos 90 días.'},400);
   if(!enabled)return agendaJson({enabled:false,slots:[],today:agendaDay(now),minLeadHours:5,timeZone:agendaTZ,hours:{}});
   const owner=agendaOwner(request),hash=await agendaHash(owner.token);
-  try{const taken=await env.DB.prepare('SELECT local_time FROM agenda_bookings WHERE local_day = ?').bind(day).all();const occupied=new Set(taken.results.map(r=>r.local_time));const mine=await env.DB.prepare('SELECT id, local_day AS day, local_time AS time FROM agenda_bookings WHERE owner_hash = ? AND starts_at >= ? ORDER BY starts_at LIMIT 1').bind(hash,now).first();return agendaJson({enabled:true,today:agendaDay(now),minLeadHours:5,timeZone:agendaTZ,hours,slots:agendaSlots(day,now,hours).filter(s=>!occupied.has(s.time)),mine},200,owner.cookie)}catch{return agendaJson({error:'No podemos consultar la agenda ahora. Contacta con LEXPUENTE.'},503)}
+  try{const taken=await env.DB.prepare('SELECT local_time FROM agenda_bookings WHERE local_day = ?').bind(day).all();const occupied=new Set(taken.results.map(r=>r.local_time));const mine=await env.DB.prepare('SELECT id, local_day AS day, local_time AS time FROM agenda_bookings WHERE owner_hash = ? AND starts_at >= ? ORDER BY starts_at LIMIT 1').bind(hash,now).first();return agendaJson({enabled:true,today:agendaDay(now),minLeadHours:5,timeZone:agendaTZ,hours,slots:agendaSlots(day,now,hours).filter(s=>!occupied.has(s.time)),mine},200,owner.cookie)}catch{return agendaJson({error:'No podemos consultar la agenda ahora. Contacta con Canal Puente.'},503)}
  }
  if(!enabled)return agendaJson({error:'Consulta la disponibilidad por WhatsApp o correo.'},503);
  if(request.method!=='POST')return agendaJson({error:'Método no permitido.'},405);
@@ -29,7 +29,7 @@ async function agendaApi(request,env,now=Date.now()){
  }
  if(path==='/api/agenda/cancel'){
   if(typeof body.id!=='string'||body.id.length>64)return agendaJson({error:'Referencia no válida.'},400);
-  try{const result=await env.DB.prepare('DELETE FROM agenda_bookings WHERE id = ? AND owner_hash = ? RETURNING id').bind(body.id,hash).first();return result?agendaJson({cancelled:true},200,owner.cookie):agendaJson({error:'No se ha encontrado tu reserva en este navegador.'},404)}catch{return agendaJson({error:'No se ha podido cancelar. Contacta con LEXPUENTE.'},503)}
+  try{const result=await env.DB.prepare('DELETE FROM agenda_bookings WHERE id = ? AND owner_hash = ? RETURNING id').bind(body.id,hash).first();return result?agendaJson({cancelled:true},200,owner.cookie):agendaJson({error:'No se ha encontrado tu reserva en este navegador.'},404)}catch{return agendaJson({error:'No se ha podido cancelar. Contacta con Canal Puente.'},503)}
  }
  return agendaJson({error:'Ruta no encontrada.'},404);
 }

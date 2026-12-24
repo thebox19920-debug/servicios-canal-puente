@@ -125,7 +125,7 @@ new ResizeObserver(()=>{cancelAnimationFrame(frameId);frameId=requestAnimationFr
 (function(){var box=document.getElementById('cp-anuncios-reales');if(!box)return;
 var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 fetch('/api/marketplace/feed?kind=public',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-var items=((d&&d.items)||[]).filter(function(a){return !a.expiresAt||new Date(a.expiresAt)>new Date()});if(!items.length)return;
+var items=((d&&d.items)||[]).filter(function(a){return !a.expiresAt||new Date(a.expiresAt)>new Date()});if(!items.length){box.innerHTML='<article><h2>Todavía no hay anuncios reales aceptados</h2><p>Cuando Administración acepte anuncios de verdad saldrán aquí, con identidad protegida hasta el pago. Los de abajo son ejemplos ficticios para profesores.</p></article>';return}
 box.innerHTML='<div class="section"><small>Aceptado en Administración</small><h2>Anuncios aceptados en Administración Canal Puente</h2></div>'+items.map(function(a){
 return '<article><div class="row"><span class="status">\u25cf Esperando elegirse</span><span class="muted">Aceptado en Administración Canal Puente</span></div>'
 +'<div class="row"><small>'+(a.kind==='offer'?'Oferta':'Solicitud')+' de servicio</small><span class="muted">'+esc(a.sector)+'</span></div>'

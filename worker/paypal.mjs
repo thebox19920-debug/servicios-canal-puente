@@ -14,12 +14,12 @@ if(request.headers.get('Origin')!==u.origin)return json({error:'Origen no permit
 if(!request.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'Formato no válido'},415);
 if(Number(request.headers.get('Content-Length')||0)>4096)return json({error:'Solicitud demasiado grande'},413);
 let b;try{const t=await request.text();if(t.length>4096)return json({error:'Solicitud demasiado grande'},413);b=JSON.parse(t)}catch{return json({error:'Solicitud no válida'},400)}
-if(!env.BUCKET||!env.PAYPAL_CLIENT_SECRET)return json({error:'Pago no disponible. Contacta con LEXPUENTE.'},503);
+if(!env.BUCKET||!env.PAYPAL_CLIENT_SECRET)return json({error:'Pago no disponible. Contacta con Canal Puente.'},503);
 try{
 if(p==='/api/paypal/orders'){
  const item=Object.hasOwn(catalog,b.itemId)?catalog[b.itemId]:null;if(!item||laneForPayment(b.itemId)!=='LP-01')return json({error:'Servicio no válido'},400);
  const s=cookie(request)||crypto.randomUUID(),reference=crypto.randomUUID();
- const d=await api(env,'/v2/checkout/orders','POST',{intent:'CAPTURE',purchase_units:[{reference_id:reference,custom_id:b.itemId,description:item.name,amount:{currency_code:'EUR',value:item.amount}}],payment_source:{paypal:{experience_context:{brand_name:'LEXPUENTE',shipping_preference:'NO_SHIPPING',user_action:'PAY_NOW'}}}},reference);
+ const d=await api(env,'/v2/checkout/orders','POST',{intent:'CAPTURE',purchase_units:[{reference_id:reference,custom_id:b.itemId,description:item.name,amount:{currency_code:'EUR',value:item.amount}}],payment_source:{paypal:{experience_context:{brand_name:'Canal Puente',shipping_preference:'NO_SHIPPING',user_action:'PAY_NOW'}}}},reference);
  await env.BUCKET.put(key(d.id),JSON.stringify({id:d.id,session:s,reference,itemId:b.itemId,amount:item.amount,status:'CREATED',createdAt:new Date().toISOString()}));
  return json({id:d.id},200,{'Set-Cookie':`lp_checkout=${s}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=86400`});
 }

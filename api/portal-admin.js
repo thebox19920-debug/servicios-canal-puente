@@ -254,7 +254,7 @@ export default async function handler(req, res) {
       if (!await adminUnlocked(context.request, context.env)) return deny(423, 'Introduce tu código de fundadora en tu puerta de acceso.');
       const profileId = String(input?.profileId || ''), kind = String(input?.kind || '');
       if (!/^[0-9a-f-]{36}$/i.test(profileId)) return deny(400, 'Ficha no válida.');
-      if (!['identity','qualification','authorization','insurance','license','business'].includes(kind)) return deny(400, 'Tipo de documento no válido.');
+      if (!['identity','qualification','authorization','insurance','license','business','contract','catalogue'].includes(kind)) return deny(400, 'Tipo de documento no válido.');
       const b64 = String(input?.base64 || '');
       if (!b64 || b64.length > 12000000) return deny(400, 'Documento vacío o demasiado grande: PDF de hasta 8 MB.');
       let bytes; try { bytes = Buffer.from(b64, 'base64'); } catch { return deny(400, 'Documento no válido.'); }
@@ -295,7 +295,7 @@ export default async function handler(req, res) {
       if (!prof || prof.role !== 'ESPECIALISTA') return deny(404, 'Esa ficha de Especialista no existe.');
       if (prof.approval_status === 'APPROVED' && prof.is_verified) return sendWebResponse(new Response(JSON.stringify({ ok: true, already: true, message: 'Ya estaba aprobado tras comprobar archivos en servidor.' }), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
       if (prof.approval_status !== 'PENDING') return deny(409, 'La ficha no está pendiente: decídela en Solicitudes o Personas, no por esta vía.');
-      const required = ['identity','qualification','authorization','insurance'];
+      const required = ['identity','qualification','authorization','insurance','contract','catalogue'];
       if (prof.requires_license) required.push('license');
       const docsUrl = new URL(context.config.url + '/rest/v1/specialist_documents');
       docsUrl.searchParams.set('select', 'document_kind,object_path,size_bytes,mime_type');

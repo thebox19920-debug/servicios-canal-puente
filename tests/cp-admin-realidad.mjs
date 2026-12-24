@@ -8,7 +8,7 @@ assert.ok(!market.includes("kind==='offer'?'submitted':'published'"), 'titular n
 assert.ok(market.includes("kind==='public'") && market.includes("status='PUBLISHED'"), 'inicio solo aceptados');
 assert.ok(market.includes("action==='reject'&&!reason"), 'rechazo marketplace exige motivo');
 assert.ok(app.includes("status:'DRAFT'") && app.includes('pendiente de revisión en Administración'), 'titular supabase pendiente');
-assert.ok(app.includes('Aceptar y publicar en inicio') && app.includes('Dar de baja') && app.includes('Dar de alta en inicio'), 'admin aceptar/alta/baja');
+assert.ok(app.includes('Aceptar y publicar en Publicaciones') && app.includes('Dar de baja') && app.includes('Dar de alta en Publicaciones'), 'admin aceptar/alta/baja');
 assert.ok(admin.includes('admin/request-review') && admin.includes('adminUnlocked') && admin.includes("status === 'REJECTED' && !reason"), 'servidor admin+fundadora+motivo');
 assert.ok(pub.includes('/api/marketplace/feed?kind=public'), 'publicaciones lee aceptados reales');
 console.log('cp-admin-realidad: todas las pruebas pasan');
