@@ -61,7 +61,7 @@ export default async function handler(req, res) {
             ou.searchParams.set('status', 'eq.PUBLISHED');
             ou.searchParams.set('order', 'created_at.desc'); ou.searchParams.set('limit', '100');
             const ores = await fetch(ou, { headers: svc, cache: 'no-store' });
-            if (!ores.ok) throw new Error('rest offers');
+            if (!ores.ok) throw new Error('rest offers ' + ores.status + ' ' + (await ores.text()).slice(0, 80));
             const ofertas = (await ores.json()).filter(o => !o.expires_at || new Date(o.expires_at) > new Date());
             const ids = [...new Set(ofertas.map(o => o.specialist_id).filter(Boolean))];
             const buenos = new Set();
