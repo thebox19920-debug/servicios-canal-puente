@@ -23,6 +23,15 @@ for (const f of ['registro.html', 'registrarme.html', 'cuenta-titular.html', 'cu
   assert.ok(!/Titular/.test(h), f + ': sin «Titular» visible');
 }
 assert.ok(!read('administracion.html').includes('los titulares'), 'Administración: sin «los titulares» en minúscula');
+// Restos en minúscula en la prosa visible de las cuentas de ejemplo (tramo 2026-12-24 16:15):
+// solo se cambia la prosa; las claves de datos (titular:), ids, archivos y ?tipo=titular se quedan.
+assert.ok(!/el titular|del titular|un titular|El titular/.test(read('cuenta-especialista.html')), 'Especialista: sin «titular» en la prosa visible');
+assert.ok(read('cuenta-especialista.html').includes('decide el cliente, que es quien paga'), 'Especialista: «decide el cliente»');
+assert.ok(read('cuenta-especialista.html').includes('El cliente paga en custodia'), 'Especialista: «El cliente paga en custodia»');
+assert.ok(!read('cuenta-titular.html').includes('CUENTA TITULAR'), 'Cliente: sin «CUENTA TITULAR»');
+assert.ok(read('cuenta-titular.html').includes('CUENTA DE CLIENTE'), 'Cliente: «CUENTA DE CLIENTE»');
+assert.ok(!read('cuenta-titular-demo.html').includes('Cuenta titular'), 'Demo Cliente: sin «Cuenta titular»');
+assert.ok(read('cuenta-titular-demo.html').includes('Cuenta de cliente'), 'Demo Cliente: «Cuenta de cliente»');
 assert.ok(read('administracion.html').includes('Después, los clientes.'), 'Administración: «Después, los clientes»');
 assert.ok(read('iniciar-sesion.html').includes('Cliente de prueba'), 'acceso ficticio de Cliente');
 assert.ok(read('iniciar-sesion.html').includes('Especialista de prueba'), 'acceso ficticio de Especialista');
