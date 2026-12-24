@@ -6,7 +6,7 @@ const openSpec=document.getElementById('portal-open-invite'),formSpec=document.g
 if(!open||!form)return;
 open.addEventListener('click',()=>{const show=form.hidden;form.hidden=!show;open.setAttribute('aria-expanded',String(show));
  if(show&&formSpec){formSpec.hidden=true;openSpec?.setAttribute('aria-expanded','false')}
- if(show)form.scrollIntoView({behavior:'smooth',block:'start'})});
+ /* Sin scroll automatico: los botones no se mueven y Aina no pierde su sitio. */});
 openSpec?.addEventListener('click',()=>{if(formSpec&&!formSpec.hidden){form.hidden=true;open.setAttribute('aria-expanded','false')}});
 form.addEventListener('submit',async e=>{e.preventDefault();
  const status=document.getElementById('cp-alta-titular-status'),btn=form.querySelector('button[type=submit]');

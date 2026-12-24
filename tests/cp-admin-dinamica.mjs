@@ -4,7 +4,7 @@ const h=read('web/administracion.html'),c=read('web/assets/cp-administracion-dis
  app=read('web/assets/scp-supabase-app.js'),reg=read('web/assets/cp-registro-seguro.js'),
  tit=read('web/assets/cp-alta-titular.js'),api=read('api/portal-admin.js');
 // Luminoso, no opaco: fondo crema, tarjetas blancas, una cosa por bloque
-assert(h.includes('cp-administracion-diseno.css?v=20261224-fuente-unica'));
+assert(h.includes('cp-administracion-diseno.css?v=20261224-serio'));
 assert(c.includes('#fff9e9')&&c.includes('background:#fff')&&c.includes('font-size:20px')&&c.includes('min-height:64px'));
 assert(!c.includes('backdrop-filter')&&!c.includes('rgba(255,249,233,.06)'));
 // Aviso y contadores vivos dentro del botón, sin prometer notificaciones al móvil
@@ -25,7 +25,7 @@ for(const x of ['FICHA PRINCIPAL','1. Persona responsable del negocio','2. Datos
 assert(!h.includes('<form id="portal-invite" class="notice" hidden>'));
 assert(tit.includes('interestArea')&&api.includes('requestSummary'));
 // Acciones claras y ejemplos separados
-for(const x of ['✅ Dar de alta','🚫 Denegar','⬇️ Dar de baja','⛔ Bloquear','Ver ejemplos inventados'])assert(h.includes(x),x);
+for(const x of ['Dar de alta','Denegar','Dar de baja','Bloquear','Ver ejemplos inventados'])assert(h.includes(x),x);
 assert(app.includes("'⬇️ Dar de baja'")&&app.includes("'⛔ Bloquear'"));
 // Honestidad
 assert(h.includes('custodia con dinero real todavía no está conectada'));

@@ -1,18 +1,24 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administrador Canal Puente</title><meta property="og:site_name" content="Canal Puente: plataforma integral de servicios"><meta property="og:title" content="Canal Puente: plataforma integral de servicios"><meta property="og:image" content="https://servicios-canal-puente-pi.vercel.app/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Canal Puente: plataforma integral de servicios"><meta name="twitter:image" content="https://servicios-canal-puente-pi.vercel.app/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii"><link rel="stylesheet" href="/assets/lexpuente-portal.css"><link rel="stylesheet" href="/assets/scp-marketplace.css?v=20261120-circuitos"><link rel="stylesheet" href="/assets/cp-administracion-diseno.css?v=20261224-fuente-unica"></head><body class="lp-access-layout"><main>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administradora Canal Puente</title><meta property="og:site_name" content="Canal Puente: plataforma integral de servicios"><meta property="og:title" content="Canal Puente: plataforma integral de servicios"><meta property="og:image" content="https://servicios-canal-puente-pi.vercel.app/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Canal Puente: plataforma integral de servicios"><meta name="twitter:image" content="https://servicios-canal-puente-pi.vercel.app/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii"><link rel="stylesheet" href="/assets/lexpuente-portal.css"><link rel="stylesheet" href="/assets/scp-marketplace.css?v=20261120-circuitos"><link rel="stylesheet" href="/assets/cp-administracion-diseno.css?v=20261224-serio"></head><body class="lp-access-layout"><main>
 <img class="cp-admin-logo" src="/assets/canal-puente-logo-orbital-iii.svg?v=20261222-orbital-iii" alt="Canal Puente, plataforma integral de servicios">
-<p class="eyebrow">Tu botón privado · Solo tú</p><h1>Administrador Canal Puente</h1>
+<p class="eyebrow">Panel privado · Solo tú</p><h1>Administradora Canal Puente</h1>
 <p class="cp-admin-intro">Aquí decides tú: quién entra, qué anuncio sale y quién queda fuera.</p>
-<div class="cp-puente-luz" aria-hidden="true"><span>🙋 Titular</span><i></i><b>🌉</b><i></i><span>🩺 Especialista</span></div>
 <p id="portal-status" role="status" aria-live="polite">Comprobando tu acceso…</p>
 <div id="portal-login" class="notice" hidden><h2>Entra por tu puerta privada</h2><p>Con tu correo, tu contraseña y tu código de fundadora.</p><a class="button" href="/butaina/" target="_top">Entrar en mi botón administradora</a></div>
 <section id="portal-admin" hidden>
-<section class="cp-aviso" id="cp-admin-aviso" aria-live="polite"><span class="cp-aviso-icono" aria-hidden="true">🔔</span><div><h2>Avisos para ti</h2><p id="cp-admin-alert-text">Buscando solicitudes nuevas de la página…</p><p class="cp-aviso-nota">Este aviso vive dentro de tu botón. Las notificaciones al móvil todavía no están conectadas.</p></div><button type="button" id="cp-admin-refresh">↻ Actualizar ahora</button></section>
+<section class="cp-aviso" id="cp-admin-aviso" aria-live="polite"><div class="cp-aviso-cuerpo"><h2>Avisos para ti</h2><p id="cp-admin-alert-text">Buscando novedades de la página…</p>
+<div class="cp-aviso-tipos">
+<div><strong>1 · Solicitudes de alta</strong><p>Personas que intentan darse de alta desde la página, como Titular o como Especialista. Te esperan en el apartado 2.</p></div>
+<div><strong>2 · Anuncios pendientes</strong><p>Anuncios de Titulares y ofertas de Especialistas que esperan tu sí o tu no. Están en el apartado 3.</p></div>
+<div><strong>3 · Incidencias</strong><p>Problemas que un cliente o un especialista escribe dentro de su servicio contratado. Se ven en Expedientes, en esta misma pantalla.</p></div>
+<div><strong>4 · Expedientes parados</strong><p>Servicios ya aceptados que llevan tiempo sin avanzar. También se ven en Expedientes.</p></div>
+</div>
+<p class="cp-aviso-nota"><strong>Qué NO llega aquí:</strong> las notificaciones al móvil todavía no están conectadas, y tampoco llega ningún aviso por WhatsApp. Nadie te avisa fuera de esta pantalla; tienes que entrar a mirar. Los avisos se actualizan solos cada 30 segundos y la hora de la última actualización sale en el texto de arriba.</p></div><button type="button" id="cp-admin-refresh">Comprobar ahora</button></section>
 <nav class="cp-admin-nav" aria-label="Apartados de administración">
-<a href="#dar-de-alta"><em class="cp-nav-icono" aria-hidden="true">➕</em><strong>1</strong><span>Dar de alta</span><small>Especialista y Titular, directo</small></a>
-<a href="#solicitudes"><em class="cp-nav-icono" aria-hidden="true">📥</em><strong>2</strong><span>Solicitudes <b class="cp-contador" id="cp-count-solicitudes">…</b></span><small>Quién quiere entrar</small></a>
-<a href="#scp-marketplace-admin"><em class="cp-nav-icono" aria-hidden="true">📣</em><strong>3</strong><span>Anuncios y ofertas <b class="cp-contador" id="cp-count-anuncios">…</b></span><small>Aprobar o rechazar</small></a>
-<a href="#personas"><em class="cp-nav-icono" aria-hidden="true">👥</em><strong>4</strong><span>Personas <b class="cp-contador" id="cp-count-personas">…</b></span><small>Dentro, baja y bloqueo</small></a>
-<a href="#dinero"><em class="cp-nav-icono" aria-hidden="true">💰</em><strong>5</strong><span>Dinero</span><small>Suscripciones · cobros aún no conectados</small></a>
+<a href="#dar-de-alta"><strong>1</strong><span>Dar de alta</span><small>Especialista y Titular, directo</small></a>
+<a href="#solicitudes"><strong>2</strong><span>Solicitudes <b class="cp-contador" id="cp-count-solicitudes">…</b></span><small>Quién quiere entrar</small></a>
+<a href="#scp-marketplace-admin"><strong>3</strong><span>Anuncios y ofertas <b class="cp-contador" id="cp-count-anuncios">…</b></span><small>De Titulares y de Especialistas</small></a>
+<a href="#personas"><strong>4</strong><span>Personas <b class="cp-contador" id="cp-count-personas">…</b></span><small>Dentro, baja y bloqueo</small></a>
+<a href="#dinero"><strong>5</strong><span>Dinero</span><small>Suscripciones · cobros aún no conectados</small></a>
 </nav>
 <div class="cp-leyenda" aria-label="Cómo leer esta pantalla">
 <div><span class="cp-chip cp-chip--real">REAL</span><p><strong>Persona de verdad.</strong> Tu decisión cambia su cuenta.</p></div>
@@ -23,11 +29,11 @@
 <p class="cp-grande"><strong>Tú los das de alta directamente.</strong> No tienen que registrarse antes.</p>
 <p>Primero llenas la casa: <strong>100 a 500 especialistas</strong> firmados. Después, los titulares.</p>
 <div class="cp-alta-botones">
-<button type="button" id="portal-open-invite" class="cp-alta-especialista" aria-expanded="true" aria-controls="portal-invite"><span class="cp-alta-icono" aria-hidden="true">🩺</span><span>Dar de alta a un Especialista<small>Ofrece un servicio · ficha, negocio y documentos</small></span></button>
-<button type="button" id="cp-open-titular" class="cp-alta-titular-btn" aria-expanded="false" aria-controls="cp-alta-titular"><span class="cp-alta-icono" aria-hidden="true">🙋</span><span>Dar de alta a un Titular<small>Busca un servicio · ficha completa equivalente</small></span></button>
+<button type="button" id="portal-open-invite" class="cp-alta-especialista" aria-expanded="true" aria-controls="portal-invite"><span>Dar de alta a un Especialista<small>Ofrece un servicio · su ficha está siempre debajo de este botón</small></span></button>
+<button type="button" id="cp-open-titular" class="cp-alta-titular-btn" aria-expanded="false" aria-controls="cp-alta-titular"><span>Dar de alta a un Titular<small>Busca un servicio · su ficha está siempre debajo de este botón</small></span></button>
 </div>
 <form id="portal-invite" class="notice cp-ficha cp-ficha-especialista">
-<div class="cp-ficha-cabecera"><span class="cp-ficha-icono" aria-hidden="true">🩺</span><div><p class="cp-paso">FICHA PRINCIPAL</p><h3>Alta de Especialista</h3><p>Ofrece un servicio. Completa en orden: <strong>1 persona responsable · 2 negocio · 3 contrato · 4 documentos</strong>.</p></div></div>
+<div class="cp-ficha-cabecera"><div><p class="cp-paso">FICHA PRINCIPAL</p><h3>Alta de Especialista</h3><p>Ofrece un servicio. Completa en orden: <strong>1 persona responsable · 2 negocio · 3 contrato · 4 documentos</strong>.</p></div></div>
 <details class="cp-modo-prueba"><summary>Modo prueba · solo ejemplo inventado</summary><label><input type="checkbox" id="portal-test-mode"> Estoy probando con un usuario ficticio · permite datos inventados y genera usuario y contraseña de prueba.</label></details>
 <fieldset><legend>1. Persona responsable del negocio</legend>
 <label>Nombre y apellidos de la persona responsable<input name="name" required maxlength="120" autocomplete="name"></label>
@@ -65,11 +71,11 @@
 <label>Catálogo y precios firmados<input name="catalogueFile" type="file" accept="application/pdf,.pdf"></label>
 <small>Los documentos pueden añadirse al preparar el alta. Para activar se requieren los documentos y la revisión. Un PDF por casilla, hasta 8 MB cada uno.</small>
 <p>Al pulsar «Dar de alta al Especialista» confirmas que has revisado su identidad, acreditaciones, seguro y contrato firmado. Si los documentos exigidos están archivados, el alta queda completada en esta misma acción, sin segunda aprobación.</p>
-</fieldset><button id="portal-register-specialist" class="cp-boton-final">✅ Dar de alta al Especialista</button><p id="portal-invite-status" role="status" aria-live="polite"></p>
+</fieldset><button id="portal-register-specialist" class="cp-boton-final">Dar de alta al Especialista</button><p id="portal-invite-status" role="status" aria-live="polite"></p>
 </form>
 <section id="portal-real-registration-result" class="notice" hidden tabindex="-1" aria-live="polite"></section>
 <form id="cp-alta-titular" class="notice cp-ficha cp-ficha-titular" hidden>
-<div class="cp-ficha-cabecera"><span class="cp-ficha-icono" aria-hidden="true">🙋</span><div><p class="cp-paso">FICHA EQUIVALENTE</p><h3>Alta de Titular</h3><p>Busca un servicio. Completa en orden: <strong>1 persona · 2 contacto · 3 qué busca · 4 identidad · 5 normas</strong>. Su identidad queda pendiente de revisión: nadie queda verificado automáticamente.</p></div></div>
+<div class="cp-ficha-cabecera"><div><p class="cp-paso">FICHA EQUIVALENTE</p><h3>Alta de Titular</h3><p>Busca un servicio. Completa en orden: <strong>1 persona · 2 contacto · 3 qué busca · 4 identidad · 5 normas</strong>. Su identidad queda pendiente de revisión: nadie queda verificado automáticamente.</p></div></div>
 <fieldset><legend>1. Persona Titular</legend>
 <label>Nombre<input name="firstName" required maxlength="80" autocomplete="given-name"></label>
 <label>Apellidos<input name="lastName" required maxlength="120" autocomplete="family-name"></label>
@@ -90,23 +96,23 @@
 <fieldset><legend>5. Normas de la casa</legend>
 <label class="cp-check"><input name="rulesAccepted" type="checkbox" required> La persona acepta las normas de Canal Puente y la privacidad.</label>
 <p>Al guardar, su cuenta nace aprobada y le llega un correo para poner su contraseña. No tiene que registrarse antes.</p></fieldset>
-<button type="submit" class="cp-boton-final">✅ Dar de alta al Titular</button>
+<button type="submit" class="cp-boton-final">Dar de alta al Titular</button>
 <p id="cp-alta-titular-status" role="status" aria-live="polite"></p></form>
 </section>
 <details class="portal-admin-section" id="solicitudes" open><summary>2 · Solicitudes: quién quiere entrar</summary>
 <p class="cp-grande">Aquí llegan <strong>automáticamente</strong> las personas que intentan darse de alta desde la página, como Titular o Especialista.</p>
 <div class="cp-acciones">
-<div><strong>✅ Dar de alta</strong><p>«Sí, entras.» Su cuenta queda activa.</p></div>
-<div><strong>🚫 Denegar</strong><p>«No entras.» Su solicitud se rechaza.</p></div>
-<div><strong>⬇️ Dar de baja</strong><p>Ya estaba dentro y sale.</p></div>
-<div><strong>⛔ Bloquear</strong><p>Fraude o peligro: fuera y sin volver.</p></div></div>
+<div><strong>Dar de alta</strong><p>«Sí, entras.» Su cuenta queda activa.</p></div>
+<div><strong>Denegar</strong><p>«No entras.» Su solicitud se rechaza.</p></div>
+<div><strong>Dar de baja</strong><p>Ya estaba dentro y sale.</p></div>
+<div><strong>Bloquear</strong><p>Fraude o peligro: fuera y sin volver.</p></div></div>
 <h3>Personas reales esperando <span class="cp-chip cp-chip--real">REAL</span></h3>
 <div id="cp-solicitudes-reales"><p>Buscando solicitudes de la página…</p></div>
 <details class="cp-ejemplos-caja"><summary>Ver ejemplos inventados · PRUEBA</summary><p>Perfiles inventados para aprender. No tocan a nadie real.</p><div id="cp-ejemplos-solicitudes"></div></details>
 </details>
-<details class="portal-admin-section" id="scp-marketplace-admin"><summary>3 · Anuncios y ofertas de la página</summary>
-<p>Los mismos anuncios que la gente publica en la página. Aquí los aceptas y salen en Publicaciones, o los rechazas con motivo y no salen.</p>
-<p><a class="button" href="/publicaciones.html" target="_top">Ver la página de anuncios</a> <button type="button" id="scp-marketplace-admin-load">↻ Actualizar anuncios</button></p>
+<details class="portal-admin-section" id="scp-marketplace-admin"><summary>3 · Anuncios de Titulares y ofertas de Especialistas</summary>
+<p><strong>Anuncios de Titulares:</strong> lo que una persona pide. <strong>Ofertas de Especialistas:</strong> el servicio que un profesional ofrece. Son los mismos que salen en la página: aquí los aceptas y salen en Publicaciones, o los rechazas con motivo y no salen.</p>
+<p><a class="button" href="/publicaciones.html" target="_top">Ver la página de anuncios</a> <button type="button" id="scp-marketplace-admin-load">Comprobar anuncios ahora</button></p>
 <p id="scp-marketplace-admin-status" class="scp-market__status" role="status" aria-live="polite"></p>
 <div id="scp-marketplace-admin-queue"><p>Buscando anuncios pendientes…</p></div>
 <details class="cp-ejemplos-caja"><summary>Ver ejemplos inventados · PRUEBA</summary><p>Así se verán cuando lleguen de verdad.</p><div id="cp-ejemplos-anuncios"></div></details>

@@ -193,3 +193,44 @@ body.lp-access-layout main .cp-acciones-persona button{flex:1 1 240px;min-height
    quedaba oscuro sobre oscuro; y los desplegables internos, zona pulsable grande. */
 body.lp-access-layout main button.cp-alta-especialista small{color:#ffda8b!important}
 body.lp-access-layout main summary{min-height:64px}
+
+/* === Rediseño serio 2026-12-24 (nota de Aina): empresa, no juego infantil ===
+   Cuadrado y coordinado: sin degradados, sin sombras blandas, sin círculos ni
+   emojis grandes. Se conserva la señalización clara y la letra grande. */
+body.lp-access-layout{background:#f7f1de!important}
+body.lp-access-layout main{font-family:Arial,Helvetica,sans-serif}
+body.lp-access-layout main h1,body.lp-access-layout main h2,body.lp-access-layout main h3,
+body.lp-access-layout main details.portal-admin-section>summary{font-family:Arial,Helvetica,sans-serif;letter-spacing:.01em}
+body.lp-access-layout main h1{font-size:clamp(36px,5.5vw,54px)}
+body.lp-access-layout main h1::after{height:5px;border-radius:0;background:#c99612}
+body.lp-access-layout main .cp-admin-logo{width:min(300px,72vw)}
+body.lp-access-layout main .notice,body.lp-access-layout main details.portal-admin-section,
+.cp-aviso,.cp-admin-nav a,.cp-leyenda>div,.cp-acciones>div,.scp-market__card,.portal-item,
+body.lp-access-layout main fieldset,.cp-ejemplo,.cp-ejemplos-caja,.portal-metrics>div{
+ border-radius:6px!important;box-shadow:none!important}
+body.lp-access-layout main .notice,body.lp-access-layout main details.portal-admin-section{border:2px solid #002e2e;border-top:10px solid #002e2e}
+body.lp-access-layout main button,body.lp-access-layout main .button{border-radius:6px!important;box-shadow:none!important}
+body.lp-access-layout main #portal-status{border-radius:6px}
+.cp-aviso{display:block;border:2px solid #002e2e;border-top:10px solid #c99612;background:#fff;padding:26px 28px;margin:28px 0 8px}
+.cp-aviso h2{margin:0 0 8px}
+.cp-aviso-tipos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.cp-aviso-tipos>div{border:2px solid rgba(0,46,46,.35);border-left:10px solid #002e2e;background:#fffdf4;padding:16px 18px}
+.cp-aviso-tipos strong{font-size:22px;color:#002e2e}
+.cp-aviso-tipos p{margin:6px 0 0;font-size:19px!important}
+.cp-aviso button{margin-top:14px}
+.cp-admin-nav a{border:2px solid #002e2e;border-top:10px solid #c99612;min-height:150px}
+.cp-admin-nav strong{border-radius:6px;width:46px;height:46px}
+.cp-chip{border-radius:4px}
+/* Botones de alta SIEMPRE en el mismo sitio: fila fija al hacer scroll,
+   sin saltos al abrir una ficha u otra. */
+.cp-alta-botones{position:sticky;top:0;z-index:20;background:#fff;padding:14px;border:2px solid #002e2e}
+.cp-alta-botones button{border-radius:6px!important;min-height:104px}
+body.lp-access-layout main button.cp-alta-especialista[aria-expanded="true"],
+body.lp-access-layout main button.cp-alta-titular-btn[aria-expanded="true"]{outline:5px solid #c99612;outline-offset:2px}
+.cp-ficha{scroll-margin-top:150px}
+.cp-ficha-cabecera{border-bottom:4px solid #002e2e}
+@media(max-width:760px){
+ .cp-aviso{padding:20px 16px}
+ .cp-aviso-tipos{grid-template-columns:1fr}
+ .cp-alta-botones{position:static}
+}
