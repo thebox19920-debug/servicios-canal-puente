@@ -61,3 +61,12 @@ body.lp-access-layout main canvas{max-width:100%;background:#fff;border:3px soli
 .cp-ejemplo-botones button{width:100%;margin:0}
 .cp-ejemplo-resultado{font-weight:900;font-size:21px;min-height:32px}
 @media(max-width:640px){.cp-leyenda,.cp-acciones,.cp-ejemplo-botones{grid-template-columns:1fr}}
+
+/* Alta directa primero: dos botones enormes */
+.cp-alta-directa{border:3px solid #ffda8b}
+.cp-alta-botones{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:22px 0}
+.cp-alta-botones button{width:100%;min-height:96px;font-size:27px!important;font-weight:900;border-radius:24px;margin:0}
+#cp-alta-titular label{display:block;margin:16px 0;font-weight:800}
+#cp-alta-titular input{width:100%;min-height:64px;font-size:22px;padding:14px;border:3px solid #002e2e;border-radius:16px;background:#fff;color:#002e2e;box-sizing:border-box}
+#cp-alta-titular-status{font-size:22px;font-weight:900}
+@media(max-width:640px){.cp-alta-botones{grid-template-columns:1fr}.cp-alta-botones button{min-height:88px}}

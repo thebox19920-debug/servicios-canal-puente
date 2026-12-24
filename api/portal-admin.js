@@ -86,6 +86,47 @@ export default async function handler(req, res) {
         status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
       }), res);
     }
+    if (path === 'admin/direct-titular' && req.method === 'POST') {
+      const deny = (status, error) => sendWebResponse(new Response(JSON.stringify({ error }), {
+        status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+      }), res);
+      if (!context.admin) return deny(403, 'Solo la administradora puede dar de alta.');
+      if (!await adminUnlocked(context.request, context.env)) return deny(423, 'Introduce tu código de fundadora en tu puerta de acceso.');
+      const name = String(input?.name || '').trim().slice(0, 120);
+      const email = String(input?.email || '').trim().toLowerCase();
+      const phone = String(input?.phone || '').trim().slice(0, 40);
+      const city = String(input?.city || '').trim().slice(0, 100);
+      if (!name || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return deny(400, 'Escribe nombre, correo y teléfono del Titular.');
+      const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
+      if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
+      // Alta directa sin registro previo: invitacion por correo para poner su contrasena.
+      let invited = false;
+      const invite = await fetch(context.config.url + '/auth/v1/invite', {
+        method: 'POST', headers: serviceHeaders, cache: 'no-store',
+        body: JSON.stringify({ email, data: { scp_role: 'TITULAR', display_name: name } })
+      });
+      if (invite.ok) invited = true;
+      else {
+        const detail = await invite.json().catch(() => ({}));
+        const msg = String(detail.msg || detail.message || detail.error_description || '');
+        if (!/already|exists|registered/i.test(msg)) return deny(502, 'No se pudo enviar la invitación: ' + (msg || 'error del servidor de correo.'));
+      }
+      // Su cuenta nace aprobada: no espera revision.
+      const patchUrl = new URL(context.config.url + '/rest/v1/profiles');
+      patchUrl.searchParams.set('email', 'eq.' + email);
+      const patch = await fetch(patchUrl, {
+        method: 'PATCH', headers: { ...serviceHeaders, Prefer: 'return=representation' }, cache: 'no-store',
+        body: JSON.stringify({ role: 'TITULAR', approval_status: 'APPROVED', display_name: name, phone, profile_data: { ciudad: city, altaDirecta: true } })
+      });
+      const rows = patch.ok ? await patch.json().catch(() => []) : [];
+      if (!patch.ok || !rows.length) return deny(502, 'La invitación salió, pero no se pudo dejar la cuenta aprobada. Revisa Solicitudes.');
+      return sendWebResponse(new Response(JSON.stringify({
+        ok: true, invited,
+        message: invited
+          ? name + ' ya está dado de alta como Titular. Le ha llegado un correo para poner su contraseña y entrar.'
+          : name + ' ya tenía cuenta: queda dado de alta como Titular y puede entrar con su contraseña de siempre.'
+      }), { status: 201, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }), res);
+    }
     const response = await portalApi(context.request, context.env, path);
     if (response.ok && path === 'admin/access' && input) {
       const status = input.action === 'approve' ? 'APPROVED' : input.action === 'deny' ? 'REJECTED' : input.action === 'block' ? 'SUSPENDED' : '';
