@@ -1260,18 +1260,21 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
     const all = async sql => (await db.prepare(sql).bind(offset).all()).results;
     const count = async table => Number((await db.prepare(`SELECT count(*)::int AS n FROM ${table}`).first())?.n || 0);
     const [profiles, offers, requests, orders, specialistDocs, identityDocs, reviews, events] = await Promise.all([
-      all('SELECT * FROM profiles ORDER BY (approval_status=\'PENDING\') DESC, coalesce(updated_at,created_at) DESC, id DESC LIMIT 501 OFFSET ?'),
-      all("SELECT o.*,p.is_canary AS owner_canary FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id ORDER BY (o.status='PENDING_REVIEW') DESC, o.created_at DESC, o.id DESC LIMIT 501 OFFSET ?"),
-      all("SELECT r.*,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id ORDER BY (r.status IN ('DRAFT','PENDING_REVIEW')) DESC, r.created_at DESC, r.id DESC LIMIT 501 OFFSET ?"),
-      all(`SELECT o.*,
+      // Solo las columnas que la pantalla de Administración pinta de verdad
+      // (fuera número de documento, referencias de pago, notas internas de
+      // revisión y demás campos que la pantalla no usa).
+      all('SELECT id,email,role,approval_status,is_canary,display_name,phone,profession,business_name,legal_name,tax_id,sector,profile_data,review_note,created_at,updated_at FROM profiles ORDER BY (approval_status=\'PENDING\') DESC, coalesce(updated_at,created_at) DESC, id DESC LIMIT 501 OFFSET ?'),
+      all("SELECT o.id,o.sector,o.service_title,o.public_name,o.qualifications_summary,o.city,o.fixed_fee_cents,o.description,o.status,o.paused_by,p.is_canary AS owner_canary FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id ORDER BY (o.status='PENDING_REVIEW') DESC, o.created_at DESC, o.id DESC LIMIT 501 OFFSET ?"),
+      all("SELECT r.id,r.sector,r.service_title,r.description,r.city,r.budget_cents,r.status,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id ORDER BY (r.status IN ('DRAFT','PENDING_REVIEW')) DESC, r.created_at DESC, r.id DESC LIMIT 501 OFFSET ?"),
+      all(`SELECT o.id,o.service_title,o.status,o.financial_status,o.total_cents,o.is_test,
              coalesce(nullif(t.display_name,''), trim(t.first_name || ' ' || t.last_name)) AS titular_display_name,
              coalesce(nullif(s.business_name,''), nullif(s.display_name,''), trim(s.first_name || ' ' || s.last_name)) AS specialist_display_name
            FROM service_orders o JOIN profiles t ON t.id=o.titular_id JOIN profiles s ON s.id=o.specialist_id
            ORDER BY (o.status='INCIDENCIA') DESC, (o.financial_status='UNPAID' AND o.status<>'CANCELADO') DESC, o.created_at DESC, o.id DESC LIMIT 501 OFFSET ?`),
-      all('SELECT * FROM specialist_documents ORDER BY created_at DESC, id DESC LIMIT 501 OFFSET ?'),
-      all('SELECT * FROM identity_documents ORDER BY created_at DESC, id DESC LIMIT 501 OFFSET ?'),
-      all('SELECT * FROM specialist_reviews ORDER BY created_at DESC, id DESC LIMIT 501 OFFSET ?'),
-      all('SELECT * FROM service_order_events ORDER BY created_at DESC, id DESC LIMIT 1001 OFFSET ?')
+      all('SELECT specialist_id,document_kind,file_name,object_path FROM specialist_documents ORDER BY created_at DESC, id DESC LIMIT 501 OFFSET ?'),
+      all('SELECT profile_id AS specialist_id,document_kind,file_name,object_path FROM identity_documents ORDER BY created_at DESC, id DESC LIMIT 501 OFFSET ?'),
+      all('SELECT rating,private_note,created_at FROM specialist_reviews ORDER BY created_at DESC, id DESC LIMIT 501 OFFSET ?'),
+      all('SELECT order_id,event_type,note,created_at FROM service_order_events ORDER BY created_at DESC, id DESC LIMIT 1001 OFFSET ?')
     ]);
     const truncated = { profiles: profiles.length > 500, offers: offers.length > 500, requests: requests.length > 500,
       orders: orders.length > 500, specialistDocs: specialistDocs.length > 500, identityDocs: identityDocs.length > 500,
@@ -1280,9 +1283,21 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       requests: await count('service_requests'), orders: await count('service_orders') } : null;
     const docs = [
       ...specialistDocs.slice(0,500).map(d => ({ ...d, bucket: 'scp-specialist-documents' })),
-      ...identityDocs.slice(0,500).map(d => ({ ...d, specialist_id: d.profile_id, bucket: 'cp-identity-documents' }))
+      ...identityDocs.slice(0,500).map(d => ({ ...d, bucket: 'cp-identity-documents' }))
     ];
-    return json(200, { page, truncated, totals, profiles: profiles.slice(0,500), offers: offers.slice(0,500),
+    // La ficha viaja sin la identidad en crudo: fuera número de documento,
+    // huella y claves internas (la pantalla tampoco las pinta).
+    const perfilesSeguros = profiles.slice(0,500).map(p => {
+      if (!p.profile_data || typeof p.profile_data !== 'object') return p;
+      const limpio = {};
+      for (const [k, v] of Object.entries(p.profile_data)) {
+        if (k.startsWith('cp') || ['identityNumber','identity_number','cpDocumentoId','documentoId','identidadHuella','reenviadoEl'].includes(k)) continue;
+        if (typeof v === 'string' && v.startsWith('sha256:')) continue;
+        limpio[k] = v;
+      }
+      return { ...p, profile_data: limpio };
+    });
+    return json(200, { page, truncated, totals, profiles: perfilesSeguros, offers: offers.slice(0,500),
       requests: requests.slice(0,500), orders: orders.slice(0,500), docs, reviews: reviews.slice(0,500), events: events.slice(0,1000) });
   }
   return json(404, { error: 'Ruta no disponible.' });
