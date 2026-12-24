@@ -9,7 +9,7 @@
 function crear(datos,ahora){
   const importe=Number(datos&&datos.importe);
   if(!datos||!datos.anuncioId)return{ok:false,errores:['Falta el anuncio del match: sin anuncio no hay custodia.']};
-  if(!Number.isFinite(importe)||importe<=0)return{ok:false,errores:['Importe no válido: tiene que ser mayor que 0 €.']};
+  if(!Number.isFinite(importe)||importe<=0||importe>1)return{ok:false,errores:['Importe de prueba: máximo 1,00 € y nunca cobrado.']};
   return{ok:true,registro:{id:'custodia-prueba-'+datos.anuncioId,anuncioId:datos.anuncioId,
     importe:Math.round(importe*100)/100,moneda:'EUR',modo:'prueba-sin-dinero-real',
     proveedor:{estado:'hueco listo, sin conectar',nombre:null},
@@ -43,7 +43,7 @@ function transicion(r,accion,ahora){
 function init(){
   const destino=document.getElementById('dinero')||document.getElementById('caja');
   if(!destino||document.getElementById('cp-custodia-prueba'))return;
-  const CLAVE='cp-custodia-prueba-v1';
+  const CLAVE='cp-custodia-prueba-v2-'+location.pathname;
   const leer=()=>{try{return JSON.parse(localStorage.getItem(CLAVE)||'null')}catch(e){return null}};
   const guardar=r=>{try{localStorage.setItem(CLAVE,JSON.stringify(r))}catch(e){}};
   const caja=document.createElement('div');caja.id='cp-custodia-prueba';
@@ -54,17 +54,17 @@ function init(){
    +'servicio completo, garantía superada y cierre confirmado. <strong>Nunca por fases.</strong> '
    +'El hueco queda listo para el proveedor autorizado.</p>'
    +'<label style="display:block;font-weight:800;margin:14px 0 6px">Importe de prueba (€)</label>'
-   +'<input id="cp-custodia-importe" type="number" min="1" step="0.01" value="1200" style="width:100%;box-sizing:border-box;font-size:20px;padding:16px;border:3px solid #002e2e;border-radius:14px;background:#fff9e9">'
+   +'<input id="cp-custodia-importe" type="number" min="1" step="0.01" value="1" max="1" style="width:100%;box-sizing:border-box;font-size:20px;padding:16px;border:3px solid #002e2e;border-radius:14px;background:#fff9e9">'
    +'<div id="cp-custodia-botones"></div><p id="cp-custodia-estado" aria-live="polite" style="font-weight:800"></p>';
   destino.appendChild(caja);
   const estado=caja.querySelector('#cp-custodia-estado'),botones=caja.querySelector('#cp-custodia-botones');
   const btn=(txt,accion)=>'<button type="button" data-custodia="'+accion+'" style="min-height:64px;width:100%;font-size:21px;font-weight:900;border-radius:16px;background:#002e2e;color:#ffda8b;border:3px solid #701d37;margin-top:12px;cursor:pointer">'+txt+'</button>';
   function pintar(msg){
     const r=leer();
-    botones.innerHTML=!r?btn('Retener en custodia de prueba','crear')
+    botones.innerHTML=!r?btn('Simular retención de prueba (no mueve dinero)','crear')
       :btn('Abrir incidencia (mediación)','abrir-incidencia')+btn('Marcar servicio completo','servicio-completo')
       +btn('Marcar garantía superada','garantia-superada')+btn('Confirmar cierre (cliente)','cierre-confirmado')
-      +btn('Resolver incidencia a favor de seguir (mediación)','resolver-incidencia')+btn('Liberar en prueba','liberar')+btn('Devolver en prueba tras mediación','devolver');
+      +btn('Resolver incidencia a favor de seguir (mediación)','resolver-incidencia')+btn('Simular liberación (no mueve dinero)','liberar')+btn('Simular devolución tras mediación (no mueve dinero)','devolver');
     estado.textContent=msg||(r?('Estado: '+r.estado+' · '+r.importe+' € de prueba · sin dinero real.'):'Todavía no hay custodia de prueba.');
   }
   botones.addEventListener('click',e=>{

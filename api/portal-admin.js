@@ -27,20 +27,21 @@ export default async function handler(req, res) {
         if (postRoutes.includes(marketPath) ? req.method !== 'POST' : req.method !== 'GET') return sendWebResponse(new Response(JSON.stringify({ error: 'Ruta no disponible.' }), { status: 405, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
         return sendWebResponse(await cpSafeRoute(context, marketPath, adminUnlocked), res);
       }
-      if (marketPath.startsWith('admin/') && !context.admin) {
-        return sendWebResponse(new Response(JSON.stringify({ error: 'Solo la administradora puede realizar esta acción.' }), {
-          status: 403,
+      if (marketPath.startsWith('admin/')) {
+        // Panel antiguo cerrado: no devuelve especialistas ni decide fuera de la fuente única.
+        return sendWebResponse(new Response(JSON.stringify({ error: 'Panel antiguo cerrado. Decide en Administración Canal Puente: una sola fuente de verdad.' }), {
+          status: 409,
           headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
         }), res);
       }
       if (publicFeed) {
         const db = context.env.DB, items = [];
         try {
-          await db.prepare("UPDATE service_requests SET status='PAUSED',expired_at=now() WHERE status='PUBLISHED' AND expires_at<=now()").run().catch(()=>{}); await db.prepare("UPDATE specialist_offers SET status='PAUSED',expired_at=now() WHERE status='PUBLISHED' AND expires_at<=now()").run().catch(()=>{}); const reqs = (await db.prepare("SELECT r.id,r.sector,r.service_title,r.description,r.city,r.budget_cents,r.created_at,r.expires_at FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.status='PUBLISHED' AND r.expires_at>now() AND r.share_with_verified AND p.role='TITULAR' AND p.approval_status='APPROVED' ORDER BY r.created_at DESC LIMIT 100").all()).results;
+          await db.prepare("UPDATE service_requests SET status='PAUSED',paused_by='EXPIRY',expired_at=now() WHERE status='PUBLISHED' AND expires_at<=now()").run().catch(()=>{}); await db.prepare("UPDATE specialist_offers SET status='PAUSED',paused_by='EXPIRY',expired_at=now() WHERE status='PUBLISHED' AND expires_at<=now()").run().catch(()=>{}); const reqs = (await db.prepare("SELECT r.id,r.sector,r.service_title,r.description,r.city,r.budget_cents,r.created_at,r.expires_at FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.status='PUBLISHED' AND r.expires_at>now() AND r.share_with_verified AND p.role='TITULAR' AND p.approval_status='APPROVED' AND NOT p.is_canary ORDER BY r.created_at DESC LIMIT 100").all()).results;
           for (const r of reqs) items.push({ id: r.id, kind: 'demand', title: r.service_title, sector: r.sector, city: r.city, details: r.description, priceCents: r.budget_cents, createdAt: r.created_at, expiresAt: r.expires_at });
         } catch {}
         try {
-          const offs = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.description,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND o.expires_at>now() AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified ORDER BY o.created_at DESC LIMIT 100").all()).results;
+          const offs = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.description,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND o.expires_at>now() AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified AND NOT p.is_canary ORDER BY o.created_at DESC LIMIT 100").all()).results;
           for (const o of offs) items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: o.description, priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at });
         } catch {}
         // Una sola fuente de verdad: Supabase. La tabla antigua no sale en Publicaciones.
@@ -48,6 +49,11 @@ export default async function handler(req, res) {
           status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
         }), res);
       }
+      // Sistema antiguo cerrado: mine/listings/case-action y demás no son fuente única.
+      return sendWebResponse(new Response(JSON.stringify({ error: 'Sistema antiguo cerrado. Usa tu cuenta Canal Puente: una sola fuente de verdad.' }), {
+        status: 409,
+        headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+      }), res);
       const marketUrl = new URL(context.request.url);
       marketUrl.pathname = '/api/marketplace/' + marketPath;
       marketUrl.searchParams.delete('__scp_market');
@@ -80,13 +86,15 @@ export default async function handler(req, res) {
       if (status === 'REJECTED' && !reason) return deny(400, 'Escribe el motivo del rechazo: queda registrado y el anuncio no sale.');
       const db = context.env.DB;
       try { await db.prepare("ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS admin_review_note TEXT NOT NULL DEFAULT ''").run(); } catch {}
-      const found = await db.prepare('SELECT id,status,budget_cents FROM service_requests WHERE id=?').bind(id).first();
+      const found = await db.prepare('SELECT id,status,budget_cents,paused_by FROM service_requests WHERE id=?').bind(id).first();
       if (!found) return deny(404, 'Ese anuncio no existe.');
       if (status === 'PUBLISHED' && !found.budget_cents) return deny(409, 'Falta el presupuesto cerrado: no puede salir en inicio sin precio.');
       const allowed = { DRAFT:['PUBLISHED','REJECTED'], PENDING_REVIEW:['PUBLISHED','REJECTED'], PUBLISHED:['PAUSED','REJECTED'], PAUSED:['PUBLISHED','REJECTED'] };
       if (!(allowed[found.status] || []).includes(status)) return deny(409, 'Ese cambio no toca desde el estado actual del anuncio.');
-      await db.prepare("UPDATE service_requests SET status=?,admin_review_note=?,share_with_verified=CASE WHEN ?='PUBLISHED' THEN true ELSE share_with_verified END,published_at=CASE WHEN ?='PUBLISHED' THEN now() ELSE published_at END,expires_at=CASE WHEN ?='PUBLISHED' THEN now()+interval '24 hours' ELSE expires_at END,expired_at=CASE WHEN ?='PUBLISHED' THEN NULL ELSE expired_at END,updated_at=CURRENT_TIMESTAMP WHERE id=?")
-        .bind(status, status === 'REJECTED' ? reason : '', status, status, status, status, id).run();
+      if (status === 'PUBLISHED' && found.status === 'PAUSED' && found.paused_by === 'OWNER') return deny(409, 'Lo pausó su dueño: solo el dueño puede reactivarlo.');
+      const doneReview = await db.prepare("UPDATE service_requests SET status=?,paused_by=CASE WHEN ?='PAUSED' THEN 'ADMIN' WHEN ?='PUBLISHED' THEN '' ELSE paused_by END,admin_review_note=?,share_with_verified=CASE WHEN ?='PUBLISHED' THEN true ELSE share_with_verified END,published_at=CASE WHEN ?='PUBLISHED' THEN now() ELSE published_at END,expires_at=CASE WHEN ?='PUBLISHED' THEN now()+interval '24 hours' ELSE expires_at END,expired_at=CASE WHEN ?='PUBLISHED' THEN NULL ELSE expired_at END,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status=?")
+        .bind(status, status, status, status === 'REJECTED' ? reason : '', status, status, status, status, id, found.status).run();
+      if (!doneReview.meta?.changes) return deny(409, 'El anuncio cambió mientras lo revisabas. Vuelve a mirarlo.');
       return sendWebResponse(new Response(JSON.stringify({ ok: true, status, message: status === 'PUBLISHED' ? 'Anuncio aceptado: ya sale en inicio.' : status === 'PAUSED' ? 'Anuncio dado de baja: ya no sale en inicio.' : 'Anuncio rechazado con motivo registrado. No sale.' }), {
         status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
       }), res);
@@ -155,19 +163,13 @@ export default async function handler(req, res) {
           : name + ' ya tenía cuenta: queda dado de alta como Titular y puede entrar con su contraseña de siempre.'
       }), { status: 201, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }), res);
     }
-    if (path === 'admin/access') {
-      return sendWebResponse(new Response(JSON.stringify({ error: 'El archivo anterior es solo lectura. Decide en Solicitudes o Personas: una sola fuente de verdad.' }), {
+    const oldAdminAllowed = ['admin/unlock','admin/code-reset','admin/test-accounts','admin/signing/create'].includes(path) || path.startsWith('admin/test-accounts/');
+    if (!oldAdminAllowed) {
+      return sendWebResponse(new Response(JSON.stringify({ error: 'Panel antiguo cerrado y solo lectura. Decide en Solicitudes, Personas o Anuncios: una sola fuente de verdad.' }), {
         status: 409, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
       }), res);
     }
     const response = await portalApi(context.request, context.env, path);
-    if (response.ok && path === 'admin/access' && input) {
-      const status = input.action === 'approve' ? 'APPROVED' : input.action === 'deny' ? 'REJECTED' : input.action === 'block' ? 'SUSPENDED' : '';
-      if (status) await syncAdminProfile(context, input.email, { approval_status: status });
-    }
-    if (response.ok && path === 'admin/activate' && input) {
-      await syncAdminProfile(context, input.email, { role: 'ESPECIALISTA', approval_status: 'APPROVED', is_verified: true });
-    }
     return sendWebResponse(response, res);
   } catch (error) {
     return configResponse(res, error);

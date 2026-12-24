@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+// Recorrido canario extremo a extremo Canal Puente.
+// Uso: CP_BASE_URL=https://... CP_CANARY_TITULAR_TOKEN=... CP_CANARY_ESPECIALISTA_TOKEN=... node scripts/canary-e2e.mjs
+// Sin tokens solo comprueba rutas públicas y panel antiguo cerrado. Nunca pide contraseñas.
+const base = (process.env.CP_BASE_URL || 'https://servicios-canal-puente-pi.vercel.app').replace(/\/$/, '');
+const titular = process.env.CP_CANARY_TITULAR_TOKEN || '';
+const especialista = process.env.CP_CANARY_ESPECIALISTA_TOKEN || '';
+const fail = [];
+const check = (name, ok, detail='') => { console.log(`${ok?'OK':'FALLO'} · ${name}${detail?' · '+detail:''}`); if(!ok) fail.push(name); };
+async function call(path, {token='', method='GET', body}={}) {
+  const r = await fetch(base+path, {method, headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: body?JSON.stringify(body):undefined});
+  const text = await r.text(); let data; try{data=JSON.parse(text)}catch{data={text}}
+  return {status:r.status, data, text};
+}
+const leak = x => /public_name|specialist_display_name":"[^"]|titular_display_name":"[^"]|@|whatsapp/i.test(JSON.stringify(x));
+// Público: feed sin identidad
+let r = await call('/api/marketplace/feed');
+check('feed público responde', [200,401,403].includes(r.status), String(r.status));
+if (r.status===200) check('feed sin nombres/contacto', !leak(r.data.items||[]));
+// Panel antiguo cerrado incluso con sesión canario
+for (const [name,path,token] of [
+  ['admin/dashboard cerrado','/api/portal/admin/dashboard',titular],
+  ['admin/queue cerrado','/api/marketplace/admin/queue',titular],
+  ['admin/access cerrado','/api/portal/admin/access',titular],
+  ['marketplace mine antiguo cerrado','/api/marketplace/mine',titular],
+  ['marketplace listings antiguo cerrado','/api/marketplace/listings',titular],
+]) { r=await call(path,{token}); check(name,[401,403,409].includes(r.status),String(r.status)); check(name+' sin especialistas',!leak(r.data)); }
+if (!titular || !especialista) {
+  console.log('CANARIO PARCIAL: faltan tokens canario en entorno; no se inventan cuentas ni contraseñas.');
+} else {
+  r=await call('/api/marketplace/safe-offers',{token:titular});
+  check('safe-offers titular canario',r.status===200,String(r.status));
+  if(r.status===200) check('safe-offers sin identidad',!leak(r.data.items||[]));
+  r=await call('/api/marketplace/safe-requests',{token:especialista});
+  check('safe-requests especialista canario',r.status===200,String(r.status));
+  r=await call('/api/portal/dashboard',{token:titular});
+  check('dashboard antiguo sin directorio especialistas', !(r.data.specialistChoices||[]).length, String(r.status));
+  r=await call('/api/marketplace/my-orders',{token:titular});
+  check('my-orders titular canario',r.status===200,String(r.status));
+  const orders=r.data.items||[];
+  for(const o of orders.filter(x=>x.financial_status==='UNPAID'&&x.status!=='CANCELADO')){
+    check('expediente sin nombres antes pago real',!o.specialist_display_name&&!o.titular_display_name,o.id);
+    check('my-orders sin UUID contraparte',!('titular_id' in o)&&!('specialist_id' in o),o.id);
+    if(o.is_test) check('prueba canario 1 euro no cobrado',o.total_cents<=100,o.id);
+    const space=await call('/api/marketplace/order-space',{token:titular,method:'POST',body:{orderId:o.id}});
+    if(!o.is_test) check('espacio cerrado sin pago',space.status===403,o.id);
+    const pay=await call('/api/marketplace/order-test-pay',{token:titular,method:'POST',body:{orderId:o.id,confirmTest:'PRUEBA SIN DINERO REAL'}});
+    if(o.is_test) check('pago prueba solo canario', [200,409].includes(pay.status), String(pay.status));
+    else check('pago prueba rechazado cuenta real', pay.status===403, String(pay.status));
+  }
+}
+if(fail.length){console.error('CANARIO CON FALLOS:',fail.join(', '));process.exit(1)}
+console.log('CANARIO OK');

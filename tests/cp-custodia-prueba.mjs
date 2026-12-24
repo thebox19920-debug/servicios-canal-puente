@@ -4,7 +4,8 @@ const s={};new Function('window',readFileSync(new URL('../web/assets/cp-custodia
 const C=s.CPCustodiaPrueba;
 assert.equal(C.crear({anuncioId:'a',importe:0}).ok,false);
 assert.equal(C.crear({importe:10}).ok,false);
-let r=C.crear({anuncioId:'a',importe:1200},'2026-12-23').registro;
+assert.equal(C.crear({anuncioId:'a',importe:1200}).ok,false,'prueba máximo 1 euro');
+let r=C.crear({anuncioId:'a',importe:1},'2026-12-23').registro;
 assert.equal(r.modo,'prueba-sin-dinero-real');assert.equal(r.proveedor.nombre,null);
 assert.equal(C.transicion(r,'liberar').ok,false,'nunca liberar sin completar');
 assert.equal(C.transicion(r,'garantia-superada').ok,false,'garantía antes de servicio completo para');
@@ -13,7 +14,7 @@ assert.equal(r.estado,'mediacion-dinero-retenido');
 assert.equal(C.transicion(r,'liberar').ok,false,'incidencia bloquea liberación');
 let d=C.transicion(r,'devolver').registro;assert.equal(d.estado,'devuelto-en-prueba');
 assert.equal(C.transicion(d,'liberar').ok,false,'cerrada no reabre');
-let r2=C.crear({anuncioId:'b',importe:80}).registro;
+let r2=C.crear({anuncioId:'b',importe:0.8}).registro;
 r2=C.transicion(r2,'servicio-completo').registro;
 assert.equal(C.transicion(r2,'liberar').ok,false);
 r2=C.transicion(r2,'garantia-superada').registro;

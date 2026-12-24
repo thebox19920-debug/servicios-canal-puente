@@ -12,13 +12,13 @@ const schema = read('supabase/schema.sql');
 // Una sola fuente de verdad
 assert.match(admin, /Archivo histórico de solo lectura/);
 assert.match(admin, /una sola fuente de verdad/i);
-assert.match(adminApi, /admin\/access[\s\S]*solo lectura/);
-assert.match(portalApi, /admin\/access[\s\S]*solo lectura/);
+assert.match(adminApi, /Panel antiguo cerrado[\s\S]*solo lectura/);
+assert.match(portalApi, /Panel antiguo cerrado[\s\S]*solo lectura/);
 assert.doesNotMatch(adminApi, /FROM scp_marketplace_listings/);
 
 // Espacio real por expediente solo tras pago retenido/prueba
 for (const table of ['order_messages','order_appointments','order_documents']) assert.match(security, new RegExp(table));
-assert.match(security, /financial_status in \('HELD_IN_ESCROW','RELEASED'\) or o\.test_paid_at is not null/);
+assert.match(security, /financial_status in \('HELD_IN_ESCROW','RELEASED'\) or \(o\.test_paid_at is not null and o\.test_expires_at>now\(\)\)/);
 assert.match(security, /order-space/);
 assert.match(security, /Chat vigilado/);
 assert.match(app, /Espacio compartido de este expediente/);

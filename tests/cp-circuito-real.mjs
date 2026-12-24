@@ -14,7 +14,7 @@ assert.ok(!app.includes('offer.public_name||offer.service_title'),'candidatos si
 assert.ok(app.includes("cpApi('safe-offers')"),'candidatos solo datos seguros por ruta de servidor');
 assert.ok(app.includes('Identidad protegida hasta el pago'));
 assert.ok(app.includes('Espacio compartido cerrado. Sin pago en custodia'));
-assert.ok(app.includes('Pagar en custodia de prueba (sin dinero real)'));
+assert.ok(app.includes('Abrir espacio canario de prueba (sin pagar)'));
 assert.ok(!api.includes('publicName:')&&!worker.includes('publicName:'),'feed público sin nombre');
 assert.ok(pub.includes('Solicitar match desde mi cuenta')&&pub.includes('Identidad protegida hasta el pago en custodia'));
 assert.ok(pub.includes('Pagar en custodia de prueba y abrir espacio compartido'));
