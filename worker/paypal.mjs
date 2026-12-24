@@ -7,7 +7,8 @@ async function api(env,path,method='GET',body,id){const base=env.PAYPAL_ENVIRONM
  const r=await fetch(base+path,{method,headers:{Authorization:'Bearer '+token.value,'Content-Type':'application/json',Prefer:'return=representation',...(id?{'PayPal-Request-Id':id}:{})},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok){const e=Error('paypal');e.issue=d.details?.[0]?.issue;throw e}return d}
 const cookie=r=>r.headers.get('Cookie')?.match(/(?:^|;\s*)lp_checkout=([a-f0-9-]{36})/)?.[1];
 const key=id=>'paypal/orders/'+id+'.json';
-export async function paymentApi(request,env){const u=new URL(request.url),p=u.pathname;
+export async function paymentApi(request,env){// Sistema antiguo cerrado en su propia entrada (tramo 2026-12-24): sin precios aprobados no hay pagos; esta función no debe servir datos aunque cambie el orden del router.
+return json({error:'Sistema antiguo cerrado. Los pagos todavía no están conectados: no se cobra nada.'},410);const u=new URL(request.url),p=u.pathname;
 if(p==='/api/paypal/config'&&request.method==='GET')return json({enabled:!!(env.BUCKET&&env.PAYPAL_CLIENT_ID&&env.PAYPAL_CLIENT_SECRET),clientId:env.PAYPAL_CLIENT_ID,currency:'EUR',items:catalog});
 if(request.method!=='POST')return json({error:'Método no permitido'},405);
 if(request.headers.get('Origin')!==u.origin)return json({error:'Origen no permitido'},403);

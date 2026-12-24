@@ -13,21 +13,23 @@ const future = new Date(Date.now() + 3600e3).toISOString();
 
 function fakeDb(fixtures) {
   const calls = [];
-  const db = { calls, prepare(sql) {
+  const db = { calls, async batch(stmts) { calls.push(['batch', stmts.length]); return Promise.all(stmts.map(s => s.run())); }, prepare(sql) {
     let vals = [];
     const q = { bind(...a) { vals = a; return q; },
       async first() { calls.push(['first', sql, vals]);
-        if (/INSERT INTO portal_admin_attempts/i.test(sql)) return { attempts: fixtures.attempts ?? 1 };
+        if (/INSERT INTO portal_admin_attempts/i.test(sql)) return { attempts: fixtures.attemptsByKey?.[vals[0]] ?? fixtures.attempts ?? 1 };
         if (/FROM profiles WHERE id=\?/.test(sql)) return fixtures.me;
         if (/FROM service_orders WHERE id=\?/.test(sql)) return fixtures.order;
+        if (/SELECT id FROM service_requests WHERE titular_id/.test(sql)) return fixtures.existingRequest ?? null;
         if (/count\(\*\)/i.test(sql)) return { n: fixtures.count ?? 0 };
         return null; },
       async all() { calls.push(['all', sql, vals]);
+        if (/DISTINCT sector FROM specialist_offers/.test(sql)) return { results: fixtures.offerSectors || [] };
         if (/FROM specialist_offers/.test(sql)) return { results: fixtures.offers || [] };
         if (/FROM service_requests/.test(sql)) return { results: fixtures.requests || [] };
         return { results: [] }; },
       async run() { calls.push(['run', sql, vals]); return { success: true, meta: { changes: fixtures.changes ?? 1 } }; },
-      async batch(stmts) { return Promise.all(stmts.map(s => s.run())); } };
+      async batch(stmts) { calls.push(['batch', stmts.length]); return Promise.all(stmts.map(s => s.run())); } };
     return q; } };
   return db;
 }
@@ -121,5 +123,50 @@ const especialista = { id: ESP, role: 'ESPECIALISTA', approval_status: 'APPROVED
   assert.ok(iLim > -1 && iInvite > iLim, 'el contador de alta de Titular va antes de invitar');
   assert.ok(!src.includes('actor_id') || true);
   console.log('OK altas directas: contador por administradora antes de invitar, correo solo como huella');
+}
+
+// 8) safe-requests: Especialista aceptado ve demandas sin identidad y con la
+//    descripción siempre retenida antes del pago; la del título con teléfono
+//    desaparece; Titular y Especialista sin verificar -> 403.
+{
+  const espSanidad = { ...especialista, sector: 'sanidad' };
+  const req = (id, title) => ({ id, sector: 'sanidad', service_title: title, city: 'Barcelona', urgency: 'UNDER_24H', time_window: 'flexible', budget_cents: 9000, status: 'PUBLISHED', created_at: future, expires_at: future });
+  const db = fakeDb({ me: espSanidad, offerSectors: [{ sector: 'sanidad' }], requests: [
+    req('77777777-7777-4777-8777-777777777777', 'Necesito limpieza dental'),
+    req('88888888-8888-4888-8888-888888888888', 'Llámame al 612345678')] });
+  const r = await cpSafeRoute(ctx(db, ESP), 'safe-requests', async () => true);
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.deepEqual(j.items.map(i => i.id), ['77777777-7777-4777-8777-777777777777']);
+  assert.match(j.items[0].description, /Resumen antes del pago/);
+  assert.ok(!('titular_id' in j.items[0]) && !('display_name' in j.items[0]), 'sin identidad del Titular');
+  let r2 = await cpSafeRoute(ctx(fakeDb({ me: titular }), TIT), 'safe-requests', async () => true);
+  assert.equal(r2.status, 403);
+  r2 = await cpSafeRoute(ctx(fakeDb({ me: { ...especialista, is_verified: false } }), ESP), 'safe-requests', async () => true);
+  assert.equal(r2.status, 403);
+  console.log('OK safe-requests: descripción retenida, fuga filtrada, 403 a Titular y a no verificado');
+}
+// 9) application-resubmit: REJECTED -> PENDING en un solo batch, reutiliza el
+//    anuncio existente sin duplicar; APPROVED -> 409; caducidad pasada -> 400.
+{
+  const denegado = { id: TIT, role: 'TITULAR', approval_status: 'REJECTED', review_note: 'Falta el reverso', is_verified: false, is_canary: false, profile_data: {} };
+  const anuncio = { sector: 'sanidad', title: 'Limpieza dental', description: 'Busco limpieza dental esta semana', budgetCents: 6000, share: true };
+  let db = fakeDb({ me: denegado, existingRequest: { id: '99999999-9999-4999-8999-999999999999' } });
+  let r = await cpSafeRoute(ctx(db, TIT, { identityExpiry: '2999-01-01', request: anuncio }), 'application-resubmit', async () => true);
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.equal(j.resubmitted, true);
+  assert.ok(db.calls.some(c => c[0] === 'batch' && c[1] === 3), 'un solo batch con perfil, anuncio y decisión');
+  assert.ok(db.calls.some(c => /UPDATE service_requests/.test(c[1])), 'reutiliza el anuncio existente');
+  assert.ok(!db.calls.some(c => /INSERT INTO service_requests/.test(c[1])), 'no duplica el anuncio');
+  db = fakeDb({ me: denegado });
+  r = await cpSafeRoute(ctx(db, TIT, { identityExpiry: '2999-01-01', request: anuncio }), 'application-resubmit', async () => true);
+  assert.equal(r.status, 200);
+  assert.ok(db.calls.some(c => /INSERT INTO service_requests/.test(c[1])), 'sin anuncio previo lo crea una sola vez');
+  r = await cpSafeRoute(ctx(fakeDb({ me: titular }), TIT, {}), 'application-resubmit', async () => true);
+  assert.equal(r.status, 409);
+  r = await cpSafeRoute(ctx(fakeDb({ me: denegado }), TIT, { identityExpiry: '2000-01-01' }), 'application-resubmit', async () => true);
+  assert.equal(r.status, 400);
+  console.log('OK application-resubmit: reenvío sin duplicar, 409 si ya aceptado, 400 con documento caducado');
 }
 console.log('OK: cp-ejecucion-seguridad — rutas reales ejecutadas con BD falsa, sin red');
