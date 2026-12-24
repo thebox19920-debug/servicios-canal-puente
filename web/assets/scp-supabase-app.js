@@ -50,7 +50,7 @@ function loginForm(parent,{mode='login',role=null,redirect=true}={}){
     if(redirect){const p=await getMyProfile();if(!p)throw Error('La cuenta ya se ha identificado, pero no encontramos el perfil Canal Puente. Vuelve al registro desde la web.');location.replace(p.role==='ADMIN'?'/butaina':cpCuentaUrl())}
     else if(role)await finishRegistration(role.toLowerCase()==='especialista'?'especialista':'titular');
     else{feedback.textContent='Sesión iniciada. Abriendo tu panel…';location.replace(cpCuentaUrl())}
-  }catch(err){feedback.textContent=err.message||'No se pudo completar el acceso.'}finally{button.disabled=false}});
+  }catch(err){const m=String(err?.message||''),c=String(err?.code||err?.error_code||'');feedback.textContent=(c.includes('invalid_credentials')||/invalid login/i.test(m))?'Correo o contraseña incorrectos. Revísalo con el ojo y vuelve a intentarlo.':(Number(err?.status)===429||c.includes('rate')||/rate limit|too many/i.test(m))?'Demasiados intentos seguidos: el servidor ha pausado la entrada por seguridad. Espera 15 minutos sin pulsar nada y vuelve a intentarlo una sola vez.':(/not confirmed/i.test(m)?'Tu correo aún no está confirmado. Revisa tu correo y confirma la cuenta antes de entrar.':(m||'No se pudo completar el acceso.'))}finally{button.disabled=false}});
   return wrap;
 }
 async function currentUser(){const {data,error}=await db.auth.getUser();if(error)throw error;return data.user}

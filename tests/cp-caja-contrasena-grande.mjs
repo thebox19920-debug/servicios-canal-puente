@@ -13,6 +13,6 @@ for (const page of ['web/butaina/index.html']) {
   const html = readFileSync(root + page, 'utf8');
   assert(html.includes('.cp-admin input{display:block;width:100%;min-height:4.75rem;font-size:1.55rem'), page);
   assert(html.includes('.cp-admin button{min-height:4.5rem;font-size:1.45rem'), page);
-  assert(html.includes('codigo-fundadora-v13'), page);
+  assert(html.includes('codigo-fundadora-v14'), page);
 }
 console.log('cp-caja-contrasena-grande OK');

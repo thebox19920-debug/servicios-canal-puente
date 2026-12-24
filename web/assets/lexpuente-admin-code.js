@@ -5,8 +5,9 @@ const db=window.SCP_SUPABASE;
 const loginFormId='scp-admin-login';
 function message(text){status.textContent=text;status.style.fontSize='1.25rem';status.style.fontWeight='700';status.style.lineHeight='1.45';status.setAttribute('tabindex','-1');status.scrollIntoView({block:'center',behavior:'smooth'})}
 function enEspanol(error,fallback){
- const raw=String(error?.message||error||'').toLowerCase();
- if(raw.includes('invalid login')||raw.includes('invalid credentials'))return 'Correo o contraseña incorrectos. Revisa lo escrito con el ojo y vuelve a intentarlo. No sigas adivinando si no la recuerdas.';
+ const raw=String(error?.message||error||'').toLowerCase(),code=String(error?.code||error?.error_code||'').toLowerCase(),st=Number(error?.status||0);
+ if(code.includes('invalid_credentials')||raw.includes('invalid login')||raw.includes('invalid credentials'))return 'Correo o contraseña incorrectos. Revisa lo escrito con el ojo y vuelve a intentarlo. No sigas adivinando si no la recuerdas.';
+ if(st===429||code.includes('rate')||raw.includes('too many')||raw.includes('rate limit'))return 'Demasiados intentos seguidos: el servidor ha pausado la entrada por seguridad. Espera 15 minutos sin pulsar nada y vuelve a intentarlo una sola vez.';
  if(raw.includes('email not confirmed'))return 'Tu correo aún no está confirmado. Revisa tu correo y confirma la cuenta antes de entrar.';
  if(raw.includes('too many')||raw.includes('rate limit'))return 'Demasiados intentos seguidos. Espera unos minutos y vuelve a intentarlo.';
  if(raw.includes('failed to fetch')||raw.includes('network'))return 'No hay conexión con el servidor ahora. Revisa tu internet y vuelve a intentarlo.';
@@ -50,6 +51,7 @@ function showLogin(text=''){
  const button=document.createElement('button');button.type='submit';button.textContent='Entrar en mi administración';
  const forgot=document.createElement('button');forgot.type='button';forgot.textContent='He olvidado mi contraseña';forgot.style.cssText='min-height:3.5rem;font-size:1.15rem;font-weight:700;cursor:pointer';
  const nota=document.createElement('p');nota.textContent='¿No recuerdas tu contraseña? Pulsa «He olvidado mi contraseña»: es la puerta normal, sin pegar enlaces raros.';
+ const sesionNota=document.createElement('p');sesionNota.textContent='Si entras desde este mismo aparato y este mismo navegador de siempre, tu sesión queda guardada: la próxima vez no te pedirá la contraseña, solo tu código de fundadora de 8 números.';
  const rec=document.createElement('section');rec.hidden=true;rec.setAttribute('aria-label','Recuperar mi contraseña');
  const recH=document.createElement('h2');recH.textContent='Recuperar mi contraseña';recH.style.cssText='font-size:1.8rem;line-height:1.2';
  const recPasos=document.createElement('p');recPasos.textContent='1. Escribe tu correo de administradora. 2. Pulsa «Enviarme el enlace». 3. Abre el enlace que te llegue por correo: volverá a esta misma página para poner tu contraseña nueva viéndola con el ojo.';recPasos.style.cssText='font-size:1.2rem;font-weight:700;line-height:1.5';
@@ -66,7 +68,7 @@ function showLogin(text=''){
  const pegarBtn=document.createElement('button');pegarBtn.type='button';pegarBtn.textContent='Usar este enlace y poner mi contraseña nueva';pegarBtn.style.cssText='min-height:4.5rem;font-size:1.35rem;font-weight:800;cursor:pointer;width:100%';
  rescate.append(rescateTitulo,pegarNota,pegarLabel,pegarBtn);
  rec.append(recH,recPasos,recLabel,enviar,recAviso,volver);
- box.append(emailLabel,passLabel,button,forgot,nota,rec,rescate);main.insertBefore(box,codeForm);ojo(pass,'la contraseña');
+ box.append(emailLabel,passLabel,button,forgot,nota,sesionNota,rec,rescate);main.insertBefore(box,codeForm);ojo(pass,'la contraseña');
  let frenoTimer=null;
  function actualizarFreno(){
   const ultimo=Number(localStorage.getItem('cp-ultimo-enlace-admin')||0),resta=600000-(Date.now()-ultimo);
@@ -114,24 +116,37 @@ function showLogin(text=''){
   try{
    const {error}=await db.auth.signInWithPassword({email:email.value.trim().toLowerCase(),password:pass.value});
    if(error)throw error;
-   message('Correcto: correo y contraseña aceptados. Comprobando que eres la administradora…');
-   box.remove();await verifyAccount();
-  }catch(error){message(enEspanol(error,'No se pudo iniciar sesión. Revisa tu correo y tu contraseña y vuelve a intentarlo.'))}
-  finally{button.disabled=false}
+  }catch(error){message(enEspanol(error,'No se pudo iniciar sesión. Revisa tu correo y tu contraseña y vuelve a intentarlo.'));button.disabled=false;return}
+  message('Correcto: correo y contraseña aceptados. Comprobando que eres la administradora…');
+  box.remove();await comprobarCuenta();
  });
  if(text)message(text);else message('Inicia sesión con tu correo y tu contraseña de administradora.');
 }
 async function verifyAccount(){
  const token=await sessionToken();
  if(!token){showLogin();return}
- const response=await fetch('/api/portal/me?flow=reserved',{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'same-origin'});
+ const response=await fetch('/api/portal/me?flow=reserved',{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'same-origin',signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(15000):undefined}).catch(()=>null);
+ if(!response)throw Error('servidor-comprobacion');
+ if(response.status===429)throw Error('limite-comprobacion');
  const data=await response.json().catch(()=>({}));
  if(response.status===401){showLogin('Tu sesión no está iniciada o ha caducado. Inicia sesión con tu cuenta Canal Puente para continuar.');return}
- if(!response.ok)throw Error('No se pudo comprobar tu cuenta en el servidor. Espera un momento y vuelve a intentarlo.');
+ if(!response.ok)throw Error('servidor-comprobacion');
  if(!data.admin){codeForm.hidden=true;if(resetForm)resetForm.hidden=true;if(signin)signin.hidden=true;message('Esta cuenta ha entrado, pero no tiene permiso de administradora de Canal Puente. Entra con tu cuenta autorizada de fundadora.');return}
  const login=main?.querySelector('#'+loginFormId);if(login)login.remove();
  if(signin)signin.hidden=true;
  if(resetForm)resetForm.hidden=true;codeForm.hidden=false;message('Cuenta autorizada. Introduce tu código de fundadora. Si no lo recuerdas, pulsa «No recuerdo mi código: crear uno nuevo».');
+}
+async function comprobarCuenta(){
+ const viejo=main?.querySelector('#cp-reintento-admin');if(viejo)viejo.remove();
+ try{await verifyAccount()}
+ catch(error){
+  const detalle=String(error?.message||'');
+  if(detalle.includes('limite-comprobacion')){message('El servidor ha pausado las comprobaciones por demasiados intentos seguidos. Espera 15 minutos sin pulsar nada y vuelve a intentarlo una sola vez.');return}
+  const sesionGuardada=await sessionToken().catch(()=> '');
+  if(!sesionGuardada){showLogin();return}
+  message('Tu correo y contraseña han entrado bien: el fallo está en la comprobación del servidor, no en tu contraseña. Espera unos segundos y pulsa «Comprobar otra vez». No escribas la contraseña de nuevo.');
+  if(main&&codeForm){const b=document.createElement('button');b.type='button';b.id='cp-reintento-admin';b.textContent='Comprobar otra vez';b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Comprobando… espera';await comprobarCuenta()});main.insertBefore(b,codeForm)}
+ }
 }
 function recoveryParams(){
  const params=new URLSearchParams(location.search);
@@ -201,7 +216,7 @@ async function showRecovery(){
    if(entrada.error)throw Error('La contraseña se guardó, pero la comprobación de entrada falló: '+entrada.error.message);
    p1.value='';p2.value='';box.remove();try{sessionStorage.removeItem('cp-recuperando-admin')}catch{}history.replaceState(null,'','/butaina/');
    message('Contraseña nueva guardada y comprobada entrando. Ahora tu código de fundadora.');
-   await verifyAccount();
+   await comprobarCuenta();
   }catch(error){message(enEspanol(error,'No se pudo guardar ni comprobar. No pidas otro enlace todavía: avísame con este aviso exacto.'))}
   finally{b.disabled=false;b.textContent='Guardar mi contraseña nueva'}
  });
@@ -209,7 +224,7 @@ async function showRecovery(){
 const entrada=recoveryParams();
 let recuperando=false;try{recuperando=sessionStorage.getItem('cp-recuperando-admin')==='1'}catch{}
 if(recuperando||entrada.get('recuperar')==='1'||entrada.has('code')||entrada.has('token_hash')||entrada.has('access_token')||entrada.has('error')||entrada.has('error_code')||['recovery','invite','signup'].includes(entrada.get('type')))showRecovery().catch(()=>showLogin('El enlace seguro ha caducado o ya se usó. Pide otro con «He olvidado mi contraseña».'));
-else verifyAccount().catch(error=>showLogin(enEspanol(error,'No se pudo comprobar tu cuenta. Inicia sesión y vuelve a intentarlo.')));
+else comprobarCuenta();
 codeForm.noValidate=true;ojo(codeForm.elements.code,'el código de acceso');
 codeForm.addEventListener('submit',async event=>{
  event.preventDefault();const button=codeForm.querySelector('button[type="submit"],button:not([type])');

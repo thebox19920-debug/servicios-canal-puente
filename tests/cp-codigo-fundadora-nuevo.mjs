@@ -10,7 +10,7 @@ for (const x of [
   'Nunca lo pongas por chat',
   'Tu contraseña actual',
   'Código nuevo de 8 números',
-  'lexpuente-admin-code.js?v=20261224-codigo-fundadora-v13'
+  'lexpuente-admin-code.js?v=20261224-codigo-fundadora-v14'
 ]) assert(html.includes(x), x);
 for (const x of [
   "/api/portal/admin/code-reset",
