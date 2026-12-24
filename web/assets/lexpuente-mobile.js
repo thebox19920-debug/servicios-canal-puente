@@ -73,7 +73,7 @@
   const groups=[
     ['TU CUENTA',[
       ['Iniciar sesión','/iniciar-sesion.html'],
-      ['Quiero publicar una solicitud de servicio','/cuenta-titular-demo.html'],
+      ['Quiero publicar una solicitud de servicio','/registro.html?tipo=titular&solicitud=servicio'],
       ['+ Publica los servicios que ofreces','/registro.html?tipo=especialista'],
       
       ['Inicio','/index.html']

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><script>if(new URLSearchParams(location.search).get("tipo")==="titular")location.replace("/cuenta-titular-demo.html")</script>
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
@@ -116,9 +116,11 @@
 
     <section id="holder-flow" class="lp-onboarding-panel lp-flow-holder" hidden>
       <a class="lp-back-link" href="/index.html">← Volver al inicio</a>
+      <img src="/assets/canal-puente-logo-orbital-iii-oro.svg?v=20261223-oro-titular" alt="Canal Puente · Plataforma integral de servicios" style="width:min(300px,72vw);height:auto;display:block;margin:8px auto 18px">
       <p class="lp-step-label">USUARIO TITULAR · SOLICITUD DE PERFIL</p>
-      <h2>Datos de registro del Usuario Titular</h2>
-      <p class="lp-flow-lead">Envía la solicitud de alta. No se activa ninguna cuenta ni se contrata un servicio hasta que Canal Puente apruebe el registro.</p>
+      <h2>Crea tu cuenta de forma segura y gratuita</h2>
+      <p class="lp-flow-lead">Regístrate mediante un proceso de verificación de identidad que garantiza la seguridad y la protección de tus datos personales.</p>
+      <p class="lp-flow-lead">Tu solicitud llegará a Administración Canal Puente y quedará pendiente. No se publica nada ni se contrata un servicio hasta que Canal Puente la revise y la acepte. La comprobación oficial de identidad todavía no está conectada: nadie queda verificado automáticamente.</p>
       <p id="holder-account-email" class="lp-account-chip"></p>
       <form id="holder-application" class="lp-form-grid" hidden>
         <label>Nombre<input name="firstName" autocomplete="given-name" maxlength="80" required></label>
@@ -127,9 +129,12 @@
         <label>¿Cómo prefieres que te contactemos?<select name="contactPreference" required><option value="">Elige una opción</option><option value="whatsapp">WhatsApp</option><option value="phone">Llamada</option><option value="email">Correo electrónico</option></select></label>
         <fieldset class="lp-form-section lp-wide" id="holder-service-request" hidden><legend>Tu solicitud de servicio</legend>
           <p>Cuéntanos lo esencial para orientarte. Esta solicitud inicial no es una reserva ni implica un pago. No incluyas datos médicos, DNI ni información especialmente sensible.</p>
-          <label>¿Qué sector necesitas?<select name="interestArea"><option value="">Elige un sector</option><option value="tramites">Trámites y documentación</option><option value="salud">Salud y odontología</option><option value="vivienda">Vivienda e inmobiliaria</option><option value="academia">Academia y formación</option><option value="bienestar">Bienestar integral</option><option value="comunica">Comunicación y visibilidad</option><option value="tienda">Tienda y recursos</option><option value="otros">Otro servicio</option></select></label>
+          <label>¿Qué sector necesitas?<select name="interestArea"><option value="">Elige un sector</option><option value="administrativo">Trámites y documentación</option><option value="sanidad">Salud y odontología</option><option value="inmobiliario">Vivienda e inmobiliaria</option><option value="academia">Academia y formación</option><option value="bienestar">Bienestar integral</option><option value="comunica">Comunicación y visibilidad</option><option value="otros">Otro servicio</option></select></label>
           <label>¿En qué zona buscas el servicio?<input name="serviceLocation" maxlength="120" autocomplete="address-level2" placeholder="Ciudad, barrio o código postal"></label>
           <label class="lp-wide">¿Qué servicio necesitas? Cuéntanoslo brevemente<textarea name="requestSummary" maxlength="1000" rows="4" placeholder="Por ejemplo: necesito orientación para encontrar un dentista en Badalona"></textarea></label>
+          <label>Presupuesto máximo cerrado (€)<input name="requestBudget" type="number" min="1" step="0.01" inputmode="decimal" placeholder="Ejemplo: 80"></label>
+          <label>¿Cuándo lo necesitas?<select name="requestUrgency"><option value="">Elige una opción</option><option value="SCHEDULED">Programado, sin urgencia</option><option value="UNDER_24H">Urgente, en menos de 24 horas</option></select></label>
+          <p class="lp-wide">Sin presupuesto máximo cerrado, Administración no puede aceptar ni publicar tu anuncio. No escribas datos de contacto en el texto: tu identidad va protegida hasta el pago.</p>
         </fieldset>
         <label class="lp-consent lp-wide"><input name="privacyRead" type="checkbox" required><span>He leído la <a href="/privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a> y solicito que Canal Puente revise mi petición de alta.</span></label>
         <button class="lp-entry-button lp-submit-button lp-wide" type="submit">Enviar solicitud de Usuario Titular</button>

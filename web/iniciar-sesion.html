@@ -64,7 +64,7 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 </section>
 <p>¿Aún no tienes cuenta? Crea la tuya:</p>
 <nav class="paths">
-<a class="titular" href="/cuenta-titular-demo.html">Quiero publicar una solicitud de servicio<span>Crear mi Cuenta Canal Puente Titular</span></a>
+<a class="titular" href="/registro.html?tipo=titular&solicitud=servicio">Quiero publicar una solicitud de servicio<span>Crear mi Cuenta Canal Puente Titular</span></a>
 <a class="especialista" href="/registro.html?tipo=especialista">Quiero publicar mi oferta como especialista<span>Crear mi Cuenta Canal Puente Especialista</span></a>
 </nav>
 </main>
@@ -128,7 +128,7 @@ document.getElementById('acceso').addEventListener('submit',async e=>{
   const m=String(err&&err.message||err);
   if(/invalid|credentials|password/i.test(m)){estado.textContent='Correo o contraseña no reconocidos. Revisa los datos o crea tu cuenta abajo.';return}
   estado.textContent='El acceso seguro aún no responde. Te llevamos a tu espacio Canal Puente para seguir; la entrada con contraseña quedará activa al confirmar el servicio de cuentas.';
-  setTimeout(()=>{location.href=rol==='titular'?'/cuenta-titular-demo.html':'/registro.html?tipo=especialista'},1600);
+  setTimeout(()=>{location.href=rol==='titular'?'/registro.html?tipo=titular&solicitud=servicio':'/registro.html?tipo=especialista'},1600);
  }
 });
 </script>

@@ -7,6 +7,6 @@ assert.ok(tit.includes('Sin nombre ni clínica antes de pagar'));
 assert.ok(esp.includes('Tu identidad sigue protegida'));
 assert.ok(css.includes('.ruta-principal')&&css.includes('@media(max-width:900px)'));
 assert.ok(js.includes('[data-ruta-panel]'));
-assert.ok(pub.includes('Especialista de ejemplo · identidad protegida hasta el pago'));
+assert.ok(pub.includes('identidad protegida hasta el pago')&&pub.includes('sin nombre ni foto antes del pago'));
 assert.ok(!tit.includes('ISABEL SOLER')&&tit.includes('Aún no están conectados'));
 console.log('circuito claro ok');

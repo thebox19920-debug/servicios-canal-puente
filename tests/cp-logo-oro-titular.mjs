@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-const titular = readFileSync(new URL('../web/cuenta-titular-demo.html', import.meta.url), 'utf8');
+const titular = readFileSync(new URL('../web/registro.html', import.meta.url), 'utf8');
 const portada = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
 const oro = readFileSync(new URL('../web/assets/canal-puente-logo-orbital-iii-oro.svg', import.meta.url), 'utf8');
 assert.match(titular, /canal-puente-logo-orbital-iii-oro\.svg\?v=20261223-oro-titular/);

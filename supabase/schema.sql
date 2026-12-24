@@ -328,7 +328,7 @@ end;
 $$;
 
 create or replace function public.create_service_order(p_request_id uuid, p_offer_id uuid)
-returns public.service_orders language plpgsql security definer set search_path = '' as $$
+returns uuid language plpgsql security definer set search_path = '' as $$
 declare v_req public.service_requests; v_offer public.specialist_offers; v_titular public.profiles; v_specialist public.profiles; v_order public.service_orders;
 begin
   if (select auth.uid()) is null then raise exception 'Inicia sesión para conectar el servicio.'; end if;
@@ -363,8 +363,8 @@ begin
   ) returning * into v_order;
   update public.service_requests set status = 'MATCHED'::public.scp_listing_status where id = v_req.id;
   insert into public.service_order_events (order_id, actor_id, event_type, to_status, note)
-    values (v_order.id, (select auth.uid()), 'STATUS_CHANGED', 'VISTO'::public.scp_order_status, 'Conexión creada. Pago pendiente; no hay fondos en custodia.');
-  return v_order;
+    values (v_order.id, (select auth.uid()), 'STATUS_CHANGED', 'VISTO'::public.scp_order_status, 'Match solicitado. Pago pendiente; identidad protegida y espacio compartido cerrado.');
+  return v_order.id;
 exception when unique_violation then
   raise exception 'Esta demanda ya tiene un expediente de conexión.';
 end;
@@ -388,7 +388,8 @@ begin
     v_allowed := v_order.status not in ('CONFORMIDAD_OK'::public.scp_order_status, 'INCIDENCIA'::public.scp_order_status)
       and length(trim(coalesce(p_note, ''))) >= 5;
   elsif v_role = 'ESPECIALISTA'::public.scp_user_role and p_new_status = 'ACEPTADO'::public.scp_order_status then
-    v_allowed := v_order.specialist_id = v_uid and v_order.status = 'VISTO'::public.scp_order_status;
+    v_allowed := v_order.specialist_id = v_uid and v_order.status = 'VISTO'::public.scp_order_status
+      and v_order.financial_status = 'HELD_IN_ESCROW'::public.scp_financial_status;
   elsif v_role = 'ESPECIALISTA'::public.scp_user_role and p_new_status = 'EN_CURSO'::public.scp_order_status then
     v_allowed := v_order.specialist_id = v_uid and v_order.status = 'ACEPTADO'::public.scp_order_status
       and v_order.financial_status = 'HELD_IN_ESCROW'::public.scp_financial_status;

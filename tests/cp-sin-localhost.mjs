@@ -11,5 +11,5 @@ assert(app.includes("emailRedirectTo:'https://servicios-canal-puente-pi.vercel.a
 const rec=readFileSync(join(root,'web/assets/cp-recuperacion-admin.js'),'utf8');
 assert(rec.includes("redirectTo: 'https://servicios-canal-puente-pi.vercel.app/butaina/'"));
 const index=readFileSync(join(root,'web/index.html'),'utf8');
-assert(index.includes('/cuenta-titular-demo.html')&&index.includes('/registro.html?tipo=especialista'));
+assert(!index.includes('/cuenta-titular-demo.html')&&index.includes('/registro.html?tipo=titular&solicitud=servicio')&&index.includes('/registro.html?tipo=especialista'));
 console.log('cp-sin-localhost OK',files.length,'archivos web revisados');
