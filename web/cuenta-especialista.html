@@ -89,12 +89,12 @@ table{font-size:19px}
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
 <section class="mi-perfil" aria-label="Mi perfil">
-<p class="mi-perfil-etiqueta">✦ MI PERFIL · CUENTA ESPECIALISTA</p>
+<p class="mi-perfil-etiqueta">✦ MI PERFIL · CUENTA ESPECIALISTA · EJEMPLO PARA PROBAR EL CIRCUITO</p><p class="estado">Datos inventados de ejemplo: no son una persona real ni dinero real. La identidad profesional y la custodia real aún no están conectadas.</p>
 <div class="perfil">
 <figure class="perfil-figura"><div class="perfil-foto foto-propia" id="foto-perfil" role="img" aria-label="Foto de perfil de la Dra. Isabel Soler" style="background-image:url(/cp-demo-grupo.jpg);background-size:400% 200%;background-position:33% 0%"></div><figcaption>Foto de la Dra. Isabel Soler</figcaption></figure>
 <div class="perfil-datos">
 <h1>Dra. Isabel Soler</h1>
-<p class="quien">✓ Especialista verificada · Dentista de implantes · Puente Dental · Colegiación comprobada</p>
+<p class="quien">Especialista de ejemplo · Dentista de implantes · Puente Dental · colegiación pendiente de revisión</p>
 <p>Tu base de datos seria en un solo puente: fichas, historia, agenda, planes, caja, tienda y reputación. Suscripción clara para todos los sectores y cero comisiones.</p>
 <ul class="perfil-resumen"><li><strong>⭐ 4,9</strong><span>mi reputación</span></li><li><strong>Plata</strong><span>mi nivel de ventas</span></li><li><strong>0 %</strong><span>comisiones</span></li></ul>
 <label class="btn" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" for="input-foto-perfil" style="cursor:pointer">📷 Cambiar mi foto de perfil</label>
@@ -157,7 +157,7 @@ table{font-size:19px}
 <label>Importe (€)<input id="oferta-importe" type="number" min="1" required placeholder="Ej.: 1050"></label>
 <button class="btn granate" type="submit">Publicar mi primera oferta</button>
 <p class="estado" id="estado-oferta"></p></form>
-<div class="card oculto" id="oferta-publicada"><h3>✅ Tu primera oferta está publicada</h3><p id="oferta-resumen"></p>
+<div class="card oculto" id="oferta-publicada"><h3>⏳ Tu primera oferta está guardada y pendiente en Administración</h3><p id="oferta-resumen"></p>
 <p>Al completar esta primera venta dentro, se desbloquea publicar visitas y sumas nivel de ventas, reputación y tienda más barata.</p></div>
 <div class="card" style="margin-top:22px"><h3>💛 Anuncios compatibles: solicita enviar tu oferta</h3>
 <p>Puedes <strong>solicitar enviar tu oferta</strong> a un anuncio compatible, pero <strong>no decides tú: decide el titular, que es quien paga</strong>. Tu solicitud le llega a su bandeja «Alguien te ha solicitado match» con tu identidad protegida y tu precio. Solo si él toca «Solicitar match» y paga en custodia se activa el match, se revelan los datos y se abre el espacio compartido. Sin su pago, no hay datos ni match.</p>
@@ -217,8 +217,8 @@ Presupuesto del titular: <strong>700–1.100 €</strong> · Zona: Barcelona · 
 <button class="btn granate" type="submit">Subir el presupuesto completo a Canal Puente</button>
 <p class="estado" id="estado-presupuesto"></p></form></div>
 <div class="regla"><h3>✅ Prueba del resultado y cierre confirmado por el cliente</h3>
-<p style="font-size:20px">Al terminar el servicio subes a Canal Puente la <strong>prueba del resultado</strong>. El cliente confirma el cierre en su móvil y <strong>solo entonces, y tras la garantía completa, se libera el dinero</strong>. Sin su confirmación no se libera nada, y nunca por fases.</p>
-<button class="btn granate" data-accion="estado-cierre-esp" data-mensaje="✅ Prueba del resultado subida a Canal Puente. El cliente confirma el cierre en su móvil; el dinero se libera solo tras su confirmación y la garantía completa.">Subir la prueba del resultado</button>
+<p style="font-size:20px">Al terminar el servicio subes a Canal Puente la <strong>prueba del resultado</strong>. El cliente confirma el cierre en su cuenta y <strong>solo entonces, y tras la garantía completa, se libera el dinero</strong>. Sin su confirmación no se libera nada, y nunca por fases.</p>
+<button class="btn granate" data-accion="estado-cierre-esp" data-mensaje="✅ Prueba del resultado subida a Canal Puente. El cliente confirma el cierre en su cuenta; el dinero se libera solo tras su confirmación y la garantía completa.">Subir la prueba del resultado</button>
 <p class="estado" id="estado-cierre-esp"></p>
 <p>🩺 <strong>Segunda opinión gratuita:</strong> si el tratamiento se hizo dentro, el cliente puede pedir que otro especialista lo revise y lo paga Canal Puente. Al especialista honesto no le asusta: su trabajo queda a la vista, con su garantía.</p></div>
 <p>También tienes Puente Jurídico y Puente Salud con la misma estructura completa por sector.</p></section>
@@ -335,7 +335,7 @@ document.getElementById('btn-urgencia').addEventListener('click',function(){
   var m=document.getElementById('motivo-urgencia').value.trim();
   if(!m){decir('estado-urgencia','⛔ Escribe primero el motivo de la urgencia. Sin motivo registrado, no se abre ni el resumen vital.');return;}
   var ahora=new Date().toLocaleString('es-ES');
-  decir('estado-urgencia','🚨 Resumen vital abierto por urgencia el '+ahora+'. Motivo registrado: «'+m+'». Aviso enviado al móvil del paciente y revisión de Canal Puente en marcha. Su historia entera sigue cerrada sin él presente.');
+  decir('estado-urgencia','🚨 Resumen vital abierto por urgencia el '+ahora+'. Motivo registrado: «'+m+'». Aviso guardado en la cuenta del paciente y revisión de Canal Puente en marcha. Su historia entera sigue cerrada sin él presente.');
 });
 // Regla primera oferta > 1.000 €, nunca primera visita
 document.getElementById('oferta-form').addEventListener('submit',function(ev){
@@ -352,7 +352,7 @@ document.getElementById('oferta-form').addEventListener('submit',function(ev){
     decir('estado-oferta','⛔ Bloqueado: tu primera oferta debe superar 1.000 €. Has puesto '+importe+' €.');
     document.getElementById('oferta-publicada').classList.add('oculto');return;
   }
-  decir('estado-oferta','✅ Primera oferta aceptada: tratamiento serio, dentro del puente.');
+  decir('estado-oferta','⏳ Primera oferta guardada: queda pendiente en Administración y no sale fuera hasta que se acepte.');
   document.getElementById('oferta-resumen').textContent=sector+' · '+titulo+' · '+importe.toLocaleString('es-ES')+' € · presupuesto cerrado en custodia, liberado solo al terminar el servicio completo y su garantía.';
   document.getElementById('oferta-publicada').classList.remove('oculto');
 });
@@ -461,7 +461,7 @@ var btnSolicitar=document.getElementById('btn-solicitar-oferta');
 if(btnSolicitar)btnSolicitar.addEventListener('click',function(){
   var estado=leerEstadoMatch();
   if(estado.solicitudes.some(function(x){return x.codigo==='dental-a';}))return;
-  estado.solicitudes.push({grupo:'dental',codigo:'dental-a',especialista:'Dra. Isabel Soler',importe:1050,estado:'solicitado',titular:'María García López',etiqueta:'Especialista dental verificado · A',anuncio:'Busco implante dental',detalle:'Dentista · Implantes · Zona: Barcelona y alrededores · ★ 4,9 (38 comentarios verificados)',oferta:'implante completo, presupuesto cerrado con garantía por escrito'});
+  estado.solicitudes.push({grupo:'dental',codigo:'dental-a',especialista:'Especialista dental de ejemplo · A',importe:1050,estado:'solicitado',titular:'María García López',etiqueta:'Especialista dental de ejemplo · A',anuncio:'Busco implante dental',detalle:'Dentista · Implantes · Zona: Barcelona y alrededores · ★ 4,9 (38 comentarios de ejemplo)',oferta:'implante completo, presupuesto cerrado con garantía por escrito'});
   guardarEstadoMatch(estado);firmaMatchEsp=null;pintarSolicitarOferta();pintarSolicitud();
 });
 pintarSolicitarOferta();

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const r=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const tit=r('web/cuenta-titular.html'), esp=r('web/cuenta-especialista.html'), pub=r('web/publicaciones.html'), reg=r('web/cuenta-titular-demo.html');
+assert.ok(tit.includes('EJEMPLO PARA PROBAR EL CIRCUITO')&&esp.includes('EJEMPLO PARA PROBAR EL CIRCUITO'));
+assert.ok(!/data-especialista="(Dra?\.|Lucía|Marc|Anna|Jordi|Carmen|Pablo|Laura|Enric)/.test(tit),'sin identidad antes del pago');
+assert.ok(!tit.includes('5,50')&&tit.includes('7 €/mes'),'escudo 7');
+assert.ok(tit.includes('La paga el culpable')&&!tit.includes('Canal Puente paga tu segunda opinión'));
+assert.ok(tit.includes('pendiente en Administración')&&esp.includes('pendiente en Administración'));
+assert.ok(!pub.includes('Nº de colegiado')&&!pub.includes('Identidad verificada')&&pub.includes('ejemplos ficticios'));
+assert.ok(reg.includes('Crea tu cuenta de forma segura y gratuita'));
+assert.ok(reg.includes('proveedor profesional de identidad aún no está conectado'));
+assert.ok(!reg.includes('han pasado la verificación'));
+console.log('circuito visible ok');
