@@ -70,3 +70,58 @@ body.lp-access-layout main canvas{max-width:100%;background:#fff;border:3px soli
 #cp-alta-titular input{width:100%;min-height:64px;font-size:22px;padding:14px;border:3px solid #002e2e;border-radius:16px;background:#fff;color:#002e2e;box-sizing:border-box}
 #cp-alta-titular-status{font-size:22px;font-weight:900}
 @media(max-width:640px){.cp-alta-botones{grid-template-columns:1fr}.cp-alta-botones button{min-height:88px}}
+
+/* === CHISPA 2026-12-24: centro de mando visual, no aburrido ===
+   Referencias que se ven: puente de luz, icono grande por apartado,
+   color propio por zona y alta primero. Solo main. */
+body.lp-access-layout{background:
+ radial-gradient(900px 480px at 12% -80px,rgba(255,218,139,.34),transparent 60%),
+ radial-gradient(900px 520px at 88% 0,rgba(0,140,140,.5),transparent 62%),
+ radial-gradient(1200px 700px at 50% 115%,rgba(122,46,0,.28),transparent 60%),
+ linear-gradient(180deg,#003b3b,#002e2e 42%,#001f1f) fixed,#002e2e}
+body.lp-access-layout main .cp-admin-logo{width:min(380px,82vw);filter:drop-shadow(0 0 34px rgba(255,218,139,.55)) drop-shadow(0 14px 30px rgba(0,0,0,.5))}
+body.lp-access-layout main h1{background:linear-gradient(92deg,#fff9e9 8%,#ffda8b 48%,#fff3cf 62%,#ffda8b 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.lp-access-layout main .cp-admin-intro{font-size:27px;color:#fff9e9}
+.cp-puente-luz{display:flex;align-items:center;justify-content:center;gap:14px;max-width:820px;margin:22px auto 4px;font-weight:900;font-size:21px;color:#ffda8b}
+.cp-puente-luz span{border:2px solid rgba(255,218,139,.9);border-radius:999px;padding:10px 20px;background:rgba(0,46,46,.82);box-shadow:0 0 24px rgba(255,218,139,.28);white-space:nowrap}
+.cp-puente-luz i{flex:1;height:5px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffda8b,#fff3cf,#ffda8b,transparent);box-shadow:0 0 18px #ffda8b;animation:cp-luz 2.6s ease-in-out infinite alternate}
+.cp-puente-luz b{font-size:44px;filter:drop-shadow(0 0 16px rgba(255,218,139,.8))}
+@keyframes cp-luz{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cp-puente-luz i{animation:none}}
+/* Orden visual real 1-2-3-4-5 aunque el interior venga de antes */
+#portal-admin{display:flex;flex-direction:column}
+#portal-admin>*{order:8}
+#portal-admin>#dar-de-alta{order:1}#portal-admin>.cp-admin-nav{order:2}#portal-admin>.cp-leyenda{order:3}
+#portal-admin>#solicitudes{order:4}#portal-admin>#scp-marketplace-admin{order:5}
+#portal-admin>#portal-invite{order:1}#portal-admin>#portal-real-registration-result{order:1}
+#portal-admin>#resumen{order:6}#portal-admin>#personas{order:7}
+/* Alta: la zona estrella */
+body.lp-access-layout main .cp-alta-directa{border:3px solid #ffda8b;background:linear-gradient(160deg,#fffdf4,#fff3cf 55%,#ffe9b0);box-shadow:0 0 0 4px rgba(255,218,139,.25),0 30px 64px rgba(0,0,0,.45)}
+body.lp-access-layout main .cp-alta-directa h2{font-size:clamp(34px,5vw,48px)}
+body.lp-access-layout main .cp-alta-directa h2::before{content:"➕ "}
+.cp-alta-botones button{display:flex;align-items:center;gap:18px;text-align:left;min-height:118px;padding:20px 24px}
+.cp-alta-botones button small{display:block;font-size:19px;font-weight:800;margin-top:6px;opacity:.92}
+.cp-alta-icono{display:grid;place-items:center;flex:0 0 76px;width:76px;height:76px;border-radius:50%;font-size:42px;background:#fff9e9;box-shadow:0 0 0 4px rgba(255,218,139,.9),0 12px 26px rgba(0,0,0,.3)}
+body.lp-access-layout main button.cp-alta-especialista{background:linear-gradient(145deg,#005f5f,#002e2e);color:#ffda8b;border-color:#ffda8b}
+body.lp-access-layout main button.cp-alta-titular-btn{background:linear-gradient(145deg,#ffe9b0,#f5c451);color:#002e2e}
+/* Mapa visual: icono enorme + color propio por apartado */
+.cp-admin-nav a{position:relative;overflow:hidden}
+.cp-admin-nav a::before{content:"";position:absolute;inset:0 0 auto;height:10px;background:var(--cp-zona,#ffda8b)}
+.cp-admin-nav a:nth-child(1){--cp-zona:#f5c451}.cp-admin-nav a:nth-child(2){--cp-zona:#e07a2f}
+.cp-admin-nav a:nth-child(3){--cp-zona:#2e9e8f}.cp-admin-nav a:nth-child(4){--cp-zona:#7a4fa3}
+.cp-admin-nav a:nth-child(5){--cp-zona:#2e7d32}
+.cp-nav-icono{display:block;font-style:normal;font-size:52px;line-height:1;margin:6px 0 10px;filter:drop-shadow(0 8px 14px rgba(0,46,46,.3))}
+.cp-admin-nav strong{position:absolute;top:16px;right:16px;width:42px;height:42px;font-size:22px}
+/* Icono de referencia en cada título de zona */
+#solicitudes>summary::before{content:"📥 "}
+#scp-marketplace-admin>summary::before{content:"📣 "}
+#personas>summary::before{content:"👥 "}
+#resumen h2::before{content:"👀 "}
+body.lp-access-layout main details.portal-admin-section{border-top:10px solid #ffda8b}
+#solicitudes{border-top-color:#e07a2f}#scp-marketplace-admin{border-top-color:#2e9e8f}
+#personas{border-top-color:#7a4fa3}
+/* Leyenda compacta: se lee de un vistazo */
+.cp-leyenda>div{padding:16px 18px}.cp-leyenda p{font-size:19px}
+@media(max-width:640px){.cp-puente-luz{gap:8px;font-size:17px}.cp-puente-luz span{padding:8px 12px}.cp-puente-luz b{font-size:34px}
+.cp-alta-botones button{min-height:104px}.cp-alta-icono{flex-basis:62px;width:62px;height:62px;font-size:34px}
+.cp-nav-icono{font-size:42px}}
