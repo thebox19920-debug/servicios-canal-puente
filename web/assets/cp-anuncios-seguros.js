@@ -115,10 +115,10 @@
         card = document.createElement('article'); card.className = 'ad'; card.id = datos.id;
         card.innerHTML = '<div class="row"><span class="status pending">● Pendiente de verificación</span><span class="muted">Guardado en tu cuenta</span></div>'
           + '<div class="row"><small>Solicitud de servicio</small><span class="muted"></span></div>'
-          + '<h3></h3><p class="desc">Tu anuncio está guardado aquí, en Mis anuncios. No sale en la página de inicio ni lo ven otros usuarios hasta que tu documento quede verificado.</p>'
+          + '<h3></h3><p class="desc">Tu anuncio está guardado aquí, en Mis anuncios. No sale en la página de inicio ni lo ven otros usuarios hasta que Administración revise tu documento.</p>'
           + '<p class="meta">Presencial · Presupuesto: <strong></strong></p>'
           + '<div class="details"><div><small>Día y hora preferentes</small><span></span></div></div>'
-          + '<div class="end">Pendiente de verificación: actívalo cuando tu identidad esté verificada. No se ha perdido ni se ha borrado.</div>'
+          + '<div class="end">Pendiente de verificación: actívalo cuando Administración acepte tu cuenta. No se ha perdido ni se ha borrado.</div>'
           + '<div class="acciones"><button class="btn" data-editar-nuevo="' + datos.id + '">Editar mi anuncio</button>'
           + '<button class="btn" data-alternar="' + datos.id + '">Activar anuncio</button></div>'
           + '<p class="estado" id="estado-' + datos.id.replace('ad-', '') + '"></p>';

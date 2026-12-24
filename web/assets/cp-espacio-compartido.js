@@ -81,7 +81,7 @@
       fecha: ahora(), anuncioId: estadoEspacio(s).anuncioId, estado: 'pedida' });
     guardar(s, CLAVE_ESPACIO, e);
     return { ok: true, citas: e.citas,
-      mensaje: '✅ Siguiente cita pedida dentro de Canal Puente. Te llegará recordatorio al móvil.' };
+      mensaje: '✅ Siguiente cita pedida dentro de Canal Puente. Queda apuntado en tu cuenta. Los avisos al móvil aún no están conectados.' };
   }
   function subirDocumento(s, nombre, tipo) {
     const cerrado = exigirAbierto(s); if (cerrado) return cerrado;

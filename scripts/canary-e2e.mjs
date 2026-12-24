@@ -15,7 +15,7 @@ async function call(path, {token='', method='GET', body}={}) {
 const leak = x => /public_name|specialist_display_name":"[^"]|titular_display_name":"[^"]|@|whatsapp/i.test(JSON.stringify(x));
 // Público: feed sin identidad
 let r = await call('/api/marketplace/feed');
-check('feed público responde', [200,401,403].includes(r.status), String(r.status));
+check('feed público responde', r.status===200, String(r.status));
 if (r.status===200) check('feed sin nombres/contacto', !leak(r.data.items||[]));
 // Panel antiguo cerrado incluso con sesión canario
 for (const [name,path,token] of [

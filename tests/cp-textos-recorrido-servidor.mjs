@@ -1,0 +1,11 @@
+import assert from 'node:assert';import fs from 'node:fs';
+const read=p=>fs.readFileSync(p,'utf8');
+assert(!read('web/suscribirme.html').includes('Suscribirme con PayPal'));
+assert(!read('web/condiciones.html').includes('14,90'));
+assert(read('web/tienda/index.html').includes('Precios orientativos de ejemplo')||read('web/tienda.html').includes('Precios orientativos'));
+assert(!read('web/vista-previa-estructura.html').includes('garantiza tu servicio'));
+assert(!read('web/iniciar-sesion.html').includes('Entrando directo a tu cuenta'));
+assert(read('api/portal-admin.js').includes('Demandas fuera del feed anónimo'));
+assert(read('api/_cp-security.js').includes('Descripción completa solo para especialistas de tu sector'));
+assert(!read('scripts/canary-e2e.mjs').includes('[200,401,403]'));
+console.log('cp-textos-recorrido-servidor OK');

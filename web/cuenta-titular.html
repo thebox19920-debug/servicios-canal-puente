@@ -702,7 +702,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p>Has solicitado match con <strong id="paso-pago-quien">este especialista</strong>. Su identidad sigue protegida.</p>
 <p class="importe" id="paso-pago-importe"></p>
 <p>Precio cerrado, guardado en custodia. <strong>Sin pago no hay match ni se pasa ningún dato.</strong> Al pagar se activa el match, se revela su identidad y se abre vuestro espacio compartido. Tu dinero no se libera hasta terminar el servicio completo y su garantía.</p>
-<button class="btn granate" id="paso-pago-confirmar">Pagar en custodia y activar el match</button>
+<button class="btn granate" id="paso-pago-confirmar">Consultar precio orientativo por cerrar</button>
 <button class="btn" id="paso-pago-volver">Volver sin pagar</button>
 </div></div>
 </main>
@@ -1211,7 +1211,7 @@ document.getElementById('input-foto-perfil').addEventListener('change',function(
   lector.readAsDataURL(archivo);
 });
 function aplicarFondo(fondo,boton){
-  document.body.style.background=fondo;
+  document.body.style.setProperty('background',fondo,'important');var m=document.querySelector('main');if(m)m.style.setProperty('background',fondo,'important');document.querySelectorAll('[data-fondo]').forEach(function(x){x.style.setProperty('background',x.dataset.fondo,'important');x.style.setProperty('color','#fff9e9','important')});
   document.querySelectorAll('[data-fondo]').forEach(function(b){b.setAttribute('aria-pressed',b===boton?'true':'false');});
 }
 try{

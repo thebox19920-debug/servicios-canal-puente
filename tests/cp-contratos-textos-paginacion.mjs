@@ -24,7 +24,7 @@ assert.match(app, /admin\/data\?page=/);
 // Fugas: sector lista cerrada + feed filtra sector + tablas antiguas cerradas
 assert.match(security, /Sector no válido/);
 assert.match(security, /portal_admin_attempts/);
-assert.match(feed, /contactoEnTexto\(r\.sector/);
+assert.match(feed, /contactoEnTexto\(o\.sector/);
 // Cuenta real: anuncio elegido no se pierde + secciones
 assert.match(app, /cp-anuncio-elegido/);
 assert.match(app, /Anuncio que elegiste en Publicaciones/);

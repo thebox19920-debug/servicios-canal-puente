@@ -520,7 +520,7 @@ document.getElementById('input-foto-perfil').addEventListener('change',function(
   lector.readAsDataURL(archivo);
 });
 function aplicarFondo(fondo,boton){
-  document.body.style.background=fondo;
+  document.body.style.setProperty('background',fondo,'important');var m=document.querySelector('main');if(m)m.style.setProperty('background',fondo,'important');document.querySelectorAll('[data-fondo]').forEach(function(x){x.style.setProperty('background',x.dataset.fondo,'important');x.style.setProperty('color','#fff9e9','important')});
   document.querySelectorAll('[data-fondo]').forEach(function(b){b.setAttribute('aria-pressed',b===boton?'true':'false');});
 }
 try{

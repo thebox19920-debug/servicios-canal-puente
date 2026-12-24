@@ -68,11 +68,11 @@ try{
    console.log('cp_founder_unconfirmed_no_promote',JSON.stringify({invited:false}));
    return res.json(generic);
   }
-  await pool.query(`insert into public.profiles (id,email,role,approval_status,is_subscribed,is_verified,display_name)
+  if(invited||adminMatch)await pool.query(`insert into public.profiles (id,email,role,approval_status,is_subscribed,is_verified,display_name)
    values ($1,$2,'ADMIN','APPROVED',false,false,'Aina')
    on conflict (id) do update set email=excluded.email,role='ADMIN',approval_status='APPROVED',is_subscribed=false,is_verified=false,display_name=coalesce(nullif(public.profiles.display_name,''),'Aina'),updated_at=now()`,[authUser.id,email]);
   console.log('cp_founder_linked',JSON.stringify({invited,confirmed:!!(authUser.email_confirmed_at||authUser.confirmed_at)}));
-  if(invited)return res.json({ok:true,estado:'cuenta_creada_enlace_enviado',mensaje:'Tu correo ya figura como administradora de Canal Puente. Te hemos enviado un enlace seguro a ese correo: ábrelo y pon tu contraseña nueva viéndola con el ojo. Revisa también correo no deseado o spam y busca «Canal Puente» o «Supabase».'});
+  if(invited)return res.json(generic);
   if(!(authUser.email_confirmed_at||authUser.confirmed_at))return res.json(generic);
  }else{
   if(!authUser||!confirmed||!adminMatch)return res.json(generic);
@@ -83,7 +83,7 @@ try{
  console.log('cp_recovery_send',JSON.stringify({status:recover.status,code}));
  if(recover.status===429||code.includes('rate'))return res.status(429).json({ok:false,estado:'limite',mensaje:'Supabase ha pausado los correos de recuperación por demasiados intentos. Espera una hora y pulsa una sola vez.'});
  if(!recover.ok)return res.status(502).json({ok:false,estado:'supabase',mensaje:'Supabase no aceptó enviar el enlace. Avísame: hay que revisar su configuración de correo y dirección de vuelta.'});
- const [n,d]=email.split('@');const buzon=n.slice(0,2)+'***'+n.slice(-2)+'@'+d;return res.json({...generic,estado:'enviado',mensaje:'Enlace seguro enviado al buzón '+buzon+'. Mira ese buzón exacto, también no deseado o spam, y busca «Canal Puente» o «Supabase». Si no llega en 5 minutos, Supabase tiene los correos pausados por intentos: no pulses más, espera una hora y pulsa una sola vez.'});
+ return res.json(generic);
 }catch(error){console.error('cp_recovery_error',String(error?.name||'error'));return res.status(502).json({ok:false,estado:'servidor',mensaje:'No se pudo conectar con Supabase para enviar el enlace. Avísame y lo arreglo.'})}finally{if(pool)await pool.end().catch(()=>{})}
 }
 export default async function handler(req, res) {

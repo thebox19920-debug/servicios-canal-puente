@@ -186,3 +186,5 @@ body.lp-access-layout main .cp-acciones-persona button{flex:1 1 240px;min-height
 .cp-archivo #portal-access-requests button,.cp-archivo #portal-access-requests label,
 .cp-archivo #portal-public-applications button,.cp-archivo #portal-active-specialists form{display:none!important}
 .cp-archivo{opacity:.96}
+
+#portal-case-create,#portal-collaborator-list form{display:none!important}

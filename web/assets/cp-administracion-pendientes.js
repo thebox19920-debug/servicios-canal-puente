@@ -156,7 +156,7 @@
       a.titulo + ' · ' + a.estado,
       '<p>' + esc(a.rol) + ' · ' + esc(a.sector) + ' · ' + esc(a.precio) + ' · ' + esc(a.dispo)
       + (a.motivoRechazo ? '<br>Motivo de rechazo: ' + esc(a.motivoRechazo) : '') + '</p>'
-      + '<p>Al aceptar, sale en la página de inicio (publicaciones) y la cuenta queda verificada a mano. '
+      + '<p>Al aceptar, sale en la página de inicio (publicaciones) y la cuenta queda aceptada por Administración tras revisión a mano; no es una verificación profesional de identidad. '
       + 'Al rechazar, no sale y el motivo queda registrado.</p>'
       + '<label>Motivo si rechazas<input id="motivo-anuncio-' + esc(a.id) + '" style="width:100%;padding:12px;font-size:17px"></label>',
       '<button class="ok" data-anuncio-aceptar="' + esc(a.id) + '">Aceptar y publicar en inicio</button>'
