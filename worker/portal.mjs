@@ -41,9 +41,9 @@ async function portalApi(req,env,pathOverride=null){
   if(!admin)return portalJSON({identity:who,admin:false,adminIssue:env.SCP_ADMIN_GATE_ISSUE||'Esta cuenta no tiene permisos de Administración SCP.'});
   return portalJSON({identity:who,admin:true,adminUnlocked:await adminUnlocked(req,env),authentication:'supabase'});
  }
- if((path.startsWith('admin/')||(path.startsWith('contracts/')&&admin))&&!await adminUnlocked(req,env))return portalJSON({error:'Introduce tu código de acceso LEXPUENTE.',codeRequired:true,url:'/acceso-scp.html'},423);
+ if((path.startsWith('admin/')||(path.startsWith('contracts/')&&admin))&&!await adminUnlocked(req,env))return portalJSON({error:'Introduce tu código de acceso Canal Puente.',codeRequired:true,url:'/acceso-scp.html'},423);
  if(path==='admin/test-accounts'||path.startsWith('admin/test-accounts/'))return testAdminApi(req,env,path,who);
- const accessDecision=await portalDecision(env,who.email);if(!admin&&['blocked','denied'].includes(accessDecision?.status))return portalJSON({error:accessDecision.status==='blocked'?'Acceso bloqueado por LEXPUENTE. Contacta con la administración.':'Solicitud de registro denegada.',status:accessDecision.status},403);
+ const accessDecision=await portalDecision(env,who.email);if(!admin&&['blocked','denied'].includes(accessDecision?.status))return portalJSON({error:accessDecision.status==='blocked'?'Acceso bloqueado por Canal Puente. Contacta con la administración.':'Solicitud de registro denegada.',status:accessDecision.status},403);
  if(path.startsWith('signing/')||path==='admin/signing/create'){if(admin&&!await adminUnlocked(req,env))return portalJSON({error:'Introduce tu código de acceso.',codeRequired:true},423);return signingApi(req,env,path,who,admin)}
  let profile=await env.DB.prepare('SELECT id,email,name,role,status,created_at FROM portal_users WHERE id=?').bind(who.id).first();
  if(profile)profile.status=portalEffectiveStatus(profile,accessDecision);
@@ -53,8 +53,8 @@ async function portalApi(req,env,pathOverride=null){
   const input=await portalBody(req,20000),profileType=input.profileType,fields=input.fields||{};
   if(input.privacyRead!==true||!['titular','especialista'].includes(profileType))return portalJSON({error:'Confirma la lectura de privacidad y elige un tipo de perfil.'},400);
   const role=profileType==='especialista'?'collaborator':'client',existing=await env.DB.prepare('SELECT id,email,name,role,status,created_at FROM portal_users WHERE id=?').bind(who.id).first(),existingEmail=await env.DB.prepare('SELECT id FROM portal_users WHERE email=?').bind(who.email).first();
-  if(existingEmail&&existingEmail.id!==who.id)return portalJSON({error:'Este correo ya está asociado a otro perfil LEXPUENTE. Contacta con la administración.'},409);
-  if(existing&&existing.role!==role)return portalJSON({error:'Esta cuenta ya tiene otro perfil. Contacta con LEXPUENTE para solicitar un perfil adicional.'},409);
+  if(existingEmail&&existingEmail.id!==who.id)return portalJSON({error:'Este correo ya está asociado a otro perfil Canal Puente. Contacta con la administración.'},409);
+  if(existing&&existing.role!==role)return portalJSON({error:'Esta cuenta ya tiene otro perfil. Contacta con Canal Puente para solicitar un perfil adicional.'},409);
   if(existing&&existing.status==='active')return portalJSON({error:'Este perfil ya está activo.'},409);
   if(!env.BUCKET)return portalJSON({error:'El espacio privado de solicitudes no está disponible.'},503);
   const fullName=portalSafeName(profileType==='titular'?[fields.firstName,fields.lastName].filter(Boolean).join(' '):fields.name);
@@ -63,7 +63,7 @@ async function portalApi(req,env,pathOverride=null){
   let recordFields={};
   if(profileType==='titular'){
    const contactPreference=String(fields.contactPreference||'');
-   if(!['whatsapp','phone','email'].includes(contactPreference))return portalJSON({error:'Elige cómo prefieres que LEXPUENTE se ponga en contacto contigo.'},400);
+   if(!['whatsapp','phone','email'].includes(contactPreference))return portalJSON({error:'Elige cómo prefieres que Canal Puente se ponga en contacto contigo.'},400);
    const requestService=input.requestService===true,interestArea=portalSafeName(fields.interestArea),serviceLocation=portalSafeName(fields.serviceLocation),requestSummary=String(fields.requestSummary||'').trim().slice(0,1000),allowedAreas=['tramites','salud','vivienda','academia','bienestar','comunica','tienda','otros'];
    if(requestService&&(!allowedAreas.includes(interestArea)||!requestSummary))return portalJSON({error:'Indica el sector y describe brevemente el servicio que necesitas.'},400);
    recordFields={firstName:portalSafeName(fields.firstName),lastName:portalSafeName(fields.lastName),phone,contactPreference,...(requestService?{requestService:true,interestArea,serviceLocation,requestSummary}:{})};
@@ -136,10 +136,10 @@ async function portalApi(req,env,pathOverride=null){
 
  if(path==='admin/contract-draft'&&req.method==='POST'){
   const input=await portalBody(req,30000),draft=createContractDraft(input);if(!draft)return portalJSON({error:'Falta incorporar el contrato oficial de este sector. No se ha generado un sustituto.'},409);
-  return new Response(draft.bytes,{headers:{...portalHeaders,'Content-Type':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','Content-Disposition':'attachment; filename="LEXPUENTE_Contrato_'+draft.sector+'_rellenado.docx"','X-Contract-State':'draft'}});
+  return new Response(draft.bytes,{headers:{...portalHeaders,'Content-Type':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','Content-Disposition':'attachment; filename="Canal-Puente-contrato-borrador-'+draft.sector+'_rellenado.docx"','X-Contract-State':'draft'}});
  }
  if(path.startsWith('admin/contract-drafts/')&&req.method==='GET'){
-  const id=path.slice('admin/contract-drafts/'.length);if(!/^[a-f0-9-]{36}$/.test(id))return portalJSON({error:'Documento no encontrado.'},404);const object=await env.BUCKET?.get('portal/contract-drafts/'+id+'.docx');if(!object)return portalJSON({error:'Documento no encontrado.'},404);return new Response(object.body,{headers:{...portalHeaders,'Content-Type':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','Content-Disposition':'attachment; filename="LEXPUENTE_Contrato_rellenado.docx"'}});
+  const id=path.slice('admin/contract-drafts/'.length);if(!/^[a-f0-9-]{36}$/.test(id))return portalJSON({error:'Documento no encontrado.'},404);const object=await env.BUCKET?.get('portal/contract-drafts/'+id+'.docx');if(!object)return portalJSON({error:'Documento no encontrado.'},404);return new Response(object.body,{headers:{...portalHeaders,'Content-Type':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','Content-Disposition':'attachment; filename="Canal-Puente-contrato-borrador-rellenado.docx"'}});
  }
  if(path==='admin/documents'&&req.method==='POST'){
   const email=(url.searchParams.get('collaborator')||'').toLowerCase(),kind=url.searchParams.get('kind');
@@ -238,7 +238,7 @@ async function portalApi(req,env,pathOverride=null){
   if(!record||!profile||profile.status!=='active'||![record.client_id,record.collaborator_id].includes(who.id))return portalJSON({error:'Servicio no encontrado o cuenta sin activar.'},404);
   if(!note||note.length>1200||input.noSensitiveData!==true)return portalJSON({error:'Escribe una observación breve y confirma que no contiene información médica sensible.'},400);
   await env.DB.prepare('INSERT INTO portal_events(id,case_id,actor_id,kind,note,created_at) VALUES (?,?,?,?,?,?)').bind(crypto.randomUUID(),record.id,who.id,'observation',note,new Date().toISOString()).run();
-  return portalJSON({message:'Observación guardada en el historial del servicio. LEXPUENTE y las personas asignadas a este encargo pueden verla.'},201);
+  return portalJSON({message:'Observación guardada en el historial del servicio. Canal Puente y las personas asignadas a este encargo pueden verla.'},201);
  }
  return portalJSON({error:'Ruta no disponible.'},404);
  }catch(error){console.error('SCP portal API failure',path,error);const isOwner=!!who?.email&&!!env.STATISTICS_OWNER_EMAIL&&who.email===env.STATISTICS_OWNER_EMAIL.toLowerCase();const diagnostic=isOwner&&['me','admin/dashboard','admin/unlock'].includes(path);const label=path==='me'?'/api/portal/me':'/api/portal/'+path;const message=diagnostic?'Error en '+label+': '+(error?.message||'fallo interno sin detalle'):'No se pudo completar la operación. Revisa los datos o vuelve a intentarlo.';return portalJSON({error:message},503)}

@@ -1,4 +1,4 @@
-import templates from '../config/contract-templates.json' with {type:'json'};
+import {cpContratosTemplates as templates} from './cp-contratos-fuente.mjs';
 const signingHeaders={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex,nofollow'};
 const signingJSON=(d,s=200)=>Response.json(d,{status:s,headers:signingHeaders});
 async function signingHash(text){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(b=>b.toString(16).padStart(2,'0')).join('')}
@@ -7,7 +7,7 @@ function signingDocument(input){const t=templates[input.sector];if(!t)return nul
  const values={name:txt('name'),identityNumber:txt('identityNumber'),profession:txt('profession'),business:[txt('businessName'),txt('businessLegalName')].filter(Boolean).join(' / '),businessTaxId:txt('businessTaxId'),businessAddress:txt('businessAddress'),credentials:[txt('college'),txt('collegeNumber'),txt('registrationNumber')].filter(Boolean).join(' · '),day:part('day'),month:part('month'),year:part('year')};
  let contract=t.text.replace(/\{\{(\w+)\}\}/g,(m,k)=>values[k]||m).replaceAll('[Nombre y Apellidos de la Fundadora]',txt('founderName')||'[Nombre y Apellidos de la Fundadora]').replaceAll('[Nombre Fundadora]',txt('founderName')||'[Nombre Fundadora]').replace('[Número]',txt('founderIdentity')||'[Número]').replace('[Email oficial]',txt('founderEmail')||'[Email oficial]');
  const htmlEscape=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
- const html=(t.html||'').replace(/\{\{(\w+)\}\}/g,(m,k)=>values[k]?htmlEscape(values[k]):m).replaceAll('[Nombre y Apellidos de la Fundadora]',htmlEscape(txt('founderName')||'[Nombre y Apellidos de la Fundadora]')).replaceAll('[Nombre Fundadora]',htmlEscape(txt('founderName')||'[Nombre Fundadora]')).replace('[Número]',htmlEscape(txt('founderIdentity')||'[Número]')).replace('[Email oficial]',htmlEscape(txt('founderEmail')||'[Email oficial]'));
+ const html=contract.split(/\n{2,}/).map(p=>'<p>'+htmlEscape(p).replaceAll('\n','<br>')+'</p>').join('');
  const catalogue=contract.slice(contract.indexOf('ANEXO I.')).split('Y en prueba de conformidad')[0].trim();
  return {contract,catalogue,html,templateVersion:t.version,sector:input.sector,pricesConfigured:!contract.includes('[Especificar servicio]')};
 }
@@ -23,7 +23,7 @@ async function signingApi(req,env,path,who,admin){
  const email=String(input.email||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email===who.email)return signingJSON({error:'Indica el correo propio del especialista; no puede ser tu cuenta de administración.'},400);
  if(!await env.DB.prepare('SELECT email FROM portal_collaborators WHERE email=?').bind(email).first())return signingJSON({error:'Guarda primero la ficha pendiente.'},409);
  if(!identityFormat(input.identityType,input.identityNumber))return signingJSON({error:'Revisa el formato del documento de identidad. Esto no verifica quién es su titular.'},400);
- if(!String(input.founderName||'').trim()||!String(input.founderIdentity||'').trim()||!/^\S+@\S+\.\S+$/.test(input.founderEmail||''))return signingJSON({error:'Completa los datos de LEXPUENTE y las condiciones del catálogo antes de preparar la firma.'},400);
+ if(!String(input.founderName||'').trim()||!String(input.founderIdentity||'').trim()||!/^\S+@\S+\.\S+$/.test(input.founderEmail||''))return signingJSON({error:'Completa los datos de Canal Puente y las condiciones del catálogo antes de preparar la firma.'},400);
  const document=signingDocument(input);if(!document)return signingJSON({error:'Falta la plantilla oficial del área.'},409);
  if(!document.pricesConfigured)return signingJSON({error:'Falta aprobar el catálogo de precios uniforme de esta área. Se configura una vez para todos los negocios, no en cada alta.'},409);
  if(/\{\{|\[(?:Nombre|Número|Email|Especificar|__)/.test(document.contract)||!['name','identityNumber','profession','businessName','businessLegalName','businessTaxId','businessAddress'].every(k=>String(input[k]||'').trim()))return signingJSON({error:'Hay datos obligatorios pendientes en el contrato.'},400);

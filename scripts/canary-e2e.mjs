@@ -25,6 +25,13 @@ for (const [name,path,token] of [
   ['marketplace mine antiguo cerrado','/api/marketplace/mine',titular],
   ['marketplace listings antiguo cerrado','/api/marketplace/listings',titular],
 ]) { r=await call(path,{token}); check(name,[401,403,409].includes(r.status),String(r.status)); check(name+' sin especialistas',!leak(r.data)); }
+// Fuente única de contratos en vivo: borrador Canal Puente, cero comisiones.
+r = await call('/assets/cp-contratos-fuente.js');
+check('fuente contratos servida', r.status===200, String(r.status));
+if (r.status===200) {
+  check('contrato borrador Canal Puente', /CANAL PUENTE/.test(r.text) && /BORRADOR PENDIENTE DE REVISIÓN LEGAL/.test(r.text));
+  check('contrato cero comisiones sin nombre viejo', /CERO COMISIONES/.test(r.text) && !/Contrato_LEXPUENTE|LEXPUENTE Sanidad/.test(r.text));
+}
 if (!titular || !especialista) {
   console.log('CANARIO PARCIAL: faltan tokens canario en entorno; no se inventan cuentas ni contraseñas.'); if(process.env.CP_CANARY_FULL==='1') fail.push('faltan tokens canario para E2E completo denegar-reenviar-aviso');
 } else {

@@ -3,13 +3,10 @@ import { marketApi } from '../worker/marketplace.mjs';
 import { ensureModuleASchema } from '../worker/module-a-schema.mjs';
 import { adminUnlocked } from '../worker/admin-access.mjs';
 import { portalContext, sendWebResponse, syncAdminProfile, configResponse } from './_portal-runtime.js';
-import { cpSafeRoute } from './_cp-security.js';
+import { cpSafeRoute, cpContactLeak } from './_cp-security.js';
 
-// Fuga de contacto antes del pago: teléfono, correo o redes en texto libre.
-const contactoEnTexto = text => { const raw = String(text || '');
-  const compact = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s()._/-]+/g, '');
-  return /(\+?\d{9,}|[^\s@]+@[^\s@]+\.[^\s@]+|whatsapp|wa\.me|t\.me\/|instagram|telegram|tiktok|facebook|@[a-z0-9_.]{3,}|https?:\/\/|www\.)/i.test(raw)
-    || /(whatsapp|arroba|instagram|telegram|tiktok|\(at\)|\(dot\)|\[at\]|\[dot\])/.test(compact) || /\d{9,}/.test(compact) || /(\d\D{0,2}){8}\d/.test(raw); };
+// Fuga de contacto antes del pago: mismo filtro único que el servidor seguro.
+const contactoEnTexto = cpContactLeak;
 
 export default async function handler(req, res) {
   try {
