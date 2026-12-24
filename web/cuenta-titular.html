@@ -8,7 +8,7 @@
 .ad .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ad .status{color:#91efca;font-size:16px;font-weight:700}.ad .pending{color:#ffda8b}
 .ad .muted{color:#b4d2ce;font-size:15px}
-.ad small{color:#ffda8b;font-size:12px;letter-spacing:1.55px;font-weight:bold;text-transform:uppercase}
+.ad small{color:#ffda8b;font-size:16px;letter-spacing:1.55px;font-weight:bold;text-transform:uppercase}
 .ad .person{display:flex;align-items:center;gap:16px;margin:18px 0 10px;border-top:1px solid #72afa74a;padding-top:18px}
 .ad .pic{flex:none;width:120px;height:120px;border-radius:50%;outline:1px solid #ffda8b;outline-offset:3px;margin:4px;background-color:#16595a;background-size:cover;background-position:center;display:grid;place-items:center;font:32px Georgia;color:#fff9e9}
 .ad .person strong{font-size:21px;color:#fff9e9}
@@ -17,7 +17,7 @@
 .ad .desc{color:#d0e3e1;font-size:18px}
 .ad .meta{margin:6px 0 14px;color:#ffdfaa;font-size:17px}
 .ad .details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:16px;border-block:1px solid #81b9b345;padding:15px 0;color:#fff9e9}
-.ad .details small{display:block;font-size:11px;margin-bottom:5px}
+.ad .details small{display:block;font-size:16px;margin-bottom:5px}
 .ad .end{margin:14px 0;color:#b9d8d5;font-size:15px}.ad time{font-size:20px;font-weight:bold;color:#91efdf}
 .ad .acciones{display:flex;gap:10px;flex-wrap:wrap}.ad .acciones .btn{flex:1;min-width:170px;text-align:center}
 .ad .estado{color:#91efca}
@@ -37,7 +37,7 @@
 .chatbox .quien{display:flex;align-items:center;gap:14px;border-bottom:1px solid #72afa74a;padding-bottom:14px;margin-bottom:14px;color:#fff9e9}
 .chatbox .quien .pic{width:72px;height:72px;border-radius:50%;outline:2px solid #ffda8b;outline-offset:2px;background-size:cover;background-position:center;flex:none}
 .msg{max-width:82%;border-radius:18px;padding:12px 16px;margin:10px 0;font-size:18px;line-height:1.45}
-.msg .nombre{display:block;font-size:13px;font-weight:800;letter-spacing:.6px;margin-bottom:4px}
+.msg .nombre{display:block;font-size:16px;font-weight:800;letter-spacing:.6px;margin-bottom:4px}
 .msg.ella{background:#0b373c;color:#fff9e9;border:1px solid #538380}
 .msg.ella .nombre{color:#ffda8b}
 .msg.yo{background:#ffda8b;color:#002e2e;margin-left:auto;font-weight:600}
@@ -120,7 +120,7 @@ button[data-solicitar-match]:disabled{opacity:.45;filter:grayscale(.7);cursor:no
 .precio-oferta .custodia{font-size:16px;font-weight:700;color:#334f4d}
 .compatible .botones .btn{min-height:62px;font-size:20px}
 button[data-solicitar-match]{font-weight:900}
-.reiniciar-match{background:none;border:none;color:#b4d2ce;text-decoration:underline;font:600 16px Arial;cursor:pointer;padding:8px 0}
+.reiniciar-match{background:none;border:none;color:#b4d2ce;text-decoration:underline;font:600 17px Arial;cursor:pointer;padding:8px 0;min-height:48px}
 .compatible .pic-protegida{display:grid;place-items:center;background:linear-gradient(135deg,#002e2e,#701d37);color:#ffda8b;font-size:34px;border:3px solid #ffda8b}
 .identidad-protegida{display:inline-block;background:#701d37;color:#fff9e9;border:2px solid #ffda8b;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:800;margin:4px 0}
 .perfil-completo{flex:1 1 100%;border:3px solid #701d37;border-radius:24px;background:#fff;padding:28px;font-size:20px;line-height:1.6;color:#002e2e;box-shadow:0 10px 28px #002e2e33}
@@ -188,7 +188,7 @@ nav.menu button.espacio-apagado{opacity:.55;filter:grayscale(.8);border-style:da
 main{font-size:20px;line-height:1.55;overflow-wrap:anywhere}
 main *{box-sizing:border-box;min-width:0}
 main p,main li,main label,main .desc,main .details,main .confianza,main .nota,main .custodia,main .estado,main .msg,main .end,main .meta{font-size:clamp(20px,1.35vw,22px);line-height:1.55}
-main small{font-size:15px}
+main small{font-size:17px}
 main button,main .btn,main summary{min-height:62px;height:auto;cursor:pointer;white-space:normal;font-size:21px;padding:14px 22px}
 main .ad .acciones .btn{min-height:66px}
 main .compatible .botones .btn{min-height:66px;font-size:21px}
@@ -536,7 +536,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p>Así se verá cuando se conecten los avisos al móvil. <strong>Aún no están conectados.</strong></p>
 <div class="movil"><p style="text-align:center;color:#b4d2ce;margin:0 0 12px">📱 Tu móvil</p>
 <div class="noti"><strong>Canal Puente · ahora</strong><br>🔔 Mañana jueves a las 17:30 tienes tu primera visita con tu especialista de ejemplo. Lleva tu documento de identidad.</div>
-<div class="noti" style="margin-top:10px"><strong>Canal Puente · 3 horas antes</strong><br>🔔 Hoy a las 17:30, tu cita en Barcelona. Tu dinero sigue en custodia, protegido.</div></div>
+<div class="noti" style="margin-top:10px"><strong>Canal Puente · 3 horas antes</strong><br>🔔 Hoy a las 17:30, tu cita en Barcelona. Ejemplo: sin dinero real en custodia.</div><p style="font-size:17px">Esto es una maqueta de ejemplo: las notificaciones al móvil todavía no están conectadas y la custodia con dinero real tampoco está activa.</p></div>
 
 <h3>Documentos y presupuesto</h3>
 <div class="card"><p>📄 Presupuesto cerrado: <strong>1.050 €</strong> · 📄 Consentimiento informado · 📄 Garantía por escrito</p>

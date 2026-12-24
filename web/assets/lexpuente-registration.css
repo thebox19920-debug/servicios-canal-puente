@@ -12,7 +12,7 @@
 .lp-choice-card h2,.lp-onboarding-panel h2{font:clamp(25px,3vw,34px)/1.15 Georgia,serif;color:#f6e5c1;margin:12px 0}
 .lp-choice-card p,.lp-flow-lead{line-height:1.65;color:#e2d5be}
 .lp-choice-card ul{padding-left:20px;margin:10px 0 24px;line-height:1.8;color:#e5d9c5}
-.lp-entry-button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 20px;border:1px solid #d1b779;border-radius:11px;background:linear-gradient(120deg,#682036,#4c172c);color:#fff1d5!important;text-align:center;text-decoration:none;font:700 15px/1.35 Arial,sans-serif;cursor:pointer;box-shadow:0 8px 18px #0003;transition:transform .18s ease,filter .18s ease}
+.lp-entry-button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 20px;border:1px solid #d1b779;border-radius:11px;background:linear-gradient(120deg,#682036,#4c172c);color:#fff1d5!important;text-align:center;text-decoration:none;font:700 17px/1.35 Arial,sans-serif;cursor:pointer;box-shadow:0 8px 18px #0003;transition:transform .18s ease,filter .18s ease}
 .lp-choice-holder .lp-entry-button,.lp-flow-holder .lp-entry-button{background:linear-gradient(120deg,#6d2038,#4d172b)}
 .lp-choice-specialist .lp-entry-button,.lp-flow-specialist .lp-entry-button{background:linear-gradient(120deg,#174b39,#0d3328)}
 .lp-entry-button:hover{filter:brightness(1.12);transform:translateY(-1px)}
@@ -24,7 +24,7 @@
 .lp-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:24px}
 .lp-form-grid>label{display:block;color:#f0dfbd;font:600 14px/1.45 Arial,sans-serif}
 .lp-form-grid input:not([type=checkbox]),.lp-form-grid select,.lp-form-grid textarea{box-sizing:border-box;width:100%;max-width:none;margin:8px 0 0;padding:12px 13px;border:1px solid #b99b66;border-radius:10px;background:#08271e;color:#fff2d5;font:16px Arial,sans-serif}
-.lp-form-grid input[type=file]{font-size:14px;padding:10px}
+.lp-form-grid input[type=file]{font-size:17px;padding:10px}
 .lp-form-grid select option{background:#092b21;color:#fff2d5}
 .lp-form-grid textarea{resize:vertical}
 .lp-wide{grid-column:1/-1}

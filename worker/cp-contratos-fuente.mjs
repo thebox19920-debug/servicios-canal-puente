@@ -35,7 +35,7 @@ SEXTA. INCIDENCIAS Y MEDIACIÓN
 Canal Puente no es aseguradora ni cubre incidencias con sus beneficios. Si hay incidencia, el dinero retenido no se libera mientras se media con pruebas. Sin acuerdo, Canal Puente decide según lo justo con las pruebas aportadas. La segunda opinión la paga la parte culpable.
 
 SÉPTIMA. GARANTÍAS
-Servicios cortos: liberación a las 48 horas si no hay problemas, cuando la custodia esté activa. Servicios largos: ni un euro hasta terminar y probar el resultado durante el plazo pactado, mínimo un mes en tratamientos largos tipo implante. Garantía del servicio: la pactada por escrito, orientativamente de 1 a 2 años según sector, pendiente de revisión legal.
+Servicios cortos: cuando la custodia esté activa, la liberación podrá hacerse a partir de las 48 horas desde la finalización, solo si el Titular lo confirma, no hay incidencias abiertas y se han cumplido las comprobaciones pactadas. El paso del tiempo o el silencio nunca liberan el dinero por sí solos. Servicios largos: ni un euro hasta terminar y probar el resultado durante el plazo pactado, mínimo un mes en tratamientos largos tipo implante. Garantía del servicio: la pactada por escrito, orientativamente de 1 a 2 años según sector, pendiente de revisión legal.
 
 OCTAVA. PRECIOS Y SUSCRIPCIONES
 Los precios de suscripción y de servicios del Anexo I son orientativos y están en revisión; no se cobran hasta aprobación expresa de la fundadora y publicación clara. El precio de cada servicio será cerrado antes del match y no cambiará salvo acuerdo escrito dentro del espacio compartido.
