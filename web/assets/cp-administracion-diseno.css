@@ -1,50 +1,61 @@
-/* Administración interior: mismo mundo visual que la página actual.
-   Solo main: no toca cabezal ni carrusel. Letra grande y alto contraste. */
-body.lp-access-layout main{box-sizing:border-box;width:min(1180px,100%);margin:0 auto;padding:28px 18px 56px;background:#002e2e;color:#fff9e9;font-size:20px;line-height:1.55}
+/* Administrador Canal Puente: elegante, visual y claro.
+   Solo main: no toca cabezal ni carrusel. Letra grande, alto contraste. */
+body.lp-access-layout{background:radial-gradient(1200px 600px at 50% -120px,#0a4a4a 0,#002e2e 55%) fixed,#002e2e;margin:0}
+body.lp-access-layout main{box-sizing:border-box;width:min(1180px,100%);margin:0 auto;padding:36px 20px 64px;background:transparent;color:#fff9e9;font-size:20px;line-height:1.55;font-family:"DM Sans",Arial,sans-serif}
 body.lp-access-layout main *,body.lp-access-layout main *::before,body.lp-access-layout main *::after{box-sizing:border-box}
-body.lp-access-layout main .eyebrow{color:#ffda8b;font-size:18px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-body.lp-access-layout main h1{color:#fff9e9;font-size:clamp(42px,7vw,72px);line-height:1.05;margin:8px 0 18px}
-body.lp-access-layout main h2{color:#ffda8b;font-size:clamp(28px,4vw,38px);line-height:1.2}
-body.lp-access-layout main h3{color:#fff9e9;font-size:26px}
+body.lp-access-layout main .cp-admin-logo{display:block;width:min(340px,78vw);height:auto;margin:6px auto 4px;filter:drop-shadow(0 10px 26px rgba(0,0,0,.45))}
+body.lp-access-layout main .eyebrow{text-align:center;color:#ffda8b;font-size:17px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;margin:10px 0 0}
+body.lp-access-layout main h1{text-align:center;color:#fff9e9;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(42px,7vw,74px);line-height:1.05;margin:10px 0 6px}
+body.lp-access-layout main h1::after{content:"";display:block;width:min(420px,70%);height:3px;margin:22px auto 0;border-radius:99px;background:linear-gradient(90deg,transparent,#ffda8b 30%,#fff3cf 50%,#ffda8b 70%,transparent)}
+body.lp-access-layout main .cp-admin-intro{text-align:center;font-size:24px;font-weight:700;color:#ffda8b;margin:18px auto 8px;max-width:760px}
+body.lp-access-layout main h2{color:#002e2e;font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,4vw,38px);line-height:1.2;margin:6px 0 14px}
+body.lp-access-layout main h3{color:#002e2e;font-size:26px;margin:26px 0 10px}
 body.lp-access-layout main p,body.lp-access-layout main li,body.lp-access-layout main label{font-size:20px;line-height:1.55}
-body.lp-access-layout main #portal-status{border:2px solid #ffda8b;border-radius:16px;padding:16px 20px;background:#063b3b;color:#fff9e9;font-weight:700}
-body.lp-access-layout main .notice,body.lp-access-layout main details.portal-admin-section,body.lp-access-layout main fieldset{border:2px solid rgba(255,218,139,.75);border-radius:20px;background:#063b3b;color:#fff9e9;padding:22px;margin:22px 0;box-shadow:0 12px 30px rgba(0,0,0,.28)}
-body.lp-access-layout main details.portal-admin-section>summary{cursor:pointer;color:#ffda8b;font-size:26px;font-weight:900;line-height:1.3;padding:6px 0}
-body.lp-access-layout main input,body.lp-access-layout main select,body.lp-access-layout main textarea{width:100%;min-height:60px;margin-top:8px;border:3px solid #ffda8b;border-radius:14px;background:#fff;color:#002e2e;font-size:20px;line-height:1.4;padding:13px 16px}
-body.lp-access-layout main input[type=checkbox],body.lp-access-layout main input[type=radio]{width:30px;height:30px;min-height:30px;vertical-align:middle;accent-color:#ffda8b}
-body.lp-access-layout main button,body.lp-access-layout main .button{display:inline-flex;align-items:center;justify-content:center;min-height:64px;margin:10px 8px 10px 0;border:3px solid #ffda8b;border-radius:16px;background:#ffda8b;color:#002e2e;font-size:21px;font-weight:900;line-height:1.25;padding:14px 22px;text-decoration:none;cursor:pointer}
-body.lp-access-layout main button:hover,body.lp-access-layout main .button:hover{background:#fff9e9}
-body.lp-access-layout main button:focus-visible,body.lp-access-layout main .button:focus-visible,body.lp-access-layout main a:focus-visible,body.lp-access-layout main input:focus-visible,body.lp-access-layout main select:focus-visible,body.lp-access-layout main textarea:focus-visible,body.lp-access-layout main summary:focus-visible{outline:4px solid #fff;outline-offset:3px}
-body.lp-access-layout main a{color:#ffda8b;font-weight:800;text-underline-offset:4px}
-body.lp-access-layout main table{width:100%;border-collapse:collapse;font-size:19px}
-body.lp-access-layout main th,body.lp-access-layout main td{border:1px solid rgba(255,218,139,.65);padding:12px;text-align:left;vertical-align:top}
+body.lp-access-layout main #portal-status{max-width:760px;margin:22px auto;border:2px solid rgba(255,218,139,.85);border-radius:999px;padding:14px 24px;background:rgba(6,59,59,.85);color:#fff9e9;font-weight:700;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+/* Tarjetas crema como papel elegante sobre verde petróleo */
+body.lp-access-layout main .notice,body.lp-access-layout main details.portal-admin-section,body.lp-access-layout main fieldset{border:1px solid rgba(255,218,139,.9);border-top:6px solid #ffda8b;border-radius:26px;background:linear-gradient(180deg,#fffdf4,#fff9e9);color:#002e2e;padding:28px;margin:26px 0;box-shadow:0 24px 50px rgba(0,0,0,.38)}
+body.lp-access-layout main details.portal-admin-section>summary{cursor:pointer;list-style:none;color:#002e2e;font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.6vw,34px);font-weight:700;line-height:1.25;padding:4px 0 10px;border-bottom:2px solid rgba(0,46,46,.14)}
+body.lp-access-layout main details.portal-admin-section>summary::-webkit-details-marker{display:none}
+body.lp-access-layout main details.portal-admin-section>summary::after{content:"▾";float:right;color:#b8860b;font-size:30px}
+body.lp-access-layout main details.portal-admin-section:not([open])>summary::after{content:"▸"}
+body.lp-access-layout main input,body.lp-access-layout main select,body.lp-access-layout main textarea{width:100%;min-height:60px;margin-top:8px;border:2px solid #002e2e;border-radius:14px;background:#fff;color:#002e2e;font-size:20px;line-height:1.4;padding:13px 16px}
+body.lp-access-layout main input[type=checkbox],body.lp-access-layout main input[type=radio]{width:30px;height:30px;min-height:30px;vertical-align:middle;accent-color:#002e2e}
+body.lp-access-layout main button,body.lp-access-layout main .button{display:inline-flex;align-items:center;justify-content:center;min-height:64px;margin:10px 8px 10px 0;border:2px solid #002e2e;border-radius:999px;background:linear-gradient(180deg,#ffe9b0,#ffda8b);color:#002e2e;font-size:21px;font-weight:900;line-height:1.25;padding:14px 28px;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px rgba(0,46,46,.28);transition:transform .15s ease,box-shadow .15s ease}
+body.lp-access-layout main button:hover,body.lp-access-layout main .button:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(0,46,46,.34);background:linear-gradient(180deg,#fff3cf,#ffe9b0)}
+body.lp-access-layout main button:focus-visible,body.lp-access-layout main .button:focus-visible,body.lp-access-layout main a:focus-visible,body.lp-access-layout main input:focus-visible,body.lp-access-layout main select:focus-visible,body.lp-access-layout main textarea:focus-visible,body.lp-access-layout main summary:focus-visible{outline:4px solid #ffda8b;outline-offset:3px}
+body.lp-access-layout main a{color:#005f5f;font-weight:800;text-underline-offset:4px}
+body.lp-access-layout main table{width:100%;border-collapse:collapse;font-size:19px;background:#fff;border-radius:14px;overflow:hidden}
+body.lp-access-layout main th,body.lp-access-layout main td{border:1px solid rgba(0,46,46,.25);padding:12px;text-align:left;vertical-align:top}
 body.lp-access-layout main th{background:#002e2e;color:#ffda8b}
 body.lp-access-layout main .portal-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;font-size:22px;font-weight:800}
 body.lp-access-layout main canvas{max-width:100%;background:#fff;border:3px solid #ffda8b;border-radius:16px}
-@media(max-width:640px){body.lp-access-layout main{padding:20px 12px 44px;font-size:19px}body.lp-access-layout main .notice,body.lp-access-layout main details.portal-admin-section,body.lp-access-layout main fieldset{padding:18px 14px}body.lp-access-layout main button,body.lp-access-layout main .button{width:100%;margin-right:0}}
-.cp-admin-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:24px 0}
-.cp-admin-nav a{display:block;border:3px solid #ffda8b;border-radius:20px;background:#fff9e9;color:#002e2e;text-decoration:none;padding:18px;min-height:132px}
-.cp-admin-nav strong{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#002e2e;color:#ffda8b;font-size:24px;margin-bottom:8px}
-.cp-admin-nav span{display:block;font-size:24px;font-weight:900;line-height:1.2}
-.cp-admin-nav small{display:block;font-size:18px;margin-top:6px}
-.cp-admin-ayuda{border-left:8px solid #ffda8b;padding:12px 16px;background:#063b3b;font-weight:700}
-.cp-pruebas{opacity:.92}
-.portal-metrics>div{border:2px solid #ffda8b;border-radius:18px;background:#002e2e;padding:18px;text-align:center}
-.portal-metrics strong{display:block;font-size:44px;color:#ffda8b}
+@media(prefers-reduced-motion:reduce){body.lp-access-layout main button,body.lp-access-layout main .button,.cp-admin-nav a{transition:none}}
+@media(max-width:640px){body.lp-access-layout main{padding:24px 12px 48px;font-size:19px}body.lp-access-layout main .notice,body.lp-access-layout main details.portal-admin-section,body.lp-access-layout main fieldset{padding:20px 16px;border-radius:20px}body.lp-access-layout main button,body.lp-access-layout main .button{width:100%;margin-right:0}}
+/* Cinco apartados: baldosas grandes que entran por los ojos */
+.cp-admin-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:30px 0 8px}
+.cp-admin-nav a{display:block;border:1px solid rgba(255,218,139,.9);border-top:6px solid #ffda8b;border-radius:24px;background:linear-gradient(180deg,#fffdf4,#fff9e9);color:#002e2e;text-decoration:none;padding:22px 18px;min-height:158px;box-shadow:0 20px 42px rgba(0,0,0,.36);transition:transform .15s ease}
+.cp-admin-nav a:hover{transform:translateY(-4px)}
+.cp-admin-nav strong{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#002e2e;color:#ffda8b;font-family:"Playfair Display",Georgia,serif;font-size:26px;margin-bottom:10px;box-shadow:0 0 0 3px #ffda8b}
+.cp-admin-nav span{display:block;font-size:25px;font-weight:900;line-height:1.2}
+.cp-admin-nav small{display:block;font-size:18px;margin-top:6px;color:#33514f}
+.cp-admin-ayuda{border-left:8px solid #ffda8b;padding:12px 16px;background:#fff3cf;font-weight:700;border-radius:0 14px 14px 0}
+.cp-pruebas{opacity:.97}
+.portal-metrics>div{border:2px solid #002e2e;border-radius:20px;background:#002e2e;color:#fff9e9;padding:20px;text-align:center;box-shadow:0 14px 30px rgba(0,46,46,.3)}
+.portal-metrics strong{display:block;font-family:"Playfair Display",Georgia,serif;font-size:52px;color:#ffda8b;line-height:1.1}
 .portal-metrics span{font-size:20px}
-@media(max-width:640px){.cp-admin-nav{grid-template-columns:1fr 1fr}.cp-admin-nav a{min-height:150px;padding:14px}.cp-admin-nav span{font-size:21px}}
-.cp-admin-intro{font-size:24px;font-weight:800;color:#ffda8b}
+@media(max-width:640px){.cp-admin-nav{grid-template-columns:1fr 1fr}.cp-admin-nav a{min-height:168px;padding:16px 14px}.cp-admin-nav span{font-size:21px}}
 .cp-grande{font-size:26px!important}
-.cp-lista-clara{font-size:21px;line-height:1.6;padding-left:26px}
-.cp-leyenda,.cp-acciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0}
-.cp-leyenda>div,.cp-acciones>div{border:2px solid #ffda8b;border-radius:18px;background:#063b3b;padding:18px}
-.cp-acciones strong{font-size:23px;color:#ffda8b}
-.cp-chip{display:inline-block;border-radius:999px;padding:6px 14px;font-size:16px;font-weight:900;letter-spacing:.06em;margin:4px 6px 4px 0;vertical-align:middle}
+.cp-lista-clara{font-size:21px;line-height:1.65;padding-left:26px}
+.cp-leyenda,.cp-acciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:22px 0}
+.cp-leyenda>div,.cp-acciones>div{border:1px solid rgba(255,218,139,.9);border-top:6px solid #ffda8b;border-radius:22px;background:linear-gradient(180deg,#fffdf4,#fff9e9);color:#002e2e;padding:20px;box-shadow:0 18px 38px rgba(0,0,0,.34)}
+.cp-leyenda p,.cp-acciones p{margin:8px 0 0}
+.cp-acciones strong{font-size:23px;color:#002e2e}
+.cp-chip{display:inline-block;border-radius:999px;padding:6px 16px;font-size:16px;font-weight:900;letter-spacing:.06em;margin:4px 6px 4px 0;vertical-align:middle}
 .cp-chip--real{background:#2e7d32;color:#fff}
 .cp-chip--prueba{background:#ffda8b;color:#002e2e;border:2px dashed #002e2e}
-.cp-chip--espera{background:#fff9e9;color:#7a2e00;border:2px solid #ffda8b}
-.cp-ejemplo{border:3px dashed #ffda8b;border-radius:20px;background:#fff9e9;color:#002e2e;padding:20px;margin:16px 0}
-.cp-ejemplo h4{font-size:27px;margin:8px 0;color:#002e2e}
+.cp-chip--espera{background:#fff9e9;color:#7a2e00;border:2px solid #b8860b}
+.cp-ejemplo{border:3px dashed #b8860b;border-radius:22px;background:#fff;color:#002e2e;padding:22px;margin:18px 0;box-shadow:0 12px 28px rgba(0,46,46,.18)}
+.cp-ejemplo h4{font-family:"Playfair Display",Georgia,serif;font-size:28px;margin:8px 0;color:#002e2e}
 .cp-ejemplo p{color:#002e2e}
 .cp-ejemplo-botones{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .cp-ejemplo-botones button{width:100%;margin:0}
