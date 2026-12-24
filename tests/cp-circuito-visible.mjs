@@ -7,7 +7,7 @@ assert.ok(!/data-especialista="(Dra?\.|Lucía|Marc|Anna|Jordi|Carmen|Pablo|Laura
 assert.ok(!tit.includes('5,50')&&tit.includes('7 €/mes'),'escudo 7');
 assert.ok(tit.includes('La paga el culpable')&&!tit.includes('Canal Puente paga tu segunda opinión'));
 assert.ok(tit.includes('pendiente en Administración')&&esp.includes('pendiente en Administración'));
-assert.ok(!pub.includes('Nº de colegiado')&&!pub.includes('Identidad verificada')&&pub.includes('ejemplos ficticios'));
+assert.ok(!pub.includes('Nº de colegiado')&&!pub.includes('Identidad verificada')&&pub.includes('Ejemplos de anuncios'));
 assert.ok(reg.includes('Crea tu cuenta de forma segura y gratuita'));
 assert.ok(reg.includes('comprobación oficial de identidad todavía no está conectada'));
 assert.ok(!reg.includes('han pasado la verificación'));

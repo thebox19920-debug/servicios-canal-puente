@@ -37,7 +37,7 @@ assert.throws(() => read('web/assets/cp-espacio-compartido.js'));
 const pub = read('web/publicaciones.html');
 for (const n of ['Isabel Soler', 'Layla Haddad', 'Jordi Vidal', 'Daniel Costa', 'Marc Font', 'Marta Ferrer', 'Nora Ríos', 'Pau Serra'])
   assert.ok(!pub.includes(n), 'sin nombre en Publicaciones: ' + n);
-assert.ok(pub.includes('no se abre ningún espacio'), 'openSpace exige servidor');
+assert.ok(!pub.includes('openSpace'), 'Publicaciones ya no abre ningún espacio: el espacio vive solo en la cuenta, tras pago confirmado por el servidor');
 // 4-5) Servidor: INSERT cerrado y expire solo service_role
 const sec = read('api/_cp-security.js');
 assert.ok(sec.includes('revoke insert on public.specialist_offers, public.service_orders from anon, authenticated'));

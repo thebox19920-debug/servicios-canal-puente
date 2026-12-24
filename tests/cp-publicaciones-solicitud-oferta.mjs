@@ -3,39 +3,41 @@ import {readFileSync, existsSync} from 'node:fs';
 const r=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const pub=r('web/publicaciones.html');
 
-// 1) SOLICITUD y OFERTA se distinguen en grande, con diseño distinto.
-assert.ok(pub.includes('tipo-grande sol')&&pub.includes('tipo-grande ofe'),'bandas grandes SOLICITUD y OFERTA');
-assert.ok(pub.includes('>SOLICITUD<span>')||pub.includes('SOLICITUD<span>'),'banda SOLICITUD en grande');
-assert.ok(pub.includes('OFERTA<span>'),'banda OFERTA en grande');
-assert.ok(pub.includes('La busca un Titular'),'la solicitud la busca un Titular');
-assert.ok(pub.includes('La ofrece un Especialista'),'la oferta la ofrece un Especialista');
-assert.ok(pub.includes('.tipo-grande.sol{')&&pub.includes('.tipo-grande.ofe{'),'diseños distintos por tipo');
+// 1) Los anuncios hablan A LOS CLIENTES: nada de textos meta escritos para la fundadora.
+for(const meta of ['La busca un Titular','La ofrece un Especialista','se ve la cara de la persona','Sin nombre ni contacto hasta el pago','La foto de la persona se ve tras el pago','Identidad protegida hasta el pago','tipo-grande','Esperando elegirse','Ya hicieron match','Aceptado en Administración','Anuncio de ejemplo','Anuncio de prueba']){
+  assert.ok(!pub.includes(meta),'fuera el texto meta: '+meta);
+}
 
-// 2) Foto de SOLICITUD: la cara del Titular. Foto de OFERTA: el profesional trabajando.
+// 2) Tipo solo como etiqueta pequeña y limpia.
+assert.ok(pub.includes('class="tipo '),'etiqueta de tipo pequeña');
+assert.ok(pub.includes("'Oferta':'Solicitud'")||pub.includes('Oferta</span>'),'etiqueta Oferta/Solicitud sin frases');
+
+// 3) Foto grande por tipo: SOLICITUD = cara de quien busca; OFERTA = profesional trabajando.
 for(const f of ['cp-solicitud-dental.webp','cp-solicitud-juridico.webp','cp-solicitud-salud.webp','cp-oferta-dental.webp','cp-oferta-juridico.webp','cp-oferta-salud.webp']){
   assert.ok(pub.includes('/assets/anuncios/'+f),'Publicaciones usa '+f);
   assert.ok(existsSync(new URL('../web/assets/anuncios/'+f,import.meta.url)),'existe el archivo '+f);
 }
-assert.ok(pub.includes('La cara de quien busca'),'pie de foto de solicitud: la cara');
-assert.ok(pub.includes('El profesional, trabajando en su sitio'),'pie de foto de oferta: profesional trabajando');
-assert.ok(!pub.includes('La foto de la persona se ve tras el pago'),'fuera el texto que escondía la cara');
-assert.ok(!pub.includes('FOTO DEL SECTOR'),'fuera la marca de foto de sector vacía');
+assert.ok(pub.includes('Un profesional trabajando en su clínica o despacho'),'alt de oferta: profesional trabajando');
+assert.ok(pub.includes('Una persona que busca un servicio'),'alt de solicitud: persona que busca');
 
-// 3) Nombre y contacto siguen protegidos; sin datos antes del pago.
-assert.ok(pub.includes('Sin nombre ni contacto hasta el pago'),'nombre y contacto protegidos');
+// 4) La marca de ejemplo va solo en el título de la sección, no dentro de cada anuncio.
+assert.ok(pub.includes('Ejemplos de anuncios'),'la sección se titula Ejemplos de anuncios');
+assert.ok(!pub.includes('class=marca')&&!pub.includes('class="marca"'),'ninguna marca dentro de la foto de cada anuncio');
+assert.ok(!pub.includes('>EJEMPLO<'),'ninguna pastilla EJEMPLO dentro de las tarjetas');
 
-// 4) Nada de chat ni escribir mensajes antes de pagar.
-assert.ok(!pub.includes('payDemo'),'fuera payDemo');
-assert.ok(!pub.includes('chatinput')&&!pub.includes('sendChat'),'fuera el chat de ejemplo');
+// 5) Un montón de anuncios ficticios completos y creíbles, hacia clientes.
+const titulos=['Busco ortodoncia','Ortodoncia para adultos y jóvenes','Quiero revisar mi alquiler','Busco una limpieza dental','Consulta sobre una herencia','Segunda opinión sobre implantes','Busco blanqueamiento dental','Consulta sobre un despido','Endodoncia sin dolor','Trámites de extranjería','Busco revisión de lunares','Busco fisioterapia para la espalda','Busco un chequeo general','Chequeo general con analítica'];
+for(const t of titulos) assert.ok(pub.includes(t),'anuncio presente: '+t);
+for(const campo of ['Ubicación','Disponibilidad','Idioma','Presencial']) assert.ok(pub.includes(campo),'campo de anuncio real: '+campo);
+assert.ok(pub.includes('Precio cerrado: 60 €')&&pub.includes('Presupuesto: 150–300 €'),'precios y presupuestos de cliente en los anuncios');
+
+// 6) Botón único «Solicitar match»; nada de chat ni mensajes antes de pagar.
+assert.ok(pub.includes('>Solicitar match</button>'),'botón Solicitar match');
+assert.ok(!pub.includes('Ver la oferta')&&!pub.includes('Ver la solicitud'),'un solo botón por anuncio');
+assert.ok(!pub.includes('payDemo')&&!pub.includes('chatinput')&&!pub.includes('sendChat'),'fuera el chat de ejemplo');
 assert.ok(!pub.includes('Escribe un mensaje'),'ningún campo de mensaje antes de pagar');
-assert.ok(pub.includes('Sin pago no hay match, ni chat, ni datos'),'el chat solo existe tras el pago');
-
-// 5) El botón se entiende: «Solicitar match» y paso de pago en custodia en llano.
-assert.ok(pub.includes('>Solicitar match</button>')||pub.includes('>Solicitar match<'),'botón Solicitar match');
-assert.ok(!pub.includes('Solicitar match (ejemplo, sin pagar)'),'fuera el texto raro del botón');
-assert.ok(!pub.includes('Ver el ejemplo (sin pagar nada)'),'fuera «ver el ejemplo sin pagar nada»');
+assert.ok(pub.includes('Antes de pagar no hay contacto ni mensajes entre vosotros'),'sin contacto antes de pagar, dicho en el paso de match');
 assert.ok(pub.includes('El paso siguiente es el pago en custodia'),'el match lleva al pago en custodia');
-assert.ok(pub.includes('pago de prueba separado, de un euro, que no se cobra'),'pago de prueba segregado dicho en llano');
-assert.ok(pub.includes('EJEMPLO'),'los ejemplos siguen etiquetados EJEMPLO');
+assert.ok(pub.includes('pago de prueba de 1 € que no se cobra'),'pago de prueba segregado dicho en llano');
 
 console.log('cp-publicaciones-solicitud-oferta OK');
