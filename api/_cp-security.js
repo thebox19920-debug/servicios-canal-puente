@@ -1264,7 +1264,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
       // revisión y demás campos que la pantalla no usa).
       all('SELECT id,email,role,approval_status,is_canary,display_name,phone,profession,business_name,legal_name,tax_id,sector,profile_data,review_note,created_at,updated_at FROM profiles ORDER BY (approval_status=\'PENDING\') DESC, coalesce(updated_at,created_at) DESC, id DESC LIMIT 501 OFFSET ?'),
       all("SELECT o.id,o.sector,o.service_title,o.public_name,o.qualifications_summary,o.city,o.fixed_fee_cents,o.description,o.status,o.paused_by,p.is_canary AS owner_canary FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id ORDER BY (o.status='PENDING_REVIEW') DESC, o.created_at DESC, o.id DESC LIMIT 501 OFFSET ?"),
-      all("SELECT r.id,r.sector,r.service_title,r.description,r.city,r.budget_cents,r.status,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id ORDER BY (r.status IN ('DRAFT','PENDING_REVIEW')) DESC, r.created_at DESC, r.id DESC LIMIT 501 OFFSET ?"),
+      all("SELECT r.id,r.sector,r.service_title,r.description,r.city,r.budget_cents,r.status,r.paused_by,p.is_canary AS owner_canary FROM service_requests r JOIN profiles p ON p.id=r.titular_id ORDER BY (r.status IN ('DRAFT','PENDING_REVIEW')) DESC, r.created_at DESC, r.id DESC LIMIT 501 OFFSET ?"),
       all(`SELECT o.id,o.service_title,o.status,o.financial_status,o.total_cents,o.is_test,
              coalesce(nullif(t.display_name,''), trim(t.first_name || ' ' || t.last_name)) AS titular_display_name,
              coalesce(nullif(s.business_name,''), nullif(s.display_name,''), trim(s.first_name || ' ' || s.last_name)) AS specialist_display_name
