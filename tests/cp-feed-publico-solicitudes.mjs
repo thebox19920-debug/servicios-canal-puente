@@ -19,15 +19,16 @@ assert.ok(!api.includes('details: r.description'), 'feed sin descripción del Ti
 assert.ok(api.includes("details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.'"), 'texto genérico antes del pago');
 assert.ok(api.includes("contactoEnTexto(r.sector + ' ' + r.service_title + ' ' + r.city)"), 'feed solicitudes con filtro de contacto');
 
-// 2b) Las reservas no piden columnas nuevas (caducidad/canario): si el cierre de
-// BD aún no se aplicó en producción, el feed no puede caer por eso (pasó el
-// 2026-12-25 06:15: 502 en vivo hasta dejar las reservas como las de ofertas).
-assert.ok(api.includes("SELECT r.id,r.sector,r.service_title,r.city,r.budget_cents,r.created_at FROM service_requests"), 'reserva BD de solicitudes sin columna de caducidad');
-assert.ok(api.includes("'id,sector,service_title,city,budget_cents,created_at,titular_id'"), 'reserva REST de solicitudes sin columna de caducidad');
-
-// 3) La reserva por la API de Supabase aplica los mismos filtros a las solicitudes.
-assert.ok(api.includes("/rest/v1/service_requests"), 'reserva REST de solicitudes');
-assert.ok(api.includes("ru.searchParams.set('share_with_verified', 'eq.true')"), 'reserva REST exige autorización del Titular');
+// 2b) Fallar cerrado (tramo 2026-12-25 10:15): las reservas que no podian
+// verificar caducidad ni canario se han eliminado. Antes podian colar anuncios
+// caducados o de cuentas canario como reales. Ahora solo sirve la consulta
+// verificada y, si falla, el feed contesta 502 sin anuncios.
+assert.ok(!api.includes('offs = todas'), 'sin reserva degradada de ofertas');
+assert.ok(!api.includes('todasR'), 'sin reserva degradada de solicitudes');
+assert.ok(!api.includes('/rest/v1/specialist_offers'), 'sin reserva REST de ofertas en el feed');
+assert.ok(!api.includes('/rest/v1/service_requests'), 'sin reserva REST de solicitudes en el feed');
+assert.ok(api.includes('Fallar cerrado'), 'politica de fallar cerrado escrita en el codigo');
+assert.ok(api.includes("AND o.expires_at>now() AND NOT p.is_canary"), 'feed ofertas: sin caducadas ni canario');
 
 // 4) Publicaciones pinta las solicitudes reales: traduce el sector guardado
 // (código interno o nombre) a Odontología/Derecho, sectores de arranque, y

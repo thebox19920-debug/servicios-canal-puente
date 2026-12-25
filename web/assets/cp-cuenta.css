@@ -40,3 +40,23 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 
 /* Contraste y letra: ayudas y estados legibles (tramo 2026-12-24) */
 .estado,.ayuda,.nota,.hint{font-size:20px!important;line-height:1.5}
+
+/* cp-letra-grande-1015 (tramo 2026-12-25 10:15): botones y etiquetas que quedaban a 13-18px, a 20px. */
+.fondos button{font-size:20px!important}
+.perfil-resumen span,.perfil-resumen li{font-size:20px!important}
+.identidad-protegida{font-size:20px!important}
+.logo small{font-size:18px!important}
+.msg .nombre{font-size:20px!important}
+.movil .noti{font-size:20px!important}
+.precio-oferta .custodia{font-size:20px!important}
+.reiniciar-match{font-size:20px!important}
+.circuito li small{font-size:20px!important}
+.ruta-paso small{font-size:20px!important}
+.circuito .circuito-nota{font-size:20px!important}
+main small{font-size:20px!important}
+.qr-pie{font-size:20px!important}
+.compatible .pic-protegida{font-size:20px!important}
+nav.menu button{font-size:21px!important}
+.mi-perfil-etiqueta{font-size:20px!important}
+.perfil-figura figcaption{font-size:20px!important}
+table{font-size:20px!important}

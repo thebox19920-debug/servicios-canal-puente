@@ -84,4 +84,15 @@ box.innerHTML='<div class="section"><small>Anuncios</small><h2>Anuncios publicad
 return '<article class="'+(a.kind==='offer'?'ofe':'sol')+'"><div class="foto"><img src="'+fotoReal(a.kind,a.sector)+'" alt="'+(a.kind==='offer'?'Un profesional trabajando en su clínica o despacho':'Una persona que busca un servicio')+'" loading="lazy"></div><div class="row"><span class="tipo '+(a.kind==='offer'?'ofe':'sol')+'">'+(a.kind==='offer'?'Oferta':'Solicitud')+'</span><span class="muted">'+esc(sectorVista(a.sector))+'</span></div><h2>'+esc(a.title)+'</h2><p class="desc">'+esc(a.details)+'</p><div class="meta">Presencial · '+esc(a.city)+' · <strong>'+(a.priceCents?esc((a.priceCents/100).toLocaleString('es-ES'))+' €':'Por concretar')+'</strong></div><a class="cta" style="display:block;text-align:center;text-decoration:none" href="/mi-cuenta.html?anuncio='+encodeURIComponent(a.id)+'&tipo='+encodeURIComponent(a.kind)+'" target="_top">Solicitar match</a></article>'}).join('')+'</div>';
 }).catch(function(){box.innerHTML='<article><h2>Anuncios reales no cargaron</h2><p>Ha habido un fallo al cargar los anuncios. Vuelve a intentarlo en un momento.</p></article>'});})();
 </script>
-<script src="/assets/cp-administracion-pendientes.js" defer></script></html>
+<script src="/assets/cp-administracion-pendientes.js" defer></script><style id="cp-letra-grande-1015">
+/* Tramo 2026-12-25 10:15: letra grande en Publicaciones. Nada principal por debajo de 19px. */
+.tipo{font-size:19px!important}
+.desc,.meta,.details,.muted{font-size:19px!important}
+.details small{font-size:19px!important}
+main small,main article small{font-size:19px!important}
+.status{font-size:19px!important}
+details.scp-crea-canal>summary span{font-size:20px!important}
+details.scp-crea-canal>div>a span:first-child{font-size:20px!important}
+details.scp-crea-canal>div>a span:last-child{font-size:20px!important}
+</style>
+</html>
