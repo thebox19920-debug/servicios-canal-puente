@@ -16,7 +16,7 @@ const leak = x => /public_name|specialist_display_name":"[^"]|titular_display_na
 // Público: feed sin identidad
 let r = await call('/api/marketplace/feed');
 check('feed público responde', r.status===200, String(r.status));
-if (r.status===200) { check('feed items es lista', Array.isArray(r.data.items)); check('feed solo ofertas, sin demandas', (r.data.items||[]).every(i=>i.kind==='offer')); check('feed sin descripcion completa', (r.data.items||[]).every(i=>!('description' in i))); check('feed sin nombres/contacto', !leak(r.data.items||[])); }
+if (r.status===200) { check('feed items es lista', Array.isArray(r.data.items)); check('feed solo aceptados: ofertas y solicitudes, sin otros tipos', (r.data.items||[]).every(i=>['offer','demand'].includes(i.kind))); check('feed sin descripcion completa', (r.data.items||[]).every(i=>!('description' in i))); check('feed sin nombres/contacto', !leak(r.data.items||[])); }
 // Panel antiguo cerrado incluso con sesión canario
 for (const [name,path,token] of [
   ['admin/dashboard cerrado','/api/portal/admin/dashboard',titular],

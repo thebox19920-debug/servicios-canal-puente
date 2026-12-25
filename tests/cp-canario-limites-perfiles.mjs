@@ -7,9 +7,9 @@ const recovery = read('api/supabase-config.js');
 const security = read('api/_cp-security.js');
 const migration = read('supabase/migrations/202612240010_canario_limites_perfiles.sql');
 
-// Canario sin falso verde: parcial sin tokens, feed solo ofertas, negativo sin sesión.
+// Canario sin falso verde: parcial sin tokens, feed solo aceptados, negativo sin sesión.
 assert(canary.includes("fail.push('canario parcial sin tokens')"), 'canario parcial debe fallar');
-assert(canary.includes("i.kind==='offer'"), 'feed solo ofertas');
+assert(canary.includes("['offer','demand'].includes(i.kind)"), 'feed solo ofertas y solicitudes aceptadas');
 assert(canary.includes('subir-documento sin sesión'), 'negativo subida sin sesión');
 assert(canary.includes('AbortSignal.timeout(15000)'), 'timeout canario');
 assert(canary.includes('espacio de prueba abre tras pago de prueba'), 'espacio tras test-pay');

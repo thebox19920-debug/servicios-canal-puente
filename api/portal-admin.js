@@ -98,6 +98,19 @@ export default async function handler(req, res) {
             const todas = (await db.prepare("SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified ORDER BY o.created_at DESC LIMIT 100").all()).results;
             offs = todas; } }
           for (const o of offs) { if (contactoEnTexto(o.sector + ' ' + o.service_title + ' ' + o.city)) continue; items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at }); }
+          // Solicitudes reales aceptadas: las que Administración publicó, con la
+          // autorización expresa del Titular para compartirlas (share_with_verified),
+          // su alta aprobada y sin caducar. Sin identidad ni descripción: la
+          // descripción completa solo se libera dentro de la cuenta, tras el pago.
+          let reqs;
+          const reqSql = extra => "SELECT r.id,r.sector,r.service_title,r.city,r.budget_cents,r.created_at,r.expires_at FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.status='PUBLISHED' AND r.share_with_verified AND p.role='TITULAR' AND p.approval_status='APPROVED' " + extra + " ORDER BY r.created_at DESC LIMIT 100";
+          try { reqs = (await db.prepare(reqSql("AND r.expires_at>now() AND NOT p.is_canary")).all()).results; }
+          catch { try { reqs = (await db.prepare(reqSql("AND r.expires_at>now()")).all()).results; }
+          catch {
+            const todasR = (await db.prepare("SELECT r.id,r.sector,r.service_title,r.city,r.budget_cents,r.created_at,r.expires_at FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.status='PUBLISHED' AND r.share_with_verified AND p.role='TITULAR' AND p.approval_status='APPROVED' ORDER BY r.created_at DESC LIMIT 100").all()).results;
+            reqs = todasR.filter(r => !r.expires_at || new Date(r.expires_at) > new Date()); } }
+          for (const r of reqs) { if (contactoEnTexto(r.sector + ' ' + r.service_title + ' ' + r.city)) continue; items.push({ id: r.id, kind: 'demand', title: r.service_title, sector: r.sector, city: r.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: r.budget_cents, createdAt: r.created_at, expiresAt: r.expires_at }); }
+          items.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
         } catch {
           // Reserva final por la API de Supabase (probada en invitaciones y
           // recuperacion): si el camino directo a la base de datos falla en
@@ -122,6 +135,26 @@ export default async function handler(req, res) {
               if (pres.ok) for (const p of await pres.json()) buenos.add(p.id);
             }
             for (const o of ofertas) { if (!buenos.has(o.specialist_id)) continue; if (contactoEnTexto(o.sector + ' ' + o.service_title + ' ' + o.city)) continue; items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at }); }
+            // Misma reserva para las solicitudes aceptadas, con los mismos filtros.
+            const ru = new URL(base + '/rest/v1/service_requests');
+            ru.searchParams.set('select', 'id,sector,service_title,city,budget_cents,created_at,expires_at,titular_id');
+            ru.searchParams.set('status', 'eq.PUBLISHED'); ru.searchParams.set('share_with_verified', 'eq.true');
+            ru.searchParams.set('order', 'created_at.desc'); ru.searchParams.set('limit', '100');
+            const rres = await fetch(ru, { headers: svc, cache: 'no-store' });
+            if (!rres.ok) throw new Error('rest requests');
+            const demandas = (await rres.json()).filter(r => !r.expires_at || new Date(r.expires_at) > new Date());
+            const tids = [...new Set(demandas.map(r => r.titular_id).filter(Boolean))];
+            const buenosT = new Set();
+            if (tids.length) {
+              const tu = new URL(base + '/rest/v1/profiles');
+              tu.searchParams.set('select', 'id,is_canary'); tu.searchParams.set('role', 'eq.TITULAR');
+              tu.searchParams.set('approval_status', 'eq.APPROVED');
+              tu.searchParams.set('id', 'in.(' + tids.join(',') + ')');
+              const tres = await fetch(tu, { headers: svc, cache: 'no-store' });
+              if (tres.ok) for (const p of await tres.json()) if (!p.is_canary) buenosT.add(p.id);
+            }
+            for (const r of demandas) { if (!buenosT.has(r.titular_id)) continue; if (contactoEnTexto(r.sector + ' ' + r.service_title + ' ' + r.city)) continue; items.push({ id: r.id, kind: 'demand', title: r.service_title, sector: r.sector, city: r.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: r.budget_cents, createdAt: r.created_at, expiresAt: r.expires_at }); }
+            items.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
           } catch { return sendWebResponse(new Response(JSON.stringify({ error: 'Publicaciones no está disponible ahora. Vuelve a intentarlo en unos minutos.' }), { status: 502, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res); }
         }
         // Una sola fuente de verdad: Supabase. La tabla antigua no sale en Publicaciones.
