@@ -60,3 +60,11 @@ nav.menu button{font-size:21px!important}
 .mi-perfil-etiqueta{font-size:20px!important}
 .perfil-figura figcaption{font-size:20px!important}
 table{font-size:20px!important}
+
+/* cp-letra-grande-1215 (tramo 2026-12-25 12:15): dentro de las tarjetas de anuncio
+   de las cuentas quedaban textos a 14-18px (.ad .trust/.muted/.end/.status/.desc/
+   .meta/.details y mensajes del chat); todo a 20px, como el resto de la cuenta. */
+.ad .trust,.ad .muted,.ad .end,.ad .status,.ad .desc,.ad .meta,.ad .details{font-size:20px!important}
+.ad .details small{font-size:20px!important}
+.compatible .confianza{font-size:20px!important}
+.msg{font-size:20px!important}

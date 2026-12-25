@@ -86,20 +86,50 @@ export default async function handler(req, res) {
       }
       if (publicFeed) {
         const db = context.env.DB, items = [];
+        // Cierre mínimo del feed (tramo 2026-12-25 12:15): la consulta verificada
+        // pide expires_at (ofertas y solicitudes) e is_canary (perfiles), que
+        // nacen de las migraciones 202612240003/0004 y del DDL de _cp-security.
+        // Ese cierre nunca se aplicó en producción y el feed no llamaba a
+        // applyCpSecurity, así que no podía autocurarse: la consulta reventaba
+        // con 42703 (columna inexistente) y el catch la tragaba sin rastro.
+        // Aquí se aplica SOLO lo que el feed necesita, de forma idempotente y
+        // una vez por instancia; cada paso va por separado y su error queda en
+        // el registro del servidor (sin datos personales) para poder diagnosticar.
+        if (!globalThis.__cpFeedCierre) {
+          globalThis.__cpFeedCierre = (async () => {
+            const pasos = [
+              `alter table public.specialist_offers add column if not exists expires_at timestamptz`,
+              `alter table public.service_requests add column if not exists expires_at timestamptz`,
+              `alter table public.profiles add column if not exists is_canary boolean not null default false`,
+              `update public.specialist_offers set published_at=coalesce(published_at,updated_at,created_at), expires_at=coalesce(expires_at,now()+interval '24 hours') where status='PUBLISHED' and expires_at is null`,
+              `update public.service_requests set published_at=coalesce(published_at,updated_at,created_at), expires_at=coalesce(expires_at,now()+interval '24 hours') where status='PUBLISHED' and expires_at is null`
+            ];
+            for (const sql of pasos) {
+              try { await db.prepare(sql).run(); }
+              catch (e) { console.error('[cp-feed] cierre no aplicado:', sql.slice(0, 60), e?.code || '', e?.message || e); }
+            }
+          })().catch(() => { globalThis.__cpFeedCierre = null; });
+        }
+        await globalThis.__cpFeedCierre;
         // Lectura pura: sin escrituras de caducidad al leer el feed.
         try {
           const feedSql = extra => "SELECT o.id,o.sector,o.service_title,o.city,o.fixed_fee_cents,o.created_at,o.expires_at FROM specialist_offers o JOIN profiles p ON p.id=o.specialist_id WHERE o.status='PUBLISHED' AND p.role='ESPECIALISTA' AND p.approval_status='APPROVED' AND p.is_verified " + extra + " ORDER BY o.created_at DESC LIMIT 100";
-          const offs = (await db.prepare(feedSql("AND o.expires_at>now() AND NOT p.is_canary")).all()).results;
+          let offs;
+          try { offs = (await db.prepare(feedSql("AND o.expires_at>now() AND NOT p.is_canary")).all()).results; }
+          catch (e) { console.error('[cp-feed] consulta de ofertas falló:', e?.code || '', e?.message || e); throw e; }
           for (const o of offs) { if (contactoEnTexto(o.sector + ' ' + o.service_title + ' ' + o.city)) continue; items.push({ id: o.id, kind: 'offer', title: o.service_title, sector: o.sector, city: o.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: o.fixed_fee_cents, createdAt: o.created_at, expiresAt: o.expires_at }); }
           // Solicitudes reales aceptadas: las que Administración publicó, con la
           // autorización expresa del Titular para compartirlas (share_with_verified),
           // su alta aprobada y sin caducar. Sin identidad ni descripción: la
           // descripción completa solo se libera dentro de la cuenta, tras el pago.
           const reqSql = extra => "SELECT r.id,r.sector,r.service_title,r.city,r.budget_cents,r.created_at,r.expires_at FROM service_requests r JOIN profiles p ON p.id=r.titular_id WHERE r.status='PUBLISHED' AND r.share_with_verified AND p.role='TITULAR' AND p.approval_status='APPROVED' " + extra + " ORDER BY r.created_at DESC LIMIT 100";
-          const reqs = (await db.prepare(reqSql("AND r.expires_at>now() AND NOT p.is_canary")).all()).results;
+          let reqs;
+          try { reqs = (await db.prepare(reqSql("AND r.expires_at>now() AND NOT p.is_canary")).all()).results; }
+          catch (e) { console.error('[cp-feed] consulta de solicitudes falló:', e?.code || '', e?.message || e); throw e; }
           for (const r of reqs) { if (contactoEnTexto(r.sector + ' ' + r.service_title + ' ' + r.city)) continue; items.push({ id: r.id, kind: 'demand', title: r.service_title, sector: r.sector, city: r.city, details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.', priceCents: r.budget_cents, createdAt: r.created_at, expiresAt: r.expires_at }); }
           items.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-        } catch {
+        } catch (e) {
+          console.error('[cp-feed] fallar cerrado:', e?.code || '', e?.message || e);
           // Fallar cerrado: si la consulta verificada (sin caducadas y sin
           // canario) no puede hacerse, el feed NO sirve anuncios de reservas
           // que no pueden verificar caducidad ni canario. Antes esas reservas

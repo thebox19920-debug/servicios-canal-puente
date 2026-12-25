@@ -54,7 +54,7 @@ const fotoSolicitud={'Odontología':'/assets/anuncios/foto-feed-sol-dental.jpg',
 const fotoOferta={'Odontología':'/assets/anuncios/foto-feed-ofe-dental.jpg','Derecho':'/assets/anuncios/foto-feed-ofe-derecho.jpg'}
 function fotoDeTipo(d){return (d.r?fotoOferta:fotoSolicitud)[d.a]||'/assets/anuncios/foto-feed-sol-dental.jpg'}
 function card(d){if(d.sofiaDemo)return '<article><div class=foto><img src="'+(d.foto||fotoDeTipo(d))+'" alt="" loading="lazy"></div><div class=row><span class="tipo '+(d.r?'ofe':'sol')+'">'+(d.r?'Oferta':'Solicitud')+'</span><span class=muted>'+esc(d.a)+'</span></div><h2>'+esc(d.title)+'</h2><p class=desc>'+esc(d.desc)+'</p><div class=details><div><small>Ubicación</small>'+esc(d.city)+'</div><div><small>Disponibilidad</small>'+esc(d.day)+' · '+esc(d.hours)+'</div><div><small>Idioma</small>'+esc(d.lang)+'</div></div><p class=meta>'+esc(d.price||'')+'</p></article>'
-return '<article class="'+(d.r?'ofe':'sol')+'" id="anuncio-'+d.id+'"><div class=foto><img src="'+(d.foto||fotoDeTipo(d))+'" alt="'+(d.r?'Un profesional trabajando en su clínica o despacho':'Una persona que busca un servicio')+'" loading="lazy"></div><div class=row><span class="tipo '+(d.r?'ofe':'sol')+'">'+(d.r?'Oferta':'Solicitud')+'</span><span class=muted>'+esc(d.a)+' · '+esc(d.service)+'</span></div><h2>'+esc(d.title)+'</h2><p class=desc>'+esc(d.desc)+'</p><div class=details><div><small>Ubicación</small>'+esc(d.city)+'</div><div><small>Disponibilidad</small>'+esc(d.day)+' · '+esc(d.hours)+'</div><div><small>Idioma</small>'+esc(d.lang)+'</div></div><p class=meta>Presencial · <strong>'+esc(d.price)+'</strong></p><button class=cta onclick="solicitarMatch('+d.id+')">Solicitar match</button></article>'}
+return '<article class="'+(d.r?'ofe':'sol')+'" id="anuncio-'+d.id+'"><div class=foto><img src="'+(d.foto||fotoDeTipo(d))+'" alt="'+(d.r?'Un profesional trabajando en su clínica o despacho':'Una persona que busca un servicio')+'" loading="lazy"></div><div class=row><span class="tipo '+(d.r?'ofe':'sol')+'">'+(d.r?'Oferta':'Solicitud')+'</span><span class=ejemplo>Ejemplo</span><span class=muted>'+esc(d.a)+' · '+esc(d.service)+'</span></div><h2>'+esc(d.title)+'</h2><p class=desc>'+esc(d.desc)+'</p><div class=details><div><small>Ubicación</small>'+esc(d.city)+'</div><div><small>Disponibilidad</small>'+esc(d.day)+' · '+esc(d.hours)+'</div><div><small>Idioma</small>'+esc(d.lang)+'</div></div><p class=meta>Presencial · <strong>'+esc(d.price)+'</strong></p><button class=cta onclick="solicitarMatch('+d.id+')">Solicitar match</button></article>'}
 function render(){
 el("logoutSofia").hidden=!data.some(x=>x.sofiaDemo&&x.privatePreview&&x.end>Date.now());
 el('filters').innerHTML=['Todos','Solicitudes','Ofertas'].map((t,i)=>'<button class="'+(filter===i?'on':'')+'" onclick="filter='+i+';render()">'+t+'</button>').join('')
@@ -94,5 +94,10 @@ main small,main article small{font-size:19px!important}
 details.scp-crea-canal>summary span{font-size:20px!important}
 details.scp-crea-canal>div>a span:first-child{font-size:20px!important}
 details.scp-crea-canal>div>a span:last-child{font-size:20px!important}
+</style>
+<style id="cp-tramo-1215">
+/* Tramo 2026-12-25 12:15: cada tarjeta de ejemplo se rotula DENTRO de la tarjeta,
+   no solo en el encabezado de la sección, para que ninguna parezca un anuncio real. */
+.ejemplo{display:inline-block;font-size:19px!important;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#063335;background:#fff4df;border:2px solid #ffda8b;border-radius:6px;padding:6px 12px}
 </style>
 </html>
