@@ -16,8 +16,8 @@ section.panel.activo{display:block}
 .grande{font-size:34px;font-weight:900}.dorado{color:#8a6508;font-weight:800}
 .btn{display:inline-block;padding:16px 24px;border-radius:999px;border:2px solid #002e2e;background:linear-gradient(135deg,#ffda8b,#e8b95a);color:#002e2e;font:800 18px Arial;cursor:pointer;text-decoration:none;margin:6px 6px 6px 0}
 .btn.granate{background:linear-gradient(135deg,#701d37,#4f1228);color:#fff9e9;border-color:#701d37}
-label{display:block;font-weight:800;margin:14px 0}input,textarea,select{display:block;width:100%;font-size:19px;padding:14px;margin-top:6px;border:2px solid #002e2e;border-radius:14px;background:#fff;color:#002e2e}
-table{width:100%;border-collapse:collapse;font-size:17px}th,td{border-bottom:1px solid #002e2e33;padding:10px;text-align:left}
+label{display:block;font-weight:800;margin:14px 0}input,textarea,select{display:block;width:100%;font-size:20px;padding:14px;margin-top:6px;border:2px solid #002e2e;border-radius:14px;background:#fff;color:#002e2e}
+table{width:100%;border-collapse:collapse;font-size:20px}th,td{border-bottom:1px solid #002e2e33;padding:10px;text-align:left}
 .chat{background:#eef6f2;border-radius:16px;padding:16px;min-height:140px}
 .chat p{margin:8px 0}.chat .yo{text-align:right;font-weight:700}
 .estrellas button{font-size:34px;background:none;border:none;cursor:pointer;color:#999;padding:2px}
@@ -34,8 +34,8 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 .ruta-paso{min-height:190px}
 .ruta-paso:hover,.ruta-paso:focus-visible{border-color:#b8860b;outline:4px solid #ffda8b;outline-offset:2px}
 .ruta-num{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#002e2e;color:#ffda8b;font-size:24px;font-weight:900}
-.ruta-paso small{font-size:17px;font-weight:600;line-height:1.4;color:#315b57}
-.ruta-estado{margin:18px 0 0;padding:16px 18px;border-radius:16px;background:#002e2e;color:#fff9e9;font-size:19px;font-weight:700}
+.ruta-paso small{font-size:20px;font-weight:600;line-height:1.4;color:#315b57}
+.ruta-estado{margin:18px 0 0;padding:16px 18px;border-radius:16px;background:#002e2e;color:#fff9e9;font-size:20px;font-weight:700}
 @media(max-width:900px){.ruta-pasos{grid-template-columns:1fr}.ruta-paso{min-height:0}.ruta-principal{padding:22px 16px}}
 
 /* Contraste y letra: ayudas y estados legibles (tramo 2026-12-24) */
@@ -45,7 +45,7 @@ footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 .fondos button{font-size:20px!important}
 .perfil-resumen span,.perfil-resumen li{font-size:20px!important}
 .identidad-protegida{font-size:20px!important}
-.logo small{font-size:18px!important}
+.logo small{font-size:20px!important}
 .msg .nombre{font-size:20px!important}
 .movil .noti{font-size:20px!important}
 .precio-oferta .custodia{font-size:20px!important}
