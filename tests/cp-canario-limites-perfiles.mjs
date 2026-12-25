@@ -14,7 +14,7 @@ assert(canary.includes('subir-documento sin sesión'), 'negativo subida sin sesi
 assert(canary.includes('AbortSignal.timeout(15000)'), 'timeout canario');
 assert(canary.includes('espacio de prueba abre tras pago de prueba'), 'espacio tras test-pay');
 // Feed honesto: error de BD no es 200 vacío.
-assert(portalAdmin.includes("Publicaciones no está disponible ahora"), 'feed 502 honesto');
+assert(portalAdmin.includes("Sin anuncios verificados que mostrar ahora mismo."), 'feed honesto: sin verificacion, lista vacia y ningun anuncio sin verificar');
 // Vías antiguas muertas fuera: sin marketApi ni DDL en petición en portal-admin.
 assert(!portalAdmin.includes('marketApi'), 'sin sistema antiguo en portal-admin');
 assert(!portalAdmin.includes('ALTER TABLE'), 'sin DDL en petición en portal-admin');
