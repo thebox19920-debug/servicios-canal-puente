@@ -19,6 +19,12 @@ assert.ok(!api.includes('details: r.description'), 'feed sin descripción del Ti
 assert.ok(api.includes("details: 'Descripción completa dentro de tu cuenta, con identidad protegida hasta el pago.'"), 'texto genérico antes del pago');
 assert.ok(api.includes("contactoEnTexto(r.sector + ' ' + r.service_title + ' ' + r.city)"), 'feed solicitudes con filtro de contacto');
 
+// 2b) Las reservas no piden columnas nuevas (caducidad/canario): si el cierre de
+// BD aún no se aplicó en producción, el feed no puede caer por eso (pasó el
+// 2026-12-25 06:15: 502 en vivo hasta dejar las reservas como las de ofertas).
+assert.ok(api.includes("SELECT r.id,r.sector,r.service_title,r.city,r.budget_cents,r.created_at FROM service_requests"), 'reserva BD de solicitudes sin columna de caducidad');
+assert.ok(api.includes("'id,sector,service_title,city,budget_cents,created_at,titular_id'"), 'reserva REST de solicitudes sin columna de caducidad');
+
 // 3) La reserva por la API de Supabase aplica los mismos filtros a las solicitudes.
 assert.ok(api.includes("/rest/v1/service_requests"), 'reserva REST de solicitudes');
 assert.ok(api.includes("ru.searchParams.set('share_with_verified', 'eq.true')"), 'reserva REST exige autorización del Titular');
