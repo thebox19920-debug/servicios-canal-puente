@@ -28,6 +28,7 @@ assert.ok(!api.includes('todasR'), 'sin reserva degradada de solicitudes');
 assert.ok(!api.includes('/rest/v1/specialist_offers'), 'sin reserva REST de ofertas en el feed');
 assert.ok(!api.includes('/rest/v1/service_requests'), 'sin reserva REST de solicitudes en el feed');
 assert.ok(api.includes('Fallar cerrado'), 'politica de fallar cerrado escrita en el codigo');
+assert.ok(api.includes('Sin anuncios verificados que mostrar ahora mismo.'), 'si la verificada falla, lista vacia y ningun anuncio sin verificar');
 assert.ok(api.includes("AND o.expires_at>now() AND NOT p.is_canary"), 'feed ofertas: sin caducadas ni canario');
 
 // 4) Publicaciones pinta las solicitudes reales: traduce el sector guardado

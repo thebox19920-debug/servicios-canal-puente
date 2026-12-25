@@ -103,8 +103,12 @@ export default async function handler(req, res) {
           // Fallar cerrado: si la consulta verificada (sin caducadas y sin
           // canario) no puede hacerse, el feed NO sirve anuncios de reservas
           // que no pueden verificar caducidad ni canario. Antes esas reservas
-          // podian colar anuncios caducados o de cuentas canario como reales.
-          return sendWebResponse(new Response(JSON.stringify({ error: 'Publicaciones no está disponible ahora. Vuelve a intentarlo en unos minutos.' }), { status: 502, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
+          // podian colar anuncios caducados o de cuentas canario como reales,
+          // y de hecho en produccion el feed contestaba 200 gracias a ellas.
+          // Se descarta tambien cualquier anuncio parcial ya juntado y se
+          // contesta 200 con la lista vacia: Publicaciones muestra solo los
+          // ejemplos, sin anunciar nada no verificado como real.
+          return sendWebResponse(new Response(JSON.stringify({ items: [], visibility: 'Sin anuncios verificados que mostrar ahora mismo.' }), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
         }
         // Una sola fuente de verdad: Supabase. La tabla antigua no sale en Publicaciones.
         return sendWebResponse(new Response(JSON.stringify({ items, visibility: 'Solo anuncios aceptados en Administración Canal Puente.' }), {
