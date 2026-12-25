@@ -28,7 +28,7 @@ assert.ok(api.includes("items: [], visibility: 'Sin anuncios verificados que mos
 // no solo el encabezado de la sección.
 assert.ok(pub.includes('<span class=ejemplo>Ejemplo</span>'), 'rótulo Ejemplo dentro de la tarjeta');
 assert.ok(pub.includes('id="cp-tramo-1215"'), 'estilo del rótulo Ejemplo presente');
-assert.ok(pub.includes('.ejemplo{display:inline-block;font-size:19px!important'), 'rótulo Ejemplo a 19px');
+assert.ok(pub.includes('.ejemplo{display:inline-block;font-size:20px!important'), 'rótulo Ejemplo a 20px');
 
 // 4) Cuentas: textos de las tarjetas de anuncio que quedaban a 14-18px, a 20px.
 assert.ok(cuentaCss.includes('cp-letra-grande-1215'), 'bloque de letra 1215 en cp-cuenta.css');
