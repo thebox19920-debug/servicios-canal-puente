@@ -133,7 +133,8 @@ const especialista = { id: ESP, role: 'ESPECIALISTA', approval_status: 'APPROVED
   const req = (id, title) => ({ id, sector: 'sanidad', service_title: title, city: 'Barcelona', urgency: 'UNDER_24H', time_window: 'flexible', budget_cents: 9000, status: 'PUBLISHED', created_at: future, expires_at: future });
   const db = fakeDb({ me: espSanidad, offerSectors: [{ sector: 'sanidad' }], requests: [
     req('77777777-7777-4777-8777-777777777777', 'Necesito limpieza dental'),
-    req('88888888-8888-4888-8888-888888888888', 'Llámame al 612345678')] });
+    req('88888888-8888-4888-8888-888888888888', 'Llámame al 612345678'),
+    { ...req('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Necesito un abogado'), sector: 'derecho' }] });
   const r = await cpSafeRoute(ctx(db, ESP), 'safe-requests', async () => true);
   assert.equal(r.status, 200);
   const j = await r.json();
@@ -144,7 +145,11 @@ const especialista = { id: ESP, role: 'ESPECIALISTA', approval_status: 'APPROVED
   assert.equal(r2.status, 403);
   r2 = await cpSafeRoute(ctx(fakeDb({ me: { ...especialista, is_verified: false } }), ESP), 'safe-requests', async () => true);
   assert.equal(r2.status, 403);
-  console.log('OK safe-requests: descripción retenida, fuga filtrada, 403 a Titular y a no verificado');
+  // Sin sector propio ni ofertas publicadas: no recibe ninguna demanda.
+  const r3 = await cpSafeRoute(ctx(fakeDb({ me: especialista, requests: [req('77777777-7777-4777-8777-777777777777', 'Necesito limpieza dental')] }), ESP), 'safe-requests', async () => true);
+  assert.equal(r3.status, 200);
+  assert.deepEqual((await r3.json()).items, []);
+  console.log('OK safe-requests: descripción retenida, fuga filtrada, solo su sector, 403 a Titular y a no verificado');
 }
 // 9) application-resubmit: REJECTED -> PENDING en un solo batch, reutiliza el
 //    anuncio existente sin duplicar; APPROVED -> 409; caducidad pasada -> 400.

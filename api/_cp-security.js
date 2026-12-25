@@ -800,8 +800,7 @@ export async function cpSafeRoute(context, marketPath, adminUnlocked) {
         ORDER BY r.created_at DESC LIMIT 200`).bind(!!me.is_canary).all()).results;
     const mySectors=new Set([me.sector, me.profile_data?.sector, me.profile_data?.area].filter(Boolean).map(x=>String(x).toLowerCase()));
     try{const offs=(await db.prepare("SELECT DISTINCT sector FROM specialist_offers WHERE specialist_id=? AND status='PUBLISHED'").bind(me.id).all()).results;for(const o of offs)if(o.sector)mySectors.add(String(o.sector).toLowerCase())}catch{}
-    void mySectors;
-    return json(200, { items: rows.filter(r => !contactLeak([r.sector,r.service_title,r.city,r.time_window].join(' '))).map(r => ({ ...r,
+    return json(200, { items: rows.filter(r => mySectors.has(String(r.sector || '').toLowerCase()) && !contactLeak([r.sector,r.service_title,r.city,r.time_window].join(' '))).map(r => ({ ...r,
       description: 'Resumen antes del pago: la descripción completa del Titular solo se libera dentro del expediente, tras crear la solicitud de match y confirmarse el pago. Identidad protegida hasta el pago.' })) });
   }
   if (marketPath === 'my-orders') {
