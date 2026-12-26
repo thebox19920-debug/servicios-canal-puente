@@ -23,7 +23,7 @@ assert.doesNotMatch(doc.contract, /LEXPUENTE|comisión de gestión|12345678Z/);
 assert.ok(ctx.window.lexpuenteDocumentExport.bytes(doc).length > 1000);
 // Alta directa: pendiente sin comprobar; confirmación servidor exige archivos
 const api = read('api/portal-admin.js');
-assert.match(api, /approval_status: 'PENDING', is_verified: false/);
+assert.match(api, /approval_status: 'APPROVED', is_verified: false/); // Alta directa de la administradora: nace aprobada, sin comprobar (decisión de Aina 2026-12-26)
 assert.match(api, /direct-especialista\/confirmar-documentos/);
 assert.match(api, /specialist_documents/);
 assert.match(api, /storage\/v1\/object\/list\/scp-specialist-documents/);
