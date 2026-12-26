@@ -34,6 +34,8 @@
 .ad[data-estado="desactivado"] .acciones .btn{opacity:.85;filter:saturate(.45)}
 .ad[data-estado="desactivado"] .acciones [data-alternar]{opacity:1;filter:none;background:linear-gradient(135deg,#ffda8b,#e8b95a);color:#002e2e;border:3px solid #fff9e9;font-weight:900;box-shadow:0 6px 18px #00000055}
 .chatbox{background:#032228;border:1px solid #5a968f;border-radius:22px;padding:18px}
+.candado-chat{border:3px dashed #701d37;border-radius:22px;background:#fff3f5;color:#032228;padding:20px 22px;margin:14px 0;font-size:20px;line-height:1.5}
+.chat-cerrado{filter:blur(5px) grayscale(.7);opacity:.55;pointer-events:none;user-select:none}
 .chatbox .quien{display:flex;align-items:center;gap:14px;border-bottom:1px solid #72afa74a;padding-bottom:14px;margin-bottom:14px;color:#fff9e9}
 .chatbox .quien .pic{width:72px;height:72px;border-radius:50%;outline:2px solid #ffda8b;outline-offset:2px;background-size:cover;background-position:center;flex:none}
 .msg{max-width:94%;font-size:20px;line-height:1.45}
@@ -508,6 +510,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <section class="panel" id="espacio"><h2><span class="seccion-num">3</span>Espacio compartido</h2>
 <p>Privado entre tú y tu especialista. <strong>Este espacio solo existe después de pagar en custodia y activar el match, y solo mientras el anuncio de ese match esté activado:</strong> antes del pago no aparece ni hay chat, y si desactivas ese anuncio, o todos tus anuncios, se desactiva automáticamente. Dentro: chat, citas, documentos y presupuesto cerrado antes de empezar.</p>
 <h3>Chat Canal Puente</h3>
+<div class="candado-chat" id="candado-chat"><strong>🔒 Bloqueado · Chat cerrado.</strong> El chat solo existe dentro del espacio compartido, después de pagar en custodia y activar tu match. Antes del pago no hay chat: ni mensajes, ni escribir, ni datos de contacto.</div>
+<div id="chat-zona" class="chat-cerrado" aria-hidden="true">
 <div class="chatbox">
 <div class="quien"><div class="pic" style="background-image:url(/assets/cuentas/foto-especialista-chat.jpg);background-size:cover;background-position:center"></div>
 <div><strong style="font-size:21px">tu especialista de ejemplo</strong><br><span style="color:#b4d2ce">Tu especialista · Dentista de implantes · Puente Dental</span><br><span style="color:#91efca;font-weight:700">● Ya hicisteis match</span></div></div>
@@ -520,6 +524,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <button class="btn" type="submit">Enviar mensaje a tu especialista de ejemplo</button></form>
 <p class="aviso-chat oculto" id="aviso-chat" role="alert" aria-live="assertive"></p>
 <p style="color:#b4d2ce;font-size:20px">🛡️ Chat vigilado por Canal Puente: por tu seguridad no compartas teléfonos, correos ni WhatsApp. Todo queda dentro, con tu garantía.</p>
+</div>
 </div>
 
 <h3>Tu cita</h3>
@@ -919,6 +924,12 @@ function sincronizarEspacioCompartido(solicitudes){
       x.setAttribute('aria-pressed',x.dataset.panel==='anuncios'?'true':'false');
     });
   }
+  // Chat solo tras el pago: sin match pagado y activado, la zona del chat
+  // queda bloqueada e invisible y manda el candado, como en la cuenta
+  // Especialista de ejemplo. Antes del pago no hay chat accesible.
+  var zona=document.getElementById('chat-zona'),candado=document.getElementById('candado-chat');
+  if(zona){zona.classList.toggle('chat-cerrado',!activo);zona.setAttribute('aria-hidden',activo?'false':'true');}
+  if(candado)candado.style.display=activo?'none':'';
   return activo;
 }
 function pintarCircuito(){
