@@ -280,6 +280,10 @@ export default async function handler(req, res) {
       if (!s('businessName', 160) || !s('sector', 60)) return deny(400, 'Escribe el negocio y el área de actividad del Especialista.');
       if (input?.identityNumber || input?.founderIdentity || input?.documentoId || input?.dni) return deny(400, 'No envíes el número de identidad completo: solo tipo y terminación.');
       if (input?.documentsConfirmed !== true) return deny(400, 'Confirma que has revisado identidad, acreditaciones, seguro y contrato antes del alta.');
+      // Casilla «He revisado sus documentos» (decisión de Aina, 2026-12-26): solo puede
+      // valer en esta ruta, que ya exige administradora autenticada y puerta desbloqueada.
+      // Marcada: la cuenta nace aprobada Y comprobada por ella. Sin marcar: aprobada sin comprobar.
+      const documentsReviewed = input?.documentsReviewed === true;
       // Documentos y colegiación también en servidor, no solo en el navegador.
       const docKinds = Array.isArray(input?.documentKinds) ? input.documentKinds.map(x => String(x)) : [];
       const docPermitidos = ['identity','qualification','authorization','insurance','license','business','contract','catalogue'];
@@ -317,7 +321,11 @@ export default async function handler(req, res) {
         if (!/already|exists|registered/i.test(msg)) return deny(502, 'No se pudo enviar la invitación. Revisa el correo y vuelve a intentarlo.');
       }
       // Fuente única: profiles. Número de identidad nunca en texto plano: solo tipo y terminación.
-      const profileData = { altaDirecta: true, identidadEstado: 'pendiente_comprobar_archivos_en_servidor', atestacionFundadora: 'Alta directa de la administradora: la cuenta nace aprobada; no se marca comprobado hasta verificar los archivos en el servidor. Proveedor profesional de identidad todavía no conectado.',
+      const profileData = { altaDirecta: true, documentosRevisadosAdministradora: documentsReviewed,
+        identidadEstado: documentsReviewed ? 'comprobado_por_la_administradora_al_crear' : 'pendiente_comprobar_archivos_en_servidor',
+        atestacionFundadora: documentsReviewed
+          ? 'Alta directa de la administradora con la casilla «He revisado sus documentos» marcada: la cuenta nace aprobada y comprobada por ella. Proveedor profesional de identidad todavía no conectado.'
+          : 'Alta directa de la administradora: la cuenta nace aprobada; no se marca comprobado hasta verificar los archivos en el servidor. Proveedor profesional de identidad todavía no conectado.',
         identityType: s('identityType', 40), identityLast4: s('identityLast4', 4),
         businessName: s('businessName', 160), businessLegalName: s('businessLegalName', 160),
         businessActivity: s('businessActivity', 160), sector: s('sector', 60),
@@ -328,7 +336,7 @@ export default async function handler(req, res) {
       patchUrl.searchParams.set('role', 'eq.ESPECIALISTA');
       const patch = await fetch(patchUrl, {
         method: 'PATCH', headers: { ...serviceHeaders, Prefer: 'return=representation' }, cache: 'no-store',
-        body: JSON.stringify({ role: 'ESPECIALISTA', approval_status: 'APPROVED', is_verified: false,
+        body: JSON.stringify({ role: 'ESPECIALISTA', approval_status: 'APPROVED', is_verified: documentsReviewed,
           display_name: name, phone, address: s('address', 300), profession: s('profession', 120),
           college: s('college', 120), college_number: s('collegeNumber', 60),
           registration_required: input?.registrationRequired === true,
@@ -341,8 +349,10 @@ export default async function handler(req, res) {
       const rows = patch.ok ? await patch.json().catch(() => []) : [];
       if (!patch.ok || !rows.length) return deny(502, 'La invitación salió, pero no se pudo dejar la ficha aprobada. Revisa Solicitudes.');
       return sendWebResponse(new Response(JSON.stringify({
-        ok: true, invited, profileId: rows[0].id, pendingDocuments: true,
-        message: name + ' queda APROBADO por tu alta directa: la cuenta nace aprobada porque la creas tú. Su identidad no se marca comprobada hasta verificar sus archivos en el servidor.'
+        ok: true, invited, profileId: rows[0].id, pendingDocuments: !documentsReviewed,
+        message: documentsReviewed
+          ? name + ' queda APROBADO y COMPROBADO por tu alta directa: marcaste «He revisado sus documentos» y la cuenta nace comprobada por ti.'
+          : name + ' queda APROBADO por tu alta directa: la cuenta nace aprobada porque la creas tú. Su identidad no se marca comprobada hasta verificar sus archivos en el servidor.'
       }), { status: 201, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }), res);
     }
 
