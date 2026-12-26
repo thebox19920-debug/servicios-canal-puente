@@ -30,7 +30,7 @@ assert.match(api, /storage\/v1\/object\/list\/scp-specialist-documents/);
 assert.match(api, /Faltan archivos comprobados en servidor/);
 const portal = read('web/assets/lexpuente-portal.js');
 assert.match(portal, /confirmar-documentos/);
-assert.match(portal, /No está aprobado ni comprobado/);
+assert.match(portal, /Cuenta aprobada por tu alta directa/); // Textos del alta directa coherentes con el servidor (decisión de Aina 2026-12-26)
 // profile_data DNI no reintroducible + security/apply solo admin
 const sec = read('api/_cp-security.js');
 assert.match(sec, /profiles_cp_strip_identity/);
