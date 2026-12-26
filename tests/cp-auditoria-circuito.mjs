@@ -55,9 +55,10 @@ assert.ok(!sec.includes('r.time_window,r.description,r.budget_cents'));
 // 10) Feed publico sin escrituras
 const feed = portal.split('publicFeed')[1] || '';
 assert.ok(!feed.includes("UPDATE service_requests SET status='PAUSED'"), 'feed sin escrituras');
-// Extras: checkout 410, alta titular PENDIENTE, test-pay solo =on, sin fallback de correos
+// Extras: checkout 410, alta directa de administradora APROBADA (decisión de Aina 2026-12-26; el registro desde la página sigue PENDIENTE por defecto en el esquema), test-pay solo =on, sin fallback de correos
 assert.ok(read('api/checkout/resolve.js').includes('410'));
-assert.ok(portal.includes("approval_status: 'PENDING'"));
+assert.ok(portal.includes("approval_status: 'APPROVED'"));
+assert.ok(read('supabase/schema.sql').includes("default 'PENDING'"));
 assert.ok(sec.includes("CP_TEST_PAYMENTS !== 'on'"));
 assert.ok(!read('api/supabase-config.js').includes("||'thebox"));
 console.log('cp-auditoria-circuito OK');

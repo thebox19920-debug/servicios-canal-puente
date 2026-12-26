@@ -251,21 +251,21 @@ export default async function handler(req, res) {
         const msg = String(detail.msg || detail.message || detail.error_description || '');
         if (!/already|exists|registered/i.test(msg)) return deny(502, 'No se pudo enviar la invitación. Revisa el correo y vuelve a intentarlo.');
       }
-      // Su cuenta nace PENDIENTE de revisión: el alta directa no salta la comprobación de documentos en Solicitudes.
+      // Alta directa de la administradora: la cuenta nace APROBADA, porque la crea ella misma. La identidad sigue sin marcarse comprobada hasta revisar los documentos.
       const patchUrl = new URL(context.config.url + '/rest/v1/profiles');
       patchUrl.searchParams.set('email', 'eq.' + email);
       patchUrl.searchParams.set('role', 'eq.TITULAR');
       const patch = await fetch(patchUrl, {
         method: 'PATCH', headers: { ...serviceHeaders, Prefer: 'return=representation' }, cache: 'no-store',
-        body: JSON.stringify({ role: 'TITULAR', approval_status: 'PENDING', display_name: name, first_name: extra.firstName, last_name: extra.lastName, phone, contact_preference: extra.contactPreference, address: extra.address, profile_data: { ciudad: city, altaDirecta: true, ...extra } })
+        body: JSON.stringify({ role: 'TITULAR', approval_status: 'APPROVED', display_name: name, first_name: extra.firstName, last_name: extra.lastName, phone, contact_preference: extra.contactPreference, address: extra.address, profile_data: { ciudad: city, altaDirecta: true, ...extra } })
       });
       const rows = patch.ok ? await patch.json().catch(() => []) : [];
-      if (!patch.ok || !rows.length) return deny(502, 'La invitación salió, pero no se pudo dejar la cuenta pendiente en Solicitudes. Revisa Solicitudes.');
+      if (!patch.ok || !rows.length) return deny(502, 'La invitación salió, pero no se pudo dejar la cuenta aprobada. Revisa Solicitudes.');
       return sendWebResponse(new Response(JSON.stringify({
         ok: true, invited,
         message: invited
-          ? name + ' queda dado de alta como Titular PENDIENTE de tu revisión en Solicitudes. Le ha llegado un correo para poner su contraseña.'
-          : name + ' ya tenía cuenta: queda como Titular PENDIENTE de tu revisión en Solicitudes.'
+          ? name + ' queda dado de alta como Titular APROBADO: el alta directa la haces tú y nace aprobada. Le ha llegado un correo para poner su contraseña.'
+          : name + ' ya tenía cuenta: queda como Titular APROBADO por tu alta directa.'
       }), { status: 201, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }), res);
     }
     if (path === 'admin/direct-especialista' && req.method === 'POST') {
@@ -317,7 +317,7 @@ export default async function handler(req, res) {
         if (!/already|exists|registered/i.test(msg)) return deny(502, 'No se pudo enviar la invitación. Revisa el correo y vuelve a intentarlo.');
       }
       // Fuente única: profiles. Número de identidad nunca en texto plano: solo tipo y terminación.
-      const profileData = { altaDirecta: true, identidadEstado: 'pendiente_comprobar_archivos_en_servidor', atestacionFundadora: 'Alta directa pendiente: no se marca comprobado hasta verificar los archivos en el servidor. Proveedor profesional de identidad todavía no conectado.',
+      const profileData = { altaDirecta: true, identidadEstado: 'pendiente_comprobar_archivos_en_servidor', atestacionFundadora: 'Alta directa de la administradora: la cuenta nace aprobada; no se marca comprobado hasta verificar los archivos en el servidor. Proveedor profesional de identidad todavía no conectado.',
         identityType: s('identityType', 40), identityLast4: s('identityLast4', 4),
         businessName: s('businessName', 160), businessLegalName: s('businessLegalName', 160),
         businessActivity: s('businessActivity', 160), sector: s('sector', 60),
@@ -328,7 +328,7 @@ export default async function handler(req, res) {
       patchUrl.searchParams.set('role', 'eq.ESPECIALISTA');
       const patch = await fetch(patchUrl, {
         method: 'PATCH', headers: { ...serviceHeaders, Prefer: 'return=representation' }, cache: 'no-store',
-        body: JSON.stringify({ role: 'ESPECIALISTA', approval_status: 'PENDING', is_verified: false,
+        body: JSON.stringify({ role: 'ESPECIALISTA', approval_status: 'APPROVED', is_verified: false,
           display_name: name, phone, address: s('address', 300), profession: s('profession', 120),
           college: s('college', 120), college_number: s('collegeNumber', 60),
           registration_required: input?.registrationRequired === true,
@@ -339,10 +339,10 @@ export default async function handler(req, res) {
           profile_data: profileData })
       });
       const rows = patch.ok ? await patch.json().catch(() => []) : [];
-      if (!patch.ok || !rows.length) return deny(502, 'La invitación salió, pero no se pudo dejar la ficha pendiente de comprobar archivos. Revisa Solicitudes.');
+      if (!patch.ok || !rows.length) return deny(502, 'La invitación salió, pero no se pudo dejar la ficha aprobada. Revisa Solicitudes.');
       return sendWebResponse(new Response(JSON.stringify({
         ok: true, invited, profileId: rows[0].id, pendingDocuments: true,
-        message: name + ' queda pendiente en Solicitudes: no está aprobado ni comprobado hasta verificar sus archivos en el servidor.'
+        message: name + ' queda APROBADO por tu alta directa: la cuenta nace aprobada porque la creas tú. Su identidad no se marca comprobada hasta verificar sus archivos en el servidor.'
       }), { status: 201, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }), res);
     }
 
@@ -364,22 +364,24 @@ export default async function handler(req, res) {
       { const limited = await adminLimit(`direct-doc:${context.user.id}:${profileId}`, 30) || await adminLimit(`direct-doc-user:${context.user.id}`, 200); if (limited) return limited; }
       const serviceHeaders = { apikey: context.config.service, 'Content-Type': 'application/json' };
       if (!context.config.service.startsWith('sb_secret_')) serviceHeaders.Authorization = 'Bearer ' + context.config.service;
-      const prof = await fetch(context.config.url + '/rest/v1/profiles?id=eq.' + profileId + '&select=role,approval_status', { cache: 'no-store', headers: serviceHeaders });
+      const prof = await fetch(context.config.url + '/rest/v1/profiles?id=eq.' + profileId + '&select=role,approval_status,is_verified', { cache: 'no-store', headers: serviceHeaders });
       const profRows = prof.ok ? await prof.json().catch(() => []) : [];
-      if (!profRows.length || profRows[0].role !== 'ESPECIALISTA' || profRows[0].approval_status !== 'PENDING') return deny(409, 'Solo se archivan documentos en una ficha de Especialista pendiente de alta. Una ficha aprobada no se sobrescribe: vuelve a revisión.');
+      // Alta directa: la cuenta nace APROBADA pero sin comprobar; sus documentos se archivan mientras siga sin comprobar. Una ficha ya comprobada no se sobrescribe.
+      const archivable = profRows.length && profRows[0].role === 'ESPECIALISTA' && !profRows[0].is_verified && (profRows[0].approval_status === 'PENDING' || profRows[0].approval_status === 'APPROVED');
+      if (!archivable) return deny(409, 'Solo se archivan documentos en una ficha de Especialista de alta directa todavía sin comprobar. Una ficha ya comprobada no se sobrescribe: vuelve a revisión.');
       const objectPath = profileId + '/' + kind + '.pdf';
       const up = await fetch(context.config.url + '/storage/v1/object/scp-specialist-documents/' + objectPath, {
         method: 'POST', cache: 'no-store',
         headers: { ...serviceHeaders, 'Content-Type': 'application/pdf', 'x-upsert': 'true' }, body: bytes
       });
-      if (!up.ok) return deny(502, 'No se pudo archivar el documento en el servidor. La ficha sigue pendiente.');
+      if (!up.ok) return deny(502, 'No se pudo archivar el documento en el servidor. La ficha sigue sin comprobar.');
       const ins = await fetch(context.config.url + '/rest/v1/specialist_documents?on_conflict=specialist_id,document_kind', {
         method: 'POST', cache: 'no-store',
         headers: { ...serviceHeaders, Prefer: 'resolution=merge-duplicates,return=minimal' },
         body: JSON.stringify({ specialist_id: profileId, document_kind: kind, object_path: objectPath,
           file_name: String(input?.fileName || kind + '.pdf').slice(0, 160), mime_type: 'application/pdf', size_bytes: bytes.length })
       });
-      if (!ins.ok) return deny(502, 'Archivo subido pero no registrado: la ficha sigue pendiente, sin aprobar.');
+      if (!ins.ok) return deny(502, 'Archivo subido pero no registrado: la ficha sigue sin comprobar.');
       return sendWebResponse(new Response(JSON.stringify({ ok: true, kind }), { status: 201, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
     }
     if (path === 'admin/direct-especialista/confirmar-documentos' && req.method === 'POST') {
@@ -400,7 +402,7 @@ export default async function handler(req, res) {
       const prof = profRes.ok ? (await profRes.json().catch(() => []))[0] : null;
       if (!prof || prof.role !== 'ESPECIALISTA') return deny(404, 'Esa ficha de Especialista no existe.');
       if (prof.approval_status === 'APPROVED' && prof.is_verified) return sendWebResponse(new Response(JSON.stringify({ ok: true, already: true, message: 'Ya estaba aprobado tras comprobar archivos en servidor.' }), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), res);
-      if (prof.approval_status !== 'PENDING') return deny(409, 'La ficha no está pendiente: decídela en Solicitudes o Personas, no por esta vía.');
+      if (prof.approval_status !== 'PENDING' && !(prof.approval_status === 'APPROVED' && !prof.is_verified)) return deny(409, 'La ficha no está en el circuito de alta directa sin comprobar: decídela en Solicitudes o Personas, no por esta vía.');
       const required = ['identity','qualification','authorization','insurance','contract','catalogue'];
       if (prof.requires_license) required.push('license');
       const docsUrl = new URL(context.config.url + '/rest/v1/specialist_documents');
@@ -420,10 +422,10 @@ export default async function handler(req, res) {
         const row = docs.find(d => d.document_kind === kind);
         return !row || row.object_path !== profileId + '/' + kind + '.pdf' || !(row.size_bytes > 0) || !objectNames.has(kind + '.pdf');
       });
-      if (missing.length) return deny(409, 'Faltan archivos comprobados en servidor (' + missing.join(', ') + '): la ficha sigue pendiente, sin aprobar ni marcar comprobada.');
+      if (missing.length) return deny(409, 'Faltan archivos comprobados en servidor (' + missing.join(', ') + '): la ficha sigue sin marcar comprobada.');
       const patchUrl = new URL(context.config.url + '/rest/v1/profiles');
       patchUrl.searchParams.set('id', 'eq.' + profileId);
-      patchUrl.searchParams.set('approval_status', 'eq.PENDING');
+      patchUrl.searchParams.set('approval_status', 'eq.' + prof.approval_status);
       const profileData = { ...(prof.profile_data || {}), identidadEstado: 'archivos_comprobados_en_servidor', documentosComprobadosServidor: true,
         atestacionFundadora: 'Archivos comprobados en servidor tras alta directa; proveedor profesional de identidad todavía no conectado.' };
       delete profileData.identityNumber; delete profileData.cpDocumentoId; delete profileData.documentoId;
