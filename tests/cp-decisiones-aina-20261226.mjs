@@ -13,7 +13,7 @@ assert(!titular.includes("approval_status: 'PENDING'"), 'alta directa Titular ya
 assert(titular.includes('Titular APROBADO'), 'mensaje de alta Titular dice la verdad');
 const esp = api.split("path === 'admin/direct-especialista' &&")[1].split("path === 'admin/direct-especialista/subir-documento'")[0];
 assert(esp.includes("approval_status: 'APPROVED'"), 'alta directa Especialista nace APROBADA');
-assert(esp.includes('is_verified: false'), 'Especialista nace aprobado pero SIN comprobar');
+assert(esp.includes('is_verified: documentsReviewed'), 'Especialista: comprobado solo si la administradora marca la casilla');
 // Archivar y confirmar documentos sigue funcionando sobre la ficha aprobada sin comprobar.
 const subir = api.split("path === 'admin/direct-especialista/subir-documento'")[1].split("path === 'admin/direct-especialista/confirmar-documentos'")[0];
 assert(subir.includes('is_verified') && subir.includes("approval_status === 'APPROVED'"), 'subir-documento acepta la ficha aprobada sin comprobar');
@@ -42,5 +42,21 @@ assert(espHtml.includes('id="candado-chat"'), 'la cuenta Especialista de ejemplo
 const adm = read('web/administracion.html');
 assert(!adm.includes('solo actualiza el contador'), 'fuera la nota desactualizada');
 assert(adm.includes('vuelve a cargar todo al momento'), 'la nota nueva describe la carga completa');
+
+// 4) Casilla «He revisado sus documentos» en el alta directa de Especialista
+//    (decision de Aina, 2026-12-26): marcada = APPROVED + comprobado por ella;
+//    sin marcar = APPROVED + sin comprobar, como quedo por la manana.
+assert(esp.includes("input?.documentsReviewed === true"), 'el servidor lee la casilla del cuerpo de la peticion');
+assert(esp.includes('is_verified: documentsReviewed'), 'is_verified nace de la casilla, nunca fijo a mano');
+assert(esp.includes('pendingDocuments: !documentsReviewed'), 'la respuesta refleja si quedan documentos pendientes');
+assert(esp.includes('APROBADO y COMPROBADO por tu alta directa'), 'mensaje con casilla: aprobado y comprobado');
+assert(esp.includes('documentosRevisadosAdministradora: documentsReviewed'), 'la ficha guarda si ella marco la casilla');
+assert(adm.includes('name="documentsReviewed"'), 'la casilla existe en el formulario de Especialista');
+assert(adm.includes('He revisado sus documentos'), 'la casilla se lee en llano: He revisado sus documentos');
+assert(adm.includes('pendiente de tu revisión de documentos'), 'el formulario explica que sin casilla queda pendiente de su revision');
+const titForm = adm.split('id="cp-alta-titular"')[1].split('</form>')[0];
+assert(!titForm.includes('documentsReviewed'), 'el alta de Cliente NO lleva la casilla ni cambia');
+assert(portal.includes('documentsReviewed'), 'el cliente envia la casilla en el alta directa');
+assert(portal.includes('yaComprobado'), 'el cliente no pide confirmar archivos si ella ya comprobo al crear');
 
 console.log('cp-decisiones-aina-20261226 ok');
