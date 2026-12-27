@@ -243,6 +243,10 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .foto-pista{font-size:20px;color:#ffda8b;margin:10px auto 0}
 .cuenta-tipo-marca{font-size:20px;letter-spacing:2.5px;color:#ffda8b;margin:0}
 .cuenta-tipo{font-size:37px;font-weight:800;color:#fff9e9;margin:2px 0 18px}
+.idioma-fila{margin:0 0 16px}
+.idioma-cuenta{font-size:21px;font-weight:700;color:#fff9e9;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.idioma-cuenta select{font-size:21px;padding:12px 14px;border-radius:11px;border:2px solid #ffda8b;background:#123c39;color:#ffda8b;min-height:56px}
+.idioma-nota{font-size:20px;color:#ffda8b;margin:8px 0 0}
 .actualizar-pagina{display:inline-block;font-size:21px;font-weight:700;color:#ffda8b;background:transparent;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-bottom:22px}
 .actualizar-pagina:hover,.actualizar-pagina:focus{background:#ffda8b;color:#002e2e}
 .tarjetas{max-width:860px;margin:48px auto 0;padding:0 16px;text-align:left}
@@ -350,16 +354,19 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <main>
 <section class="perfil-abierto" aria-label="Mi foto y mis datos">
 <p class="cuenta-tipo-marca">CANAL PUENTE</p>
-<p class="cuenta-tipo">Cuenta Cliente</p>
-<button type="button" class="actualizar-pagina" onclick="location.replace(location.pathname+'?v='+Date.now())">⟳ Actualizar</button>
-<a class="actualizar-pagina" href="/" style="text-decoration:none;margin-left:10px">⌂ Inicio</a>
+<p class="cuenta-tipo" data-i18n="cuenta">Cuenta Cliente</p>
+<div class="idioma-fila"><label class="idioma-cuenta">🌐 <span data-i18n="idioma">Idioma</span> <select id="idioma-cuenta" aria-label="Idioma de la cuenta">
+<option value="es">Castellano</option><option value="ca">Català</option><option value="en">English</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="ro">Română</option><option value="el">Ελληνικά</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="cs">Čeština</option><option value="hu">Magyar</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="sw">Kiswahili</option>
+</select></label><p class="idioma-nota" id="idioma-nota" role="status"></p></div>
+<button type="button" class="actualizar-pagina" onclick="location.replace(location.pathname+'?v='+Date.now())">⟳ <span data-i18n="actualizar">Actualizar</span></button>
+<a class="actualizar-pagina" href="/" style="text-decoration:none;margin-left:10px">⌂ <span data-i18n="inicio">Inicio</span></a>
 <button type="button" class="foto-boton" id="foto-boton" aria-expanded="false" aria-controls="mis-datos" aria-label="Abrir o cerrar mis datos"><img class="perfil-abierto-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de María García López" width="190" height="190"></button>
-<button type="button" class="foto-cambiar" id="foto-cambiar">Cambiar mi foto</button>
+<button type="button" class="foto-cambiar" id="foto-cambiar" data-i18n="foto">Cambiar mi foto</button>
 <input id="input-foto-solicitud" type="file" accept="image/*" class="oculto">
 <p class="foto-estado" id="foto-estado" role="status"></p>
 <p class="foto-pista" id="foto-pista">Toca tu foto para abrir tus datos</p>
 <section class="mis-datos oculto" id="mis-datos" aria-label="Mis datos">
-<h2 class="mis-datos-titulo">Mis datos</h2>
+<h2 class="mis-datos-titulo" data-i18n="datos">Mis datos</h2>
 <p class="mis-datos-nota">Para cambiar un dato, envía una solicitud. Canal Puente la revisa y la acepta o la rechaza: hasta que no la acepta, tu dato no cambia.</p>
 <div class="dato-fila">
 <div class="dato-info"><small>Nombre</small><strong>María García López</strong></div>
@@ -408,16 +415,16 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 </div>
 </section>
 <h1 class="perfil-abierto-nombre">María García López</h1>
-<div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada">Identidad verificada</span><span class="perfil-abierto-estado">Pendiente</span></div>
+<div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada" data-i18n="identidad">Identidad verificada</span><span class="perfil-abierto-estado" data-i18n="pendiente">Pendiente</span></div>
 <div class="perfil-abierto-datos">
-<div><small>Antigüedad</small><strong>8 meses</strong></div>
-<div><small>Puntos</small><strong>1.240</strong></div>
-<div><small>Nivel de tarjeta</small><strong>Plata</strong></div>
-<div><small>Mis anuncios</small><strong id="cuenta-mis-anuncios-num">3</strong></div>
-<div><small>Servicios contratados</small><strong>6</strong></div>
+<div><small data-i18n="antiguedad">Antigüedad</small><strong>8 meses</strong></div>
+<div><small data-i18n="puntos">Puntos</small><strong>1.240</strong></div>
+<div><small data-i18n="nivel">Nivel de tarjeta</small><strong>Plata</strong></div>
+<div><small data-i18n="misanuncios">Mis anuncios</small><strong id="cuenta-mis-anuncios-num">3</strong></div>
+<div><small data-i18n="servicios">Servicios contratados</small><strong>6</strong></div>
 </div>
 <div class="perfil-fondo">
-<h2>Fondo de mi cuenta</h2>
+<h2 data-i18n="fondo">Fondo de mi cuenta</h2>
 <p>Elige el fondo de tu cuenta, como tu casa: ponla a tu gusto.</p>
 <div class="fondos" role="group" aria-label="Cambiar el fondo de mi cuenta">
 <button type="button" data-fondo="linear-gradient(160deg,#002e2e,#004040)" aria-pressed="true" style="background:linear-gradient(160deg,#002e2e,#004040)">Verde petróleo</button>
@@ -428,14 +435,14 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 </div>
 <p class="estado" id="estado-fondo"></p>
 </div>
-<button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'">Cerrar sesión</button>
+<button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'"><span data-i18n="cerrar">Cerrar sesión</span></button>
 
 </section>
 
 
 
 <section class="tarjetas" aria-label="Mi Tarjeta Canal Puente">
-<h2 class="tarjetas-titulo">Mi Tarjeta Canal Puente</h2>
+<h2 class="tarjetas-titulo" data-i18n="tarjeta">Mi Tarjeta Canal Puente</h2>
 <p class="tarjetas-norma">Cada servicio que contratas dentro de Canal Puente te da <strong>100 puntos</strong>. Tu tarjeta sube con los servicios que contratas en un año.</p>
 <div class="tarjetas-fila">
 <div class="tarjeta-bloque">
@@ -515,8 +522,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="tarjetas-progreso">Tú llevas <strong>6 servicios</strong> y <strong>1.240 puntos</strong>. Te faltan 4 servicios para tu tarjeta Plata.</p>
 </section>
 <section class="mis-anuncios" aria-label="Mis anuncios">
-<h2 class="mis-anuncios-titulo">Mis anuncios</h2>
-<button type="button" class="publicar-btn" id="publicar-btn">+ Publicar una solicitud de servicio</button>
+<h2 class="mis-anuncios-titulo" data-i18n="misanuncios">Mis anuncios</h2>
+<button type="button" class="publicar-btn" id="publicar-btn">+ <span data-i18n="publicar">Publicar una solicitud de servicio</span></button>
 <div class="publicar-form oculto" id="publicar-form">
 <label>¿Qué servicio buscas?<input type="text" id="pub-buscar" placeholder="Escribe: implante, contrato, limpieza..." autocomplete="off"></label>
 <div class="pub-resultados oculto" id="pub-resultados"></div>
@@ -1950,4 +1957,33 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   pintarInforme();
   pintar();
 })();
-</script></body></html>
+</script>
+<script>
+(function(){
+  var D={
+    es:{actualizar:'Actualizar',inicio:'Inicio',idioma:'Idioma',cuenta:'Cuenta Cliente',foto:'Cambiar mi foto',datos:'Mis datos',identidad:'Identidad verificada',pendiente:'Pendiente',antiguedad:'Antigüedad',puntos:'Puntos',nivel:'Nivel de tarjeta',misanuncios:'Mis anuncios',servicios:'Servicios contratados',fondo:'Fondo de mi cuenta',cerrar:'Cerrar sesión',tarjeta:'Mi Tarjeta Canal Puente',publicar:'Publicar una solicitud de servicio'},
+    en:{actualizar:'Refresh',inicio:'Home',idioma:'Language',cuenta:'Client Account',foto:'Change my photo',datos:'My details',identidad:'Verified identity',pendiente:'Pending',antiguedad:'Member for',puntos:'Points',nivel:'Card level',misanuncios:'My requests',servicios:'Services booked',fondo:'Account background',cerrar:'Log out',tarjeta:'My Canal Puente Card',publicar:'Post a service request'},
+    fr:{actualizar:'Actualiser',inicio:'Accueil',idioma:'Langue',cuenta:'Compte Client',foto:'Changer ma photo',datos:'Mes coordonnées',identidad:'Identité vérifiée',pendiente:'En attente',antiguedad:'Ancienneté',puntos:'Points',nivel:'Niveau de carte',misanuncios:'Mes annonces',servicios:'Services réservés',fondo:'Fond de mon compte',cerrar:'Se déconnecter',tarjeta:'Ma Carte Canal Puente',publicar:'Publier une demande de service'},
+    ar:{actualizar:'تحديث',inicio:'الرئيسية',idioma:'اللغة',cuenta:'حساب العميل',foto:'تغيير صورتي',datos:'بياناتي',identidad:'هوية موثقة',pendiente:'قيد الانتظار',antiguedad:'الأقدمية',puntos:'النقاط',nivel:'مستوى البطاقة',misanuncios:'طلباتي',servicios:'الخدمات المتعاقدة',fondo:'خلفية حسابي',cerrar:'تسجيل الخروج',tarjeta:'بطاقتي كانال بوينتي',publicar:'نشر طلب خدمة'},
+    pt:{actualizar:'Atualizar',inicio:'Início',idioma:'Idioma',cuenta:'Conta do Cliente',foto:'Mudar a minha foto',datos:'Os meus dados',identidad:'Identidade verificada',pendiente:'Pendente',antiguedad:'Antiguidade',puntos:'Pontos',nivel:'Nível do cartão',misanuncios:'Os meus pedidos',servicios:'Serviços contratados',fondo:'Fundo da minha conta',cerrar:'Terminar sessão',tarjeta:'O meu Cartão Canal Puente',publicar:'Publicar um pedido de serviço'},
+    ca:{actualizar:'Actualitzar',inicio:'Inici',idioma:'Idioma',cuenta:'Compte de client',foto:'Canviar la meva foto',datos:'Les meves dades',identidad:'Identitat verificada',pendiente:'Pendent',antiguedad:'Antiguitat',puntos:'Punts',nivel:'Nivell de targeta',misanuncios:'Els meus anuncis',servicios:'Serveis contractats',fondo:'Fons del meu compte',cerrar:'Tancar sessió',tarjeta:'La meva Targeta Canal Puente',publicar:'Publicar una sol·licitud de servei'}
+  };
+  var sel=document.getElementById('idioma-cuenta'), nota=document.getElementById('idioma-nota');
+  function aplicar(lang){
+    var d=D[lang]||D.es;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k=el.getAttribute('data-i18n');
+      if(d[k])el.textContent=d[k];
+    });
+    document.documentElement.lang=lang;
+    nota.textContent=D[lang]?'':'Tu idioma queda guardado. La traducción completa a este idioma está en camino; de momento la cuenta se ve en castellano.';
+    try{localStorage.setItem('cp-idioma-cuenta',lang);}catch(e){}
+  }
+  var guardado='es';
+  try{guardado=localStorage.getItem('cp-idioma-cuenta')||'es';}catch(e){}
+  sel.value=guardado;
+  aplicar(guardado);
+  sel.addEventListener('change',function(){aplicar(sel.value);});
+})();
+</script>
+</body></html>
