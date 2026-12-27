@@ -432,10 +432,12 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="pub-resultados oculto" id="pub-resultados"></div>
 <p class="pub-sector" id="pub-sector"></p>
 <label>Explica exactamente qué necesitas<textarea id="pub-nota" rows="3" placeholder="Cuéntalo con tus palabras"></textarea></label>
+<label>País<input type="text" id="pub-pais" placeholder="Escribe tu país: España, Francia, Marruecos..." autocomplete="off"></label>
+<div class="pub-resultados oculto" id="pub-pais-resultados"></div>
 <label>Ciudad<input type="text" id="pub-ciudad" placeholder="Por ejemplo: Barcelona"></label>
 <div class="pub-fila">
 <label>Día preferente<select id="pub-dia"><option>Indiferente</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a viernes</option><option>Fines de semana</option></select></label>
-<label>Idioma<select id="pub-idioma"><option>Castellano</option><option>Catalán</option><option>Inglés</option><option>Francés</option><option>Árabe</option></select></label>
+<label>Idioma<select id="pub-idioma"><option>Castellano</option><option>Catalán</option><option>Valenciano</option><option>Gallego</option><option>Euskera</option><option>Inglés</option><option>Francés</option><option>Alemán</option><option>Italiano</option><option>Portugués</option><option>Árabe</option><option>Ruso</option><option>Chino mandarín</option><option>Chino cantonés</option><option>Hindi</option><option>Urdu</option><option>Bengalí</option><option>Panyabí</option><option>Tamil</option><option>Telugu</option><option>Maratí</option><option>Japonés</option><option>Coreano</option><option>Vietnamita</option><option>Tailandés</option><option>Indonesio</option><option>Malayo</option><option>Tagalo (filipino)</option><option>Turco</option><option>Persa</option><option>Pastún</option><option>Kurdo</option><option>Hebreo</option><option>Griego</option><option>Neerlandés</option><option>Sueco</option><option>Noruego</option><option>Danés</option><option>Finés</option><option>Islandés</option><option>Polaco</option><option>Checo</option><option>Eslovaco</option><option>Húngaro</option><option>Rumano</option><option>Búlgaro</option><option>Serbio</option><option>Croata</option><option>Bosnio</option><option>Esloveno</option><option>Macedonio</option><option>Albanés</option><option>Ucraniano</option><option>Bielorruso</option><option>Lituano</option><option>Letón</option><option>Estonio</option><option>Georgiano</option><option>Armenio</option><option>Azerbaiyano</option><option>Kazajo</option><option>Uzbeko</option><option>Turcomano</option><option>Kirguís</option><option>Tayiko</option><option>Mongol</option><option>Nepalí</option><option>Cingalés</option><option>Birmano</option><option>Jemer</option><option>Lao</option><option>Amhárico</option><option>Somalí</option><option>Suajili</option><option>Hausa</option><option>Yoruba</option><option>Igbo</option><option>Zulú</option><option>Afrikáans</option><option>Malgache</option><option>Quechua</option><option>Guaraní</option><option>Lengua de signos</option><option>Otro idioma</option></select></label>
 </div>
 <div class="pub-fila">
 <label>Hora preferente, desde<input type="time" id="pub-desde"></label>
@@ -449,7 +451,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="pub-error" id="pub-error-precio" role="alert"></p>
 <div class="pub-fila">
 <label>Garantía que te gustaría<select id="pub-garantia"><option>La estándar del servicio</option><option>6 meses</option><option>1 año</option><option>2 años</option></select></label>
-<label>Tiempo de prueba que te gustaría<select id="pub-prueba"><option>Sin tiempo de prueba</option><option>1 semana</option><option>15 días</option><option>1 mes</option></select></label>
+<label>Tiempo de prueba que te gustaría<select id="pub-prueba"><option>Sin tiempo de prueba</option><option>24 horas</option><option>48 horas</option><option>72 horas</option><option>1 semana</option><option>15 días</option><option>1 mes</option></select></label>
 </div>
 <button type="button" class="publicar-enviar" id="publicar-enviar">Publicar solicitud</button>
 <p class="dato-estado" id="publicar-estado" role="status"></p>
@@ -1519,7 +1521,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     });
   }
 })();
-</script><script>
+</script><script src="assets/cp-catalogo.js"></script><script>
 (function(){
   var BASE=[
     {id:'dental',sector:'Odontología · Puente Dental',titulo:'Busco implante dental',ciudad:'Barcelona',precio:'700–1.100 €',dispo:'Lunes a jueves · 16:00–20:00',estado:'activado',nota:'Pendiente de revisión en Administración'},
@@ -1579,32 +1581,42 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   document.querySelectorAll('.anuncios-tab').forEach(function(t){
     t.addEventListener('click',function(){filtro=t.dataset.filtro;pintar();});
   });
-  var SERVICIOS=[
-    {n:'Primera visita',s:'Odontología · Puente Dental',min:20,max:100},
-    {n:'Primera visita con radiografía',s:'Odontología · Puente Dental',min:30,max:120},
-    {n:'Limpieza dental',s:'Odontología · Puente Dental',min:30,max:90},
-    {n:'Empaste',s:'Odontología · Puente Dental',min:40,max:120},
-    {n:'Endodoncia',s:'Odontología · Puente Dental',min:150,max:450},
-    {n:'Extracción dental',s:'Odontología · Puente Dental',min:50,max:200},
-    {n:'Implante dental con corona',s:'Odontología · Puente Dental',min:800,max:2500},
-    {n:'Ortodoncia',s:'Odontología · Puente Dental',min:1500,max:5000},
-    {n:'Blanqueamiento dental',s:'Odontología · Puente Dental',min:150,max:450},
-    {n:'Revisión de contrato',s:'Derecho · Puente Jurídico',min:60,max:300},
-    {n:'Consulta jurídica',s:'Derecho · Puente Jurídico',min:40,max:150},
-    {n:'Reclamación',s:'Derecho · Puente Jurídico',min:100,max:600},
-    {n:'Testamento',s:'Derecho · Puente Jurídico',min:150,max:500},
-    {n:'Divorcio de mutuo acuerdo',s:'Derecho · Puente Jurídico',min:600,max:2000},
-    {n:'Revisión médica completa',s:'Medicina privada · Puente Salud',min:80,max:300},
-    {n:'Consulta con especialista',s:'Medicina privada · Puente Salud',min:60,max:200},
-    {n:'Analítica completa',s:'Medicina privada · Puente Salud',min:40,max:150}
-  ];
+  var CATALOGO=[];
+  function sectorDe(ruta){
+    if(/Odontología/.test(ruta))return 'Odontología · Puente Dental';
+    if(/Medicina/.test(ruta))return 'Medicina privada · Puente Salud';
+    if(/Derecho|Jurídic|Legal/.test(ruta))return 'Derecho · Puente Jurídico';
+    return ruta.split(' · ')[0];
+  }
+  function rangoDe(txt){
+    var t=txt.toLowerCase();
+    if(/primera visita/.test(t))return [20,100];
+    if(/limpieza bucodental profesional|limpieza dental/.test(t))return [30,90];
+    if(/revisión odontológica|revisión periódica/.test(t))return [20,80];
+    if(/implante|ortodoncia|rehabilitación completa|all-on|sobre implantes/.test(t))return [500,6000];
+    if(/endodoncia|periodoncia|cirugía|injerto|seno maxilar|corona|incrustación|prótesis/.test(t))return [100,1500];
+    if(/divorcio|testamento|herencia/.test(t))return [150,2000];
+    if(/empaste|extracción|blanqueamiento|consulta|revisión|reclamación/.test(t))return [20,300];
+    return [30,1000];
+  }
+  (function construir(){
+    if(typeof scpServiceTaxonomy==='undefined')return;
+    function walk(nodo,ruta){
+      (nodo.children||[]).forEach(function(h){
+        var r=ruta.concat([h.label]);
+        if(h.children&&h.children.length)walk(h,r);
+        else{var sec=sectorDe(r.join(' · '));var rg=rangoDe(h.label+' '+r.join(' '));CATALOGO.push({n:h.label,s:sec,ruta:r.join(' · '),min:rg[0],max:rg[1]});}
+      });
+    }
+    scpServiceTaxonomy.forEach(function(a){walk(a,[])});
+  })();
   var elegido=null;
   var buscar=document.getElementById('pub-buscar'), resultados=document.getElementById('pub-resultados'), sectorEl=document.getElementById('pub-sector'), rangoEl=document.getElementById('pub-rango');
   function pintarResultados(){
     var q=buscar.value.trim().toLowerCase();
     resultados.innerHTML='';
-    if(!q){resultados.classList.add('oculto');return;}
-    var hallados=SERVICIOS.filter(function(sv){return (sv.n+' '+sv.s).toLowerCase().includes(q)}).slice(0,6);
+    if(!q||!CATALOGO.length){resultados.classList.add('oculto');return;}
+    var hallados=CATALOGO.filter(function(sv){return (sv.n+' '+sv.ruta).toLowerCase().includes(q)}).slice(0,8);
     if(!hallados.length){resultados.classList.add('oculto');return;}
     hallados.forEach(function(sv){
       var b=document.createElement('button');b.type='button';b.className='pub-opcion';
@@ -1612,7 +1624,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
       b.addEventListener('click',function(){
         elegido=sv;buscar.value=sv.n;
         sectorEl.textContent='Sector: '+sv.s;
-        rangoEl.textContent='Para «'+sv.n+'» el presupuesto va de '+sv.min+' € a '+sv.max+' €.';
+        rangoEl.textContent='Para este servicio el presupuesto va de '+sv.min+' € a '+sv.max+' €.';
         resultados.classList.add('oculto');
       });
       resultados.appendChild(b);
@@ -1620,6 +1632,21 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     resultados.classList.remove('oculto');
   }
   buscar.addEventListener('input',function(){elegido=null;sectorEl.textContent='';rangoEl.textContent='Elige primero el servicio y te digo su rango de presupuesto.';pintarResultados();});
+  var paisElegido='';
+  var paisInput=document.getElementById('pub-pais'), paisRes=document.getElementById('pub-pais-resultados');
+  paisInput.addEventListener('input',function(){
+    paisElegido='';var q=paisInput.value.trim().toLowerCase();paisRes.innerHTML='';
+    if(!q||typeof scpWorldCountries==='undefined'){paisRes.classList.add('oculto');return;}
+    var hs=scpWorldCountries.filter(function(c){return c.name.toLowerCase().includes(q)}).slice(0,8);
+    if(!hs.length){paisRes.classList.add('oculto');return;}
+    hs.forEach(function(c){
+      var b=document.createElement('button');b.type='button';b.className='pub-opcion';
+      b.textContent=c.emoji+' '+c.name;
+      b.addEventListener('click',function(){paisElegido=c.name;paisInput.value=c.name;paisRes.classList.add('oculto');});
+      paisRes.appendChild(b);
+    });
+    paisRes.classList.remove('oculto');
+  });
   var btn=document.getElementById('publicar-btn'), form=document.getElementById('publicar-form');
   btn.addEventListener('click',function(){form.classList.toggle('oculto');});
   document.getElementById('publicar-enviar').addEventListener('click',function(){
@@ -1637,7 +1664,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     var desde=document.getElementById('pub-desde').value, hasta=document.getElementById('pub-hasta').value;
     var dispo=dia+((desde&&hasta)?' · '+desde+'\u2013'+hasta:'');
     var nuevos=leerN();
-    nuevos.unshift({id:'nuevo-'+Date.now(),sector:elegido?elegido.s:'Sin sector',titulo:titulo,ciudad:document.getElementById('pub-ciudad').value.trim()||'Barcelona',precio:pmin+'\u2013'+pmax+' €',dispo:dispo,estado:'pendiente',nota:'En revisión: cuando Canal Puente lo acepte, saldrá en Publicaciones.',detalle:document.getElementById('pub-nota').value.trim(),garantia:document.getElementById('pub-garantia').value,prueba:document.getElementById('pub-prueba').value,idioma:document.getElementById('pub-idioma').value});
+    nuevos.unshift({id:'nuevo-'+Date.now(),sector:elegido?elegido.s:'Sin sector',titulo:titulo,ciudad:(document.getElementById('pub-ciudad').value.trim()||'Barcelona')+((paisElegido||document.getElementById('pub-pais').value.trim())?', '+(paisElegido||document.getElementById('pub-pais').value.trim()):''),precio:pmin+'\u2013'+pmax+' €',dispo:dispo,estado:'pendiente',nota:'En revisión: cuando Canal Puente lo acepte, saldrá en Publicaciones.',detalle:document.getElementById('pub-nota').value.trim(),garantia:document.getElementById('pub-garantia').value,prueba:document.getElementById('pub-prueba').value,idioma:document.getElementById('pub-idioma').value});
     guardar(K_NUE,nuevos);
     estado.textContent='Solicitud publicada y en revisión.';
     filtro='todos';pintar();
