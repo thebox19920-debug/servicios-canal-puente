@@ -235,6 +235,20 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .perfil-abierto .fondos{justify-content:center}
 .perfil-abierto .fondos button{width:98px;height:84px}
 .perfil-abierto .cerrar-sesion{margin-top:16px}
+.mis-datos{max-width:860px;margin:44px auto 0;padding:0 16px;text-align:left}
+.mis-datos-titulo{font-size:36px;color:#fff9e9;margin:0 0 6px}
+.mis-datos-nota{font-size:21px;color:#ffda8b;margin:0 0 10px}
+.dato-fila{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:20px 4px;border-bottom:1px solid #ffda8b33}
+.dato-info{flex:1 1 260px}
+.dato-info small{display:block;font-size:20px;letter-spacing:1.4px;text-transform:uppercase;color:#ffda8b}
+.dato-info strong{display:block;font-size:26px;color:#fff9e9;margin-top:4px}
+.dato-cambiar{font-size:21px;font-weight:700;color:#002e2e;background:#ffda8b;border:none;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px}
+.dato-cambiar[disabled]{opacity:.55;cursor:default}
+.dato-form{flex-basis:100%;display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-top:8px}
+.dato-form label{font-size:21px;color:#fff9e9;display:flex;flex-direction:column;gap:8px;flex:1 1 260px}
+.dato-form input{font-size:21px;padding:12px 14px;border-radius:12px;border:2px solid #ffda8b66;background:#ffffff;color:#14302e}
+.dato-enviar{font-size:21px;font-weight:700;color:#fff9e9;background:#176142;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px}
+.dato-estado{flex-basis:100%;font-size:21px;color:#ffda8b;margin:6px 0 0}
 </style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
@@ -262,6 +276,55 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="estado" id="estado-fondo"></p>
 </div>
 <button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'">Cerrar sesión</button>
+</section>
+<section class="mis-datos" aria-label="Mis datos">
+<h2 class="mis-datos-titulo">Mis datos</h2>
+<p class="mis-datos-nota">Para cambiar un dato, envía una solicitud. Canal Puente la revisa y la acepta o la rechaza: hasta que no la acepta, tu dato no cambia.</p>
+<div class="dato-fila">
+<div class="dato-info"><small>Nombre</small><strong>María García López</strong></div>
+<button type="button" class="dato-cambiar" data-dato="Nombre">Cambiar</button>
+<form class="dato-form oculto" data-form="Nombre">
+<label>Nuevo nombre<input type="text" autocomplete="name" required></label>
+<button type="submit" class="dato-enviar">Enviar solicitud</button>
+<p class="dato-estado" role="status"></p>
+</form>
+</div>
+<div class="dato-fila">
+<div class="dato-info"><small>Correo electrónico</small><strong>maria.garcia@correo.es</strong></div>
+<button type="button" class="dato-cambiar" data-dato="Correo electrónico">Cambiar</button>
+<form class="dato-form oculto" data-form="Correo electrónico">
+<label>Nuevo correo electrónico<input type="email" autocomplete="email" required></label>
+<button type="submit" class="dato-enviar">Enviar solicitud</button>
+<p class="dato-estado" role="status"></p>
+</form>
+</div>
+<div class="dato-fila">
+<div class="dato-info"><small>Teléfono</small><strong>612 345 678</strong></div>
+<button type="button" class="dato-cambiar" data-dato="Teléfono">Cambiar</button>
+<form class="dato-form oculto" data-form="Teléfono">
+<label>Nuevo teléfono<input type="tel" autocomplete="tel" required></label>
+<button type="submit" class="dato-enviar">Enviar solicitud</button>
+<p class="dato-estado" role="status"></p>
+</form>
+</div>
+<div class="dato-fila">
+<div class="dato-info"><small>Ciudad</small><strong>Barcelona</strong></div>
+<button type="button" class="dato-cambiar" data-dato="Ciudad">Cambiar</button>
+<form class="dato-form oculto" data-form="Ciudad">
+<label>Nueva ciudad<input type="text" autocomplete="address-level2" required></label>
+<button type="submit" class="dato-enviar">Enviar solicitud</button>
+<p class="dato-estado" role="status"></p>
+</form>
+</div>
+<div class="dato-fila">
+<div class="dato-info"><small>Contraseña</small><strong>••••••••</strong></div>
+<button type="button" class="dato-cambiar" data-dato="Contraseña">Cambiar</button>
+<form class="dato-form oculto" data-form="Contraseña">
+<label>Nueva contraseña<input type="password" autocomplete="new-password" required></label>
+<button type="submit" class="dato-enviar">Enviar solicitud</button>
+<p class="dato-estado" role="status"></p>
+</form>
+</div>
 </section>
 <section class="mi-perfil" aria-label="Mi perfil">
 <p class="mi-perfil-etiqueta">✦ MI PERFIL · CUENTA DE CLIENTE · EJEMPLO PARA PROBAR EL CIRCUITO</p>
@@ -1269,4 +1332,37 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
 });
 })();
 
-</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20261223"></script><script>document.getElementById('incidencia-form')?.addEventListener('submit',function(e){e.preventDefault();document.getElementById('estado-incidencia').textContent='EJEMPLO: así se abriría tu incidencia en mediación y el dinero seguiría retenido. En esta cuenta de prueba no se guarda ni se envía nada.';});</script></body></html>
+</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20261223"></script><script>document.getElementById('incidencia-form')?.addEventListener('submit',function(e){e.preventDefault();document.getElementById('estado-incidencia').textContent='EJEMPLO: así se abriría tu incidencia en mediación y el dinero seguiría retenido. En esta cuenta de prueba no se guarda ni se envía nada.';});</script><script>
+(function(){
+  var CLAVE='cp-datos-solicitudes';
+  function leer(){try{return JSON.parse(localStorage.getItem(CLAVE)||'{}')}catch(e){return{}}}
+  function guardar(d){try{localStorage.setItem(CLAVE,JSON.stringify(d))}catch(e){}}
+  function pintar(){
+    var datos=leer();
+    document.querySelectorAll('.dato-fila').forEach(function(fila){
+      var form=fila.querySelector('.dato-form');if(!form)return;
+      var nombre=form.dataset.form, boton=fila.querySelector('.dato-cambiar'), estado=form.querySelector('.dato-estado');
+      if(datos[nombre]){
+        boton.textContent='Solicitud enviada';boton.disabled=true;
+        estado.textContent='Solicitud enviada: «'+datos[nombre]+'». Pendiente de que Canal Puente la acepte.';
+      }
+    });
+  }
+  document.querySelectorAll('.dato-cambiar').forEach(function(boton){
+    boton.addEventListener('click',function(){
+      var form=boton.closest('.dato-fila').querySelector('.dato-form');
+      form.classList.toggle('oculto');
+      var input=form.querySelector('input');if(input&&!form.classList.contains('oculto'))input.focus();
+    });
+  });
+  document.querySelectorAll('.dato-form').forEach(function(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var input=form.querySelector('input'),valor=(input.value||'').trim();if(!valor)return;
+      var datos=leer();datos[form.dataset.form]=valor;guardar(datos);
+      form.classList.add('oculto');pintar();
+    });
+  });
+  pintar();
+})();
+</script></body></html>
