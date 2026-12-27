@@ -249,6 +249,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .dato-form input{font-size:21px;padding:12px 14px;border-radius:12px;border:2px solid #ffda8b66;background:#ffffff;color:#14302e}
 .dato-enviar{font-size:21px;font-weight:700;color:#fff9e9;background:#176142;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px}
 .dato-estado{flex-basis:100%;font-size:21px;color:#ffda8b;margin:6px 0 0}
+.dato-fila>.dato-estado{margin-top:2px}
 </style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
@@ -283,47 +284,47 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="dato-fila">
 <div class="dato-info"><small>Nombre</small><strong>María García López</strong></div>
 <button type="button" class="dato-cambiar" data-dato="Nombre">Cambiar</button>
-<form class="dato-form oculto" data-form="Nombre">
+<div class="dato-form oculto" data-form="Nombre">
 <label>Nuevo nombre<input type="text" autocomplete="name" required></label>
-<button type="submit" class="dato-enviar">Enviar solicitud</button>
+<button type="button" class="dato-enviar">Enviar solicitud</button>
+</div>
 <p class="dato-estado" role="status"></p>
-</form>
 </div>
 <div class="dato-fila">
 <div class="dato-info"><small>Correo electrónico</small><strong>maria.garcia@correo.es</strong></div>
 <button type="button" class="dato-cambiar" data-dato="Correo electrónico">Cambiar</button>
-<form class="dato-form oculto" data-form="Correo electrónico">
+<div class="dato-form oculto" data-form="Correo electrónico">
 <label>Nuevo correo electrónico<input type="email" autocomplete="email" required></label>
-<button type="submit" class="dato-enviar">Enviar solicitud</button>
+<button type="button" class="dato-enviar">Enviar solicitud</button>
+</div>
 <p class="dato-estado" role="status"></p>
-</form>
 </div>
 <div class="dato-fila">
 <div class="dato-info"><small>Teléfono</small><strong>612 345 678</strong></div>
 <button type="button" class="dato-cambiar" data-dato="Teléfono">Cambiar</button>
-<form class="dato-form oculto" data-form="Teléfono">
+<div class="dato-form oculto" data-form="Teléfono">
 <label>Nuevo teléfono<input type="tel" autocomplete="tel" required></label>
-<button type="submit" class="dato-enviar">Enviar solicitud</button>
+<button type="button" class="dato-enviar">Enviar solicitud</button>
+</div>
 <p class="dato-estado" role="status"></p>
-</form>
 </div>
 <div class="dato-fila">
 <div class="dato-info"><small>Ciudad</small><strong>Barcelona</strong></div>
 <button type="button" class="dato-cambiar" data-dato="Ciudad">Cambiar</button>
-<form class="dato-form oculto" data-form="Ciudad">
+<div class="dato-form oculto" data-form="Ciudad">
 <label>Nueva ciudad<input type="text" autocomplete="address-level2" required></label>
-<button type="submit" class="dato-enviar">Enviar solicitud</button>
+<button type="button" class="dato-enviar">Enviar solicitud</button>
+</div>
 <p class="dato-estado" role="status"></p>
-</form>
 </div>
 <div class="dato-fila">
 <div class="dato-info"><small>Contraseña</small><strong>••••••••</strong></div>
 <button type="button" class="dato-cambiar" data-dato="Contraseña">Cambiar</button>
-<form class="dato-form oculto" data-form="Contraseña">
+<div class="dato-form oculto" data-form="Contraseña">
 <label>Nueva contraseña<input type="password" autocomplete="new-password" required></label>
-<button type="submit" class="dato-enviar">Enviar solicitud</button>
+<button type="button" class="dato-enviar">Enviar solicitud</button>
+</div>
 <p class="dato-estado" role="status"></p>
-</form>
 </div>
 </section>
 <section class="mi-perfil" aria-label="Mi perfil">
@@ -1341,7 +1342,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     var datos=leer();
     document.querySelectorAll('.dato-fila').forEach(function(fila){
       var form=fila.querySelector('.dato-form');if(!form)return;
-      var nombre=form.dataset.form, boton=fila.querySelector('.dato-cambiar'), estado=form.querySelector('.dato-estado');
+      var nombre=form.dataset.form, boton=fila.querySelector('.dato-cambiar'), estado=fila.querySelector('.dato-estado');
       if(datos[nombre]){
         boton.textContent='Solicitud enviada';boton.disabled=true;
         estado.textContent='Solicitud enviada: «'+datos[nombre]+'». Pendiente de que Canal Puente la acepte.';
@@ -1355,13 +1356,14 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
       var input=form.querySelector('input');if(input&&!form.classList.contains('oculto'))input.focus();
     });
   });
+  function procesar(form){
+    var input=form.querySelector('input'),valor=(input.value||'').trim();if(!valor)return;
+    var datos=leer();datos[form.dataset.form]=valor;guardar(datos);
+    form.classList.add('oculto');pintar();
+  }
   document.querySelectorAll('.dato-form').forEach(function(form){
-    form.addEventListener('submit',function(e){
-      e.preventDefault();
-      var input=form.querySelector('input'),valor=(input.value||'').trim();if(!valor)return;
-      var datos=leer();datos[form.dataset.form]=valor;guardar(datos);
-      form.classList.add('oculto');pintar();
-    });
+    form.querySelector('.dato-enviar').addEventListener('click',function(){procesar(form);});
+    form.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();procesar(form);}});
   });
   pintar();
 })();
