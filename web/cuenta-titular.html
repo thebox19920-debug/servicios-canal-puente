@@ -238,6 +238,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .foto-cambiar{display:inline-block;font-size:21px;font-weight:700;color:#002e2e;background:#ffda8b;border:none;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-top:16px}
 .foto-cambiar[disabled]{opacity:.55;cursor:default}
 .foto-estado{font-size:21px;color:#ffda8b;margin:12px auto 0;max-width:640px}
+.foto-boton{background:none;border:none;padding:0;cursor:pointer;border-radius:50%;display:inline-block}
+.foto-boton:focus-visible{outline:3px solid #ffda8b;outline-offset:4px}
+.foto-pista{font-size:20px;color:#ffda8b;margin:10px auto 0}
 .actualizar-pagina{display:inline-block;font-size:21px;font-weight:700;color:#ffda8b;background:transparent;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-bottom:22px}
 .actualizar-pagina:hover,.actualizar-pagina:focus{background:#ffda8b;color:#002e2e}
 .mis-datos{max-width:860px;margin:44px auto 0;padding:0 16px;text-align:left}
@@ -260,10 +263,11 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <main>
 <section class="perfil-abierto" aria-label="Mi foto y mis datos">
 <button type="button" class="actualizar-pagina" onclick="location.replace(location.pathname+'?v='+Date.now())">⟳ Actualizar</button>
-<img class="perfil-abierto-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de María García López" width="190" height="190">
+<button type="button" class="foto-boton" id="foto-boton" aria-expanded="false" aria-controls="mis-datos" aria-label="Abrir o cerrar mis datos"><img class="perfil-abierto-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de María García López" width="190" height="190"></button>
 <button type="button" class="foto-cambiar" id="foto-cambiar">Cambiar mi foto</button>
 <input id="input-foto-solicitud" type="file" accept="image/*" class="oculto">
 <p class="foto-estado" id="foto-estado" role="status"></p>
+<p class="foto-pista" id="foto-pista">Toca tu foto para abrir tus datos</p>
 <h1 class="perfil-abierto-nombre">María García López</h1>
 <div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada">Identidad verificada</span><span class="perfil-abierto-estado">Pendiente</span></div>
 <div class="perfil-abierto-datos">
@@ -286,8 +290,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="estado" id="estado-fondo"></p>
 </div>
 <button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'">Cerrar sesión</button>
-</section>
-<section class="mis-datos" aria-label="Mis datos">
+<section class="mis-datos oculto" id="mis-datos" aria-label="Mis datos">
 <h2 class="mis-datos-titulo">Mis datos</h2>
 <p class="mis-datos-nota">Para cambiar un dato, envía una solicitud. Canal Puente la revisa y la acepta o la rechaza: hasta que no la acepta, tu dato no cambia.</p>
 <div class="dato-fila">
@@ -336,6 +339,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="dato-estado" role="status"></p>
 </div>
 </section>
+</section>
+
 <section class="mi-perfil" aria-label="Mi perfil">
 <p class="mi-perfil-etiqueta">✦ MI PERFIL · CUENTA DE CLIENTE · EJEMPLO PARA PROBAR EL CIRCUITO</p>
 <div class="perfil">
@@ -1409,5 +1414,13 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     lector.readAsDataURL(file);
   });
   pintarFoto();
+  var fotoBoton=document.getElementById('foto-boton'), panel=document.getElementById('mis-datos'), pista=document.getElementById('foto-pista');
+  if(fotoBoton&&panel){
+    fotoBoton.addEventListener('click',function(){
+      var cerrado=panel.classList.toggle('oculto');
+      fotoBoton.setAttribute('aria-expanded',String(!cerrado));
+      if(pista)pista.textContent=cerrado?'Toca tu foto para abrir tus datos':'Toca tu foto para cerrar tus datos';
+    });
+  }
 })();
 </script></body></html>
