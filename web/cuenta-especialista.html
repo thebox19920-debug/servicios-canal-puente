@@ -134,16 +134,13 @@ table{font-size:20px}
 .lector-historia p{font-size:21px;color:#33413d}
 </style>
 <h2>📷 Lector de códigos de tarjeta</h2>
-<p>Escanea el código QR de la Tarjeta Canal Puente de tu cliente y se abre su historia. También puedes escribir el código a mano.</p>
+<p>Escanea el código QR de la Tarjeta Canal Puente de tu cliente y se abre su historia. La historia solo se abre pasando la tarjeta por el lector, con la paciente delante: no se puede escribir el código ni entrar de ninguna otra forma.</p>
 <button type="button" class="lector-btn" id="lector-escanear">Escanear con la cámara</button>
 <video id="lector-video" class="oculto" playsinline muted></video>
 <p id="lector-estado" role="status"></p>
-<label>Escribe el código de la tarjeta<input type="text" id="lector-codigo" placeholder="Por ejemplo: CP-7K4D-2918"></label>
-<button type="button" class="lector-btn claro" id="lector-abrir">Abrir la historia</button>
-<p class="lector-error" id="lector-error" role="alert"></p>
 <div class="lector-historia oculto" id="lector-historia">
 <h3>Historia de María García López</h3>
-<p><strong>Código:</strong> CP-7K4D-2918 · <strong>Tarjeta:</strong> Plata</p>
+<p><strong>Tarjeta:</strong> Plata · Historia abierta con el código de su tarjeta</p>
 <p><strong>Servicios en Canal Puente:</strong> 6</p>
 <p><strong>Último servicio:</strong> Limpieza bucodental profesional.</p>
 <p><strong>Notas de la paciente:</strong> Prefiere las citas por la tarde. Avisar antes de cambiar una cita.</p>
@@ -155,21 +152,17 @@ table{font-size:20px}
   var canvas=document.createElement('canvas'), ctx2=canvas.getContext('2d');
   function parar(){activo=false;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null;}video.classList.add('oculto');}
   function abrirHistoria(){
-    var v=document.getElementById('lector-codigo').value.trim().toUpperCase();
-    var err=document.getElementById('lector-error');err.textContent='';
-    if(!/^CP-[A-Z0-9]{4}-[0-9]{4}$/.test(v)){err.textContent='Ese código no tiene la forma de la tarjeta: CP-XXXX-0000.';return;}
     document.getElementById('lector-historia').classList.remove('oculto');
-    estado.textContent='Historia abierta.';
+    estado.textContent='Historia abierta con el código de la tarjeta.';
   }
-  document.getElementById('lector-abrir').addEventListener('click',abrirHistoria);
   document.getElementById('lector-escanear').addEventListener('click',function(){
     if(activo){parar();estado.textContent='Cámara cerrada.';return;}
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){estado.textContent='Este aparato no deja usar la cámara aquí. Escribe el código a mano.';return;}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){estado.textContent='Este aparato no deja usar la cámara aquí.';return;}
     navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){
       stream=s;video.srcObject=s;video.classList.remove('oculto');video.play();activo=true;
       estado.textContent='Cámara abierta: acerca el código QR de la tarjeta.';
       requestAnimationFrame(tick);
-    }).catch(function(){estado.textContent='No se ha podido abrir la cámara. Escribe el código a mano.'});
+    }).catch(function(){estado.textContent='No se ha podido abrir la cámara.'});
   });
   function tick(){
     if(!activo)return;
@@ -178,7 +171,7 @@ table{font-size:20px}
       ctx2.drawImage(video,0,0,canvas.width,canvas.height);
       var img=ctx2.getImageData(0,0,canvas.width,canvas.height);
       var code=jsQR(img.data,img.width,img.height);
-      if(code){var m=/CP-[A-Z0-9]{4}-[0-9]{4}/i.exec(code.data||'');if(m){document.getElementById('lector-codigo').value=m[0].toUpperCase();parar();abrirHistoria();return;}}
+      if(code){var m=/CP-[A-Z0-9]{4}-[0-9]{4}/i.exec(code.data||'');if(m){parar();abrirHistoria();return;}}
     }
     requestAnimationFrame(tick);
   }
