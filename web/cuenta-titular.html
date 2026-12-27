@@ -275,6 +275,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .tarjeta-nivel.superada{filter:grayscale(.7) brightness(.72);cursor:not-allowed}
 .tarjeta-candado{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#000000a8;color:#ffffff;font-size:20px;font-weight:700;padding:8px 16px;border-radius:999px;border:2px solid #ffffff88;white-space:nowrap;z-index:2}
 .tarjeta-bloqueo{font-size:21px;color:#ffb3c0;margin:6px 0 0}
+.tarjeta-modo{font-size:21px;color:#91efca;margin:6px 0 0}
+.compra-nivel{font-size:21px;font-weight:700;padding:12px 20px;border-radius:11px;border:2px solid #ffda8b;background:#ffda8b;color:#14302e;cursor:pointer;margin-top:8px}
 .tarjetas-toca{font-size:21px;color:#ffda8b;margin:14px 0 0}
 .tarjeta-interior{background:#ffffff;color:#14302e;border:3px solid #ffda8b;border-radius:18px;padding:24px;margin-top:18px;text-align:center}
 .tarjeta-interior h3{font-size:27px;margin:0 0 10px;color:#0d2f2c}
@@ -513,7 +515,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
     });
   });
   document.getElementById('tarjeta-cerrar').addEventListener('click',function(){panel.classList.add('oculto');});
-  var NIVELES=['plata','oro','diamante'], NOMBRES={plata:'Plata',oro:'Oro',diamante:'Diamante'}, UMBRALES={plata:10,oro:20,diamante:21};
+  var NIVELES=['plata','oro','diamante'], NOMBRES={plata:'Plata',oro:'Oro',diamante:'Diamante'}, UMBRALES={plata:10,oro:20,diamante:21}, PRECIOS={plata:7,oro:12,diamante:20};
+  var MODO_NIVEL='servicios';
   var NIVEL_ACTUAL='plata', SERVICIOS=6;
   function aplicarNiveles(){
     var ia=NIVELES.indexOf(NIVEL_ACTUAL);
@@ -522,13 +525,25 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
       t.classList.remove('bloqueada','superada');
       var badge=t.querySelector('.tarjeta-candado');if(badge)badge.remove();
       var bloque=t.parentElement.querySelector('.tarjeta-bloqueo');if(bloque)bloque.remove();
-      if(i===ia){t.setAttribute('tabindex','0');t.removeAttribute('aria-disabled');return;}
+      var modoViejo=t.parentElement.querySelector('.tarjeta-modo');if(modoViejo)modoViejo.remove();
+      var compraVieja=t.parentElement.querySelector('.compra-nivel');if(compraVieja)compraVieja.remove();
+      if(i===ia){
+        t.setAttribute('tabindex','0');t.removeAttribute('aria-disabled');
+        var pm=document.createElement('p');pm.className='tarjeta-modo';
+        pm.textContent=MODO_NIVEL==='suscripcion'?('Nivel por suscripción: '+PRECIOS[n]+' €/mes · activo mientras pagues tu mensualidad.'):'Ganada con tus servicios: es tuya.';
+        t.parentElement.appendChild(pm);
+        return;
+      }
       t.setAttribute('aria-disabled','true');t.removeAttribute('tabindex');
       var s=document.createElement('span');s.className='tarjeta-candado';
       var p=document.createElement('p');p.className='tarjeta-bloqueo';
       if(i>ia){
         t.classList.add('bloqueada');s.textContent='🔒 Pendiente de activar';
-        p.textContent=(n==='oro')?('Pendiente de activar: te faltan '+(UMBRALES.oro-SERVICIOS)+' servicios para llegar a ella.'):'Pendiente de activar: se abre al pasar de 20 servicios en un año.';
+        p.textContent=(n==='oro')?('Pendiente de activar: te faltan '+(UMBRALES.oro-SERVICIOS)+' servicios para ganarla.'):'Pendiente de activar: se abre al pasar de 20 servicios en un año.';
+        var bc=document.createElement('button');bc.type='button';bc.className='compra-nivel';
+        bc.textContent='Comprar el nivel '+NOMBRES[n]+' · '+PRECIOS[n]+' €/mes';
+        (function(nivel){bc.addEventListener('click',function(){MODO_NIVEL='suscripcion';NIVEL_ACTUAL=nivel;aplicarNiveles();});})(n);
+        t.parentElement.appendChild(bc);
       }else{
         t.classList.add('superada');s.textContent='Superada';
         p.textContent='Ya no se usa: tu tarjeta actual es la '+NOMBRES[NIVEL_ACTUAL]+'.';
