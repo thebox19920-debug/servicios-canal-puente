@@ -268,28 +268,6 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <input id="input-foto-solicitud" type="file" accept="image/*" class="oculto">
 <p class="foto-estado" id="foto-estado" role="status"></p>
 <p class="foto-pista" id="foto-pista">Toca tu foto para abrir tus datos</p>
-<h1 class="perfil-abierto-nombre">María García López</h1>
-<div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada">Identidad verificada</span><span class="perfil-abierto-estado">Pendiente</span></div>
-<div class="perfil-abierto-datos">
-<div><small>Antigüedad</small><strong>8 meses</strong></div>
-<div><small>Puntos</small><strong>1.240</strong></div>
-<div><small>Nivel de tarjeta</small><strong>Plata</strong></div>
-<div><small>Mis anuncios</small><strong>3</strong></div>
-<div><small>Servicios contratados</small><strong>6</strong></div>
-</div>
-<div class="perfil-fondo">
-<h2>Fondo de mi cuenta</h2>
-<p>Elige el fondo de tu cuenta, como tu casa: ponla a tu gusto.</p>
-<div class="fondos" role="group" aria-label="Cambiar el fondo de mi cuenta">
-<button type="button" data-fondo="linear-gradient(160deg,#002e2e,#004040)" aria-pressed="true" style="background:linear-gradient(160deg,#002e2e,#004040)">Verde petróleo</button>
-<button type="button" data-fondo="linear-gradient(160deg,#701d37,#2b0a16)" aria-pressed="false" style="background:linear-gradient(160deg,#701d37,#2b0a16)">Granate</button>
-<button type="button" data-fondo="linear-gradient(160deg,#0a1e3c,#123a6b)" aria-pressed="false" style="background:linear-gradient(160deg,#0a1e3c,#123a6b)">Azul noche</button>
-<button type="button" data-fondo="linear-gradient(160deg,#123524,#1e5c3a)" aria-pressed="false" style="background:linear-gradient(160deg,#123524,#1e5c3a)">Verde bosque</button>
-<button type="button" data-fondo="linear-gradient(160deg,#3a2a05,#7a5a10)" aria-pressed="false" style="background:linear-gradient(160deg,#3a2a05,#7a5a10)">Dorado oscuro</button>
-</div>
-<p class="estado" id="estado-fondo"></p>
-</div>
-<button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'">Cerrar sesión</button>
 <section class="mis-datos oculto" id="mis-datos" aria-label="Mis datos">
 <h2 class="mis-datos-titulo">Mis datos</h2>
 <p class="mis-datos-nota">Para cambiar un dato, envía una solicitud. Canal Puente la revisa y la acepta o la rechaza: hasta que no la acepta, tu dato no cambia.</p>
@@ -339,6 +317,29 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="dato-estado" role="status"></p>
 </div>
 </section>
+<h1 class="perfil-abierto-nombre">María García López</h1>
+<div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada">Identidad verificada</span><span class="perfil-abierto-estado">Pendiente</span></div>
+<div class="perfil-abierto-datos">
+<div><small>Antigüedad</small><strong>8 meses</strong></div>
+<div><small>Puntos</small><strong>1.240</strong></div>
+<div><small>Nivel de tarjeta</small><strong>Plata</strong></div>
+<div><small>Mis anuncios</small><strong>3</strong></div>
+<div><small>Servicios contratados</small><strong>6</strong></div>
+</div>
+<div class="perfil-fondo">
+<h2>Fondo de mi cuenta</h2>
+<p>Elige el fondo de tu cuenta, como tu casa: ponla a tu gusto.</p>
+<div class="fondos" role="group" aria-label="Cambiar el fondo de mi cuenta">
+<button type="button" data-fondo="linear-gradient(160deg,#002e2e,#004040)" aria-pressed="true" style="background:linear-gradient(160deg,#002e2e,#004040)">Verde petróleo</button>
+<button type="button" data-fondo="linear-gradient(160deg,#701d37,#2b0a16)" aria-pressed="false" style="background:linear-gradient(160deg,#701d37,#2b0a16)">Granate</button>
+<button type="button" data-fondo="linear-gradient(160deg,#0a1e3c,#123a6b)" aria-pressed="false" style="background:linear-gradient(160deg,#0a1e3c,#123a6b)">Azul noche</button>
+<button type="button" data-fondo="linear-gradient(160deg,#123524,#1e5c3a)" aria-pressed="false" style="background:linear-gradient(160deg,#123524,#1e5c3a)">Verde bosque</button>
+<button type="button" data-fondo="linear-gradient(160deg,#3a2a05,#7a5a10)" aria-pressed="false" style="background:linear-gradient(160deg,#3a2a05,#7a5a10)">Dorado oscuro</button>
+</div>
+<p class="estado" id="estado-fondo"></p>
+</div>
+<button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'">Cerrar sesión</button>
+
 </section>
 
 <section class="mi-perfil" aria-label="Mi perfil">
@@ -1420,6 +1421,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
       var cerrado=panel.classList.toggle('oculto');
       fotoBoton.setAttribute('aria-expanded',String(!cerrado));
       if(pista)pista.textContent=cerrado?'Toca tu foto para abrir tus datos':'Toca tu foto para cerrar tus datos';
+      if(!cerrado)setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'start'});},60);
     });
   }
 })();
