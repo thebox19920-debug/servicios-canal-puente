@@ -249,17 +249,31 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .tarjetas-titulo{font-size:36px;color:#fff9e9;margin:0 0 6px}
 .tarjetas-norma{font-size:21px;color:#ffda8b;margin:0 0 18px}
 .tarjetas-fila{display:flex;gap:16px;flex-wrap:wrap}
-.tarjeta-nivel{flex:1 1 240px;max-width:405px;aspect-ratio:8/5;min-height:200px;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;box-shadow:0 10px 24px #00000055}
+.tarjetas-fila{display:flex;gap:18px;flex-wrap:wrap}
+.tarjeta-bloque{flex:1 1 250px;max-width:405px}
+.tarjeta-nivel{min-height:232px;border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 18px 34px #00000066,inset 0 1px 0 #ffffff66;position:relative;overflow:hidden;cursor:pointer;box-sizing:border-box}
+.tarjeta-nivel::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#ffffff2e 0%,transparent 42%);pointer-events:none}
 .tarjeta-cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tarjeta-logo{height:40px;width:auto;background:#063f3c;padding:9px 14px;border-radius:10px;box-sizing:content-box}
-.tarjeta-nivel-nombre{font-size:29px;font-weight:800}
-.tarjeta-chip{width:48px;height:36px;border-radius:8px;background:linear-gradient(135deg,#f6d67c,#b98a1e);border:1px solid #00000040;display:block}
-.tarjeta-titular{font-size:20px;letter-spacing:1.6px;margin:0}
-.tarjeta-regla{font-size:21px;margin:0}
+.tarjeta-nivel-nombre{font-size:28px;font-weight:800;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;flex:none}
+.tarjeta-media{display:flex;align-items:center;gap:18px}
+.tarjeta-chip{width:52px;height:40px;border-radius:9px;background:linear-gradient(145deg,#f7dc8a,#caa02f 55%,#f1d27a);box-shadow:inset 0 0 0 2px #8a6414aa;display:block;flex:none}
+.tarjeta-numero{font-size:22px;font-weight:700;letter-spacing:2px;margin:0;text-shadow:0 1px 1px #00000077;white-space:nowrap}
+.tarjeta-pie{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.tarjeta-titular{font-size:20px;letter-spacing:1.6px;margin:0;text-transform:uppercase;flex:1 1 auto;min-width:0}
+.tarjeta-desde{font-size:20px;margin:0;opacity:.92;white-space:nowrap}
+.tarjeta-regla{font-size:21px;color:#fff9e9;margin:10px 0 0}
 .tarjeta-regla strong{font-size:26px}
-.tarjeta-nivel.plata{background:linear-gradient(150deg,#46545a,#7c8f94);color:#ffffff;border:2px solid #cfd8da}
-.tarjeta-nivel.oro{background:linear-gradient(150deg,#5e4708,#b3861d);color:#fff9e9;border:2px solid #ffda8b}
-.tarjeta-nivel.diamante{background:linear-gradient(150deg,#123f3c,#4f9e93);color:#eafffb;border:2px solid #a7e8dc}
+.tarjeta-nivel.plata{background:linear-gradient(140deg,#9fadb3,#5f7076 48%,#c3ced2);color:#ffffff;border:1px solid #e6edef}
+.tarjeta-nivel.oro{background:linear-gradient(140deg,#8a6414,#c9962a 48%,#ecca77);color:#fffbe9;border:1px solid #ffe9a8}
+.tarjeta-nivel.diamante{background:linear-gradient(140deg,#081f1d,#12473f 48%,#1d7a68);color:#eafffb;border:1px solid #ffda8b}
+.tarjetas-toca{font-size:21px;color:#ffda8b;margin:14px 0 0}
+.tarjeta-interior{background:#ffffff;color:#14302e;border:3px solid #ffda8b;border-radius:18px;padding:24px;margin-top:18px;text-align:center}
+.tarjeta-interior h3{font-size:27px;margin:0 0 10px;color:#0d2f2c}
+.tarjeta-qr{width:230px;height:230px;max-width:70vw}
+.tarjeta-codigo{font-size:34px;font-weight:800;letter-spacing:3px;margin:10px 0;color:#0d2f2c}
+.tarjeta-interior p{font-size:21px;color:#33413d}
+.tarjeta-cerrar{font-size:22px;font-weight:700;background:#0d2f2c;color:#ffda8b;border:2px solid #ffda8b;border-radius:12px;padding:12px 26px;cursor:pointer;min-height:56px}
 .tarjetas-progreso{font-size:22px;color:#fff9e9;margin:18px 0 0}
 .pub-resultados{display:flex;flex-direction:column;background:#ffffff;border:2px solid #ffda8b;border-radius:14px;padding:6px;max-height:330px;overflow-y:auto;box-shadow:0 14px 30px #00000055}
 .pub-opcion{font-size:21px;text-align:left;background:transparent;color:#14302e;border:none;border-bottom:1px solid #e7ddc4;border-radius:8px;padding:13px 14px;cursor:pointer;min-height:54px}
@@ -407,25 +421,55 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <h2 class="tarjetas-titulo">Mi Tarjeta Canal Puente</h2>
 <p class="tarjetas-norma">Cada servicio que contratas dentro de Canal Puente te da <strong>100 puntos</strong>. Tu tarjeta sube con los servicios que contratas en un año.</p>
 <div class="tarjetas-fila">
-<article class="tarjeta-nivel plata">
-<div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><span class="tarjeta-nivel-nombre">Plata</span></div>
-<span class="tarjeta-chip" aria-hidden="true"></span>
-<p class="tarjeta-titular">MARÍA GARCÍA LÓPEZ</p>
+<div class="tarjeta-bloque">
+<article class="tarjeta-nivel plata" data-nivel="Plata" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Plata">
+<div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 6a11 11 0 0 1 0 14"/><path d="M14 3a17 17 0 0 1 0 20"/><path d="M21 1a23 23 0 0 1 0 24"/></g></svg></div>
+<div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
+<p class="tarjeta-numero">5312 8471 9034 2026</p>
+<div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Plata</span></div>
+</article>
 <p class="tarjeta-regla"><strong>10</strong> servicios en un año · 1.000 puntos</p>
-</article>
-<article class="tarjeta-nivel oro">
-<div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><span class="tarjeta-nivel-nombre">Oro</span></div>
-<span class="tarjeta-chip" aria-hidden="true"></span>
-<p class="tarjeta-titular">MARÍA GARCÍA LÓPEZ</p>
-<p class="tarjeta-regla"><strong>20</strong> servicios en un año · 2.000 puntos</p>
-</article>
-<article class="tarjeta-nivel diamante">
-<div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><span class="tarjeta-nivel-nombre">Diamante</span></div>
-<span class="tarjeta-chip" aria-hidden="true"></span>
-<p class="tarjeta-titular">MARÍA GARCÍA LÓPEZ</p>
-<p class="tarjeta-regla"><strong>Más de 20</strong> servicios en un año · Más de 2.000 puntos</p>
-</article>
 </div>
+<div class="tarjeta-bloque">
+<article class="tarjeta-nivel oro" data-nivel="Oro" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Oro">
+<div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 6a11 11 0 0 1 0 14"/><path d="M14 3a17 17 0 0 1 0 20"/><path d="M21 1a23 23 0 0 1 0 24"/></g></svg></div>
+<div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
+<p class="tarjeta-numero">5312 8471 9034 2026</p>
+<div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Oro</span></div>
+</article>
+<p class="tarjeta-regla"><strong>20</strong> servicios en un año · 2.000 puntos</p>
+</div>
+<div class="tarjeta-bloque">
+<article class="tarjeta-nivel diamante" data-nivel="Diamante" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Diamante">
+<div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 6a11 11 0 0 1 0 14"/><path d="M14 3a17 17 0 0 1 0 20"/><path d="M21 1a23 23 0 0 1 0 24"/></g></svg></div>
+<div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
+<p class="tarjeta-numero">5312 8471 9034 2026</p>
+<div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Diamante</span></div>
+</article>
+<p class="tarjeta-regla"><strong>Más de 20</strong> servicios en un año · Más de 2.000 puntos</p>
+</div>
+</div>
+<p class="tarjetas-toca">Toca tu tarjeta para entrar dentro y ver tu código.</p>
+<div class="tarjeta-interior oculto" id="tarjeta-interior">
+<h3 id="tarjeta-interior-titulo">Interior de tu tarjeta Plata</h3>
+<img class="tarjeta-qr" src="/assets/cuentas/qr-tarjeta.png" alt="Código QR de tu Tarjeta Canal Puente">
+<p class="tarjeta-codigo">CP-7K4D-2918</p>
+<p>Este es tu código. El especialista lo escanea con el lector de su cuenta, o lo escribe, y se le abre tu historia en Canal Puente.</p>
+<button type="button" class="tarjeta-cerrar" id="tarjeta-cerrar">Cerrar</button>
+</div>
+<script>
+(function(){
+  var panel=document.getElementById('tarjeta-interior'), titulo=document.getElementById('tarjeta-interior-titulo');
+  document.querySelectorAll('.tarjeta-nivel').forEach(function(t){
+    t.addEventListener('click',function(){
+      titulo.textContent='Interior de tu tarjeta '+t.getAttribute('data-nivel');
+      panel.classList.remove('oculto');
+      panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+  document.getElementById('tarjeta-cerrar').addEventListener('click',function(){panel.classList.add('oculto');});
+})();
+</script>
 <p class="tarjetas-progreso">Tú llevas <strong>6 servicios</strong> y <strong>1.240 puntos</strong>. Te faltan 4 servicios para tu tarjeta Plata.</p>
 </section>
 <section class="mis-anuncios" aria-label="Mis anuncios">
@@ -1614,10 +1658,16 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
         else{var sec=sectorDe(r.join(' · '));var rg=rangoDe(h.label+' '+r.join(' '));CATALOGO.push({n:h.label,s:sec,ruta:r.join(' · '),min:rg[0],max:rg[1]});}
       });
     }
-    scpServiceTaxonomy.forEach(function(a){walk(a,[])});
+    scpServiceTaxonomy.forEach(function(a){walk({children:[a]},[])});
   })();
   var elegido=null;
   var buscar=document.getElementById('pub-buscar'), resultados=document.getElementById('pub-resultados'), sectorEl=document.getElementById('pub-sector'), rangoEl=document.getElementById('pub-rango');
+  function elegirServicio(sv){
+    elegido=sv;buscar.value=sv.n;
+    sectorEl.textContent='Sector: '+sv.s;
+    rangoEl.textContent='Para este servicio el presupuesto va de '+sv.min+' € a '+sv.max+' €.';
+    resultados.classList.add('oculto');
+  }
   function pintarResultados(){
     var q=buscar.value.trim().toLowerCase();
     resultados.innerHTML='';
@@ -1627,17 +1677,33 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     hallados.forEach(function(sv){
       var b=document.createElement('button');b.type='button';b.className='pub-opcion';
       b.textContent=sv.n+' · '+sv.s;
-      b.addEventListener('click',function(){
-        elegido=sv;buscar.value=sv.n;
-        sectorEl.textContent='Sector: '+sv.s;
-        rangoEl.textContent='Para este servicio el presupuesto va de '+sv.min+' € a '+sv.max+' €.';
-        resultados.classList.add('oculto');
-      });
+      b.addEventListener('click',function(){elegirServicio(sv);});
       resultados.appendChild(b);
     });
     resultados.classList.remove('oculto');
   }
-  buscar.addEventListener('input',function(){elegido=null;sectorEl.textContent='';rangoEl.textContent='Elige primero el servicio y te digo su rango de presupuesto.';pintarResultados();});
+  var pila=[];
+  function opcionFila(texto,fn){var b=document.createElement('button');b.type='button';b.className='pub-opcion';b.textContent=texto;b.addEventListener('click',fn);resultados.appendChild(b);}
+  function pintarExplorar(){
+    resultados.innerHTML='';
+    if(typeof scpServiceTaxonomy==='undefined'){resultados.classList.add('oculto');return;}
+    var actual=pila.length?pila[pila.length-1].nodo:null;
+    var hijos=actual?(actual.children||[]):scpServiceTaxonomy;
+    if(actual)opcionFila('← Volver',function(){pila.pop();pintarExplorar();});
+    hijos.slice(0,12).forEach(function(h){
+      var esHoja=!(h.children&&h.children.length);
+      opcionFila(h.label+(esHoja?'':' ▸'),function(){
+        if(esHoja){
+          var ruta=pila.map(function(p){return p.label}).concat([h.label]).join(' · ');
+          var sv=CATALOGO.find(function(x){return x.n===h.label&&x.ruta===ruta});
+          if(sv)elegirServicio(sv);
+        }else{pila.push({nodo:h,label:h.label});pintarExplorar();}
+      });
+    });
+    resultados.classList.remove('oculto');
+  }
+  buscar.addEventListener('focus',function(){if(!buscar.value.trim()){pila=[];pintarExplorar();}});
+  buscar.addEventListener('input',function(){elegido=null;sectorEl.textContent='';rangoEl.textContent='Elige primero el servicio y te digo su rango de presupuesto.';if(buscar.value.trim())pintarResultados();else{pila=[];pintarExplorar();}});
   var paisElegido='', paisCodigo='', ciudadesPais=[], ciudadSel=null;
   var paisInput=document.getElementById('pub-pais'), paisRes=document.getElementById('pub-pais-resultados');
   var ciudadInput=document.getElementById('pub-ciudad'), ciudadRes=document.getElementById('pub-ciudad-resultados'), ciudadAyuda=document.getElementById('pub-ciudad-ayuda');

@@ -117,6 +117,75 @@ table{font-size:20px}
 <button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'">Cerrar sesión</button>
 </section>
 
+<section class="lector" aria-label="Lector de códigos de tarjeta">
+<style>
+.lector{max-width:860px;margin:22px auto;padding:26px;background:#0d2f2c;border:2px solid #ffda8b;border-radius:18px;color:#fff9e9}
+.lector h2{font-size:29px;margin:0 0 10px;color:#ffffff}
+.lector p{font-size:21px}
+.lector .oculto{display:none}
+.lector-btn{font-size:22px;font-weight:700;background:#ffda8b;color:#14302e;border:none;border-radius:12px;padding:14px 24px;cursor:pointer;min-height:58px;margin:6px 8px 6px 0}
+.lector-btn.claro{background:#ffffff}
+#lector-video{width:100%;max-width:420px;border-radius:14px;border:2px solid #ffda8b;margin-top:10px}
+.lector label{display:flex;flex-direction:column;gap:8px;font-size:21px;font-weight:700;margin-top:14px}
+.lector input{font-size:22px;padding:13px 15px;border-radius:12px;border:2px solid #ffda8b66;background:#ffffff;color:#14302e}
+.lector-error{font-size:21px;color:#ffb3c0;font-weight:700}
+.lector-historia{background:#ffffff;color:#14302e;border-radius:14px;padding:20px;margin-top:16px}
+.lector-historia h3{font-size:26px;margin:0 0 8px;color:#0d2f2c}
+.lector-historia p{font-size:21px;color:#33413d}
+</style>
+<h2>📷 Lector de códigos de tarjeta</h2>
+<p>Escanea el código QR de la Tarjeta Canal Puente de tu cliente y se abre su historia. También puedes escribir el código a mano.</p>
+<button type="button" class="lector-btn" id="lector-escanear">Escanear con la cámara</button>
+<video id="lector-video" class="oculto" playsinline muted></video>
+<p id="lector-estado" role="status"></p>
+<label>Escribe el código de la tarjeta<input type="text" id="lector-codigo" placeholder="Por ejemplo: CP-7K4D-2918"></label>
+<button type="button" class="lector-btn claro" id="lector-abrir">Abrir la historia</button>
+<p class="lector-error" id="lector-error" role="alert"></p>
+<div class="lector-historia oculto" id="lector-historia">
+<h3>Historia de María García López</h3>
+<p><strong>Código:</strong> CP-7K4D-2918 · <strong>Tarjeta:</strong> Plata</p>
+<p><strong>Servicios en Canal Puente:</strong> 6</p>
+<p><strong>Último servicio:</strong> Limpieza bucodental profesional.</p>
+<p><strong>Notas de la paciente:</strong> Prefiere las citas por la tarde. Avisar antes de cambiar una cita.</p>
+</div>
+<script src="/assets/jsqr.js"></script>
+<script>
+(function(){
+  var video=document.getElementById('lector-video'), estado=document.getElementById('lector-estado'), stream=null, activo=false;
+  var canvas=document.createElement('canvas'), ctx2=canvas.getContext('2d');
+  function parar(){activo=false;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null;}video.classList.add('oculto');}
+  function abrirHistoria(){
+    var v=document.getElementById('lector-codigo').value.trim().toUpperCase();
+    var err=document.getElementById('lector-error');err.textContent='';
+    if(!/^CP-[A-Z0-9]{4}-[0-9]{4}$/.test(v)){err.textContent='Ese código no tiene la forma de la tarjeta: CP-XXXX-0000.';return;}
+    document.getElementById('lector-historia').classList.remove('oculto');
+    estado.textContent='Historia abierta.';
+  }
+  document.getElementById('lector-abrir').addEventListener('click',abrirHistoria);
+  document.getElementById('lector-escanear').addEventListener('click',function(){
+    if(activo){parar();estado.textContent='Cámara cerrada.';return;}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){estado.textContent='Este aparato no deja usar la cámara aquí. Escribe el código a mano.';return;}
+    navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){
+      stream=s;video.srcObject=s;video.classList.remove('oculto');video.play();activo=true;
+      estado.textContent='Cámara abierta: acerca el código QR de la tarjeta.';
+      requestAnimationFrame(tick);
+    }).catch(function(){estado.textContent='No se ha podido abrir la cámara. Escribe el código a mano.'});
+  });
+  function tick(){
+    if(!activo)return;
+    if(video.readyState===video.HAVE_ENOUGH_DATA&&window.jsQR){
+      canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+      ctx2.drawImage(video,0,0,canvas.width,canvas.height);
+      var img=ctx2.getImageData(0,0,canvas.width,canvas.height);
+      var code=jsQR(img.data,img.width,img.height);
+      if(code){var m=/CP-[A-Z0-9]{4}-[0-9]{4}/i.exec(code.data||'');if(m){document.getElementById('lector-codigo').value=m[0].toUpperCase();parar();abrirHistoria();return;}}
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</section>
+
 <section class="ruta-principal" aria-label="Empieza aquí">
 <p class="eyebrow">EMPIEZA AQUÍ</p><h2>Tu camino, paso a paso</h2>
 <p>Toca un paso. Una cosa cada vez.</p>
