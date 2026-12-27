@@ -241,6 +241,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .foto-boton{background:none;border:none;padding:0;cursor:pointer;border-radius:50%;display:inline-block}
 .foto-boton:focus-visible{outline:3px solid #ffda8b;outline-offset:4px}
 .foto-pista{font-size:20px;color:#ffda8b;margin:10px auto 0}
+.cuenta-tipo-marca{font-size:20px;letter-spacing:2.5px;color:#ffda8b;margin:0}
+.cuenta-tipo{font-size:37px;font-weight:800;color:#fff9e9;margin:2px 0 18px}
 .actualizar-pagina{display:inline-block;font-size:21px;font-weight:700;color:#ffda8b;background:transparent;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-bottom:22px}
 .actualizar-pagina:hover,.actualizar-pagina:focus{background:#ffda8b;color:#002e2e}
 .tarjetas{max-width:860px;margin:48px auto 0;padding:0 16px;text-align:left}
@@ -278,6 +280,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
 <section class="perfil-abierto" aria-label="Mi foto y mis datos">
+<p class="cuenta-tipo-marca">CANAL PUENTE</p>
+<p class="cuenta-tipo">Cuenta Cliente</p>
 <button type="button" class="actualizar-pagina" onclick="location.replace(location.pathname+'?v='+Date.now())">⟳ Actualizar</button>
 <button type="button" class="foto-boton" id="foto-boton" aria-expanded="false" aria-controls="mis-datos" aria-label="Abrir o cerrar mis datos"><img class="perfil-abierto-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de María García López" width="190" height="190"></button>
 <button type="button" class="foto-cambiar" id="foto-cambiar">Cambiar mi foto</button>
