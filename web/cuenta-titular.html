@@ -261,8 +261,12 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .tarjeta-nivel.oro{background:linear-gradient(150deg,#5e4708,#b3861d);color:#fff9e9;border:2px solid #ffda8b}
 .tarjeta-nivel.diamante{background:linear-gradient(150deg,#123f3c,#4f9e93);color:#eafffb;border:2px solid #a7e8dc}
 .tarjetas-progreso{font-size:22px;color:#fff9e9;margin:18px 0 0}
-.pub-resultados{display:flex;flex-direction:column;gap:8px}
-.pub-opcion{font-size:21px;text-align:left;background:#fffdf7;color:#14302e;border:2px solid #ffda8b;border-radius:12px;padding:12px 16px;cursor:pointer;min-height:54px}
+.pub-resultados{display:flex;flex-direction:column;background:#ffffff;border:2px solid #ffda8b;border-radius:14px;padding:6px;max-height:330px;overflow-y:auto;box-shadow:0 14px 30px #00000055}
+.pub-opcion{font-size:21px;text-align:left;background:transparent;color:#14302e;border:none;border-bottom:1px solid #e7ddc4;border-radius:8px;padding:13px 14px;cursor:pointer;min-height:54px}
+.pub-opcion:last-child{border-bottom:none}
+.campo-puerta{position:relative;display:block}
+.publicar-form .campo-puerta input{width:100%;box-sizing:border-box;padding-right:56px}
+.campo-puerta .flecha{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:28px;color:#a8821c;pointer-events:none}
 .pub-sector{font-size:21px;color:#ffda8b;margin:0;min-height:26px}
 .pub-rango{font-size:20px;color:#ffda8b;margin:0}
 .pub-error{font-size:21px;color:#ffb3c0;margin:0;font-weight:700}
@@ -432,9 +436,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="pub-resultados oculto" id="pub-resultados"></div>
 <p class="pub-sector" id="pub-sector"></p>
 <label>Explica exactamente qué necesitas<textarea id="pub-nota" rows="3" placeholder="Cuéntalo con tus palabras"></textarea></label>
-<label>País<input type="text" id="pub-pais" placeholder="Escribe tu país: España, Francia, Marruecos..." autocomplete="off"></label>
+<label>País<span class="campo-puerta"><input type="text" id="pub-pais" placeholder="Escribe tu país..." autocomplete="off"><span class="flecha">▾</span></span></label>
 <div class="pub-resultados oculto" id="pub-pais-resultados"></div>
-<label>Ciudad<input type="text" id="pub-ciudad" placeholder="Busca tu ciudad" autocomplete="off"></label>
+<label>Ciudad<span class="campo-puerta"><input type="text" id="pub-ciudad" placeholder="Busca tu ciudad" autocomplete="off"><span class="flecha">▾</span></span></label>
 <div class="pub-resultados oculto" id="pub-ciudad-resultados"></div>
 <p class="pub-rango" id="pub-ciudad-ayuda">Elige primero el país y se cargan sus ciudades.</p>
 <div class="pub-fila">
