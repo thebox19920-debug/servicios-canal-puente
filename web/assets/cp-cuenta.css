@@ -9,7 +9,7 @@ h2{font-size:28px;margin:0 0 12px}h3{font-size:22px;margin:18px 0 8px}
 nav.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:24px 0}
 nav.menu button{padding:18px 14px;border-radius:18px;border:2px solid #ffda8b;background:#004040;color:#fff9e9;font:800 18px Arial;cursor:pointer;text-align:left}
 nav.menu button[aria-pressed="true"]{background:#ffda8b;color:#002e2e}
-section.panel{display:none;background:#002e2e;color:#002e2e;border-radius:10px;padding:28px;margin:20px 0;box-shadow:none
+section.panel{display:none;background:#002e2e;color:#002e2e;border-radius:10px;padding:28px;margin:20px 0;box-shadow:none}
 section.panel.activo{display:block}
 .card{border:2px solid #002e2e33;border-radius:18px;padding:18px;margin:14px 0;background:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
@@ -27,7 +27,7 @@ table{width:100%;border-collapse:collapse;font-size:20px}th,td{border-bottom:1px
 footer{text-align:center;padding:24px;color:#fff9e9cc}footer a{color:#ffda8b}
 
 /* Ruta principal clara: una cosa cada vez */
-.ruta-principal{margin:24px 0;padding:26px;border:2px solid #ffda8b;border-radius:10px;background:#fffdf4;color:#002e2e;box-shadow:none
+.ruta-principal{margin:24px 0;padding:26px;border:2px solid #ffda8b;border-radius:10px;background:#fffdf4;color:#002e2e;box-shadow:none}
 .ruta-principal h2{font:700 clamp(30px,5vw,42px)/1.15 Georgia,serif;margin:0 0 8px}
 .ruta-principal>p{font-size:21px;margin:0 0 20px}
 .ruta-pasos{grid-template-columns:1fr}
