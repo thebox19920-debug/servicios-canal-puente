@@ -29,7 +29,7 @@ assert.ok(!/el titular|del titular|un titular|El titular/.test(read('cuenta-espe
 assert.ok(read('cuenta-especialista.html').includes('decide el cliente, que es quien paga'), 'Especialista: «decide el cliente»');
 assert.ok(read('cuenta-especialista.html').includes('El cliente paga en custodia'), 'Especialista: «El cliente paga en custodia»');
 assert.ok(!read('cuenta-titular.html').includes('CUENTA TITULAR'), 'Cliente: sin «CUENTA TITULAR»');
-assert.ok(read('cuenta-titular.html').includes('CUENTA DE CLIENTE'), 'Cliente: «CUENTA DE CLIENTE»');
+assert.ok(read('cuenta-titular.html').includes('Cuenta Cliente'), 'Cliente: «Cuenta Cliente»');
 assert.ok(!read('cuenta-titular-demo.html').includes('Cuenta titular'), 'Demo Cliente: sin «Cuenta titular»');
 assert.ok(read('cuenta-titular-demo.html').includes('Cuenta de cliente'), 'Demo Cliente: «Cuenta de cliente»');
 assert.ok(read('administracion.html').includes('Después, los clientes.'), 'Administración: «Después, los clientes»');
