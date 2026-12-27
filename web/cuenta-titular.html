@@ -235,6 +235,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .perfil-abierto .fondos{justify-content:center}
 .perfil-abierto .fondos button{width:98px;height:84px}
 .perfil-abierto .cerrar-sesion{margin-top:16px}
+.actualizar-pagina{display:inline-block;font-size:21px;font-weight:700;color:#ffda8b;background:transparent;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-bottom:22px}
+.actualizar-pagina:hover,.actualizar-pagina:focus{background:#ffda8b;color:#002e2e}
 .mis-datos{max-width:860px;margin:44px auto 0;padding:0 16px;text-align:left}
 .mis-datos-titulo{font-size:36px;color:#fff9e9;margin:0 0 6px}
 .mis-datos-nota{font-size:21px;color:#ffda8b;margin:0 0 10px}
@@ -254,6 +256,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
 <section class="perfil-abierto" aria-label="Mi foto y mis datos">
+<button type="button" class="actualizar-pagina" onclick="location.replace(location.pathname+'?v='+Date.now())">⟳ Actualizar</button>
 <img class="perfil-abierto-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de María García López" width="190" height="190">
 <h1 class="perfil-abierto-nombre">María García López</h1>
 <div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada">Identidad verificada</span><span class="perfil-abierto-estado">Pendiente</span></div>
