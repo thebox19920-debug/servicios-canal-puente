@@ -342,21 +342,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 
 </section>
 
-<section class="mi-perfil" aria-label="Mi perfil">
-<p class="mi-perfil-etiqueta">✦ MI PERFIL · CUENTA DE CLIENTE · EJEMPLO PARA PROBAR EL CIRCUITO</p>
-<div class="perfil">
-<figure class="perfil-figura"><div class="perfil-foto foto-propia" id="foto-perfil" role="img" aria-label="Foto de perfil de María García López" style="background-image:url(/assets/cuentas/foto-perfil-titular.jpg);background-size:cover;background-position:center"></div><figcaption>Foto de María García López</figcaption></figure>
-<div class="perfil-datos">
-<h1>María García López</h1>
-<p class="quien">Cliente de ejemplo · identidad pendiente de revisión</p>
-<ul class="perfil-resumen"><li><strong>3</strong><span>mis anuncios</span></li><li><strong>Plata</strong><span>nivel de ejemplo</span></li><li><strong>6</strong><span>servicios de ejemplo</span></li></ul>
-<label class="btn" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" for="input-foto-perfil" style="cursor:pointer">📷 Cambiar mi foto de perfil</label>
-<input id="input-foto-perfil" type="file" accept="image/*" class="oculto">
-<p class="estado" id="estado-foto"></p>
-</div>
-</div>
 
-</section>
 
 <section class="ruta-principal" aria-label="Empieza aquí">
 <p class="eyebrow">EMPIEZA AQUÍ</p><h2>Tu camino, paso a paso</h2>
@@ -1321,16 +1307,7 @@ function aplicarFoto(url){
   document.querySelectorAll('.foto-propia').forEach(function(el){el.style.backgroundImage='url('+url+')';el.style.backgroundSize='cover';el.style.backgroundPosition='center';});
 }
 try{var fotoGuardada=localStorage.getItem('cp-foto-titular');if(fotoGuardada)aplicarFoto(fotoGuardada);}catch(e){}
-document.getElementById('input-foto-perfil').addEventListener('change',function(){
-  var archivo=this.files&&this.files[0];if(!archivo)return;
-  var lector=new FileReader();
-  lector.onload=function(){
-    aplicarFoto(lector.result);
-    try{localStorage.setItem('cp-foto-titular',lector.result);}catch(e){}
-    decir('estado-foto','✅ Foto de perfil cambiada. Así te verán en tu cuenta y en tus anuncios.');
-  };
-  lector.readAsDataURL(archivo);
-});
+
 function aplicarFondo(fondo,boton){
   document.body.style.setProperty('background',fondo,'important');var m=document.querySelector('main');if(m)m.style.setProperty('background',fondo,'important');document.querySelectorAll('[data-fondo]').forEach(function(x){x.style.setProperty('background',x.dataset.fondo,'important');x.style.setProperty('color','#fff9e9','important')});
   document.querySelectorAll('[data-fondo]').forEach(function(b){b.setAttribute('aria-pressed',b===boton?'true':'false');});
