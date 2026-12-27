@@ -235,6 +235,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .perfil-abierto .fondos{justify-content:center}
 .perfil-abierto .fondos button{width:98px;height:84px}
 .perfil-abierto .cerrar-sesion{margin-top:16px}
+.foto-cambiar{display:inline-block;font-size:21px;font-weight:700;color:#002e2e;background:#ffda8b;border:none;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-top:16px}
+.foto-cambiar[disabled]{opacity:.55;cursor:default}
+.foto-estado{font-size:21px;color:#ffda8b;margin:12px auto 0;max-width:640px}
 .actualizar-pagina{display:inline-block;font-size:21px;font-weight:700;color:#ffda8b;background:transparent;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-bottom:22px}
 .actualizar-pagina:hover,.actualizar-pagina:focus{background:#ffda8b;color:#002e2e}
 .mis-datos{max-width:860px;margin:44px auto 0;padding:0 16px;text-align:left}
@@ -258,6 +261,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <section class="perfil-abierto" aria-label="Mi foto y mis datos">
 <button type="button" class="actualizar-pagina" onclick="location.replace(location.pathname+'?v='+Date.now())">⟳ Actualizar</button>
 <img class="perfil-abierto-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de María García López" width="190" height="190">
+<button type="button" class="foto-cambiar" id="foto-cambiar">Cambiar mi foto</button>
+<input id="input-foto-solicitud" type="file" accept="image/*" class="oculto">
+<p class="foto-estado" id="foto-estado" role="status"></p>
 <h1 class="perfil-abierto-nombre">María García López</h1>
 <div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada">Identidad verificada</span><span class="perfil-abierto-estado">Pendiente</span></div>
 <div class="perfil-abierto-datos">
@@ -1369,5 +1375,39 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     form.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();procesar(form);}});
   });
   pintar();
+})();
+</script><script>
+(function(){
+  var CLAVE_FOTO='cp-foto-solicitud';
+  var boton=document.getElementById('foto-cambiar'), input=document.getElementById('input-foto-solicitud'), estado=document.getElementById('foto-estado');
+  if(!boton||!input||!estado)return;
+  function pintarFoto(){
+    var hay=false;try{hay=!!localStorage.getItem(CLAVE_FOTO)}catch(e){}
+    if(hay){
+      boton.textContent='Solicitud enviada';boton.disabled=true;
+      estado.textContent='Solicitud enviada: tu foto nueva está pendiente de que Canal Puente la acepte. Tu foto no cambia hasta que la aceptemos.';
+    }
+  }
+  boton.addEventListener('click',function(){input.click();});
+  input.addEventListener('change',function(){
+    var file=input.files&&input.files[0];if(!file)return;
+    var lector=new FileReader();
+    lector.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var max=480,esc=Math.min(1,max/Math.max(img.width,img.height));
+          var lienzo=document.createElement('canvas');
+          lienzo.width=Math.round(img.width*esc);lienzo.height=Math.round(img.height*esc);
+          lienzo.getContext('2d').drawImage(img,0,0,lienzo.width,lienzo.height);
+          localStorage.setItem(CLAVE_FOTO,lienzo.toDataURL('image/jpeg',0.85));
+        }catch(e){}
+        pintarFoto();
+      };
+      img.src=lector.result;
+    };
+    lector.readAsDataURL(file);
+  });
+  pintarFoto();
 })();
 </script></body></html>
