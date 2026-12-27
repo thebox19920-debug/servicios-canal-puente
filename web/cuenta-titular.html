@@ -306,6 +306,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .pub-pendiente{background:#ffffff;color:#14302e;border-radius:14px;padding:14px;margin-top:12px}
 .pub-pendiente img{width:100%;max-width:340px;border-radius:10px}
 .pub-pendiente p{font-size:21px}
+.pub-aviso-malo{color:#b00020;font-weight:700}
+.pub-aviso-bueno{color:#0a6b3a;font-weight:700}
 .pub-esp-fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .pub-esp{font-size:22px;font-weight:800;padding:14px 20px;border-radius:12px;border:2px solid #ffda8b;background:#123c39;color:#ffda8b;cursor:pointer}
 .pub-esp.activa{background:#ffda8b;color:#14302e}
@@ -563,6 +565,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div id="pub-pendiente" class="pub-pendiente oculto">
 <img id="pub-pendiente-img" alt="Foto recién hecha">
 <p id="pub-pendiente-txt"></p>
+<p id="pub-pendiente-aviso"></p>
 <button type="button" class="pub-btn" id="pub-pendiente-guardar">✓ Se ve bien, guardar</button>
 <button type="button" class="pub-btn" id="pub-pendiente-repetir">📷 Repetir</button>
 <button type="button" class="pub-btn" id="pub-pendiente-eliminar">🗑 Eliminar</button>
@@ -2054,8 +2057,9 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     var wrap=document.getElementById('pub-camara'), video=document.getElementById('pub-escaner-video'), btnFoto=document.getElementById('pub-escaner-foto'), marco=document.getElementById('pub-marco');
     marco.className='pub-marco'+(especialidadActual()==='der'?' rect':'');
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
-    navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){
+    navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:4096},height:{ideal:3072}}}).then(function(s){
       streamInf=s;video.srcObject=s;wrap.classList.remove('oculto');btnFoto.classList.remove('oculto');video.play();
+      try{var pista=s.getVideoTracks()[0];if(pista&&pista.applyConstraints)pista.applyConstraints({advanced:[{torch:true}]}).catch(function(){});}catch(e){}
     }).catch(function(){});
   }
   function cerrarCamaraInforme(){
@@ -2070,7 +2074,29 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     var canvas=document.createElement('canvas');canvas.width=video.videoWidth;canvas.height=video.videoHeight;
     canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
     urlPendiente=canvas.toDataURL('image/jpeg',0.85);
+    var avisos=[];
+    try{
+      var mini=document.createElement('canvas');mini.width=64;mini.height=64;
+      var mctx=mini.getContext('2d');mctx.drawImage(canvas,0,0,64,64);
+      var datos=mctx.getImageData(0,0,64,64).data, gris=[], suma=0;
+      for(var i=0;i<datos.length;i+=4){var g=0.299*datos[i]+0.587*datos[i+1]+0.114*datos[i+2];gris.push(g);suma+=g;}
+      var media=suma/gris.length;
+      if(media<55)avisos.push('La foto se ve muy oscura: busca más luz o enciende el flash y repítela.');
+      var mediaLap=0, laps=[];
+      for(var y=1;y<63;y++)for(var x=1;x<63;x++){
+        var idx=y*64+x, lap=gris[idx-64]+gris[idx+64]+gris[idx-1]+gris[idx+1]-4*gris[idx];
+        laps.push(lap);mediaLap+=lap;
+      }
+      mediaLap/=laps.length;
+      var varianza=0;
+      for(var j=0;j<laps.length;j++)varianza+=(laps[j]-mediaLap)*(laps[j]-mediaLap);
+      varianza/=laps.length;
+      if(varianza<25)avisos.push('La foto parece movida o borrosa: apóyate, no te muevas y repítela.');
+    }catch(e){}
     cerrarCamaraInforme();
+    var avisoEl=document.getElementById('pub-pendiente-aviso');
+    if(avisos.length){avisoEl.className='pub-aviso-malo';avisoEl.textContent='⚠ '+avisos.join(' ');}
+    else{avisoEl.className='pub-aviso-bueno';avisoEl.textContent='✓ Buena luz y foto nítida.';}
     document.getElementById('pub-pendiente-img').src=urlPendiente;
     document.getElementById('pub-pendiente-txt').textContent='¿Se ve bien esto: «'+pasoActual[1]+'»? Si no se ve lo que pide el paso, repite la foto.';
     document.getElementById('pub-pendiente').classList.remove('oculto');
