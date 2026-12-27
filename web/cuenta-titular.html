@@ -261,6 +261,15 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .tarjeta-nivel.oro{background:linear-gradient(150deg,#5e4708,#b3861d);color:#fff9e9;border:2px solid #ffda8b}
 .tarjeta-nivel.diamante{background:linear-gradient(150deg,#123f3c,#4f9e93);color:#eafffb;border:2px solid #a7e8dc}
 .tarjetas-progreso{font-size:22px;color:#fff9e9;margin:18px 0 0}
+.pub-resultados{display:flex;flex-direction:column;gap:8px}
+.pub-opcion{font-size:21px;text-align:left;background:#fffdf7;color:#14302e;border:2px solid #ffda8b;border-radius:12px;padding:12px 16px;cursor:pointer;min-height:54px}
+.pub-sector{font-size:21px;color:#ffda8b;margin:0;min-height:26px}
+.pub-rango{font-size:20px;color:#ffda8b;margin:0}
+.pub-error{font-size:21px;color:#ffb3c0;margin:0;font-weight:700}
+.pub-fila{display:flex;gap:12px;flex-wrap:wrap}
+.pub-fila label{flex:1 1 180px}
+.publicar-form textarea{font-size:21px;padding:12px 14px;border-radius:12px;border:2px solid #ffda8b66;background:#ffffff;color:#14302e;font-family:inherit}
+.mi-anuncio-detalle{font-size:20px;color:#44524f;margin:0;font-style:italic}
 .mis-anuncios{max-width:860px;margin:48px auto 0;padding:0 16px;text-align:left}
 .mis-anuncios-titulo{font-size:36px;color:#fff9e9;margin:0 0 14px}
 .publicar-btn{display:inline-block;font-size:22px;font-weight:800;color:#002e2e;background:#ffda8b;border:none;border-radius:999px;padding:14px 30px;cursor:pointer;min-height:60px;margin:0 0 18px}
@@ -418,11 +427,29 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <h2 class="mis-anuncios-titulo">Mis anuncios</h2>
 <button type="button" class="publicar-btn" id="publicar-btn">+ Publicar una solicitud de servicio</button>
 <div class="publicar-form oculto" id="publicar-form">
-<label>¿Qué servicio buscas?<input type="text" id="nuevo-titulo" placeholder="Por ejemplo: Busco limpiar una muela"></label>
-<label>Sector<select id="nuevo-sector2"><option>Odontología · Puente Dental</option><option>Derecho · Puente Jurídico</option><option>Medicina privada · Puente Salud</option></select></label>
-<label>Ciudad<input type="text" id="nuevo-ciudad" placeholder="Por ejemplo: Barcelona"></label>
-<label>Tu presupuesto<input type="text" id="nuevo-precio" placeholder="Por ejemplo: 100–200 €"></label>
-<label>Tu disponibilidad<input type="text" id="nuevo-dispo" placeholder="Por ejemplo: Tardes entre semana"></label>
+<label>¿Qué servicio buscas?<input type="text" id="pub-buscar" placeholder="Escribe: implante, contrato, limpieza..." autocomplete="off"></label>
+<div class="pub-resultados oculto" id="pub-resultados"></div>
+<p class="pub-sector" id="pub-sector"></p>
+<label>Explica exactamente qué necesitas<textarea id="pub-nota" rows="3" placeholder="Cuéntalo con tus palabras"></textarea></label>
+<label>Ciudad<input type="text" id="pub-ciudad" placeholder="Por ejemplo: Barcelona"></label>
+<div class="pub-fila">
+<label>Día preferente<select id="pub-dia"><option>Indiferente</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a viernes</option><option>Fines de semana</option></select></label>
+<label>Idioma<select id="pub-idioma"><option>Castellano</option><option>Catalán</option><option>Inglés</option><option>Francés</option><option>Árabe</option></select></label>
+</div>
+<div class="pub-fila">
+<label>Hora preferente, desde<input type="time" id="pub-desde"></label>
+<label>Hora preferente, hasta<input type="time" id="pub-hasta"></label>
+</div>
+<p class="pub-rango" id="pub-rango">Elige primero el servicio y te digo su rango de presupuesto.</p>
+<div class="pub-fila">
+<label>Presupuesto, desde (€)<input type="number" id="pub-pmin" min="0" inputmode="numeric"></label>
+<label>Presupuesto, hasta (€)<input type="number" id="pub-pmax" min="0" inputmode="numeric"></label>
+</div>
+<p class="pub-error" id="pub-error-precio" role="alert"></p>
+<div class="pub-fila">
+<label>Garantía que te gustaría<select id="pub-garantia"><option>La estándar del servicio</option><option>6 meses</option><option>1 año</option><option>2 años</option></select></label>
+<label>Tiempo de prueba que te gustaría<select id="pub-prueba"><option>Sin tiempo de prueba</option><option>1 semana</option><option>15 días</option><option>1 mes</option></select></label>
+</div>
 <button type="button" class="publicar-enviar" id="publicar-enviar">Publicar solicitud</button>
 <p class="dato-estado" id="publicar-estado" role="status"></p>
 </div>
@@ -1530,6 +1557,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
         +'<p class="mi-anuncio-meta"></p>'
         +'<p class="mi-anuncio-dispo"></p>'
         +'<p class="mi-anuncio-estado '+a.estado+'">'+estadoTxt+'</p>'
+        +(a.detalle?'<p class="mi-anuncio-detalle"></p>':'')
         +(a.nota?'<p class="mi-anuncio-nota"></p>':'')
         +(a.estado!=='pendiente'?'<button type="button" class="mi-anuncio-boton'+(a.estado==='desactivado'?' activar':'')+'">'+(a.estado==='activado'?'Desactivar':'Activar')+'</button>':'')
         +'</div>';
@@ -1538,6 +1566,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
       card.querySelector('.mi-anuncio-meta').append(document.createTextNode(a.ciudad+' · '));
       var b=document.createElement('strong');b.textContent=a.precio;card.querySelector('.mi-anuncio-meta').append(b);
       card.querySelector('.mi-anuncio-dispo').textContent=a.sector+' · '+a.dispo;
+      if(a.detalle)card.querySelector('.mi-anuncio-detalle').textContent='«'+a.detalle+'»';
       if(a.nota)card.querySelector('.mi-anuncio-nota').textContent=a.nota;
       var boton=card.querySelector('.mi-anuncio-boton');
       if(boton)boton.addEventListener('click',function(){
@@ -1549,14 +1578,65 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   document.querySelectorAll('.anuncios-tab').forEach(function(t){
     t.addEventListener('click',function(){filtro=t.dataset.filtro;pintar();});
   });
+  var SERVICIOS=[
+    {n:'Primera visita',s:'Odontología · Puente Dental',min:20,max:100},
+    {n:'Primera visita con radiografía',s:'Odontología · Puente Dental',min:30,max:120},
+    {n:'Limpieza dental',s:'Odontología · Puente Dental',min:30,max:90},
+    {n:'Empaste',s:'Odontología · Puente Dental',min:40,max:120},
+    {n:'Endodoncia',s:'Odontología · Puente Dental',min:150,max:450},
+    {n:'Extracción dental',s:'Odontología · Puente Dental',min:50,max:200},
+    {n:'Implante dental con corona',s:'Odontología · Puente Dental',min:800,max:2500},
+    {n:'Ortodoncia',s:'Odontología · Puente Dental',min:1500,max:5000},
+    {n:'Blanqueamiento dental',s:'Odontología · Puente Dental',min:150,max:450},
+    {n:'Revisión de contrato',s:'Derecho · Puente Jurídico',min:60,max:300},
+    {n:'Consulta jurídica',s:'Derecho · Puente Jurídico',min:40,max:150},
+    {n:'Reclamación',s:'Derecho · Puente Jurídico',min:100,max:600},
+    {n:'Testamento',s:'Derecho · Puente Jurídico',min:150,max:500},
+    {n:'Divorcio de mutuo acuerdo',s:'Derecho · Puente Jurídico',min:600,max:2000},
+    {n:'Revisión médica completa',s:'Medicina privada · Puente Salud',min:80,max:300},
+    {n:'Consulta con especialista',s:'Medicina privada · Puente Salud',min:60,max:200},
+    {n:'Analítica completa',s:'Medicina privada · Puente Salud',min:40,max:150}
+  ];
+  var elegido=null;
+  var buscar=document.getElementById('pub-buscar'), resultados=document.getElementById('pub-resultados'), sectorEl=document.getElementById('pub-sector'), rangoEl=document.getElementById('pub-rango');
+  function pintarResultados(){
+    var q=buscar.value.trim().toLowerCase();
+    resultados.innerHTML='';
+    if(!q){resultados.classList.add('oculto');return;}
+    var hallados=SERVICIOS.filter(function(sv){return (sv.n+' '+sv.s).toLowerCase().includes(q)}).slice(0,6);
+    if(!hallados.length){resultados.classList.add('oculto');return;}
+    hallados.forEach(function(sv){
+      var b=document.createElement('button');b.type='button';b.className='pub-opcion';
+      b.textContent=sv.n+' · '+sv.s;
+      b.addEventListener('click',function(){
+        elegido=sv;buscar.value=sv.n;
+        sectorEl.textContent='Sector: '+sv.s;
+        rangoEl.textContent='Para «'+sv.n+'» el presupuesto va de '+sv.min+' € a '+sv.max+' €.';
+        resultados.classList.add('oculto');
+      });
+      resultados.appendChild(b);
+    });
+    resultados.classList.remove('oculto');
+  }
+  buscar.addEventListener('input',function(){elegido=null;sectorEl.textContent='';rangoEl.textContent='Elige primero el servicio y te digo su rango de presupuesto.';pintarResultados();});
   var btn=document.getElementById('publicar-btn'), form=document.getElementById('publicar-form');
   btn.addEventListener('click',function(){form.classList.toggle('oculto');});
   document.getElementById('publicar-enviar').addEventListener('click',function(){
-    var titulo=document.getElementById('nuevo-titulo').value.trim();
     var estado=document.getElementById('publicar-estado');
-    if(!titulo){estado.textContent='Escribe qué servicio buscas, por favor.';return;}
+    var errorPrecio=document.getElementById('pub-error-precio');errorPrecio.textContent='';
+    var titulo=(elegido?elegido.n:buscar.value.trim());
+    if(!titulo){estado.textContent='Busca y elige el servicio, por favor.';return;}
+    var pmin=parseInt(document.getElementById('pub-pmin').value,10), pmax=parseInt(document.getElementById('pub-pmax').value,10);
+    var min=elegido?elegido.min:20, max=elegido?elegido.max:5000;
+    if(isNaN(pmin)||isNaN(pmax)||pmin<min||pmax>max||pmin>pmax){
+      errorPrecio.textContent='Ese presupuesto no vale para «'+titulo+'»: va de '+min+' € a '+max+' €.';
+      return;
+    }
+    var dia=document.getElementById('pub-dia').value;
+    var desde=document.getElementById('pub-desde').value, hasta=document.getElementById('pub-hasta').value;
+    var dispo=dia+((desde&&hasta)?' · '+desde+'\u2013'+hasta:'');
     var nuevos=leerN();
-    nuevos.unshift({id:'nuevo-'+Date.now(),sector:document.getElementById('nuevo-sector2').value,titulo:titulo,ciudad:document.getElementById('nuevo-ciudad').value.trim()||'Barcelona',precio:document.getElementById('nuevo-precio').value.trim()||'A consultar',dispo:document.getElementById('nuevo-dispo').value.trim()||'A consultar',estado:'pendiente',nota:'En revisión: cuando Canal Puente lo acepte, saldrá en Publicaciones.'});
+    nuevos.unshift({id:'nuevo-'+Date.now(),sector:elegido?elegido.s:'Sin sector',titulo:titulo,ciudad:document.getElementById('pub-ciudad').value.trim()||'Barcelona',precio:pmin+'\u2013'+pmax+' €',dispo:dispo,estado:'pendiente',nota:'En revisión: cuando Canal Puente lo acepte, saldrá en Publicaciones.',detalle:document.getElementById('pub-nota').value.trim(),garantia:document.getElementById('pub-garantia').value,prueba:document.getElementById('pub-prueba').value,idioma:document.getElementById('pub-idioma').value});
     guardar(K_NUE,nuevos);
     estado.textContent='Solicitud publicada y en revisión.';
     filtro='todos';pintar();
