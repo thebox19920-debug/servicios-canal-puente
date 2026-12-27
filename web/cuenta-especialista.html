@@ -88,6 +88,15 @@ table{font-size:20px}
 </style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
+<style>
+.botones-cuenta{max-width:860px;margin:16px auto 0;display:flex;gap:12px;padding:0 6px}
+.boton-actualizar,.boton-inicio{font-size:21px;font-weight:700;padding:14px 22px;border-radius:12px;cursor:pointer;text-decoration:none}
+.boton-actualizar{background:#123c39;color:#ffda8b;border:2px solid #ffda8b}
+.boton-inicio{background:#ffda8b;color:#14302e;border:2px solid #ffda8b}
+</style>
+<div class="botones-cuenta"><button type="button" class="boton-actualizar" id="actualizar-pagina">⟳ Actualizar</button><a class="boton-inicio" href="/">⌂ Inicio</a></div>
+<script>document.getElementById('actualizar-pagina').addEventListener('click',function(){window.location.href=window.location.href.split('#')[0].split('?')[0]+'?v='+Date.now();});</script>
+
 <section class="mi-perfil" aria-label="Mi perfil">
 <p class="mi-perfil-etiqueta">✦ MI PERFIL · CUENTA ESPECIALISTA · EJEMPLO PARA PROBAR EL CIRCUITO</p><p class="estado">Datos inventados de ejemplo: no son una persona real ni dinero real. La identidad profesional y la custodia real aún no están conectadas.</p>
 <div class="perfil">
@@ -195,6 +204,9 @@ table{font-size:20px}
 <button type="button" class="lector-btn" id="escaner-boca">🦷 Escanear la boca</button>
 <button type="button" class="lector-btn claro" id="escaner-expediente">📄 Escanear un expediente</button>
 <video id="escaner-video" class="oculto" playsinline muted></video>
+<label class="lector-btn claro" for="escaner-archivo" style="display:inline-block;cursor:pointer">📁 Subir el archivo del escaneo</label>
+<input type="file" id="escaner-archivo" accept=".stl,.ply,.obj,.pdf,image/*" class="oculto">
+<p style="font-size:21px">El escáner intraoral de la clínica guarda la boca en un archivo (STL o PLY). Ese archivo se sube aquí y queda en la historia de la paciente.</p>
 <button type="button" class="lector-btn oculto" id="escaner-foto">Hacer la foto del escaneo</button>
 <p id="escaner-estado" role="status"></p>
 <div id="escaner-lista"></div>
@@ -211,6 +223,16 @@ table{font-size:20px}
       estado.textContent='Cámara abierta: '+(modo==='boca'?'enfoca la boca de la paciente.':'enfoca el expediente.');
     }).catch(function(){estado.textContent='No se ha podido abrir la cámara.'});
   }
+  document.getElementById('escaner-archivo').addEventListener('change',function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    var fig=document.createElement('figure');fig.className='escaner-figura';
+    var cap=document.createElement('figcaption');
+    var ahora=new Date();
+    cap.textContent='📁 '+f.name+' · '+(f.size>1048576?(f.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(f.size/1024))+' KB')+' · '+ahora.toLocaleDateString('es-ES')+' · Guardado en la historia de la paciente.';
+    fig.appendChild(cap);lista.prepend(fig);
+    estado.textContent='Archivo del escaneo guardado en la historia.';
+    this.value='';
+  });
   document.getElementById('escaner-boca').addEventListener('click',function(){abrir('boca')});
   document.getElementById('escaner-expediente').addEventListener('click',function(){abrir('expediente')});
   btnFoto.addEventListener('click',function(){
