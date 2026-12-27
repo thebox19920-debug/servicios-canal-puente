@@ -268,6 +268,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .tarjeta-nivel.oro{background:linear-gradient(140deg,#8a6414,#c9962a 48%,#ecca77);color:#fffbe9;border:1px solid #ffe9a8}
 .tarjeta-nivel.diamante{background:linear-gradient(140deg,#081f1d,#12473f 48%,#1d7a68);color:#eafffb;border:1px solid #ffda8b}
 .tarjeta-nivel.bloqueada{filter:grayscale(.55) brightness(.8);cursor:not-allowed}
+.tarjeta-nivel.superada{filter:grayscale(.7) brightness(.72);cursor:not-allowed}
 .tarjeta-candado{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#000000a8;color:#ffffff;font-size:20px;font-weight:700;padding:8px 16px;border-radius:999px;border:2px solid #ffffff88;white-space:nowrap;z-index:2}
 .tarjeta-bloqueo{font-size:21px;color:#ffb3c0;margin:6px 0 0}
 .tarjetas-toca{font-size:21px;color:#ffda8b;margin:14px 0 0}
@@ -434,26 +435,22 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p class="tarjeta-regla"><strong>10</strong> servicios en un año · 1.000 puntos</p>
 </div>
 <div class="tarjeta-bloque">
-<article class="tarjeta-nivel oro bloqueada" data-nivel="Oro" aria-disabled="true">
-<span class="tarjeta-candado">🔒 Aún no es tuya</span>
+<article class="tarjeta-nivel oro" data-nivel="Oro" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Oro">
 <div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 6a11 11 0 0 1 0 14"/><path d="M14 3a17 17 0 0 1 0 20"/><path d="M21 1a23 23 0 0 1 0 24"/></g></svg></div>
 <div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
 <p class="tarjeta-numero">5312 8471 9034 2026</p>
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Oro</span></div>
 </article>
 <p class="tarjeta-regla"><strong>20</strong> servicios en un año · 2.000 puntos</p>
-<p class="tarjeta-bloqueo">Bloqueada: te faltan 14 servicios para llegar a ella.</p>
 </div>
 <div class="tarjeta-bloque">
-<article class="tarjeta-nivel diamante bloqueada" data-nivel="Diamante" aria-disabled="true">
-<span class="tarjeta-candado">🔒 Aún no es tuya</span>
+<article class="tarjeta-nivel diamante" data-nivel="Diamante" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Diamante">
 <div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 6a11 11 0 0 1 0 14"/><path d="M14 3a17 17 0 0 1 0 20"/><path d="M21 1a23 23 0 0 1 0 24"/></g></svg></div>
 <div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
 <p class="tarjeta-numero">5312 8471 9034 2026</p>
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Diamante</span></div>
 </article>
 <p class="tarjeta-regla"><strong>Más de 20</strong> servicios en un año · Más de 2.000 puntos</p>
-<p class="tarjeta-bloqueo">Bloqueada: se abre al pasar de 20 servicios en un año.</p>
 </div>
 </div>
 <p class="tarjetas-toca">Toca tu tarjeta para entrar dentro y ver tu código.</p>
@@ -468,13 +465,38 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
   var panel=document.getElementById('tarjeta-interior'), titulo=document.getElementById('tarjeta-interior-titulo');
   document.querySelectorAll('.tarjeta-nivel').forEach(function(t){
     t.addEventListener('click',function(){
-      if(t.classList.contains('bloqueada'))return;
+      if(t.classList.contains('bloqueada')||t.classList.contains('superada'))return;
       titulo.textContent='Interior de tu tarjeta '+t.getAttribute('data-nivel');
       panel.classList.remove('oculto');
       panel.scrollIntoView({behavior:'smooth',block:'nearest'});
     });
   });
   document.getElementById('tarjeta-cerrar').addEventListener('click',function(){panel.classList.add('oculto');});
+  var NIVELES=['plata','oro','diamante'], NOMBRES={plata:'Plata',oro:'Oro',diamante:'Diamante'}, UMBRALES={plata:10,oro:20,diamante:21};
+  var NIVEL_ACTUAL='plata', SERVICIOS=6;
+  function aplicarNiveles(){
+    var ia=NIVELES.indexOf(NIVEL_ACTUAL);
+    document.querySelectorAll('.tarjeta-nivel').forEach(function(t){
+      var n=(t.getAttribute('data-nivel')||'').toLowerCase(), i=NIVELES.indexOf(n);
+      t.classList.remove('bloqueada','superada');
+      var badge=t.querySelector('.tarjeta-candado');if(badge)badge.remove();
+      var bloque=t.parentElement.querySelector('.tarjeta-bloqueo');if(bloque)bloque.remove();
+      if(i===ia){t.setAttribute('tabindex','0');t.removeAttribute('aria-disabled');return;}
+      t.setAttribute('aria-disabled','true');t.removeAttribute('tabindex');
+      var s=document.createElement('span');s.className='tarjeta-candado';
+      var p=document.createElement('p');p.className='tarjeta-bloqueo';
+      if(i>ia){
+        t.classList.add('bloqueada');s.textContent='🔒 Pendiente de activar';
+        p.textContent=(n==='oro')?('Pendiente de activar: te faltan '+(UMBRALES.oro-SERVICIOS)+' servicios para llegar a ella.'):'Pendiente de activar: se abre al pasar de 20 servicios en un año.';
+      }else{
+        t.classList.add('superada');s.textContent='Superada';
+        p.textContent='Ya no se usa: tu tarjeta actual es la '+NOMBRES[NIVEL_ACTUAL]+'.';
+      }
+      t.appendChild(s);t.parentElement.appendChild(p);
+    });
+  }
+  aplicarNiveles();
+  window.CP_TARJETA={setNivel:function(n,s){NIVEL_ACTUAL=n;SERVICIOS=s;aplicarNiveles();}};
 })();
 </script>
 <p class="tarjetas-progreso">Tú llevas <strong>6 servicios</strong> y <strong>1.240 puntos</strong>. Te faltan 4 servicios para tu tarjeta Plata.</p>
