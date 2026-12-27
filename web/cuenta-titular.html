@@ -306,6 +306,18 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .pub-pendiente{background:#ffffff;color:#14302e;border-radius:14px;padding:14px;margin-top:12px}
 .pub-pendiente img{width:100%;max-width:340px;border-radius:10px}
 .pub-pendiente p{font-size:21px}
+.pub-esp-fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pub-esp{font-size:22px;font-weight:800;padding:14px 20px;border-radius:12px;border:2px solid #ffda8b;background:#123c39;color:#ffda8b;cursor:pointer}
+.pub-esp.activa{background:#ffda8b;color:#14302e}
+.pub-como{margin-top:8px}
+.pub-como-caja{background:#ffffff;color:#14302e;border-radius:12px;padding:12px;margin-top:8px}
+.pub-como-caja svg{width:120px;height:84px;display:block}
+.pub-como-caja li{font-size:20px;margin:4px 0}
+.pub-sint-campo{font-size:21px;background:#ffffff;color:#14302e;border:2px solid #ffda8b;border-radius:11px;padding:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.pub-sint-ventana{background:#ffffff;border:2px solid #ffda8b;border-radius:12px;margin-top:6px;overflow:hidden}
+.pub-sint-opcion{display:block;width:100%;text-align:left;font-size:21px;padding:13px 16px;background:#ffffff;color:#14302e;border:none;border-bottom:1px solid #e5ddc4;cursor:pointer}
+.pub-sint-elegidos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pub-chip{font-size:20px;font-weight:700;background:#ffda8b;color:#14302e;border:none;border-radius:999px;padding:8px 14px;cursor:pointer}
 .pub-paso{background:#0d2f2c;border:1px solid #ffda8b55;border-radius:12px;padding:12px;margin-top:10px}
 .pub-paso-txt{font-size:21px;margin:0 0 6px}
 .pub-hecha{color:#91efca;font-weight:700}
@@ -538,7 +550,12 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <label>Explica exactamente qué necesitas<textarea id="pub-nota" rows="3" placeholder="Cuéntalo con tus palabras"></textarea></label>
 <div class="pub-escaner" id="pub-informe">
 <label>Tu problema, en fotos: Canal Puente te guía paso a paso</label>
-<p class="pub-ayuda">Haz las fotos como te voy guiando y marca lo que te pasa. Esto es privado: antes de que elijas, los especialistas solo ven lo necesario para saber si encajan contigo (el servicio, tu presupuesto, tu día, tu hora y tu idioma). Tus fotos y tus datos clínicos no los ve nadie. Solo cuando tú eliges a tu especialista y pagas, él recibe tu informe completo: si hay caries, si falta un diente, si hace falta un puente o un implante.</p>
+<p class="pub-ayuda">Primero marca la especialidad, porque cada una pide fotos y preguntas distintas. Esto es privado: antes de que elijas, los especialistas solo ven lo necesario para saber si encajan contigo (el servicio, tu presupuesto, tu día, tu hora y tu idioma). Tus fotos y tus datos clínicos no los ve nadie. Solo cuando tú eliges a tu especialista y pagas, él recibe tu informe completo.</p>
+<div class="pub-esp-fila" id="pub-esp-fila">
+<button type="button" class="pub-esp" data-esp="odo">🦷 Odontología</button>
+<button type="button" class="pub-esp" data-esp="der">⚖️ Derecho</button>
+<button type="button" class="pub-esp" data-esp="med">🩺 Medicina privada</button>
+</div>
 <div id="pub-pasos"></div>
 <div class="pub-camara oculto" id="pub-camara"><video id="pub-escaner-video" playsinline muted></video><div class="pub-marco" id="pub-marco"></div></div>
 <button type="button" class="pub-btn oculto" id="pub-escaner-foto">Hacer esta foto</button>
@@ -550,10 +567,16 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <button type="button" class="pub-btn" id="pub-pendiente-repetir">📷 Repetir</button>
 <button type="button" class="pub-btn" id="pub-pendiente-eliminar">🗑 Eliminar</button>
 </div>
-<div id="pub-sintomas"></div>
+<div class="pub-sint-wrap">
+<label>Marca lo que te pasa</label>
+<div class="pub-sint-campo" id="pub-sint-campo" tabindex="0"><span id="pub-sint-campo-txt">Toca para elegir lo que te pasa</span><span class="pub-flecha">▾</span></div>
+<div class="pub-sint-ventana oculto" id="pub-sint-ventana"></div>
+<div class="pub-sint-elegidos" id="pub-sint-elegidos"></div>
+</div>
 <label class="pub-btn" for="pub-subir-escaneo" style="display:inline-block">📁 Subir otra foto o un archivo</label>
 <input type="file" id="pub-subir-escaneo" accept="image/*,.pdf" class="oculto">
 <div id="pub-escaneos"></div>
+</div>
 </div>
 </div>
 <label>País<span class="campo-puerta"><input type="text" id="pub-pais" placeholder="Escribe tu país..." autocomplete="off"><span class="flecha">▾</span></span></label>
@@ -1888,26 +1911,59 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     estado.textContent='Solicitud publicada y en revisión.';
     filtro='todos';pintar();
   });
+  var SVG_GUIAS={
+    frente:'<svg viewBox="0 0 100 70"><ellipse cx="50" cy="35" rx="24" ry="29" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M36 44 Q50 57 64 44" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M40 47 L40 52 M47 50 L47 55 M54 50 L54 55 M60 47 L60 52" stroke="#b8860b" stroke-width="2"/></svg>',
+    arriba:'<svg viewBox="0 0 100 70"><path d="M28 26 Q50 8 72 26 L72 34 Q50 48 28 34 Z" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M36 24 L36 31 M45 21 L45 29 M54 21 L54 29 M63 24 L63 31" stroke="#b8860b" stroke-width="2"/><path d="M50 62 L50 54 M44 59 L50 52 L56 59" fill="none" stroke="#b8860b" stroke-width="3"/></svg>',
+    abajo:'<svg viewBox="0 0 100 70"><path d="M28 44 Q50 62 72 44 L72 36 Q50 22 28 36 Z" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M36 46 L36 39 M45 49 L45 41 M54 49 L54 41 M63 46 L63 39" stroke="#b8860b" stroke-width="2"/><path d="M50 8 L50 16 M44 11 L50 18 L56 11" fill="none" stroke="#b8860b" stroke-width="3"/></svg>',
+    lado:'<svg viewBox="0 0 100 70"><path d="M55 6 Q75 20 70 40 Q66 58 50 63" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M30 35 L52 35" stroke="#b8860b" stroke-width="3"/><circle cx="26" cy="35" r="5" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M58 38 Q64 42 68 40" fill="none" stroke="#b8860b" stroke-width="3"/></svg>',
+    cerca:'<svg viewBox="0 0 100 70"><circle cx="42" cy="32" r="20" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M57 47 L78 62" stroke="#b8860b" stroke-width="5"/><path d="M34 22 Q42 16 50 22 Q52 32 46 40 Q42 34 38 40 Q32 32 34 22" fill="none" stroke="#b8860b" stroke-width="2"/><circle cx="43" cy="28" r="3" fill="#b8860b"/></svg>',
+    papel:'<svg viewBox="0 0 100 70"><rect x="30" y="8" width="40" height="54" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M37 20 L63 20 M37 30 L63 30 M37 40 L56 40 M37 50 L60 50" stroke="#b8860b" stroke-width="2"/></svg>',
+    fechas:'<svg viewBox="0 0 100 70"><rect x="22" y="8" width="40" height="54" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M29 20 L55 20 M29 30 L55 30" stroke="#b8860b" stroke-width="2"/><circle cx="66" cy="44" r="11" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M74 52 L86 62" stroke="#b8860b" stroke-width="4"/></svg>',
+    final:'<svg viewBox="0 0 100 70"><rect x="30" y="8" width="40" height="54" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M37 20 L63 20 M37 29 L56 29" stroke="#b8860b" stroke-width="2"/><circle cx="58" cy="48" r="8" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M40 48 Q46 42 52 48" fill="none" stroke="#b8860b" stroke-width="2"/></svg>',
+    zona:'<svg viewBox="0 0 100 70"><circle cx="50" cy="16" r="9" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M28 62 Q30 34 50 34 Q70 34 72 62" fill="none" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="48" r="4" fill="#b8860b"/></svg>',
+    compara:'<svg viewBox="0 0 100 70"><circle cx="32" cy="35" r="16" fill="none" stroke="#b8860b" stroke-width="3"/><circle cx="68" cy="35" r="16" fill="none" stroke="#b8860b" stroke-width="3"/><circle cx="68" cy="32" r="4" fill="#b8860b"/></svg>',
+    informes:'<svg viewBox="0 0 100 70"><rect x="30" y="8" width="40" height="54" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M50 22 L50 42 M40 32 L60 32" stroke="#b8860b" stroke-width="4"/><path d="M37 52 L63 52" stroke="#b8860b" stroke-width="2"/></svg>'
+  };
   var PASOS_ODO=[
-    ['frente','Sonríe a la cámara: foto de frente, con los dientes a la vista','Ponte frente a una luz o una ventana, con el flash encendido, y sonríe enseñando los dientes.'],
-    ['arriba','Abre la boca y levanta el labio de arriba con un dedo limpio: foto de los dientes de arriba','Levanta el labio con un dedo limpio y acerca la cámara sin que salga borrosa.'],
-    ['abajo','Abre la boca y baja el labio de abajo con un dedo limpio: foto de los dientes de abajo','Baja el labio con un dedo limpio y enfoca los dientes de abajo.'],
-    ['lado-dolor','Gira la cabeza y separa la mejilla con un dedo limpio: foto del lado que te duele','Separa la mejilla desde fuera con un dedo limpio y enfoca ese lado.'],
-    ['otro-lado','Lo mismo, del otro lado','Separa la otra mejilla y enfoca el otro lado, para comparar.'],
-    ['cerca','Foto de cerca, con zoom, del diente o de la zona que te duele','Acércate todo lo que puedas sin que salga borrosa: ahí se ve si hay caries, un agujero o un diente roto.']
+    ['frente','Sonríe a la cámara: foto de frente, con los dientes a la vista','Ponte frente a una luz o una ventana, con el flash encendido, y sonríe enseñando los dientes.',['Ponte frente a una ventana o enciende el flash.','Sonríe enseñando los dientes, sin abrir mucho la boca.','Foto derecha y sin moverte.'],'frente'],
+    ['arriba','Abre la boca y levanta el labio de arriba con un dedo limpio: foto de los dientes de arriba','Levanta el labio con un dedo limpio y acerca la cámara sin que salga borrosa.',['Lávate las manos primero.','Levanta el labio de arriba con un dedo, como en el dibujo.','Enfoca los dientes de arriba.'],'arriba'],
+    ['abajo','Abre la boca y baja el labio de abajo con un dedo limpio: foto de los dientes de abajo','Baja el labio con un dedo limpio y enfoca los dientes de abajo.',['Lávate las manos primero.','Baja el labio de abajo con un dedo, como en el dibujo.','Enfoca los dientes de abajo.'],'abajo'],
+    ['lado-dolor','Gira la cabeza y separa la mejilla con un dedo limpio: foto del lado que te duele','Separa la mejilla desde fuera con un dedo limpio y enfoca ese lado.',['Gira la cabeza hacia el lado que te duele.','Separa la mejilla desde fuera con un dedo limpio.','Enfoca ese lado de la boca.'],'lado'],
+    ['otro-lado','Lo mismo, del otro lado','Separa la otra mejilla y enfoca el otro lado, para comparar.',['Gira la cabeza al otro lado.','Separa la otra mejilla con un dedo limpio.','Enfoca ese lado: sirve para comparar.'],'lado'],
+    ['cerca','Foto de cerca, con zoom, del diente o de la zona que te duele','Acércate todo lo que puedas sin que salga borrosa: ahí se ve si hay caries, un agujero o un diente roto.',['Acércate al diente que te duele y usa el zoom.','Que se vea el diente entero, sin borrosidad.','Si hay un agujero o una mancha oscura, que salga en el centro.'],'cerca']
   ];
   var PASOS_DER=[
-    ['papel-entero','Foto del papel entero, bien plano y con luz','Pon el papel plano sobre la mesa, sin sombras, y que se lean todas las esquinas.'],
-    ['fechas','Foto de cerca de la parte con las fechas, los nombres y lo que te piden','Acércate con zoom a esa parte, sin que salga borrosa.'],
-    ['final','Foto del final del papel: firmas, sellos o plazos','Esa parte es la que más le importa al abogado.']
+    ['papel-entero','Foto del papel entero, bien plano y con luz','Pon el papel plano sobre la mesa, sin sombras, y que se lean todas las esquinas.',['Pon el papel plano sobre la mesa.','Buena luz, sin sombras encima.','Que se lean las cuatro esquinas.'],'papel'],
+    ['fechas','Foto de cerca de la parte con las fechas, los nombres y lo que te piden','Acércate con zoom a esa parte, sin que salga borrosa.',['Busca las fechas y los nombres en el papel.','Acércate con zoom a esa parte.','Que se lea todo, sin borrosidad.'],'fechas'],
+    ['final','Foto del final del papel: firmas, sellos o plazos','Esa parte es la que más le importa al abogado.',['Ve al final del papel.','Fotografía las firmas, los sellos y los plazos.','Que se lean bien.'],'final']
+  ];
+  var PASOS_MED=[
+    ['zona','Foto de la zona que te preocupa, de frente','Buena luz, la zona en el centro del marco.',['Buena luz, sin sombras.','La zona que te preocupa, en el centro.','Foto derecha y sin moverte.'],'zona'],
+    ['cerca-med','Foto de cerca, con zoom, de esa zona','Acércate con zoom sin que salga borrosa: ahí se ve la mancha, el bulto o la herida.',['Acércate con zoom a la zona.','Que se vea con detalle, sin borrosidad.','Si hay una mancha o un bulto, que salga en el centro.'],'cerca'],
+    ['compara','Foto comparando con la misma zona del otro lado, si se puede','La comparación ayuda mucho al médico.',['Busca la misma zona en el otro lado del cuerpo.','Hazle la misma foto.','Así el médico compara lo sano con lo que te preocupa.'],'compara'],
+    ['informes','Foto de tus informes o pruebas anteriores, si los tienes','Pon el informe plano y con luz, como un papel.',['Pon el informe plano sobre la mesa.','Buena luz, sin sombras.','Que se lea entero.'],'informes']
   ];
   var SINT_ODO=['Me duele','Se me ha roto un diente','Me falta un diente','Se me ve un agujero o una mancha oscura','Me sangra la encía','Tengo la cara o la encía hinchada','Se me mueve un diente','Llevo implante o aparato'];
   var SINT_DER=['Es un contrato','Es una carta oficial','Es una multa','Es una demanda o un juicio','Es una herencia o un testamento','Otro papel'];
+  var SINT_MED=['Me duele una zona del cuerpo','Tengo una mancha o un sarpullido','Tengo un bulto','Tengo fiebre','Me he hecho una herida','Es para una revisión general','Es por un análisis o una prueba'];
   var pubInforme={fotos:[],sintomas:[],imagenes:{}};
+  var pubEsp='odo', pubEspManual=false;
   var pasoActual=null, streamInf=null;
-  function esDerecho(){return elegido&&/Jurídico|Derecho/.test(elegido.s);}
+  function especialidadActual(){
+    if(pubEspManual)return pubEsp;
+    if(!elegido)return 'odo';
+    if(/Jurídico|Derecho/.test(elegido.s))return 'der';
+    if(/Medicina|Salud/.test(elegido.s))return 'med';
+    return 'odo';
+  }
+  function pasosDe(esp){return esp==='der'?PASOS_DER:(esp==='med'?PASOS_MED:PASOS_ODO);}
+  function sintsDe(esp){return esp==='der'?SINT_DER:(esp==='med'?SINT_MED:SINT_ODO);}
   function pintarInforme(){
-    var pasos=esDerecho()?PASOS_DER:PASOS_ODO, sints=esDerecho()?SINT_DER:SINT_ODO;
+    var esp=especialidadActual();
+    document.querySelectorAll('#pub-esp-fila .pub-esp').forEach(function(b){
+      b.classList.toggle('activa',b.getAttribute('data-esp')===esp);
+    });
+    var pasos=pasosDe(esp);
     var cont=document.getElementById('pub-pasos');cont.innerHTML='';
     pasos.forEach(function(p,i){
       var hecha=pubInforme.fotos.indexOf(p[1])>=0;
@@ -1920,6 +1976,15 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
       var b=document.createElement('button');b.type='button';b.className='pub-btn';b.textContent=hecha?'📷 Repetir esta foto':'📷 Hacer esta foto';
       b.addEventListener('click',function(){abrirCamaraInforme(p);});
       fila.appendChild(b);
+      var bc=document.createElement('button');bc.type='button';bc.className='pub-btn';bc.textContent='👁 Ver cómo se hace';
+      var caja=document.createElement('div');caja.className='pub-como-caja oculto';
+      caja.innerHTML=SVG_GUIAS[p[4]]||'';
+      var ul=document.createElement('ul');
+      p[3].forEach(function(m){var li=document.createElement('li');li.textContent=m;ul.appendChild(li);});
+      caja.appendChild(ul);
+      bc.addEventListener('click',function(){caja.classList.toggle('oculto');});
+      var wrapC=document.createElement('div');wrapC.className='pub-como';wrapC.appendChild(bc);wrapC.appendChild(caja);
+      fila.appendChild(wrapC);
       var img=document.createElement('img');img.className='pub-paso-img oculto';img.id='pub-img-'+p[0];img.alt=p[1];
       fila.appendChild(img);
       if(hecha){
@@ -1934,24 +1999,60 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
       }
       cont.appendChild(fila);
     });
-    var sc=document.getElementById('pub-sintomas');sc.innerHTML='';
-    var cab=document.createElement('p');cab.className='pub-ayuda';cab.innerHTML='<strong>Marca lo que te pasa:</strong>';sc.appendChild(cab);
-    sints.forEach(function(s){
-      var lab=document.createElement('label');lab.className='pub-sintoma';
-      var cb=document.createElement('input');cb.type='checkbox';cb.checked=pubInforme.sintomas.indexOf(s)>=0;
-      cb.addEventListener('change',function(){
-        if(cb.checked){if(pubInforme.sintomas.indexOf(s)<0)pubInforme.sintomas.push(s);}
-        else pubInforme.sintomas=pubInforme.sintomas.filter(function(x){return x!==s});
-      });
-      lab.appendChild(cb);lab.appendChild(document.createTextNode(' '+s));
-      sc.appendChild(lab);
-    });
+    pintarSintomas();
   }
+  function pintarSintomas(){
+    var sints=sintsDe(especialidadActual());
+    var ventana=document.getElementById('pub-sint-ventana');
+    ventana.innerHTML='';
+    var bc=document.createElement('button');bc.type='button';bc.className='pub-sint-opcion';bc.textContent='✕ Cerrar';
+    bc.addEventListener('click',function(){ventana.classList.add('oculto');});
+    ventana.appendChild(bc);
+    sints.forEach(function(s){
+      var b=document.createElement('button');b.type='button';b.className='pub-sint-opcion';
+      b.textContent=(pubInforme.sintomas.indexOf(s)>=0?'✓ ':'')+s;
+      b.addEventListener('click',function(){
+        var i=pubInforme.sintomas.indexOf(s);
+        if(i>=0)pubInforme.sintomas.splice(i,1);else pubInforme.sintomas.push(s);
+        pintarSintomas();
+      });
+      ventana.appendChild(b);
+    });
+    var eleg=document.getElementById('pub-sint-elegidos');eleg.innerHTML='';
+    pubInforme.sintomas.forEach(function(s){
+      if(sints.indexOf(s)<0)return;
+      var chip=document.createElement('button');chip.type='button';chip.className='pub-chip';chip.textContent=s+' ✕';
+      chip.addEventListener('click',function(){
+        pubInforme.sintomas=pubInforme.sintomas.filter(function(x){return x!==s});
+        pintarSintomas();
+      });
+      eleg.appendChild(chip);
+    });
+    document.getElementById('pub-sint-campo-txt').textContent=pubInforme.sintomas.length?('Has marcado '+pubInforme.sintomas.length+' cosas: toca para cambiar'):'Toca para elegir lo que te pasa';
+  }
+  document.querySelectorAll('#pub-esp-fila .pub-esp').forEach(function(b){
+    b.addEventListener('click',function(){
+      pubEsp=b.getAttribute('data-esp');pubEspManual=true;
+      pubInforme.sintomas=[];
+      pintarInforme();
+    });
+  });
+  (function(){
+    var campo=document.getElementById('pub-sint-campo'), ventana=document.getElementById('pub-sint-ventana'), abiertoEn=0;
+    campo.addEventListener('click',function(){
+      if(!ventana.classList.contains('oculto')){
+        if(Date.now()-abiertoEn>400)ventana.classList.add('oculto');
+      }else{ventana.classList.remove('oculto');abiertoEn=Date.now();}
+    });
+    document.addEventListener('click',function(e){
+      if(!e.target.closest('#pub-sint-campo,#pub-sint-ventana'))ventana.classList.add('oculto');
+    });
+  })();
   function abrirCamaraInforme(p){
     pasoActual=p;
     document.getElementById('pub-guia-texto').textContent='Guía: '+p[2]+' Coloca lo que fotografías dentro del marco.';
     var wrap=document.getElementById('pub-camara'), video=document.getElementById('pub-escaner-video'), btnFoto=document.getElementById('pub-escaner-foto'), marco=document.getElementById('pub-marco');
-    marco.className='pub-marco'+(esDerecho()?' rect':'');
+    marco.className='pub-marco'+(especialidadActual()==='der'?' rect':'');
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
     navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){
       streamInf=s;video.srcObject=s;wrap.classList.remove('oculto');btnFoto.classList.remove('oculto');video.play();
