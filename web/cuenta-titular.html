@@ -299,6 +299,13 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .pub-escaneo-figura{background:#ffffff;color:#14302e;border-radius:12px;padding:10px;margin-top:10px}
 .pub-escaneo-figura img{width:100%;max-width:300px;border-radius:8px}
 .pub-escaneo-figura figcaption{font-size:20px}
+.pub-camara{position:relative;max-width:420px;margin-top:10px}
+.pub-camara video{width:100%;border-radius:14px;border:2px solid #ffda8b;display:block}
+.pub-marco{position:absolute;inset:14% 16%;border:4px dashed #ffda8b;border-radius:50%;pointer-events:none}
+.pub-marco.rect{border-radius:12px;inset:7% 9%}
+.pub-pendiente{background:#ffffff;color:#14302e;border-radius:14px;padding:14px;margin-top:12px}
+.pub-pendiente img{width:100%;max-width:340px;border-radius:10px}
+.pub-pendiente p{font-size:21px}
 .pub-paso{background:#0d2f2c;border:1px solid #ffda8b55;border-radius:12px;padding:12px;margin-top:10px}
 .pub-paso-txt{font-size:21px;margin:0 0 6px}
 .pub-hecha{color:#91efca;font-weight:700}
@@ -533,9 +540,16 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <label>Tu problema, en fotos: Canal Puente te guía paso a paso</label>
 <p class="pub-ayuda">Haz las fotos como te voy guiando y marca lo que te pasa. Esto es privado: antes de que elijas, los especialistas solo ven lo necesario para saber si encajan contigo (el servicio, tu presupuesto, tu día, tu hora y tu idioma). Tus fotos y tus datos clínicos no los ve nadie. Solo cuando tú eliges a tu especialista y pagas, él recibe tu informe completo: si hay caries, si falta un diente, si hace falta un puente o un implante.</p>
 <div id="pub-pasos"></div>
-<video id="pub-escaner-video" class="oculto" playsinline muted></video>
+<div class="pub-camara oculto" id="pub-camara"><video id="pub-escaner-video" playsinline muted></video><div class="pub-marco" id="pub-marco"></div></div>
 <button type="button" class="pub-btn oculto" id="pub-escaner-foto">Hacer esta foto</button>
 <p class="pub-ayuda" id="pub-guia-texto"></p>
+<div id="pub-pendiente" class="pub-pendiente oculto">
+<img id="pub-pendiente-img" alt="Foto recién hecha">
+<p id="pub-pendiente-txt"></p>
+<button type="button" class="pub-btn" id="pub-pendiente-guardar">✓ Se ve bien, guardar</button>
+<button type="button" class="pub-btn" id="pub-pendiente-repetir">📷 Repetir</button>
+<button type="button" class="pub-btn" id="pub-pendiente-eliminar">🗑 Eliminar</button>
+</div>
 <div id="pub-sintomas"></div>
 <label class="pub-btn" for="pub-subir-escaneo" style="display:inline-block">📁 Subir otra foto o un archivo</label>
 <input type="file" id="pub-subir-escaneo" accept="image/*,.pdf" class="oculto">
@@ -1870,7 +1884,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     var nuevos=leerN();
     nuevos.unshift({id:'nuevo-'+Date.now(),sector:elegido?elegido.s:'Sin sector',titulo:titulo,ciudad:ciudadFinal(),precio:pmin+'\u2013'+pmax+' €',dispo:dispo,estado:'pendiente',nota:'En revisión: cuando Canal Puente lo acepte, saldrá en Publicaciones.',detalle:document.getElementById('pub-nota').value.trim(),informe:{fotos:pubInforme.fotos.slice(),sintomas:pubInforme.sintomas.slice()},garantia:document.getElementById('pub-garantia').value,prueba:document.getElementById('pub-prueba').value,idioma:document.getElementById('pub-idioma').value});
     guardar(K_NUE,nuevos);
-    pubInforme={fotos:[],sintomas:[]};document.getElementById('pub-escaneos').innerHTML='';pintarInforme();
+    pubInforme={fotos:[],sintomas:[],imagenes:{}};document.getElementById('pub-escaneos').innerHTML='';pintarInforme();
     estado.textContent='Solicitud publicada y en revisión.';
     filtro='todos';pintar();
   });
@@ -1889,7 +1903,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   ];
   var SINT_ODO=['Me duele','Se me ha roto un diente','Me falta un diente','Se me ve un agujero o una mancha oscura','Me sangra la encía','Tengo la cara o la encía hinchada','Se me mueve un diente','Llevo implante o aparato'];
   var SINT_DER=['Es un contrato','Es una carta oficial','Es una multa','Es una demanda o un juicio','Es una herencia o un testamento','Otro papel'];
-  var pubInforme={fotos:[],sintomas:[]};
+  var pubInforme={fotos:[],sintomas:[],imagenes:{}};
   var pasoActual=null, streamInf=null;
   function esDerecho(){return elegido&&/Jurídico|Derecho/.test(elegido.s);}
   function pintarInforme(){
@@ -1908,6 +1922,16 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
       fila.appendChild(b);
       var img=document.createElement('img');img.className='pub-paso-img oculto';img.id='pub-img-'+p[0];img.alt=p[1];
       fila.appendChild(img);
+      if(hecha){
+        if(pubInforme.imagenes[p[0]]){img.src=pubInforme.imagenes[p[0]];img.classList.remove('oculto');}
+        var bd=document.createElement('button');bd.type='button';bd.className='pub-btn';bd.textContent='🗑 Eliminar esta foto';
+        bd.addEventListener('click',function(){
+          pubInforme.fotos=pubInforme.fotos.filter(function(x){return x!==p[1]});
+          delete pubInforme.imagenes[p[0]];
+          pintarInforme();
+        });
+        fila.appendChild(bd);
+      }
       cont.appendChild(fila);
     });
     var sc=document.getElementById('pub-sintomas');sc.innerHTML='';
@@ -1925,33 +1949,61 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   }
   function abrirCamaraInforme(p){
     pasoActual=p;
-    document.getElementById('pub-guia-texto').textContent='Guía: '+p[2];
-    var video=document.getElementById('pub-escaner-video'), btnFoto=document.getElementById('pub-escaner-foto');
+    document.getElementById('pub-guia-texto').textContent='Guía: '+p[2]+' Coloca lo que fotografías dentro del marco.';
+    var wrap=document.getElementById('pub-camara'), video=document.getElementById('pub-escaner-video'), btnFoto=document.getElementById('pub-escaner-foto'), marco=document.getElementById('pub-marco');
+    marco.className='pub-marco'+(esDerecho()?' rect':'');
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
     navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){
-      streamInf=s;video.srcObject=s;video.classList.remove('oculto');btnFoto.classList.remove('oculto');video.play();
+      streamInf=s;video.srcObject=s;wrap.classList.remove('oculto');btnFoto.classList.remove('oculto');video.play();
     }).catch(function(){});
   }
+  function cerrarCamaraInforme(){
+    if(streamInf){streamInf.getTracks().forEach(function(t){t.stop()});streamInf=null;}
+    document.getElementById('pub-camara').classList.add('oculto');
+    document.getElementById('pub-escaner-foto').classList.add('oculto');
+  }
+  var urlPendiente='';
   document.getElementById('pub-escaner-foto').addEventListener('click',function(){
     if(!streamInf||!pasoActual)return;
     var video=document.getElementById('pub-escaner-video');
     var canvas=document.createElement('canvas');canvas.width=video.videoWidth;canvas.height=video.videoHeight;
     canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
-    var url=canvas.toDataURL('image/jpeg',0.85);
+    urlPendiente=canvas.toDataURL('image/jpeg',0.85);
+    cerrarCamaraInforme();
+    document.getElementById('pub-pendiente-img').src=urlPendiente;
+    document.getElementById('pub-pendiente-txt').textContent='¿Se ve bien esto: «'+pasoActual[1]+'»? Si no se ve lo que pide el paso, repite la foto.';
+    document.getElementById('pub-pendiente').classList.remove('oculto');
+  });
+  document.getElementById('pub-pendiente-guardar').addEventListener('click',function(){
+    if(!pasoActual)return;
     if(pubInforme.fotos.indexOf(pasoActual[1])<0)pubInforme.fotos.push(pasoActual[1]);
-    streamInf.getTracks().forEach(function(t){t.stop()});streamInf=null;
-    video.classList.add('oculto');document.getElementById('pub-escaner-foto').classList.add('oculto');
+    pubInforme.imagenes[pasoActual[0]]=urlPendiente;
+    document.getElementById('pub-pendiente').classList.add('oculto');
     pintarInforme();
-    var img=document.getElementById('pub-img-'+pasoActual[0]);
-    if(img){img.src=url;img.classList.remove('oculto');}
     document.getElementById('pub-guia-texto').textContent='Foto guardada en tu informe. Sigue con el siguiente paso, o publica cuando quieras.';
+  });
+  document.getElementById('pub-pendiente-repetir').addEventListener('click',function(){
+    document.getElementById('pub-pendiente').classList.add('oculto');
+    if(pasoActual)abrirCamaraInforme(pasoActual);
+  });
+  document.getElementById('pub-pendiente-eliminar').addEventListener('click',function(){
+    urlPendiente='';
+    document.getElementById('pub-pendiente').classList.add('oculto');
+    document.getElementById('pub-guia-texto').textContent='Foto eliminada. No se ha guardado nada.';
   });
   document.getElementById('pub-subir-escaneo').addEventListener('change',function(){
     var f=this.files&&this.files[0];if(!f)return;
-    pubInforme.fotos.push('Archivo: '+f.name);
+    var nombreArch='Archivo: '+f.name;
+    pubInforme.fotos.push(nombreArch);
     var fig=document.createElement('figure');fig.className='pub-escaneo-figura';
     var cap=document.createElement('figcaption');cap.textContent='📎 '+f.name+' · Va en tu informe visual.';
-    fig.appendChild(cap);document.getElementById('pub-escaneos').appendChild(fig);
+    fig.appendChild(cap);
+    var bd=document.createElement('button');bd.type='button';bd.className='pub-btn';bd.textContent='🗑 Eliminar';
+    bd.addEventListener('click',function(){
+      pubInforme.fotos=pubInforme.fotos.filter(function(x){return x!==nombreArch});
+      fig.remove();
+    });
+    fig.appendChild(bd);document.getElementById('pub-escaneos').appendChild(fig);
     this.value='';
   });
   pintarInforme();
