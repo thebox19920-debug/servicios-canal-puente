@@ -179,6 +179,57 @@ table{font-size:20px}
 </script>
 </section>
 
+<section class="escaner" aria-label="Escáner">
+<style>
+.escaner{max-width:860px;margin:22px auto;padding:26px;background:#0d2f2c;border:2px solid #ffda8b;border-radius:18px;color:#fff9e9}
+.escaner h2{font-size:29px;margin:0 0 10px;color:#ffffff}
+.escaner p{font-size:21px}
+.escaner .oculto{display:none}
+#escaner-video{width:100%;max-width:420px;border-radius:14px;border:2px solid #ffda8b;margin-top:10px}
+.escaner-figura{background:#ffffff;color:#14302e;border-radius:14px;padding:14px;margin-top:14px}
+.escaner-figura img{width:100%;max-width:420px;border-radius:10px}
+.escaner-figura figcaption{font-size:21px;margin-top:8px}
+</style>
+<h2>🖨️ Escáner</h2>
+<p>Con la historia de tu paciente abierta, escanea lo que hay que guardar en ella: en Odontología, la boca; en Derecho, el expediente. El escaneo se guarda en su historia, junto a su problema.</p>
+<button type="button" class="lector-btn" id="escaner-boca">🦷 Escanear la boca</button>
+<button type="button" class="lector-btn claro" id="escaner-expediente">📄 Escanear un expediente</button>
+<video id="escaner-video" class="oculto" playsinline muted></video>
+<button type="button" class="lector-btn oculto" id="escaner-foto">Hacer la foto del escaneo</button>
+<p id="escaner-estado" role="status"></p>
+<div id="escaner-lista"></div>
+<script>
+(function(){
+  var video=document.getElementById('escaner-video'), estado=document.getElementById('escaner-estado'), btnFoto=document.getElementById('escaner-foto'), lista=document.getElementById('escaner-lista');
+  var stream=null, modo='';
+  function parar(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null;}video.classList.add('oculto');btnFoto.classList.add('oculto');}
+  function abrir(nuevoModo){
+    modo=nuevoModo;
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){estado.textContent='Este aparato no deja usar la cámara aquí.';return;}
+    navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){
+      stream=s;video.srcObject=s;video.classList.remove('oculto');btnFoto.classList.remove('oculto');video.play();
+      estado.textContent='Cámara abierta: '+(modo==='boca'?'enfoca la boca de la paciente.':'enfoca el expediente.');
+    }).catch(function(){estado.textContent='No se ha podido abrir la cámara.'});
+  }
+  document.getElementById('escaner-boca').addEventListener('click',function(){abrir('boca')});
+  document.getElementById('escaner-expediente').addEventListener('click',function(){abrir('expediente')});
+  btnFoto.addEventListener('click',function(){
+    if(!stream)return;
+    var canvas=document.createElement('canvas');canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+    canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+    var fig=document.createElement('figure');fig.className='escaner-figura';
+    var img=document.createElement('img');img.src=canvas.toDataURL('image/jpeg',0.85);img.alt='Escaneo guardado en la historia';
+    var cap=document.createElement('figcaption');
+    var ahora=new Date();
+    cap.textContent=(modo==='boca'?'🦷 Escaneo de la boca':'📄 Escaneo del expediente')+' · '+ahora.toLocaleDateString('es-ES')+' · '+ahora.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+' · Guardado en la historia de la paciente.';
+    fig.appendChild(img);fig.appendChild(cap);lista.prepend(fig);
+    parar();
+    estado.textContent='Escaneo guardado en la historia.';
+  });
+})();
+</script>
+</section>
+
 <section class="ruta-principal" aria-label="Empieza aquí">
 <p class="eyebrow">EMPIEZA AQUÍ</p><h2>Tu camino, paso a paso</h2>
 <p>Toca un paso. Una cosa cada vez.</p>

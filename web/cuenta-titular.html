@@ -288,6 +288,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .pub-sector{font-size:21px;color:#ffda8b;margin:0;min-height:26px}
 .pub-rango{font-size:20px;color:#ffda8b;margin:0}
 .pub-error{font-size:21px;color:#ffb3c0;margin:0;font-weight:700}
+.pub-cerrar{font-weight:700;color:#8a6414}
 .pub-fila{display:flex;gap:12px;flex-wrap:wrap}
 .pub-fila label{flex:1 1 180px}
 .publicar-form textarea{font-size:21px;padding:12px 14px;border-radius:12px;border:2px solid #ffda8b66;background:#ffffff;color:#14302e;font-family:inherit}
@@ -1703,6 +1704,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     if(!q||!CATALOGO.length){resultados.classList.add('oculto');return;}
     var hallados=CATALOGO.filter(function(sv){return (sv.n+' '+sv.ruta).toLowerCase().includes(q)}).slice(0,8);
     if(!hallados.length){resultados.classList.add('oculto');return;}
+    filaCerrar(resultados);
     hallados.forEach(function(sv){
       var b=document.createElement('button');b.type='button';b.className='pub-opcion';
       b.textContent=sv.n+' · '+sv.s;
@@ -1716,6 +1718,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   function pintarExplorar(){
     resultados.innerHTML='';
     if(typeof scpServiceTaxonomy==='undefined'){resultados.classList.add('oculto');return;}
+    filaCerrar(resultados);
     var actual=pila.length?pila[pila.length-1].nodo:null;
     var hijos=actual?(actual.children||[]):scpServiceTaxonomy;
     if(actual)opcionFila('← Volver',function(){pila.pop();pintarExplorar();});
@@ -1729,20 +1732,35 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
         }else{pila.push({nodo:h,label:h.label});pintarExplorar();}
       });
     });
-    resultados.classList.remove('oculto');
+    resultados.classList.remove('oculto');ultimaApertura['pub-resultados']=Date.now();
   }
+  var ultimaApertura={};
+  function filaCerrar(res){var b=document.createElement('button');b.type='button';b.className='pub-opcion pub-cerrar';b.textContent='✕ Cerrar';b.addEventListener('click',function(){res.classList.add('oculto');});res.appendChild(b);}
+  function vigilar(input,res,pintar){
+    input.addEventListener('click',function(){
+      if(!res.classList.contains('oculto')){
+        if(Date.now()-(ultimaApertura[res.id]||0)>400)res.classList.add('oculto');
+      }else{pintar();}
+    });
+  }
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('#pub-buscar,#pub-resultados'))resultados.classList.add('oculto');
+    if(!e.target.closest('#pub-pais,#pub-pais-resultados'))paisRes.classList.add('oculto');
+    if(!e.target.closest('#pub-ciudad,#pub-ciudad-resultados'))ciudadRes.classList.add('oculto');
+  });
   buscar.addEventListener('focus',function(){if(!buscar.value.trim()){pila=[];pintarExplorar();}});
   buscar.addEventListener('input',function(){elegido=null;sectorEl.textContent='';rangoEl.textContent='Elige primero el servicio y te digo su rango de presupuesto.';if(buscar.value.trim())pintarResultados();else{pila=[];pintarExplorar();}});
   var paisElegido='', paisCodigo='', ciudadesPais=[], ciudadSel=null;
   var paisInput=document.getElementById('pub-pais'), paisRes=document.getElementById('pub-pais-resultados');
   var ciudadInput=document.getElementById('pub-ciudad'), ciudadRes=document.getElementById('pub-ciudad-resultados'), ciudadAyuda=document.getElementById('pub-ciudad-ayuda');
   var WORLD_BASE='https://cdn.jsdelivr.net/gh/srestre/world-countries-cities-db@ab77d11f438f439e3f7ed2680463cbd1f861ec15';
-  function pintarPaises(){
+  function pintarPaises(completa){
     if(typeof scpWorldCountries==='undefined')return;
-    var q=paisInput.value.trim().toLowerCase();
+    var q=completa?'':paisInput.value.trim().toLowerCase();
     var base=q?scpWorldCountries.filter(function(c){return c.name.toLowerCase().includes(q)}):scpWorldCountries;
     var hs=base.slice(0,12);paisRes.innerHTML='';
     if(!hs.length){paisRes.classList.add('oculto');return;}
+    filaCerrar(paisRes);
     hs.forEach(function(c){
       var b=document.createElement('button');b.type='button';b.className='pub-opcion';
       b.textContent=c.emoji+' '+c.name;
@@ -1752,7 +1770,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
       });
       paisRes.appendChild(b);
     });
-    paisRes.classList.remove('oculto');
+    paisRes.classList.remove('oculto');ultimaApertura['pub-pais-resultados']=Date.now();
   }
   paisInput.addEventListener('focus',pintarPaises);
   paisInput.addEventListener('input',function(){paisElegido='';paisCodigo='';ciudadesPais=[];ciudadSel=null;pintarPaises();});
@@ -1771,22 +1789,26 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
       })
       .catch(function(){ciudadAyuda.textContent='No se ha podido cargar la lista de ciudades: escribe la tuya en el campo.'});
   }
-  function pintarCiudades(){
+  function pintarCiudades(completa){
     ciudadRes.innerHTML='';
     if(!ciudadesPais.length){ciudadRes.classList.add('oculto');return;}
-    var q=ciudadInput.value.trim().toLowerCase();
+    var q=completa?'':ciudadInput.value.trim().toLowerCase();
     var hs=ciudadesPais.filter(function(c){return !q||(c.n+' '+c.prov).toLowerCase().includes(q)}).slice(0,10);
     if(!hs.length){ciudadRes.classList.add('oculto');return;}
+    filaCerrar(ciudadRes);
     hs.forEach(function(c){
       var b=document.createElement('button');b.type='button';b.className='pub-opcion';
       b.textContent=c.n+(c.prov?' · '+c.prov:'');
       b.addEventListener('click',function(){ciudadSel=c;ciudadInput.value=c.n;ciudadRes.classList.add('oculto');});
       ciudadRes.appendChild(b);
     });
-    ciudadRes.classList.remove('oculto');
+    ciudadRes.classList.remove('oculto');ultimaApertura['pub-ciudad-resultados']=Date.now();
   }
   ciudadInput.addEventListener('focus',pintarCiudades);
   ciudadInput.addEventListener('input',function(){ciudadSel=null;pintarCiudades();});
+  vigilar(buscar,resultados,function(){if(elegido&&buscar.value===elegido.n){pila=[];pintarExplorar();}else if(buscar.value.trim())pintarResultados();else{pila=[];pintarExplorar();}});
+  vigilar(paisInput,paisRes,function(){if(paisElegido&&paisInput.value===paisElegido)pintarPaises(true);else pintarPaises(false);});
+  vigilar(ciudadInput,ciudadRes,function(){if(ciudadSel&&ciudadInput.value===ciudadSel.n)pintarCiudades(true);else pintarCiudades(false);});
   function ciudadFinal(){
     var cIn=ciudadInput.value.trim();
     var base;
