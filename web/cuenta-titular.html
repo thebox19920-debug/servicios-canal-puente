@@ -243,6 +243,20 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .foto-pista{font-size:20px;color:#ffda8b;margin:10px auto 0}
 .actualizar-pagina{display:inline-block;font-size:21px;font-weight:700;color:#ffda8b;background:transparent;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-bottom:22px}
 .actualizar-pagina:hover,.actualizar-pagina:focus{background:#ffda8b;color:#002e2e}
+.tarjetas{max-width:860px;margin:48px auto 0;padding:0 16px;text-align:left}
+.tarjetas-titulo{font-size:36px;color:#fff9e9;margin:0 0 6px}
+.tarjetas-norma{font-size:21px;color:#ffda8b;margin:0 0 18px}
+.tarjetas-fila{display:flex;gap:16px;flex-wrap:wrap}
+.tarjeta-nivel{flex:1 1 230px;border-radius:18px;padding:22px;min-height:170px;display:flex;flex-direction:column;gap:8px}
+.tarjeta-nivel .tarjeta-marca{font-size:20px;letter-spacing:2px;margin:0;opacity:.85}
+.tarjeta-nivel h3{font-size:34px;margin:0}
+.tarjeta-nivel .tarjeta-regla{font-size:22px;margin:0}
+.tarjeta-nivel .tarjeta-regla strong{font-size:30px}
+.tarjeta-nivel .tarjeta-puntos{font-size:21px;margin:0;opacity:.9}
+.tarjeta-nivel.plata{background:linear-gradient(150deg,#46545a,#7c8f94);color:#ffffff;border:2px solid #cfd8da}
+.tarjeta-nivel.oro{background:linear-gradient(150deg,#6e520a,#c9a227);color:#fff9e9;border:2px solid #ffda8b}
+.tarjeta-nivel.diamante{background:linear-gradient(150deg,#123f3c,#4f9e93);color:#eafffb;border:2px solid #a7e8dc}
+.tarjetas-progreso{font-size:22px;color:#fff9e9;margin:18px 0 0}
 .mis-datos{max-width:860px;margin:44px auto 0;padding:0 16px;text-align:left}
 .mis-datos-titulo{font-size:36px;color:#fff9e9;margin:0 0 6px}
 .mis-datos-nota{font-size:21px;color:#ffda8b;margin:0 0 10px}
@@ -344,6 +358,31 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 
 
 
+<section class="tarjetas" aria-label="Mi Tarjeta Canal Puente">
+<h2 class="tarjetas-titulo">Mi Tarjeta Canal Puente</h2>
+<p class="tarjetas-norma">Cada servicio que contratas dentro de Canal Puente te da <strong>100 puntos</strong>. Tu tarjeta sube con los servicios que contratas en un año.</p>
+<div class="tarjetas-fila">
+<article class="tarjeta-nivel plata">
+<p class="tarjeta-marca">CANAL PUENTE</p>
+<h3>Plata</h3>
+<p class="tarjeta-regla"><strong>10</strong> servicios en un año</p>
+<p class="tarjeta-puntos">1.000 puntos</p>
+</article>
+<article class="tarjeta-nivel oro">
+<p class="tarjeta-marca">CANAL PUENTE</p>
+<h3>Oro</h3>
+<p class="tarjeta-regla"><strong>20</strong> servicios en un año</p>
+<p class="tarjeta-puntos">2.000 puntos</p>
+</article>
+<article class="tarjeta-nivel diamante">
+<p class="tarjeta-marca">CANAL PUENTE</p>
+<h3>Diamante</h3>
+<p class="tarjeta-regla"><strong>Más de 20</strong> servicios en un año</p>
+<p class="tarjeta-puntos">Más de 2.000 puntos</p>
+</article>
+</div>
+<p class="tarjetas-progreso">Tú llevas <strong>6 servicios</strong> y <strong>1.240 puntos</strong>. Te faltan 4 servicios para tu tarjeta Plata.</p>
+</section>
 <section class="ruta-principal" aria-label="Empieza aquí">
 <p class="eyebrow">EMPIEZA AQUÍ</p><h2>Tu camino, paso a paso</h2>
 <p>Toca un paso. Una cosa cada vez.</p>
