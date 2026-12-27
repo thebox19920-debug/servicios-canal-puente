@@ -261,6 +261,31 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .tarjeta-nivel.oro{background:linear-gradient(150deg,#5e4708,#b3861d);color:#fff9e9;border:2px solid #ffda8b}
 .tarjeta-nivel.diamante{background:linear-gradient(150deg,#123f3c,#4f9e93);color:#eafffb;border:2px solid #a7e8dc}
 .tarjetas-progreso{font-size:22px;color:#fff9e9;margin:18px 0 0}
+.mis-anuncios{max-width:860px;margin:48px auto 0;padding:0 16px;text-align:left}
+.mis-anuncios-titulo{font-size:36px;color:#fff9e9;margin:0 0 14px}
+.publicar-btn{display:inline-block;font-size:22px;font-weight:800;color:#002e2e;background:#ffda8b;border:none;border-radius:999px;padding:14px 30px;cursor:pointer;min-height:60px;margin:0 0 18px}
+.publicar-form{background:#ffffff10;border:1px solid #ffda8b55;border-radius:16px;padding:20px;margin:0 0 20px;display:flex;flex-direction:column;gap:14px}
+.publicar-form label{font-size:21px;color:#fff9e9;display:flex;flex-direction:column;gap:8px}
+.publicar-form input,.publicar-form select{font-size:21px;padding:12px 14px;border-radius:12px;border:2px solid #ffda8b66;background:#ffffff;color:#14302e}
+.publicar-enviar{font-size:21px;font-weight:700;color:#fff9e9;background:#176142;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;align-self:flex-start}
+.anuncios-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.anuncios-tab{font-size:21px;font-weight:700;color:#ffda8b;background:transparent;border:2px solid #ffda8b;border-radius:999px;padding:10px 22px;cursor:pointer;min-height:54px}
+.anuncios-tab[aria-pressed="true"]{background:#ffda8b;color:#002e2e}
+.mis-anuncios-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.mi-anuncio{background:#fffdf7;color:#14302e;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.mi-anuncio-foto{width:100%;height:150px;object-fit:cover;display:block}
+.mi-anuncio-cuerpo{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mi-anuncio-tipo{font-size:20px;font-weight:800;letter-spacing:1px;color:#8a6d1d;margin:0}
+.mi-anuncio-cuerpo h3{font-size:24px;margin:0;color:#14302e}
+.mi-anuncio-meta{font-size:21px;margin:0}
+.mi-anuncio-dispo{font-size:20px;margin:0;color:#44524f}
+.mi-anuncio-estado{font-size:21px;font-weight:800;margin:4px 0 0}
+.mi-anuncio-estado.activado{color:#176142}
+.mi-anuncio-estado.desactivado{color:#8c2f47}
+.mi-anuncio-estado.pendiente{color:#8a6d1d}
+.mi-anuncio-nota{font-size:20px;margin:0;color:#44524f}
+.mi-anuncio-boton{margin-top:auto;font-size:21px;font-weight:700;color:#fff9e9;background:#0b3d3a;border:none;border-radius:999px;padding:12px 22px;cursor:pointer;min-height:54px}
+.mi-anuncio-boton.activar{background:#176142}
 .mis-datos{max-width:860px;margin:44px auto 0;padding:0 16px;text-align:left}
 .mis-datos-titulo{font-size:36px;color:#fff9e9;margin:0 0 6px}
 .mis-datos-nota{font-size:21px;color:#ffda8b;margin:0 0 10px}
@@ -343,7 +368,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div><small>Antigüedad</small><strong>8 meses</strong></div>
 <div><small>Puntos</small><strong>1.240</strong></div>
 <div><small>Nivel de tarjeta</small><strong>Plata</strong></div>
-<div><small>Mis anuncios</small><strong>3</strong></div>
+<div><small>Mis anuncios</small><strong id="cuenta-mis-anuncios-num">3</strong></div>
 <div><small>Servicios contratados</small><strong>6</strong></div>
 </div>
 <div class="perfil-fondo">
@@ -388,6 +413,25 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 </article>
 </div>
 <p class="tarjetas-progreso">Tú llevas <strong>6 servicios</strong> y <strong>1.240 puntos</strong>. Te faltan 4 servicios para tu tarjeta Plata.</p>
+</section>
+<section class="mis-anuncios" aria-label="Mis anuncios">
+<h2 class="mis-anuncios-titulo">Mis anuncios</h2>
+<button type="button" class="publicar-btn" id="publicar-btn">Publicar una solicitud de servicio</button>
+<div class="publicar-form oculto" id="publicar-form">
+<label>¿Qué servicio buscas?<input type="text" id="nuevo-titulo" placeholder="Por ejemplo: Busco limpiar una muela"></label>
+<label>Sector<select id="nuevo-sector2"><option>Odontología · Puente Dental</option><option>Derecho · Puente Jurídico</option><option>Medicina privada · Puente Salud</option></select></label>
+<label>Ciudad<input type="text" id="nuevo-ciudad" placeholder="Por ejemplo: Barcelona"></label>
+<label>Tu presupuesto<input type="text" id="nuevo-precio" placeholder="Por ejemplo: 100–200 €"></label>
+<label>Tu disponibilidad<input type="text" id="nuevo-dispo" placeholder="Por ejemplo: Tardes entre semana"></label>
+<button type="button" class="publicar-enviar" id="publicar-enviar">Publicar solicitud</button>
+<p class="dato-estado" id="publicar-estado" role="status"></p>
+</div>
+<div class="anuncios-tabs" role="group" aria-label="Filtrar mis anuncios">
+<button type="button" class="anuncios-tab" data-filtro="todos" aria-pressed="true">Todos</button>
+<button type="button" class="anuncios-tab" data-filtro="activado" aria-pressed="false">Activados</button>
+<button type="button" class="anuncios-tab" data-filtro="desactivado" aria-pressed="false">Desactivados</button>
+</div>
+<div class="mis-anuncios-grid" id="mis-anuncios-grid"></div>
 </section>
 <section class="ruta-principal" aria-label="Empieza aquí">
 <p class="eyebrow">EMPIEZA AQUÍ</p><h2>Tu camino, paso a paso</h2>
@@ -1446,5 +1490,77 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
       if(!cerrado)setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'start'});},60);
     });
   }
+})();
+</script><script>
+(function(){
+  var BASE=[
+    {id:'dental',sector:'Odontología · Puente Dental',titulo:'Busco implante dental',ciudad:'Barcelona',precio:'700–1.100 €',dispo:'Lunes a jueves · 16:00–20:00',estado:'activado',nota:'Pendiente de revisión en Administración'},
+    {id:'juridico',sector:'Derecho · Puente Jurídico',titulo:'Quiero revisar un contrato antes de firmar',ciudad:'Badalona',precio:'80–150 €',dispo:'Martes y jueves · 17:00–19:00',estado:'desactivado',nota:''},
+    {id:'salud',sector:'Medicina privada · Puente Salud',titulo:'Busco revisión médica privada completa',ciudad:'Barcelona',precio:'90–160 €',dispo:'Viernes · 10:00–13:00',estado:'desactivado',nota:''}
+  ];
+  var K_EST='cp-mis-anuncios-estados', K_NUE='cp-mis-anuncios-nuevos';
+  function leerE(){try{return JSON.parse(localStorage.getItem(K_EST)||'{}')}catch(e){return{}}}
+  function leerN(){try{return JSON.parse(localStorage.getItem(K_NUE)||'[]')}catch(e){return[]}}
+  function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  var filtro='todos';
+  var grid=document.getElementById('mis-anuncios-grid');
+  if(!grid)return;
+  function lista(){
+    var est=leerE();
+    var todos=leerN().concat(BASE);
+    return todos.map(function(a){var c=Object.assign({},a);if(est[c.id])c.estado=est[c.id];return c;});
+  }
+  function pintar(){
+    var anuncios=lista();
+    var num=document.getElementById('cuenta-mis-anuncios-num');if(num)num.textContent=anuncios.length;
+    document.querySelectorAll('.anuncios-tab').forEach(function(t){
+      var f=t.dataset.filtro;
+      var n=f==='todos'?anuncios.length:anuncios.filter(function(a){return a.estado===f}).length;
+      t.textContent=(f==='todos'?'Todos':f==='activado'?'Activados':'Desactivados')+' ('+n+')';
+      t.setAttribute('aria-pressed',String(f===filtro));
+    });
+    grid.innerHTML='';
+    anuncios.filter(function(a){return filtro==='todos'||a.estado===filtro}).forEach(function(a){
+      var card=document.createElement('article');card.className='mi-anuncio';
+      var estadoTxt=a.estado==='activado'?'● Activado':a.estado==='desactivado'?'● Desactivado':'● Pendiente de revisión';
+      card.innerHTML='<img class="mi-anuncio-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de María García López">'
+        +'<div class="mi-anuncio-cuerpo">'
+        +'<p class="mi-anuncio-tipo">SOLICITUD · EJEMPLO</p>'
+        +'<h3></h3>'
+        +'<p class="mi-anuncio-meta"></p>'
+        +'<p class="mi-anuncio-dispo"></p>'
+        +'<p class="mi-anuncio-estado '+a.estado+'">'+estadoTxt+'</p>'
+        +(a.nota?'<p class="mi-anuncio-nota"></p>':'')
+        +(a.estado!=='pendiente'?'<button type="button" class="mi-anuncio-boton'+(a.estado==='desactivado'?' activar':'')+'">'+(a.estado==='activado'?'Desactivar':'Activar')+'</button>':'')
+        +'</div>';
+      card.querySelector('h3').textContent=a.titulo;
+      card.querySelector('.mi-anuncio-meta').innerHTML='';
+      card.querySelector('.mi-anuncio-meta').append(document.createTextNode(a.ciudad+' · '));
+      var b=document.createElement('strong');b.textContent=a.precio;card.querySelector('.mi-anuncio-meta').append(b);
+      card.querySelector('.mi-anuncio-dispo').textContent=a.sector+' · '+a.dispo;
+      if(a.nota)card.querySelector('.mi-anuncio-nota').textContent=a.nota;
+      var boton=card.querySelector('.mi-anuncio-boton');
+      if(boton)boton.addEventListener('click',function(){
+        var est=leerE();est[a.id]=a.estado==='activado'?'desactivado':'activado';guardar(K_EST,est);pintar();
+      });
+      grid.appendChild(card);
+    });
+  }
+  document.querySelectorAll('.anuncios-tab').forEach(function(t){
+    t.addEventListener('click',function(){filtro=t.dataset.filtro;pintar();});
+  });
+  var btn=document.getElementById('publicar-btn'), form=document.getElementById('publicar-form');
+  btn.addEventListener('click',function(){form.classList.toggle('oculto');});
+  document.getElementById('publicar-enviar').addEventListener('click',function(){
+    var titulo=document.getElementById('nuevo-titulo').value.trim();
+    var estado=document.getElementById('publicar-estado');
+    if(!titulo){estado.textContent='Escribe qué servicio buscas, por favor.';return;}
+    var nuevos=leerN();
+    nuevos.unshift({id:'nuevo-'+Date.now(),sector:document.getElementById('nuevo-sector2').value,titulo:titulo,ciudad:document.getElementById('nuevo-ciudad').value.trim()||'Barcelona',precio:document.getElementById('nuevo-precio').value.trim()||'A consultar',dispo:document.getElementById('nuevo-dispo').value.trim()||'A consultar',estado:'pendiente',nota:'En revisión: cuando Canal Puente lo acepte, saldrá en Publicaciones.'});
+    guardar(K_NUE,nuevos);
+    estado.textContent='Solicitud publicada y en revisión.';
+    filtro='todos';pintar();
+  });
+  pintar();
 })();
 </script></body></html>
