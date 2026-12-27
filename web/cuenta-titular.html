@@ -434,7 +434,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <label>Explica exactamente qué necesitas<textarea id="pub-nota" rows="3" placeholder="Cuéntalo con tus palabras"></textarea></label>
 <label>País<input type="text" id="pub-pais" placeholder="Escribe tu país: España, Francia, Marruecos..." autocomplete="off"></label>
 <div class="pub-resultados oculto" id="pub-pais-resultados"></div>
-<label>Ciudad<input type="text" id="pub-ciudad" placeholder="Por ejemplo: Barcelona"></label>
+<label>Ciudad<input type="text" id="pub-ciudad" placeholder="Busca tu ciudad" autocomplete="off"></label>
+<div class="pub-resultados oculto" id="pub-ciudad-resultados"></div>
+<p class="pub-rango" id="pub-ciudad-ayuda">Elige primero el país y se cargan sus ciudades.</p>
 <div class="pub-fila">
 <label>Día preferente<select id="pub-dia"><option>Indiferente</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a viernes</option><option>Fines de semana</option></select></label>
 <label>Idioma<select id="pub-idioma"><option>Castellano</option><option>Catalán</option><option>Valenciano</option><option>Gallego</option><option>Euskera</option><option>Inglés</option><option>Francés</option><option>Alemán</option><option>Italiano</option><option>Portugués</option><option>Árabe</option><option>Ruso</option><option>Chino mandarín</option><option>Chino cantonés</option><option>Hindi</option><option>Urdu</option><option>Bengalí</option><option>Panyabí</option><option>Tamil</option><option>Telugu</option><option>Maratí</option><option>Japonés</option><option>Coreano</option><option>Vietnamita</option><option>Tailandés</option><option>Indonesio</option><option>Malayo</option><option>Tagalo (filipino)</option><option>Turco</option><option>Persa</option><option>Pastún</option><option>Kurdo</option><option>Hebreo</option><option>Griego</option><option>Neerlandés</option><option>Sueco</option><option>Noruego</option><option>Danés</option><option>Finés</option><option>Islandés</option><option>Polaco</option><option>Checo</option><option>Eslovaco</option><option>Húngaro</option><option>Rumano</option><option>Búlgaro</option><option>Serbio</option><option>Croata</option><option>Bosnio</option><option>Esloveno</option><option>Macedonio</option><option>Albanés</option><option>Ucraniano</option><option>Bielorruso</option><option>Lituano</option><option>Letón</option><option>Estonio</option><option>Georgiano</option><option>Armenio</option><option>Azerbaiyano</option><option>Kazajo</option><option>Uzbeko</option><option>Turcomano</option><option>Kirguís</option><option>Tayiko</option><option>Mongol</option><option>Nepalí</option><option>Cingalés</option><option>Birmano</option><option>Jemer</option><option>Lao</option><option>Amhárico</option><option>Somalí</option><option>Suajili</option><option>Hausa</option><option>Yoruba</option><option>Igbo</option><option>Zulú</option><option>Afrikáans</option><option>Malgache</option><option>Quechua</option><option>Guaraní</option><option>Lengua de signos</option><option>Otro idioma</option></select></label>
@@ -1632,21 +1634,68 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     resultados.classList.remove('oculto');
   }
   buscar.addEventListener('input',function(){elegido=null;sectorEl.textContent='';rangoEl.textContent='Elige primero el servicio y te digo su rango de presupuesto.';pintarResultados();});
-  var paisElegido='';
+  var paisElegido='', paisCodigo='', ciudadesPais=[], ciudadSel=null;
   var paisInput=document.getElementById('pub-pais'), paisRes=document.getElementById('pub-pais-resultados');
-  paisInput.addEventListener('input',function(){
-    paisElegido='';var q=paisInput.value.trim().toLowerCase();paisRes.innerHTML='';
-    if(!q||typeof scpWorldCountries==='undefined'){paisRes.classList.add('oculto');return;}
-    var hs=scpWorldCountries.filter(function(c){return c.name.toLowerCase().includes(q)}).slice(0,8);
+  var ciudadInput=document.getElementById('pub-ciudad'), ciudadRes=document.getElementById('pub-ciudad-resultados'), ciudadAyuda=document.getElementById('pub-ciudad-ayuda');
+  var WORLD_BASE='https://cdn.jsdelivr.net/gh/srestre/world-countries-cities-db@ab77d11f438f439e3f7ed2680463cbd1f861ec15';
+  function pintarPaises(){
+    if(typeof scpWorldCountries==='undefined')return;
+    var q=paisInput.value.trim().toLowerCase();
+    var base=q?scpWorldCountries.filter(function(c){return c.name.toLowerCase().includes(q)}):scpWorldCountries;
+    var hs=base.slice(0,12);paisRes.innerHTML='';
     if(!hs.length){paisRes.classList.add('oculto');return;}
     hs.forEach(function(c){
       var b=document.createElement('button');b.type='button';b.className='pub-opcion';
       b.textContent=c.emoji+' '+c.name;
-      b.addEventListener('click',function(){paisElegido=c.name;paisInput.value=c.name;paisRes.classList.add('oculto');});
+      b.addEventListener('click',function(){
+        paisElegido=c.name;paisCodigo=c.code;paisInput.value=c.name;paisRes.classList.add('oculto');
+        ciudadInput.value='';ciudadSel=null;cargarCiudades(c.code);
+      });
       paisRes.appendChild(b);
     });
     paisRes.classList.remove('oculto');
-  });
+  }
+  paisInput.addEventListener('focus',pintarPaises);
+  paisInput.addEventListener('input',function(){paisElegido='';paisCodigo='';ciudadesPais=[];ciudadSel=null;pintarPaises();});
+  function cargarCiudades(code){
+    ciudadesPais=[];
+    ciudadAyuda.textContent='Cargando las ciudades de '+paisElegido+'...';
+    fetch(WORLD_BASE+'/countries/'+encodeURIComponent(code)+'.json',{mode:'cors',credentials:'omit'})
+      .then(function(r){if(!r.ok)throw new Error('sin datos');return r.json()})
+      .then(function(payload){
+        var pais=Array.isArray(payload)?(payload.find(function(i){return i.iso2===code})||payload[0]):payload;
+        var lista=[];
+        (pais.states||[]).forEach(function(st){(st.cities||[]).forEach(function(ci){lista.push({n:ci.name,prov:st.name||''})})});
+        (pais.cities||[]).forEach(function(ci){lista.push({n:ci.name,prov:''})});
+        ciudadesPais=lista;
+        ciudadAyuda.textContent='Toca el campo Ciudad y busca entre las '+lista.length+' ciudades de '+paisElegido+'.';
+      })
+      .catch(function(){ciudadAyuda.textContent='No se ha podido cargar la lista de ciudades: escribe la tuya en el campo.'});
+  }
+  function pintarCiudades(){
+    ciudadRes.innerHTML='';
+    if(!ciudadesPais.length){ciudadRes.classList.add('oculto');return;}
+    var q=ciudadInput.value.trim().toLowerCase();
+    var hs=ciudadesPais.filter(function(c){return !q||(c.n+' '+c.prov).toLowerCase().includes(q)}).slice(0,10);
+    if(!hs.length){ciudadRes.classList.add('oculto');return;}
+    hs.forEach(function(c){
+      var b=document.createElement('button');b.type='button';b.className='pub-opcion';
+      b.textContent=c.n+(c.prov?' · '+c.prov:'');
+      b.addEventListener('click',function(){ciudadSel=c;ciudadInput.value=c.n;ciudadRes.classList.add('oculto');});
+      ciudadRes.appendChild(b);
+    });
+    ciudadRes.classList.remove('oculto');
+  }
+  ciudadInput.addEventListener('focus',pintarCiudades);
+  ciudadInput.addEventListener('input',function(){ciudadSel=null;pintarCiudades();});
+  function ciudadFinal(){
+    var cIn=ciudadInput.value.trim();
+    var base;
+    if(ciudadSel&&cIn===ciudadSel.n)base=ciudadSel.n+(ciudadSel.prov?', '+ciudadSel.prov:'');
+    else base=cIn||'Barcelona';
+    var p=paisElegido||paisInput.value.trim();
+    return base+(p?', '+p:'');
+  }
   var btn=document.getElementById('publicar-btn'), form=document.getElementById('publicar-form');
   btn.addEventListener('click',function(){form.classList.toggle('oculto');});
   document.getElementById('publicar-enviar').addEventListener('click',function(){
@@ -1664,7 +1713,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     var desde=document.getElementById('pub-desde').value, hasta=document.getElementById('pub-hasta').value;
     var dispo=dia+((desde&&hasta)?' · '+desde+'\u2013'+hasta:'');
     var nuevos=leerN();
-    nuevos.unshift({id:'nuevo-'+Date.now(),sector:elegido?elegido.s:'Sin sector',titulo:titulo,ciudad:(document.getElementById('pub-ciudad').value.trim()||'Barcelona')+((paisElegido||document.getElementById('pub-pais').value.trim())?', '+(paisElegido||document.getElementById('pub-pais').value.trim()):''),precio:pmin+'\u2013'+pmax+' €',dispo:dispo,estado:'pendiente',nota:'En revisión: cuando Canal Puente lo acepte, saldrá en Publicaciones.',detalle:document.getElementById('pub-nota').value.trim(),garantia:document.getElementById('pub-garantia').value,prueba:document.getElementById('pub-prueba').value,idioma:document.getElementById('pub-idioma').value});
+    nuevos.unshift({id:'nuevo-'+Date.now(),sector:elegido?elegido.s:'Sin sector',titulo:titulo,ciudad:ciudadFinal(),precio:pmin+'\u2013'+pmax+' €',dispo:dispo,estado:'pendiente',nota:'En revisión: cuando Canal Puente lo acepte, saldrá en Publicaciones.',detalle:document.getElementById('pub-nota').value.trim(),garantia:document.getElementById('pub-garantia').value,prueba:document.getElementById('pub-prueba').value,idioma:document.getElementById('pub-idioma').value});
     guardar(K_NUE,nuevos);
     estado.textContent='Solicitud publicada y en revisión.';
     filtro='todos';pintar();
