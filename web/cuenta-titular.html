@@ -270,6 +270,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .tarjeta-desde{font-size:20px;margin:0;opacity:.92;white-space:nowrap}
 .tarjeta-regla{font-size:21px;color:#fff9e9;margin:10px 0 0}
 .tarjeta-regla strong{font-size:26px}
+.tarjeta-nivel.bronce{background:linear-gradient(140deg,#7c4a21,#a9713a 48%,#d9a05f);color:#ffffff;border:1px solid #eec491}
 .tarjeta-nivel.plata{background:linear-gradient(140deg,#9fadb3,#5f7076 48%,#c3ced2);color:#ffffff;border:1px solid #e6edef}
 .tarjeta-nivel.oro{background:linear-gradient(140deg,#8a6414,#c9962a 48%,#ecca77);color:#fffbe9;border:1px solid #ffe9a8}
 .tarjeta-nivel.diamante{background:linear-gradient(140deg,#081f1d,#12473f 48%,#1d7a68);color:#eafffb;border:1px solid #ffda8b}
@@ -285,6 +286,10 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .tarjeta-qr{width:230px;height:230px;max-width:70vw}
 .tarjeta-codigo{font-size:34px;font-weight:800;letter-spacing:3px;margin:10px 0;color:#0d2f2c}
 .tarjeta-interior p{font-size:21px;color:#33413d}
+.tarjeta-saldo{font-size:24px;font-weight:800;color:#0d2f2c}
+.tarjeta-normas{text-align:left;max-width:520px;margin:10px auto 0}
+.tarjeta-normas h4{font-size:22px;color:#0d2f2c;margin:0 0 6px}
+.tarjeta-normas li{font-size:20px;color:#33413d;margin:4px 0}
 .tarjeta-cerrar{font-size:22px;font-weight:700;background:#0d2f2c;color:#ffda8b;border:2px solid #ffda8b;border-radius:12px;padding:12px 26px;cursor:pointer;min-height:56px}
 .tarjetas-progreso{font-size:22px;color:#fff9e9;margin:18px 0 0}
 .pub-resultados{display:flex;flex-direction:column;background:#ffffff;border:2px solid #ffda8b;border-radius:14px;padding:6px;max-height:330px;overflow-y:auto;box-shadow:0 14px 30px #00000055}
@@ -482,15 +487,23 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 
 <section class="tarjetas" aria-label="Mi Tarjeta Canal Puente">
 <h2 class="tarjetas-titulo" data-i18n="tarjeta">Mi Tarjeta Canal Puente</h2>
-<p class="tarjetas-norma">Cada servicio que contratas dentro de Canal Puente te da <strong>100 puntos</strong>. Tu tarjeta sube con los servicios que contratas en un año.</p>
+<p class="tarjetas-norma">Cada servicio que contratas dentro de Canal Puente te da <strong>100 puntos</strong>. Las tarjetas se ganan con los servicios de un año: el 1 de enero el contador vuelve a cero y la tarjeta ganada se apaga. Solo puede haber una tarjeta activa. La tarjeta por suscripción se mantiene mientras pagues tu mensualidad.</p>
 <div class="tarjetas-fila">
+<div class="tarjeta-bloque">
+<article class="tarjeta-nivel bronce" data-nivel="Bronce" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Bronce">
+<div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 6a11 11 0 0 1 0 14"/><path d="M14 3a17 17 0 0 1 0 20"/><path d="M21 1a23 23 0 0 1 0 24"/></g></svg></div>
+<div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
+<div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Bronce</span></div>
+</article>
+<p class="tarjeta-regla"><strong>10</strong> servicios en un año · 1.000 puntos</p>
+</div>
 <div class="tarjeta-bloque">
 <article class="tarjeta-nivel plata" data-nivel="Plata" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Plata">
 <div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 6a11 11 0 0 1 0 14"/><path d="M14 3a17 17 0 0 1 0 20"/><path d="M21 1a23 23 0 0 1 0 24"/></g></svg></div>
 <div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Plata</span></div>
 </article>
-<p class="tarjeta-regla"><strong>10</strong> servicios en un año · 1.000 puntos</p>
+<p class="tarjeta-regla"><strong>20</strong> servicios en un año · 2.000 puntos</p>
 </div>
 <div class="tarjeta-bloque">
 <article class="tarjeta-nivel oro" data-nivel="Oro" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Oro">
@@ -498,7 +511,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Oro</span></div>
 </article>
-<p class="tarjeta-regla"><strong>20</strong> servicios en un año · 2.000 puntos</p>
+<p class="tarjeta-regla"><strong>30</strong> servicios en un año · 3.000 puntos</p>
 </div>
 <div class="tarjeta-bloque">
 <article class="tarjeta-nivel diamante" data-nivel="Diamante" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Diamante">
@@ -506,7 +519,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Diamante</span></div>
 </article>
-<p class="tarjeta-regla"><strong>Más de 20</strong> servicios en un año · Más de 2.000 puntos</p>
+<p class="tarjeta-regla"><strong>Más de 30</strong> servicios en un año · Más de 3.000 puntos</p>
 </div>
 </div>
 <p class="tarjetas-toca">Toca tu tarjeta para entrar dentro y ver tu código.</p>
@@ -514,21 +527,34 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <h3 id="tarjeta-interior-titulo">Interior de tu tarjeta Plata</h3>
 <img class="tarjeta-qr" src="/assets/cuentas/qr-tarjeta.png" alt="Código QR de tu Tarjeta Canal Puente">
 <p>Este código es único en el mundo: es solo tuyo, y solo existe dentro de este código QR. Tu historia solo se abre cuando estás en la clínica y el especialista pasa tu tarjeta por el lector de su cuenta. Sin tu tarjeta delante, nadie puede abrir tu historia.</p>
+<p class="tarjeta-saldo" id="tarjeta-saldo"></p>
+<div class="tarjeta-normas" id="tarjeta-normas"></div>
 <button type="button" class="tarjeta-cerrar" id="tarjeta-cerrar">Cerrar</button>
 </div>
 <script>
 (function(){
   var panel=document.getElementById('tarjeta-interior'), titulo=document.getElementById('tarjeta-interior-titulo');
+  var NORMAS_TARJETA={
+    Bronce:['Tu historia se abre con tu código cuando estás en la clínica.','Avisos de tus solicitudes y de tus citas.','Soporte de Canal Puente en horario de oficina.'],
+    Plata:['Todo lo de la tarjeta Bronce.','Revisión prioritaria de tus solicitudes.','Segunda opinión a precio reducido cuando la pides por la plataforma.'],
+    Oro:['Todo lo de la tarjeta Plata.','Atención preferente de Canal Puente.','Una segunda opinión incluida cada año.'],
+    Diamante:['Todo lo de la tarjeta Oro.','Acompañamiento personal de Canal Puente en tus casos.','Dos segundas opiniones incluidas cada año.']
+  };
+  var SALDO_TARJETA=150;
   document.querySelectorAll('.tarjeta-nivel').forEach(function(t){
     t.addEventListener('click',function(){
       if(t.classList.contains('bloqueada')||t.classList.contains('superada'))return;
-      titulo.textContent='Interior de tu tarjeta '+t.getAttribute('data-nivel');
+      var nivel=t.getAttribute('data-nivel');
+      titulo.textContent='Interior de tu tarjeta '+nivel;
+      document.getElementById('tarjeta-saldo').textContent='Dinero guardado en tu tarjeta: '+SALDO_TARJETA+' € en custodia.';
+      var normas=NORMAS_TARJETA[nivel]||[];
+      document.getElementById('tarjeta-normas').innerHTML='<h4>Normas de tu tarjeta '+nivel+'</h4><ul>'+normas.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
       panel.classList.remove('oculto');
       panel.scrollIntoView({behavior:'smooth',block:'nearest'});
     });
   });
   document.getElementById('tarjeta-cerrar').addEventListener('click',function(){panel.classList.add('oculto');});
-  var NIVELES=['plata','oro','diamante'], NOMBRES={plata:'Plata',oro:'Oro',diamante:'Diamante'}, UMBRALES={plata:10,oro:20,diamante:21}, PRECIOS={plata:7,oro:12,diamante:20};
+  var NIVELES=['bronce','plata','oro','diamante'], NOMBRES={bronce:'Bronce',plata:'Plata',oro:'Oro',diamante:'Diamante'}, UMBRALES={bronce:10,plata:20,oro:30,diamante:31}, PRECIOS={bronce:4,plata:7,oro:12,diamante:20};
   var MODO_NIVEL='servicios';
   var NIVEL_ACTUAL='plata', SERVICIOS=6;
   function aplicarNiveles(){
@@ -552,7 +578,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
       var p=document.createElement('p');p.className='tarjeta-bloqueo';
       if(i>ia){
         t.classList.add('bloqueada');s.textContent='🔒 Pendiente de activar';
-        p.textContent=(n==='oro')?('Pendiente de activar: Canal Puente te la regala al completar 20 servicios en un año. Te faltan '+(UMBRALES.oro-SERVICIOS)+'.'):'Pendiente de activar: Canal Puente te la regala al superar los 20 servicios en un año.';
+        p.textContent=(n==='diamante')?('Pendiente de activar: Canal Puente te la regala al superar los 30 servicios en un año.'):('Pendiente de activar: Canal Puente te la regala al completar '+UMBRALES[n]+' servicios en un año. Te faltan '+(UMBRALES[n]-SERVICIOS)+'.');
         var bc=document.createElement('button');bc.type='button';bc.className='compra-nivel';
         bc.textContent='Comprar el nivel '+NOMBRES[n]+' · '+PRECIOS[n]+' €/mes';
         (function(nivel){bc.addEventListener('click',function(){MODO_NIVEL='suscripcion';NIVEL_ACTUAL=nivel;aplicarNiveles();});})(n);
@@ -566,9 +592,17 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
   }
   aplicarNiveles();
   window.CP_TARJETA={setNivel:function(n,s){NIVEL_ACTUAL=n;SERVICIOS=s;aplicarNiveles();}};
+  // Norma de la casa, igual en todas las cuentas: el 1 de enero, las tarjetas
+  // ganadas con servicios se apagan y el contador vuelve a cero. La tarjeta
+  // por suscripcion se mantiene mientras se pague la mensualidad.
+  window.CP_TARJETA.reinicioDeAno=function(){
+    if(MODO_NIVEL==='suscripcion')return 'suscripcion: se mantiene';
+    SERVICIOS=0;NIVEL_ACTUAL=null;aplicarNiveles();
+    return 'ganada: contador a cero';
+  };
 })();
 </script>
-<p class="tarjetas-progreso">Tú llevas <strong>6 servicios</strong> y <strong>1.240 puntos</strong>. Te faltan 4 servicios para tu tarjeta Plata.</p>
+<p class="tarjetas-progreso">Tú llevas <strong>6 servicios</strong> y <strong>1.240 puntos</strong> en este año.</p>
 </section>
 <section class="mis-anuncios" aria-label="Mis anuncios">
 <h2 class="mis-anuncios-titulo" data-i18n="misanuncios">Mis anuncios</h2>
@@ -2195,7 +2229,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     pt:{actualizar:'Atualizar',inicio:'Início',idioma:'Idioma',cuenta:'Conta do Cliente',foto:'Mudar a minha foto',datos:'Os meus dados',identidad:'Identidade verificada',pendiente:'Pendente',antiguedad:'Antiguidade',puntos:'Pontos',nivel:'Nível do cartão',misanuncios:'Os meus pedidos',servicios:'Serviços contratados',fondo:'Fundo da minha conta',cerrar:'Terminar sessão',tarjeta:'O meu Cartão Canal Puente',publicar:'Publicar um pedido de serviço'},
     ca:{actualizar:'Actualitzar',inicio:'Inici',idioma:'Idioma',cuenta:'Compte de client',foto:'Canviar la meva foto',datos:'Les meves dades',identidad:'Identitat verificada',pendiente:'Pendent',antiguedad:'Antiguitat',puntos:'Punts',nivel:'Nivell de targeta',misanuncios:'Els meus anuncis',servicios:'Serveis contractats',fondo:'Fons del meu compte',cerrar:'Tancar sessió',tarjeta:'La meva Targeta Canal Puente',publicar:'Publicar una sol·licitud de servei'}
   };
-  var IDIOMAS=[['es','Castellano'],['ca','Català'],['en','English'],['fr','Français'],['pt','Português'],['ar','العربية'],['de','Deutsch'],['it','Italiano'],['nl','Nederlands'],['ru','Русский'],['zh','中文'],['ja','日本語'],['ko','한국어'],['hi','हिन्दी'],['tr','Türkçe'],['pl','Polski'],['uk','Українська'],['ro','Română'],['el','Ελληνικά'],['sv','Svenska'],['no','Norsk'],['da','Dansk'],['fi','Suomi'],['cs','Čeština'],['hu','Magyar'],['he','עברית'],['fa','فارسی'],['ur','اردو'],['bn','বাংলা'],['vi','Tiếng Việt'],['id','Bahasa Indonesia'],['th','ไทย'],['sw','Kiswahili']];
+  var IDIOMAS=[['es','Castellano'],['ca','Català'],['en','English'],['fr','Français'],['pt','Português'],['ar','العربية'],['de','Deutsch'],['it','Italiano'],['nl','Nederlands'],['ru','Русский'],['zh','中文'],['ja','日本語'],['ko','한국어'],['hi','हिन्दी'],['tr','Türkçe'],['pl','Polski'],['uk','Українська'],['ro','Română'],['el','Ελληνικά'],['sv','Svenska'],['no','Norsk'],['da','Dansk'],['fi','Suomi'],['cs','Čeština'],['hu','Magyar'],['he','עברית'],['fa','فارسی'],['ur','اردو'],['bn','বাংলা'],['vi','Tiếng Việt'],['id','Bahasa Indonesia'],['th','ไทย'],['sw','Kiswahili'],['gl','Galego'],['eu','Euskara'],['bg','Български'],['hr','Hrvatski'],['sr','Српски'],['sk','Slovenčina'],['sl','Slovenščina'],['et','Eesti'],['lv','Latviešu'],['lt','Lietuvių'],['mk','Македонски'],['sq','Shqip'],['ka','ქართული'],['hy','Հայերեն'],['az','Azərbaycan'],['kk','Қазақша'],['uz','O‘zbek'],['ne','नेपाली'],['si','සිංහල'],['my','မြန်မာ'],['km','ខ្មែរ'],['lo','ລາວ'],['am','አማርኛ'],['so','Soomaali'],['ha','Hausa'],['yo','Yorùbá'],['ig','Igbo'],['zu','isiZulu'],['af','Afrikaans'],['ms','Bahasa Melayu'],['tl','Tagalog'],['pa','ਪੰਜਾਬੀ'],['ta','தமிழ்'],['te','తెలుగు'],['mr','मराठी'],['gu','ગુજરાતી'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['ps','پښتو'],['ku','Kurdî'],['mn','Монгол'],['tg','Тоҷикӣ'],['ky','Кыргызча'],['tk','Türkmen'],['is','Íslenska'],['ga','Gaeilge'],['cy','Cymraeg'],['mt','Malti'],['bs','Bosanski'],['yue','粵語']];
   var boton=document.getElementById('idioma-boton'), botonTxt=document.getElementById('idioma-boton-txt'), panel=document.getElementById('idioma-panel'), nota=document.getElementById('idioma-nota');
   function aplicar(lang){
     var d=D[lang]||D.es;
