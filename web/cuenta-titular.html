@@ -317,6 +317,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .pub-pendiente p{font-size:21px}
 .pub-aviso-malo{color:#b00020;font-weight:700}
 .pub-aviso-bueno{color:#0a6b3a;font-weight:700}
+.pub-marco.bien{border-color:#2ecc71;box-shadow:0 0 0 4px #2ecc7166}
+.pub-btn[disabled]{opacity:.45;cursor:not-allowed}
+.pub-marco-estado{font-size:21px;font-weight:700;color:#ffda8b;margin:8px 0 0}
 .pub-esp-fila{display:flex;border-bottom:2px solid #ffda8b44;margin:16px 0 4px}
 .pub-esp{flex:1;background:none;border:none;border-bottom:3px solid transparent;color:#fff9e9;font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 4px;cursor:pointer}
 .pub-esp.activa{color:#ffda8b;border-bottom-color:#ffda8b}
@@ -622,7 +625,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 </div>
 <div id="pub-pasos"></div>
 <div class="pub-camara oculto" id="pub-camara"><video id="pub-escaner-video" playsinline muted></video><div class="pub-marco" id="pub-marco"></div></div>
-<button type="button" class="pub-btn oculto" id="pub-escaner-foto">Hacer esta foto</button>
+<p class="pub-marco-estado" id="pub-marco-estado"></p>
+<button type="button" class="pub-btn oculto" id="pub-escaner-foto">Hacer esta foto yo</button>
 <p class="pub-ayuda" id="pub-guia-texto"></p>
 <div id="pub-pendiente" class="pub-pendiente oculto">
 <img id="pub-pendiente-img" alt="Foto recién hecha">
@@ -1994,7 +1998,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     ['arriba','Abre la boca y levanta el labio de arriba con un dedo limpio: foto de los dientes de arriba','Levanta el labio con un dedo limpio y acerca la cámara sin que salga borrosa.',['Lávate las manos primero.','Levanta el labio de arriba con un dedo, como en el dibujo.','Enfoca los dientes de arriba.'],'arriba'],
     ['abajo','Abre la boca y baja el labio de abajo con un dedo limpio: foto de los dientes de abajo','Baja el labio con un dedo limpio y enfoca los dientes de abajo.',['Lávate las manos primero.','Baja el labio de abajo con un dedo, como en el dibujo.','Enfoca los dientes de abajo.'],'abajo'],
     ['lado-dolor','Gira la cabeza y separa la mejilla con un dedo limpio: foto del lado que te duele','Separa la mejilla desde fuera con un dedo limpio y enfoca ese lado.',['Gira la cabeza hacia el lado que te duele.','Separa la mejilla desde fuera con un dedo limpio.','Enfoca ese lado de la boca.'],'lado'],
-    ['otro-lado','Lo mismo, del otro lado','Separa la otra mejilla y enfoca el otro lado, para comparar.',['Gira la cabeza al otro lado.','Separa la otra mejilla con un dedo limpio.','Enfoca ese lado: sirve para comparar.'],'lado'],
+    ['otro-lado','Solo si puedes: lo mismo, del otro lado, para comparar','Separa la otra mejilla y enfoca el otro lado, para comparar.',['Gira la cabeza al otro lado.','Separa la otra mejilla con un dedo limpio.','Enfoca ese lado: sirve para comparar.'],'lado'],
     ['cerca','Foto de cerca, con zoom, del diente o de la zona que te duele','Acércate todo lo que puedas sin que salga borrosa: ahí se ve si hay caries, un agujero o un diente roto.',['Acércate al diente que te duele y usa el zoom.','Que se vea el diente entero, sin borrosidad.','Si hay un agujero o una mancha oscura, que salga en el centro.'],'cerca']
   ];
   var PASOS_DER=[
@@ -2133,6 +2137,39 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
       if(!e.target.closest('#pub-sint-campo,#pub-sint-ventana'))ventana.classList.add('oculto');
     });
   })();
+  var analisisId=null, estableDesde=0;
+  function analizarMarco(video){
+    if(!video.videoWidth)return;
+    try{
+      var c=document.createElement('canvas');c.width=96;c.height=72;
+      var cx=c.getContext('2d');cx.drawImage(video,0,0,96,72);
+      var d=cx.getImageData(0,0,96,72).data, gris=[], suma=0;
+      for(var i=0;i<d.length;i+=4){var g=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];gris.push(g);suma+=g;}
+      var media=suma/gris.length, lapC=0, nC=0, lapT=0, nT=0, laps=[];
+      for(var y=1;y<71;y++)for(var x=1;x<95;x++){
+        var idx=y*96+x, lap=Math.abs(gris[idx-96]+gris[idx+96]+gris[idx-1]+gris[idx+1]-4*gris[idx]);
+        laps.push(lap);lapT+=lap;nT++;
+        var dx=(x-48)/44, dy=(y-36)/32;
+        if(dx*dx+dy*dy<1){lapC+=lap;nC++;}
+      }
+      var mediaLap=lapT/nT, varianza=0;
+      for(var j=0;j<laps.length;j++)varianza+=(laps[j]-mediaLap)*(laps[j]-mediaLap);
+      varianza/=laps.length;
+      var nitidez=varianza, presencia=lapC/Math.max(1,nC);
+      var estado=document.getElementById('pub-marco-estado'), marco=document.getElementById('pub-marco');
+      var bien=false, msg='';
+      if(media<55)msg='Muy oscuro: busca más luz o acércate a una ventana.';
+      else if(nitidez<60)msg='Se ve borroso: apoya el móvil y no te muevas.';
+      else if(presencia<1.2)msg='No veo la zona dentro del marco: acércate y centra lo que fotografías.';
+      else{bien=true;msg='Perfecto: no te muevas, hago la foto sola…';}
+      estado.textContent=msg;
+      marco.classList.toggle('bien',bien);
+      if(bien){
+        if(!estableDesde)estableDesde=Date.now();
+        else if(Date.now()-estableDesde>900){estableDesde=0;capturarFoto();}
+      }else estableDesde=0;
+    }catch(e){}
+  }
   function abrirCamaraInforme(p){
     pasoActual=p;
     document.getElementById('pub-guia-texto').textContent='Guía: '+p[2]+' Coloca lo que fotografías dentro del marco.';
@@ -2142,15 +2179,20 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:4096},height:{ideal:3072}}}).then(function(s){
       streamInf=s;video.srcObject=s;wrap.classList.remove('oculto');btnFoto.classList.remove('oculto');video.play();
       try{var pista=s.getVideoTracks()[0];if(pista&&pista.applyConstraints)pista.applyConstraints({advanced:[{torch:true}]}).catch(function(){});}catch(e){}
+      if(analisisId)clearInterval(analisisId);
+      estableDesde=0;
+      analisisId=setInterval(function(){analizarMarco(video);},300);
     }).catch(function(){});
   }
   function cerrarCamaraInforme(){
+    if(analisisId){clearInterval(analisisId);analisisId=null;}
+    var marcoC=document.getElementById('pub-marco');if(marcoC)marcoC.classList.remove('bien');
     if(streamInf){streamInf.getTracks().forEach(function(t){t.stop()});streamInf=null;}
     document.getElementById('pub-camara').classList.add('oculto');
     document.getElementById('pub-escaner-foto').classList.add('oculto');
   }
   var urlPendiente='';
-  document.getElementById('pub-escaner-foto').addEventListener('click',function(){
+  function capturarFoto(){
     if(!streamInf||!pasoActual)return;
     var video=document.getElementById('pub-escaner-video');
     var canvas=document.createElement('canvas');canvas.width=video.videoWidth;canvas.height=video.videoHeight;
@@ -2177,12 +2219,21 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     }catch(e){}
     cerrarCamaraInforme();
     var avisoEl=document.getElementById('pub-pendiente-aviso');
-    if(avisos.length){avisoEl.className='pub-aviso-malo';avisoEl.textContent='⚠ '+avisos.join(' ');}
-    else{avisoEl.className='pub-aviso-bueno';avisoEl.textContent='✓ Buena luz y foto nítida.';}
+    var btnGuardar=document.getElementById('pub-pendiente-guardar');
+    if(avisos.length){
+      avisoEl.className='pub-aviso-malo';
+      avisoEl.textContent='⚠ '+avisos.join(' ')+' Esta foto no pasa el control y no se puede guardar: repítela.';
+      btnGuardar.disabled=true;
+    }else{
+      avisoEl.className='pub-aviso-bueno';
+      avisoEl.textContent='✓ Foto aprobada por el control: buena luz y nítida.';
+      btnGuardar.disabled=false;
+    }
     document.getElementById('pub-pendiente-img').src=urlPendiente;
     document.getElementById('pub-pendiente-txt').textContent='¿Se ve bien esto: «'+pasoActual[1]+'»? Si no se ve lo que pide el paso, repite la foto.';
     document.getElementById('pub-pendiente').classList.remove('oculto');
-  });
+  }
+  document.getElementById('pub-escaner-foto').addEventListener('click',capturarFoto);
   document.getElementById('pub-pendiente-guardar').addEventListener('click',function(){
     if(!pasoActual)return;
     if(pubInforme.fotos.indexOf(pasoActual[1])<0)pubInforme.fotos.push(pasoActual[1]);
