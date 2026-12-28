@@ -245,16 +245,18 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .cuenta-tipo{font-size:37px;font-weight:800;color:#fff9e9;margin:2px 0 18px}
 .idioma-fila{margin:0 0 16px}
 .idioma-cuenta{font-size:21px;font-weight:700;color:#fff9e9;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.idioma-cuenta select{font-size:21px;padding:12px 14px;border-radius:11px;border:2px solid #ffda8b;background:#123c39;color:#ffda8b;min-height:56px}
+.idioma-wrap{position:relative;display:inline-block}
+.idioma-boton{font-size:20px;font-weight:700;color:#ffda8b;background:transparent;border:1.5px solid #ffda8b;border-radius:999px;padding:9px 18px;cursor:pointer}
+.idioma-panel{position:absolute;top:calc(100% + 8px);left:0;background:#ffffff;border:2px solid #ffda8b;border-radius:12px;max-height:320px;overflow:auto;min-width:250px;z-index:60;box-shadow:0 16px 30px #00000066}
+.idioma-op{display:block;width:100%;text-align:left;font-size:20px;padding:11px 16px;background:#ffffff;color:#14302e;border:none;border-bottom:1px solid #eee3c0;cursor:pointer}
 .idioma-nota{font-size:20px;color:#ffda8b;margin:8px 0 0}
 .actualizar-pagina{display:inline-block;font-size:21px;font-weight:700;color:#ffda8b;background:transparent;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-bottom:22px}
 .actualizar-pagina:hover,.actualizar-pagina:focus{background:#ffda8b;color:#002e2e}
 .tarjetas{max-width:860px;margin:48px auto 0;padding:0 16px;text-align:left}
 .tarjetas-titulo{font-size:36px;color:#fff9e9;margin:0 0 6px}
 .tarjetas-norma{font-size:21px;color:#ffda8b;margin:0 0 18px}
-.tarjetas-fila{display:flex;gap:16px;flex-wrap:wrap}
-.tarjetas-fila{display:flex;gap:18px;flex-wrap:wrap}
-.tarjeta-bloque{flex:1 1 250px;max-width:405px}
+.tarjetas-fila{display:flex;flex-direction:column;gap:38px}
+.tarjeta-bloque{max-width:430px;width:100%}
 .tarjeta-nivel{min-height:232px;border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 18px 34px #00000066,inset 0 1px 0 #ffffff66;position:relative;overflow:hidden;cursor:pointer;box-sizing:border-box}
 .tarjeta-nivel::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#ffffff2e 0%,transparent 42%);pointer-events:none}
 .tarjeta-cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -274,8 +276,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .tarjeta-nivel.bloqueada{filter:grayscale(.55) brightness(.8);cursor:not-allowed}
 .tarjeta-nivel.superada{filter:grayscale(.7) brightness(.72);cursor:not-allowed}
 .tarjeta-candado{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#000000a8;color:#ffffff;font-size:20px;font-weight:700;padding:8px 16px;border-radius:999px;border:2px solid #ffffff88;white-space:nowrap;z-index:2}
-.tarjeta-bloqueo{font-size:21px;color:#ffb3c0;margin:6px 0 0}
-.tarjeta-modo{font-size:21px;color:#91efca;margin:6px 0 0}
+.tarjeta-bloqueo{font-size:21px;color:#ffb3c0;margin:14px 0 0;line-height:1.45}
+.tarjeta-modo{font-size:21px;color:#91efca;margin:14px 0 0;line-height:1.45}
 .compra-nivel{font-size:21px;font-weight:700;padding:12px 20px;border-radius:11px;border:2px solid #ffda8b;background:#ffda8b;color:#14302e;cursor:pointer;margin-top:8px}
 .tarjetas-toca{font-size:21px;color:#ffda8b;margin:14px 0 0}
 .tarjeta-interior{background:#ffffff;color:#14302e;border:3px solid #ffda8b;border-radius:18px;padding:24px;margin-top:18px;text-align:center}
@@ -310,9 +312,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .pub-pendiente p{font-size:21px}
 .pub-aviso-malo{color:#b00020;font-weight:700}
 .pub-aviso-bueno{color:#0a6b3a;font-weight:700}
-.pub-esp-fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.pub-esp{font-size:22px;font-weight:800;padding:14px 20px;border-radius:12px;border:2px solid #ffda8b;background:#123c39;color:#ffda8b;cursor:pointer}
-.pub-esp.activa{background:#ffda8b;color:#14302e}
+.pub-esp-fila{display:flex;border-bottom:2px solid #ffda8b44;margin:16px 0 4px}
+.pub-esp{flex:1;background:none;border:none;border-bottom:3px solid transparent;color:#fff9e9;font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 4px;cursor:pointer}
+.pub-esp.activa{color:#ffda8b;border-bottom-color:#ffda8b}
 .pub-como{margin-top:8px}
 .pub-como-caja{background:#ffffff;color:#14302e;border-radius:12px;padding:12px;margin-top:8px}
 .pub-como-caja svg{width:120px;height:84px;display:block}
@@ -322,6 +324,22 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .pub-sint-opcion{display:block;width:100%;text-align:left;font-size:21px;padding:13px 16px;background:#ffffff;color:#14302e;border:none;border-bottom:1px solid #e5ddc4;cursor:pointer}
 .pub-sint-elegidos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .pub-chip{font-size:20px;font-weight:700;background:#ffda8b;color:#14302e;border:none;border-radius:999px;padding:8px 14px;cursor:pointer}
+.pub-wiz{background:#ffffff;color:#14302e;border:2px solid #ffda8b;border-radius:16px;padding:22px;margin-top:16px}
+.pub-wiz-top{display:flex;align-items:center;font-size:20px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8a6414}
+.pub-wiz-prog{flex:1;height:6px;background:#eee5c8;border-radius:3px;margin-left:14px;overflow:hidden}
+.pub-wiz-prog i{display:block;height:100%;background:#c9962a}
+.pub-wiz-tit{font-size:24px;margin:14px 0 6px;color:#14302e}
+.pub-wiz-guia{text-align:center}
+.pub-wiz-guia svg{width:170px;height:120px}
+.pub-wiz-micros{font-size:20px;margin:8px 0;padding-left:24px;color:#14302e}
+.pub-wiz-micros li{margin:5px 0}
+.pub-wiz-accion{display:block;width:100%;font-size:22px;font-weight:800;padding:15px;border:none;border-radius:12px;background:#0d2f2c;color:#ffda8b;cursor:pointer;margin-top:14px}
+.pub-wiz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pub-wiz-link{background:none;border:none;font-size:20px;font-weight:700;color:#0d2f2c;cursor:pointer;text-decoration:underline;padding:6px 2px}
+.pub-wiz-img{width:100%;border-radius:12px;margin-top:12px}
+.pub-wiz-fila{display:flex;gap:10px;margin-top:12px}
+.pub-wiz-fila .pub-btn{flex:1}
+.pub-wiz-resumen{font-size:21px;color:#14302e;margin:10px 0}
 .pub-paso{background:#0d2f2c;border:1px solid #ffda8b55;border-radius:12px;padding:12px;margin-top:10px}
 .pub-paso-txt{font-size:21px;margin:0 0 6px}
 .pub-hecha{color:#91efca;font-weight:700}
@@ -378,9 +396,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <section class="perfil-abierto" aria-label="Mi foto y mis datos">
 <p class="cuenta-tipo-marca">CANAL PUENTE</p>
 <p class="cuenta-tipo" data-i18n="cuenta">Cuenta Cliente</p>
-<div class="idioma-fila"><label class="idioma-cuenta">🌐 <span data-i18n="idioma">Idioma</span> <select id="idioma-cuenta" aria-label="Idioma de la cuenta">
-<option value="es">Castellano</option><option value="ca">Català</option><option value="en">English</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="ro">Română</option><option value="el">Ελληνικά</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="cs">Čeština</option><option value="hu">Magyar</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="sw">Kiswahili</option>
-</select></label><p class="idioma-nota" id="idioma-nota" role="status"></p></div>
+<div class="idioma-fila"><div class="idioma-wrap"><button type="button" class="idioma-boton" id="idioma-boton" aria-expanded="false">🌐 <span id="idioma-boton-txt">Castellano</span> ▾</button><div class="idioma-panel oculto" id="idioma-panel"></div></div><p class="idioma-nota" id="idioma-nota" role="status"></p></div>
 <button type="button" class="actualizar-pagina" onclick="location.replace(location.pathname+'?v='+Date.now())">⟳ <span data-i18n="actualizar">Actualizar</span></button>
 <a class="actualizar-pagina" href="/" style="text-decoration:none;margin-left:10px">⌂ <span data-i18n="inicio">Inicio</span></a>
 <button type="button" class="foto-boton" id="foto-boton" aria-expanded="false" aria-controls="mis-datos" aria-label="Abrir o cerrar mis datos"><img class="perfil-abierto-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de María García López" width="190" height="190"></button>
@@ -527,7 +543,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
       if(i===ia){
         t.setAttribute('tabindex','0');t.removeAttribute('aria-disabled');
         var pm=document.createElement('p');pm.className='tarjeta-modo';
-        pm.textContent=MODO_NIVEL==='suscripcion'?('Nivel por suscripción: '+PRECIOS[n]+' €/mes · activo mientras pagues tu mensualidad.'):'Ganada con tus servicios: es tuya.';
+        pm.textContent=MODO_NIVEL==='suscripcion'?('Nivel activado con tu suscripción de '+PRECIOS[n]+' € al mes.'):'Activación regalada por Canal Puente por tus servicios contratados con nosotros.';
         t.parentElement.appendChild(pm);
         return;
       }
@@ -536,7 +552,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
       var p=document.createElement('p');p.className='tarjeta-bloqueo';
       if(i>ia){
         t.classList.add('bloqueada');s.textContent='🔒 Pendiente de activar';
-        p.textContent=(n==='oro')?('Pendiente de activar: te faltan '+(UMBRALES.oro-SERVICIOS)+' servicios para ganarla.'):'Pendiente de activar: se abre al pasar de 20 servicios en un año.';
+        p.textContent=(n==='oro')?('Pendiente de activar: Canal Puente te la regala al completar 20 servicios en un año. Te faltan '+(UMBRALES.oro-SERVICIOS)+'.'):'Pendiente de activar: Canal Puente te la regala al superar los 20 servicios en un año.';
         var bc=document.createElement('button');bc.type='button';bc.className='compra-nivel';
         bc.textContent='Comprar el nivel '+NOMBRES[n]+' · '+PRECIOS[n]+' €/mes';
         (function(nivel){bc.addEventListener('click',function(){MODO_NIVEL='suscripcion';NIVEL_ACTUAL=nivel;aplicarNiveles();});})(n);
@@ -566,9 +582,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <label>Tu problema, en fotos: Canal Puente te guía paso a paso</label>
 <p class="pub-ayuda">Primero marca la especialidad, porque cada una pide fotos y preguntas distintas. Esto es privado: antes de que elijas, los especialistas solo ven lo necesario para saber si encajan contigo (el servicio, tu presupuesto, tu día, tu hora y tu idioma). Tus fotos y tus datos clínicos no los ve nadie. Solo cuando tú eliges a tu especialista y pagas, él recibe tu informe completo.</p>
 <div class="pub-esp-fila" id="pub-esp-fila">
-<button type="button" class="pub-esp" data-esp="odo">🦷 Odontología</button>
-<button type="button" class="pub-esp" data-esp="der">⚖️ Derecho</button>
-<button type="button" class="pub-esp" data-esp="med">🩺 Medicina privada</button>
+<button type="button" class="pub-esp" data-esp="odo">Odontología</button>
+<button type="button" class="pub-esp" data-esp="der">Derecho</button>
+<button type="button" class="pub-esp" data-esp="med">Medicina privada</button>
 </div>
 <div id="pub-pasos"></div>
 <div class="pub-camara oculto" id="pub-camara"><video id="pub-escaner-video" playsinline muted></video><div class="pub-marco" id="pub-marco"></div></div>
@@ -579,8 +595,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <p id="pub-pendiente-txt"></p>
 <p id="pub-pendiente-aviso"></p>
 <button type="button" class="pub-btn" id="pub-pendiente-guardar">✓ Se ve bien, guardar</button>
-<button type="button" class="pub-btn" id="pub-pendiente-repetir">📷 Repetir</button>
-<button type="button" class="pub-btn" id="pub-pendiente-eliminar">🗑 Eliminar</button>
+<button type="button" class="pub-btn" id="pub-pendiente-repetir">Repetir</button>
+<button type="button" class="pub-btn" id="pub-pendiente-eliminar">Eliminar</button>
 </div>
 <div class="pub-sint-wrap">
 <label>Marca lo que te pasa</label>
@@ -588,7 +604,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="pub-sint-ventana oculto" id="pub-sint-ventana"></div>
 <div class="pub-sint-elegidos" id="pub-sint-elegidos"></div>
 </div>
-<label class="pub-btn" for="pub-subir-escaneo" style="display:inline-block">📁 Subir otra foto o un archivo</label>
+<label class="pub-btn" for="pub-subir-escaneo" style="display:inline-block">Subir otra foto o un archivo</label>
 <input type="file" id="pub-subir-escaneo" accept="image/*,.pdf" class="oculto">
 <div id="pub-escaneos"></div>
 </div>
@@ -1973,47 +1989,67 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   }
   function pasosDe(esp){return esp==='der'?PASOS_DER:(esp==='med'?PASOS_MED:PASOS_ODO);}
   function sintsDe(esp){return esp==='der'?SINT_DER:(esp==='med'?SINT_MED:SINT_ODO);}
+  var pasoIdx=0, ultimaEsp='';
   function pintarInforme(){
     var esp=especialidadActual();
+    if(esp!==ultimaEsp){ultimaEsp=esp;pasoIdx=0;pubInforme.sintomas=[];}
     document.querySelectorAll('#pub-esp-fila .pub-esp').forEach(function(b){
       b.classList.toggle('activa',b.getAttribute('data-esp')===esp);
     });
     var pasos=pasosDe(esp);
     var cont=document.getElementById('pub-pasos');cont.innerHTML='';
-    pasos.forEach(function(p,i){
-      var hecha=pubInforme.fotos.indexOf(p[1])>=0;
-      var fila=document.createElement('div');fila.className='pub-paso';
-      var txt=document.createElement('p');txt.className='pub-paso-txt';
-      txt.innerHTML='<strong>Paso '+(i+1)+'.</strong> ';
-      txt.appendChild(document.createTextNode(p[1]));
-      if(hecha){var ok=document.createElement('span');ok.className='pub-hecha';ok.textContent=' · ✓ Hecha';txt.appendChild(ok);}
-      fila.appendChild(txt);
-      var b=document.createElement('button');b.type='button';b.className='pub-btn';b.textContent=hecha?'📷 Repetir esta foto':'📷 Hacer esta foto';
-      b.addEventListener('click',function(){abrirCamaraInforme(p);});
-      fila.appendChild(b);
-      var bc=document.createElement('button');bc.type='button';bc.className='pub-btn';bc.textContent='👁 Ver cómo se hace';
-      var caja=document.createElement('div');caja.className='pub-como-caja oculto';
-      caja.innerHTML=SVG_GUIAS[p[4]]||'';
-      var ul=document.createElement('ul');
-      p[3].forEach(function(m){var li=document.createElement('li');li.textContent=m;ul.appendChild(li);});
-      caja.appendChild(ul);
-      bc.addEventListener('click',function(){caja.classList.toggle('oculto');});
-      var wrapC=document.createElement('div');wrapC.className='pub-como';wrapC.appendChild(bc);wrapC.appendChild(caja);
-      fila.appendChild(wrapC);
-      var img=document.createElement('img');img.className='pub-paso-img oculto';img.id='pub-img-'+p[0];img.alt=p[1];
-      fila.appendChild(img);
-      if(hecha){
-        if(pubInforme.imagenes[p[0]]){img.src=pubInforme.imagenes[p[0]];img.classList.remove('oculto');}
-        var bd=document.createElement('button');bd.type='button';bd.className='pub-btn';bd.textContent='🗑 Eliminar esta foto';
-        bd.addEventListener('click',function(){
-          pubInforme.fotos=pubInforme.fotos.filter(function(x){return x!==p[1]});
-          delete pubInforme.imagenes[p[0]];
-          pintarInforme();
-        });
-        fila.appendChild(bd);
-      }
-      cont.appendChild(fila);
-    });
+    var hechas=pasos.filter(function(x){return pubInforme.fotos.indexOf(x[1])>=0;}).length;
+    if(pasoIdx>=pasos.length){
+      var fin=document.createElement('div');fin.className='pub-wiz';
+      var rs=document.createElement('p');rs.className='pub-wiz-resumen';
+      rs.textContent='Tu informe: '+hechas+' de '+pasos.length+' fotos hechas. Se enviará con tu solicitud cuando publiques.';
+      fin.appendChild(rs);
+      var bv=document.createElement('button');bv.type='button';bv.className='pub-wiz-accion';bv.textContent='Volver a ver los pasos';
+      bv.addEventListener('click',function(){pasoIdx=0;pintarInforme();});
+      fin.appendChild(bv);
+      cont.appendChild(fin);
+      pintarSintomas();
+      return;
+    }
+    var p=pasos[pasoIdx];
+    var hecha=pubInforme.fotos.indexOf(p[1])>=0;
+    var wiz=document.createElement('div');wiz.className='pub-wiz';
+    var top=document.createElement('div');top.className='pub-wiz-top';
+    var lbl=document.createElement('span');lbl.textContent='Paso '+(pasoIdx+1)+' de '+pasos.length;
+    var prog=document.createElement('span');prog.className='pub-wiz-prog';
+    var barra=document.createElement('i');barra.style.width=Math.round(((pasoIdx+1)/pasos.length)*100)+'%';prog.appendChild(barra);
+    top.appendChild(lbl);top.appendChild(prog);wiz.appendChild(top);
+    var tit=document.createElement('h4');tit.className='pub-wiz-tit';tit.textContent=p[1];wiz.appendChild(tit);
+    var guia=document.createElement('div');guia.className='pub-wiz-guia';guia.innerHTML=SVG_GUIAS[p[4]]||'';wiz.appendChild(guia);
+    var ul=document.createElement('ol');ul.className='pub-wiz-micros';
+    p[3].forEach(function(m){var li=document.createElement('li');li.textContent=m;ul.appendChild(li);});
+    wiz.appendChild(ul);
+    if(hecha&&pubInforme.imagenes[p[0]]){
+      var img=document.createElement('img');img.className='pub-wiz-img';img.src=pubInforme.imagenes[p[0]];img.alt=p[1];wiz.appendChild(img);
+      var fila=document.createElement('div');fila.className='pub-wiz-fila';
+      var br=document.createElement('button');br.type='button';br.className='pub-btn';br.textContent='Repetir esta foto';
+      br.addEventListener('click',function(){abrirCamaraInforme(p);});
+      var be=document.createElement('button');be.type='button';be.className='pub-btn';be.textContent='Eliminar';
+      be.addEventListener('click',function(){
+        pubInforme.fotos=pubInforme.fotos.filter(function(x){return x!==p[1]});
+        delete pubInforme.imagenes[p[0]];
+        pintarInforme();
+      });
+      fila.appendChild(br);fila.appendChild(be);wiz.appendChild(fila);
+    }else{
+      var acc=document.createElement('button');acc.type='button';acc.className='pub-wiz-accion';acc.textContent='Hacer esta foto';
+      acc.addEventListener('click',function(){abrirCamaraInforme(p);});
+      wiz.appendChild(acc);
+    }
+    var nav=document.createElement('div');nav.className='pub-wiz-nav';
+    var ant=document.createElement('button');ant.type='button';ant.className='pub-wiz-link';ant.textContent='← Anterior';
+    ant.disabled=pasoIdx===0;
+    ant.addEventListener('click',function(){if(pasoIdx>0){pasoIdx--;pintarInforme();}});
+    var sig=document.createElement('button');sig.type='button';sig.className='pub-wiz-link';
+    sig.textContent=hecha?'Siguiente →':(pasoIdx===pasos.length-1?'Terminar →':'Saltar este paso →');
+    sig.addEventListener('click',function(){pasoIdx++;pintarInforme();});
+    nav.appendChild(ant);nav.appendChild(sig);wiz.appendChild(nav);
+    cont.appendChild(wiz);
     pintarSintomas();
   }
   function pintarSintomas(){
@@ -2135,9 +2171,9 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     var nombreArch='Archivo: '+f.name;
     pubInforme.fotos.push(nombreArch);
     var fig=document.createElement('figure');fig.className='pub-escaneo-figura';
-    var cap=document.createElement('figcaption');cap.textContent='📎 '+f.name+' · Va en tu informe visual.';
+    var cap=document.createElement('figcaption');cap.textContent=f.name+' · Va en tu informe visual.';
     fig.appendChild(cap);
-    var bd=document.createElement('button');bd.type='button';bd.className='pub-btn';bd.textContent='🗑 Eliminar';
+    var bd=document.createElement('button');bd.type='button';bd.className='pub-btn';bd.textContent='Eliminar';
     bd.addEventListener('click',function(){
       pubInforme.fotos=pubInforme.fotos.filter(function(x){return x!==nombreArch});
       fig.remove();
@@ -2159,7 +2195,8 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     pt:{actualizar:'Atualizar',inicio:'Início',idioma:'Idioma',cuenta:'Conta do Cliente',foto:'Mudar a minha foto',datos:'Os meus dados',identidad:'Identidade verificada',pendiente:'Pendente',antiguedad:'Antiguidade',puntos:'Pontos',nivel:'Nível do cartão',misanuncios:'Os meus pedidos',servicios:'Serviços contratados',fondo:'Fundo da minha conta',cerrar:'Terminar sessão',tarjeta:'O meu Cartão Canal Puente',publicar:'Publicar um pedido de serviço'},
     ca:{actualizar:'Actualitzar',inicio:'Inici',idioma:'Idioma',cuenta:'Compte de client',foto:'Canviar la meva foto',datos:'Les meves dades',identidad:'Identitat verificada',pendiente:'Pendent',antiguedad:'Antiguitat',puntos:'Punts',nivel:'Nivell de targeta',misanuncios:'Els meus anuncis',servicios:'Serveis contractats',fondo:'Fons del meu compte',cerrar:'Tancar sessió',tarjeta:'La meva Targeta Canal Puente',publicar:'Publicar una sol·licitud de servei'}
   };
-  var sel=document.getElementById('idioma-cuenta'), nota=document.getElementById('idioma-nota');
+  var IDIOMAS=[['es','Castellano'],['ca','Català'],['en','English'],['fr','Français'],['pt','Português'],['ar','العربية'],['de','Deutsch'],['it','Italiano'],['nl','Nederlands'],['ru','Русский'],['zh','中文'],['ja','日本語'],['ko','한국어'],['hi','हिन्दी'],['tr','Türkçe'],['pl','Polski'],['uk','Українська'],['ro','Română'],['el','Ελληνικά'],['sv','Svenska'],['no','Norsk'],['da','Dansk'],['fi','Suomi'],['cs','Čeština'],['hu','Magyar'],['he','עברית'],['fa','فارسی'],['ur','اردو'],['bn','বাংলা'],['vi','Tiếng Việt'],['id','Bahasa Indonesia'],['th','ไทย'],['sw','Kiswahili']];
+  var boton=document.getElementById('idioma-boton'), botonTxt=document.getElementById('idioma-boton-txt'), panel=document.getElementById('idioma-panel'), nota=document.getElementById('idioma-nota');
   function aplicar(lang){
     var d=D[lang]||D.es;
     document.querySelectorAll('[data-i18n]').forEach(function(el){
@@ -2170,11 +2207,26 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     nota.textContent=D[lang]?'':'Tu idioma queda guardado. La traducción completa a este idioma está en camino; de momento la cuenta se ve en castellano.';
     try{localStorage.setItem('cp-idioma-cuenta',lang);}catch(e){}
   }
+  IDIOMAS.forEach(function(par){
+    var b=document.createElement('button');b.type='button';b.className='idioma-op';b.textContent=par[1];
+    b.addEventListener('click',function(){
+      aplicar(par[0]);botonTxt.textContent=par[1];panel.classList.add('oculto');boton.setAttribute('aria-expanded','false');
+    });
+    panel.appendChild(b);
+  });
+  var abiertoEnI=0;
+  boton.addEventListener('click',function(){
+    if(!panel.classList.contains('oculto')){
+      if(Date.now()-abiertoEnI>400){panel.classList.add('oculto');boton.setAttribute('aria-expanded','false');}
+    }else{panel.classList.remove('oculto');abiertoEnI=Date.now();boton.setAttribute('aria-expanded','true');}
+  });
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('#idioma-boton,#idioma-panel')){panel.classList.add('oculto');boton.setAttribute('aria-expanded','false');}
+  });
   var guardado='es';
   try{guardado=localStorage.getItem('cp-idioma-cuenta')||'es';}catch(e){}
-  sel.value=guardado;
+  IDIOMAS.forEach(function(par){if(par[0]===guardado)botonTxt.textContent=par[1];});
   aplicar(guardado);
-  sel.addEventListener('change',function(){aplicar(sel.value);});
 })();
 </script>
 </body></html>
