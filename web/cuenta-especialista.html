@@ -85,6 +85,103 @@ section.panel>h2{display:flex;align-items:center;gap:14px;border-bottom:3px soli
 table{font-size:20px}
 @media(max-width:680px){main{padding:10px}.mi-perfil{padding:24px 18px}.perfil-figura{margin:0 auto}.perfil-datos{text-align:center}.perfil-resumen{justify-content:center}.perfil-foto{width:140px;height:140px}section.panel{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){main *{animation:none!important;transition:none!important}}
+
+/* ===== Clonado de la Cuenta Cliente aprobada (2026-12-28): cabecera abierta, Mis datos, Tarjeta Canal Puente e idioma ===== */
+.perfil-abierto{text-align:center;padding:38px 16px 14px}
+.perfil-abierto-foto{width:190px;height:190px;object-fit:cover;border-radius:50%;border:4px solid #ffda8b;display:block;margin:0 auto}
+.perfil-abierto-nombre{font-size:46px;line-height:1.15;margin:22px 0 14px;color:#fff9e9}
+.perfil-abierto-identidad{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 10px}
+.perfil-abierto-verificada{font-size:21px;font-weight:700;letter-spacing:.4px;color:#002e2e;background:#ffda8b;border-radius:999px;padding:10px 22px}
+.perfil-abierto-estado{font-size:21px;font-weight:700;color:#ffda8b;border:2px solid #ffda8b;border-radius:999px;padding:8px 20px}
+.perfil-abierto-datos{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-top:20px}
+.perfil-abierto-datos div{padding:4px 30px;border-left:1px solid #ffda8b55}
+.perfil-abierto-datos div:first-child{border-left:none}
+.perfil-abierto-datos small{display:block;font-size:20px;letter-spacing:1.6px;color:#ffda8b;text-transform:uppercase}
+.perfil-abierto-datos strong{display:block;font-size:32px;margin-top:4px;color:#fff9e9}
+@media(max-width:680px){.perfil-abierto-datos div{padding:4px 18px}}
+.perfil-abierto .perfil-fondo{border-top:none;margin-top:28px;padding-top:0}
+.perfil-abierto .perfil-fondo h2{font-size:24px}
+.perfil-abierto .fondos{justify-content:center}
+.perfil-abierto .fondos button{width:98px;height:84px}
+.perfil-abierto .cerrar-sesion{margin-top:16px}
+.foto-cambiar{display:inline-block;font-size:21px;font-weight:700;color:#002e2e;background:#ffda8b;border:none;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-top:16px}
+.foto-cambiar[disabled]{opacity:.55;cursor:default}
+.foto-estado{font-size:21px;color:#ffda8b;margin:12px auto 0;max-width:640px}
+.foto-boton{background:none;border:none;padding:0;cursor:pointer;border-radius:50%;display:inline-block}
+.foto-boton:focus-visible{outline:3px solid #ffda8b;outline-offset:4px}
+.foto-pista{font-size:20px;color:#ffda8b;margin:10px auto 0}
+.cuenta-tipo-marca{font-size:20px;letter-spacing:2.5px;color:#ffda8b;margin:0}
+.cuenta-tipo{font-size:37px;font-weight:800;color:#fff9e9;margin:2px 0 18px}
+.idioma-fila{margin:0 0 16px}
+.idioma-cuenta{font-size:21px;font-weight:700;color:#fff9e9;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.idioma-wrap{position:relative;display:inline-block}
+.idioma-boton{font-size:20px;font-weight:700;color:#ffda8b;background:transparent;border:1.5px solid #ffda8b;border-radius:999px;padding:9px 18px;cursor:pointer}
+.idioma-panel{position:absolute;top:calc(100% + 8px);left:0;background:#ffffff;border:2px solid #ffda8b;border-radius:12px;max-height:320px;overflow:auto;min-width:250px;z-index:60;box-shadow:0 16px 30px #00000066}
+.idioma-op{display:block;width:100%;text-align:left;font-size:20px;padding:11px 16px;background:#ffffff;color:#14302e;border:none;border-bottom:1px solid #eee3c0;cursor:pointer}
+.idioma-nota{font-size:20px;color:#ffda8b;margin:8px 0 0}
+.actualizar-pagina{display:inline-block;font-size:21px;font-weight:700;color:#ffda8b;background:transparent;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-bottom:22px}
+.actualizar-pagina:hover,.actualizar-pagina:focus{background:#ffda8b;color:#002e2e}
+.tarjetas{max-width:860px.tarjetas{max-width:860px;margin:48px auto 0;padding:0 16px;text-align:left}
+.tarjetas-titulo{font-size:36px;color:#fff9e9;margin:0 0 6px}
+.tarjetas-norma{font-size:21px;color:#ffda8b;margin:0 0 18px}
+.tarjetas-fila{display:flex;flex-direction:column;gap:38px}
+.tarjeta-bloque{max-width:430px;width:100%}
+.tarjeta-nivel{min-height:232px;border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 18px 34px #00000066,inset 0 1px 0 #ffffff66;position:relative;overflow:hidden;cursor:pointer;box-sizing:border-box}
+.tarjeta-nivel::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#ffffff2e 0%,transparent 42%);pointer-events:none}
+.tarjeta-cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tarjeta-logo{height:40px;width:auto;background:#063f3c;padding:9px 14px;border-radius:10px;box-sizing:content-box}
+.tarjeta-nivel-nombre{font-size:28px;font-weight:800;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;flex:none}
+.tarjeta-media{display:flex;align-items:center;gap:18px}
+.tarjeta-chip{width:52px;height:40px;border-radius:9px;background:linear-gradient(145deg,#f7dc8a,#caa02f 55%,#f1d27a);box-shadow:inset 0 0 0 2px #8a6414aa;display:block;flex:none}
+.tarjeta-numero{font-size:22px;font-weight:700;letter-spacing:2px;margin:0;text-shadow:0 1px 1px #00000077;white-space:nowrap}
+.tarjeta-pie{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.tarjeta-titular{font-size:20px;letter-spacing:1.6px;margin:0;text-transform:uppercase;flex:1 1 auto;min-width:0}
+.tarjeta-desde{font-size:20px;margin:0;opacity:.92;white-space:nowrap}
+.tarjeta-regla{font-size:21px;color:#fff9e9;margin:10px 0 0}
+.tarjeta-regla strong{font-size:26px}
+.tarjeta-nivel.bronce{background:linear-gradient(140deg,#7c4a21,#a9713a 48%,#d9a05f);color:#ffffff;border:1px solid #eec491}
+.tarjeta-nivel.plata{background:linear-gradient(140deg,#9fadb3,#5f7076 48%,#c3ced2);color:#ffffff;border:1px solid #e6edef}
+.tarjeta-nivel.oro{background:linear-gradient(140deg,#8a6414,#c9962a 48%,#ecca77);color:#fffbe9;border:1px solid #ffe9a8}
+.tarjeta-nivel.diamante{background:linear-gradient(140deg,#081f1d,#12473f 48%,#1d7a68);color:#eafffb;border:1px solid #ffda8b}
+.tarjeta-nivel.bloqueada{filter:grayscale(.55) brightness(.8);cursor:not-allowed}
+.tarjeta-nivel.superada{filter:grayscale(.7) brightness(.72);cursor:not-allowed}
+.tarjeta-candado{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#000000a8;color:#ffffff;font-size:20px;font-weight:700;padding:8px 16px;border-radius:999px;border:2px solid #ffffff88;white-space:nowrap;z-index:2}
+.tarjeta-bloqueo{font-size:21px;color:#ffb3c0;margin:14px 0 0;line-height:1.45}
+.tarjeta-modo{font-size:21px;color:#91efca;margin:14px 0 0;line-height:1.45}
+.compra-nivel{font-size:21px;font-weight:700;padding:12px 20px;border-radius:11px;border:2px solid #ffda8b;background:#ffda8b;color:#14302e;cursor:pointer;margin-top:8px}
+.normas-nivel{font-size:21px;font-weight:700;padding:12px 20px;border-radius:11px;border:2px solid #ffda8b;background:transparent;color:#ffda8b;cursor:pointer;margin-top:10px;display:block}
+.tarjeta-permiso-estado{font-size:21px;font-weight:700;color:#0a6b3a}
+.tarjetas-toca{font-size:21px;color:#ffda8b;margin:14px 0 0}
+.tarjeta-interior{background:#ffffff;color:#14302e;border:3px solid #ffda8b;border-radius:18px;padding:24px;margin-top:18px;text-align:center}
+.tarjeta-interior h3{font-size:27px;margin:0 0 10px;color:#0d2f2c}
+.tarjeta-qr{width:230px;height:230px;max-width:70vw}
+.tarjeta-codigo{font-size:34px;font-weight:800;letter-spacing:3px;margin:10px 0;color:#0d2f2c}
+.tarjeta-interior p{font-size:21px;color:#33413d}
+.tarjeta-saldo{font-size:24px;font-weight:800;color:#0d2f2c}
+.tarjeta-normas{text-align:left;max-width:520px;margin:10px auto 0}
+.tarjeta-normas h4{font-size:22px;color:#0d2f2c;margin:0 0 6px}
+.tarjeta-normas li{font-size:20px;color:#33413d;margin:4px 0}
+.tarjeta-cerrar{font-size:22px;font-weight:700;background:#0d2f2c;color:#ffda8b;border:2px solid #ffda8b;border-radius:12px;padding:12px 26px;cursor:pointer;min-height:56px}
+.tarjetas-progreso{font-size:22px;color:#fff9e9;margin:18px 0 0}
+.pub-resultados{display:flex.mis-datos{max-width:860px;margin:44px auto 0;padding:0 16px;text-align:left}
+.mis-datos-titulo{font-size:36px;color:#fff9e9;margin:0 0 6px}
+.mis-datos-nota{font-size:21px;color:#ffda8b;margin:0 0 10px}
+.dato-fila{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:20px 4px;border-bottom:1px solid #ffda8b33}
+.dato-info{flex:1 1 260px}
+.dato-info small{display:block;font-size:20px;letter-spacing:1.4px;text-transform:uppercase;color:#ffda8b}
+.dato-info strong{display:block;font-size:26px;color:#fff9e9;margin-top:4px}
+.dato-cambiar{font-size:21px;font-weight:700;color:#002e2e;background:#ffda8b;border:none;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px}
+.dato-cambiar[disabled]{opacity:.55;cursor:default}
+.dato-form{flex-basis:100%;display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-top:8px}
+.dato-form label{font-size:21px;color:#fff9e9;display:flex;flex-direction:column;gap:8px;flex:1 1 260px}
+.dato-form input{font-size:21px;padding:12px 14px;border-radius:12px;border:2px solid #ffda8b66;background:#ffffff;color:#14302e}
+.dato-enviar{font-size:21px;font-weight:700;color:#fff9e9;background:#176142;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px}
+.dato-estado{flex-basis:100%;font-size:21px;color:#ffda8b;margin:6px 0 0}
+.dato-fila>.dato-estado{margin-top:2px}
+
+.perfil-abierto-profesion{font-size:22px;font-weight:700;color:#ffda8b;margin:0 0 6px}
+.tarjetas .tarjeta-nivel{margin:0}
+
 </style></head><body>
 <header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
 <main>
@@ -96,6 +193,358 @@ table{font-size:20px}
 </style>
 <div class="botones-cuenta"><button type="button" class="boton-actualizar" id="actualizar-pagina">⟳ Actualizar</button><a class="boton-inicio" href="/">⌂ Inicio</a></div>
 <script>document.getElementById('actualizar-pagina').addEventListener('click',function(){window.location.href=window.location.href.split('#')[0].split('?')[0]+'?v='+Date.now();});</script>
+
+<!-- ===== Cabecera seria clonada de la Cuenta Cliente aprobada (2026-12-28), adaptada a la Especialista ===== -->
+<section class="perfil-abierto" aria-label="Mi foto y mis datos">
+<p class="cuenta-tipo-marca">CANAL PUENTE</p>
+<p class="cuenta-tipo" data-i18n="cuenta">Cuenta Especialista</p>
+<div class="idioma-fila"><div class="idioma-wrap"><button type="button" class="idioma-boton" id="idioma-boton" aria-expanded="false">🌐 <span id="idioma-boton-txt">Castellano</span> ▾</button><div class="idioma-panel oculto" id="idioma-panel"></div></div><p class="idioma-nota" id="idioma-nota" role="status"></p></div>
+<button type="button" class="foto-boton" id="foto-boton" aria-expanded="false" aria-controls="mis-datos" aria-label="Abrir o cerrar mis datos"><img class="perfil-abierto-foto" src="/assets/cuentas/foto-perfil-especialista.jpg" alt="Foto de la Dra. Isabel Soler" width="190" height="190"></button>
+<button type="button" class="foto-cambiar" id="foto-cambiar" data-i18n="foto">Cambiar mi foto</button>
+<input id="input-foto-solicitud" type="file" accept="image/*" class="oculto">
+<p class="foto-estado" id="foto-estado" role="status"></p>
+<p class="foto-pista" id="foto-pista">Toca tu foto para abrir tus datos</p>
+<section class="mis-datos oculto" id="mis-datos" aria-label="Mis datos">
+<h2 class="mis-datos-titulo" data-i18n="datos">Mis datos</h2>
+<p class="mis-datos-nota">Para cambiar un dato, envía una solicitud. Canal Puente la revisa y la acepta o la rechaza: hasta que no la acepta, tu dato no cambia.</p>
+<div class="dato-fila">
+<div class="dato-info"><small>Nombre</small><strong>Dra. Isabel Soler</strong></div>
+<button type="button" class="dato-cambiar" data-dato="Nombre">Cambiar</button>
+<div class="dato-form oculto" data-form="Nombre">
+<label>Nuevo nombre<input type="text" autocomplete="name" required></label>
+<button type="button" class="dato-enviar">Enviar solicitud</button>
+</div>
+<p class="dato-estado" role="status"></p>
+</div>
+<div class="dato-fila">
+<div class="dato-info"><small>Correo electrónico</small><strong>isabel.soler@correo.es</strong></div>
+<button type="button" class="dato-cambiar" data-dato="Correo electrónico">Cambiar</button>
+<div class="dato-form oculto" data-form="Correo electrónico">
+<label>Nuevo correo electrónico<input type="email" autocomplete="email" required></label>
+<button type="button" class="dato-enviar">Enviar solicitud</button>
+</div>
+<p class="dato-estado" role="status"></p>
+</div>
+<div class="dato-fila">
+<div class="dato-info"><small>Teléfono</small><strong>622 314 567</strong></div>
+<button type="button" class="dato-cambiar" data-dato="Teléfono">Cambiar</button>
+<div class="dato-form oculto" data-form="Teléfono">
+<label>Nuevo teléfono<input type="tel" autocomplete="tel" required></label>
+<button type="button" class="dato-enviar">Enviar solicitud</button>
+</div>
+<p class="dato-estado" role="status"></p>
+</div>
+<div class="dato-fila">
+<div class="dato-info"><small>Ciudad</small><strong>Barcelona</strong></div>
+<button type="button" class="dato-cambiar" data-dato="Ciudad">Cambiar</button>
+<div class="dato-form oculto" data-form="Ciudad">
+<label>Nueva ciudad<input type="text" autocomplete="address-level2" required></label>
+<button type="button" class="dato-enviar">Enviar solicitud</button>
+</div>
+<p class="dato-estado" role="status"></p>
+</div>
+<div class="dato-fila">
+<div class="dato-info"><small>Profesión</small><strong>Dentista de implantes</strong></div>
+<button type="button" class="dato-cambiar" data-dato="Profesión">Cambiar</button>
+<div class="dato-form oculto" data-form="Profesión">
+<label>Nueva profesión<input type="text" required></label>
+<button type="button" class="dato-enviar">Enviar solicitud</button>
+</div>
+<p class="dato-estado" role="status"></p>
+</div>
+<div class="dato-fila">
+<div class="dato-info"><small>Colegiación</small><strong>Pendiente de revisión</strong></div>
+<button type="button" class="dato-cambiar" data-dato="Colegiación">Cambiar</button>
+<div class="dato-form oculto" data-form="Colegiación">
+<label>Nueva colegiación<input type="text" required></label>
+<button type="button" class="dato-enviar">Enviar solicitud</button>
+</div>
+<p class="dato-estado" role="status"></p>
+</div>
+<div class="dato-fila">
+<div class="dato-info"><small>Contraseña</small><strong>••••••••</strong></div>
+<button type="button" class="dato-cambiar" data-dato="Contraseña">Cambiar</button>
+<div class="dato-form oculto" data-form="Contraseña">
+<label>Nueva contraseña<input type="password" autocomplete="new-password" required></label>
+<button type="button" class="dato-enviar">Enviar solicitud</button>
+</div>
+<p class="dato-estado" role="status"></p>
+</div>
+</section>
+<h1 class="perfil-abierto-nombre">Dra. Isabel Soler</h1>
+<p class="perfil-abierto-profesion">Dentista de implantes · Puente Dental</p>
+<p class="perfil-abierto-profesion">Colegiación pendiente de revisión</p>
+<div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada" data-i18n="identidad">Identidad verificada</span><span class="perfil-abierto-estado" data-i18n="pendiente">Pendiente</span></div>
+<div class="perfil-abierto-datos">
+<div><small data-i18n="antiguedad">Antigüedad</small><strong>8 meses</strong></div>
+<div><small data-i18n="puntos">Puntos</small><strong>1.240</strong></div>
+<div><small data-i18n="nivel">Nivel de tarjeta</small><strong>Plata</strong></div>
+<div><small data-i18n="misanuncios">Mis ofertas</small><strong>1</strong></div>
+<div><small data-i18n="servicios">Servicios realizados</small><strong>6</strong></div>
+</div>
+<div class="perfil-fondo">
+<h2 data-i18n="fondo">Fondo de mi cuenta</h2>
+<p>Elige el fondo de tu cuenta, como tu casa: ponla a tu gusto.</p>
+<div class="fondos" role="group" aria-label="Cambiar el fondo de mi cuenta">
+<button type="button" data-fondo="linear-gradient(160deg,#002e2e,#004040)" aria-pressed="true" style="background:linear-gradient(160deg,#002e2e,#004040)">Verde petróleo</button>
+<button type="button" data-fondo="linear-gradient(160deg,#701d37,#2b0a16)" aria-pressed="false" style="background:linear-gradient(160deg,#701d37,#2b0a16)">Granate</button>
+<button type="button" data-fondo="linear-gradient(160deg,#0a1e3c,#123a6b)" aria-pressed="false" style="background:linear-gradient(160deg,#0a1e3c,#123a6b)">Azul noche</button>
+<button type="button" data-fondo="linear-gradient(160deg,#123524,#1e5c3a)" aria-pressed="false" style="background:linear-gradient(160deg,#123524,#1e5c3a)">Verde bosque</button>
+<button type="button" data-fondo="linear-gradient(160deg,#3a2a05,#7a5a10)" aria-pressed="false" style="background:linear-gradient(160deg,#3a2a05,#7a5a10)">Dorado oscuro</button>
+</div>
+<p class="estado" id="estado-fondo"></p>
+</div>
+<button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'"><span data-i18n="cerrar">Cerrar sesión</span></button>
+</section>
+
+
+<section class="tarjetas" aria-label="Mi Tarjeta Canal Puente">
+<h2 class="tarjetas-titulo" data-i18n="tarjeta">Mi Tarjeta Canal Puente</h2>
+<p class="tarjetas-norma">Cada servicio que contratas dentro de Canal Puente te da <strong>100 puntos</strong>. Las tarjetas se ganan con los servicios de un año: el 1 de enero el contador vuelve a cero y la tarjeta ganada se apaga. Solo puede haber una tarjeta activa. Los servicios se suman entre sectores: cuentan igual los de Odontología, los de Derecho y los de Medicina privada. La tarjeta por suscripción se mantiene mientras pagues tu mensualidad.</p>
+<div class="tarjetas-fila">
+<div class="tarjeta-bloque">
+<article class="tarjeta-nivel bronce" data-nivel="Bronce" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Bronce">
+<div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 6a11 11 0 0 1 0 14"/><path d="M14 3a17 17 0 0 1 0 20"/><path d="M21 1a23 23 0 0 1 0 24"/></g></svg></div>
+<div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
+<div class="tarjeta-pie"><p class="tarjeta-titular">Dra. Isabel Soler</p><span class="tarjeta-nivel-nombre">Bronce</span></div>
+</article>
+<p class="tarjeta-regla"><strong>10</strong> servicios en un año · 1.000 puntos</p>
+<button type="button" class="normas-nivel" data-nivel="Bronce">Ver las normas de esta tarjeta</button>
+</div>
+<div class="tarjeta-bloque">
+<article class="tarjeta-nivel plata" data-nivel="Plata" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Plata">
+<div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 6a11 11 0 0 1 0 14"/><path d="M14 3a17 17 0 0 1 0 20"/><path d="M21 1a23 23 0 0 1 0 24"/></g></svg></div>
+<div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
+<div class="tarjeta-pie"><p class="tarjeta-titular">Dra. Isabel Soler</p><span class="tarjeta-nivel-nombre">Plata</span></div>
+</article>
+<p class="tarjeta-regla"><strong>20</strong> servicios en un año · 2.000 puntos</p>
+<button type="button" class="normas-nivel" data-nivel="Plata">Ver las normas de esta tarjeta</button>
+</div>
+<div class="tarjeta-bloque">
+<article class="tarjeta-nivel oro" data-nivel="Oro" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Oro">
+<div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 6a11 11 0 0 1 0 14"/><path d="M14 3a17 17 0 0 1 0 20"/><path d="M21 1a23 23 0 0 1 0 24"/></g></svg></div>
+<div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
+<div class="tarjeta-pie"><p class="tarjeta-titular">Dra. Isabel Soler</p><span class="tarjeta-nivel-nombre">Oro</span></div>
+</article>
+<p class="tarjeta-regla"><strong>30</strong> servicios en un año · 3.000 puntos</p>
+<button type="button" class="normas-nivel" data-nivel="Oro">Ver las normas de esta tarjeta</button>
+</div>
+<div class="tarjeta-bloque">
+<article class="tarjeta-nivel diamante" data-nivel="Diamante" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Diamante">
+<div class="tarjeta-cab"><img class="tarjeta-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 6a11 11 0 0 1 0 14"/><path d="M14 3a17 17 0 0 1 0 20"/><path d="M21 1a23 23 0 0 1 0 24"/></g></svg></div>
+<div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
+<div class="tarjeta-pie"><p class="tarjeta-titular">Dra. Isabel Soler</p><span class="tarjeta-nivel-nombre">Diamante</span></div>
+</article>
+<p class="tarjeta-regla"><strong>Más de 30</strong> servicios en un año · Más de 3.000 puntos</p>
+<button type="button" class="normas-nivel" data-nivel="Diamante">Ver las normas de esta tarjeta</button>
+</div>
+</div>
+<p class="tarjetas-toca">Toca tu tarjeta para entrar dentro y ver tu código.</p>
+<div class="tarjeta-interior oculto" id="tarjeta-interior">
+<h3 id="tarjeta-interior-titulo">Interior de tu tarjeta Plata</h3>
+<img class="tarjeta-qr" src="/assets/cuentas/qr-tarjeta.png" alt="Código QR de tu Tarjeta Canal Puente">
+<p>Este código es único en el mundo: es solo tuyo, y es el mismo en todas tus tarjetas: no cambia nunca, aunque subas de nivel. Tu historia solo se abre cuando estás en la clínica, el especialista pasa tu tarjeta por el lector de su cuenta y tú le das permiso en ese momento.</p>
+<p class="tarjeta-saldo" id="tarjeta-saldo"></p>
+<button type="button" class="tarjeta-cerrar" id="tarjeta-permiso">Dar permiso a mi especialista para ver mi historia ahora</button>
+<p class="tarjeta-permiso-estado" id="tarjeta-permiso-estado"></p>
+<button type="button" class="tarjeta-cerrar" id="tarjeta-cerrar">Cerrar</button>
+</div>
+<div class="tarjeta-interior oculto" id="tarjeta-normas-panel">
+<h3 id="normas-panel-titulo">Normas de la tarjeta</h3>
+<div class="tarjeta-normas" id="normas-panel-cuerpo"></div>
+<button type="button" class="tarjeta-cerrar" id="normas-panel-cerrar">Cerrar</button>
+</div>
+<script>
+(function(){
+  var INFO={Bronce:{s:10,p:4},Plata:{s:20,p:7},Oro:{s:30,p:12},Diamante:{s:31,p:20}};
+  var panel=document.getElementById('tarjeta-normas-panel'), titulo=document.getElementById('normas-panel-titulo'), cuerpo=document.getElementById('normas-panel-cuerpo');
+  document.querySelectorAll('.normas-nivel').forEach(function(b){
+    b.addEventListener('click',function(){
+      var n=b.getAttribute('data-nivel'), info=INFO[n];
+      titulo.textContent='Normas de la tarjeta '+n;
+      var como=(n==='Diamante')?('Te la regala Canal Puente al superar los 30 servicios en un año.'):('Te la regala Canal Puente al completar '+info.s+' servicios en un año.');
+      cuerpo.innerHTML='<h4>Cómo se consigue</h4><ul><li>'+como+' Los servicios se suman entre sectores.</li><li>O la compras por '+info.p+' € al mes.</li></ul><h4>Qué te da</h4><ul><li>Tu código QR: el mismo en todas tus tarjetas, no cambia nunca.</li><li>Tu dinero en custodia, visible con su fecha de liberación.</li><li>Tu historia clínica bajo tu permiso: solo se abre cuando tú lo autorizas.</li></ul>';
+      panel.classList.remove('oculto');
+      panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+  document.getElementById('normas-panel-cerrar').addEventListener('click',function(){panel.classList.add('oculto');});
+})();
+</script>
+<script>
+(function(){
+  var panel=document.getElementById('tarjeta-interior'), titulo=document.getElementById('tarjeta-interior-titulo');
+  var SALDO_TARJETA=150, FECHA_LIBERACION='30 de diciembre de 2026';
+  document.querySelectorAll('.tarjeta-nivel').forEach(function(t){
+    t.addEventListener('click',function(){
+      if(t.classList.contains('bloqueada')||t.classList.contains('superada'))return;
+      var nivel=t.getAttribute('data-nivel');
+      titulo.textContent='Interior de tu tarjeta '+nivel;
+      document.getElementById('tarjeta-saldo').textContent='Dinero guardado en tu tarjeta: '+SALDO_TARJETA+' € en custodia. Se libera el '+FECHA_LIBERACION+'.';
+      panel.classList.remove('oculto');
+      panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+  document.getElementById('tarjeta-cerrar').addEventListener('click',function(){panel.classList.add('oculto');});
+  var permisoDado=false;
+  var btnPermiso=document.getElementById('tarjeta-permiso'), estadoPermiso=document.getElementById('tarjeta-permiso-estado');
+  btnPermiso.addEventListener('click',function(){
+    permisoDado=!permisoDado;
+    if(permisoDado){estadoPermiso.textContent='Permiso dado: tu especialista puede ver tu historia ahora. Quítalo cuando quieras.';btnPermiso.textContent='Quitar el permiso';}
+    else{estadoPermiso.textContent='Permiso quitado: tu historia está cerrada.';btnPermiso.textContent='Dar permiso a mi especialista para ver mi historia ahora';}
+  });
+  var NIVELES=['bronce','plata','oro','diamante'], NOMBRES={bronce:'Bronce',plata:'Plata',oro:'Oro',diamante:'Diamante'}, UMBRALES={bronce:10,plata:20,oro:30,diamante:31}, PRECIOS={bronce:4,plata:7,oro:12,diamante:20};
+  var MODO_NIVEL='servicios';
+  var NIVEL_ACTUAL='plata', SERVICIOS=6;
+  function aplicarNiveles(){
+    var ia=NIVELES.indexOf(NIVEL_ACTUAL);
+    document.querySelectorAll('.tarjeta-nivel').forEach(function(t){
+      var n=(t.getAttribute('data-nivel')||'').toLowerCase(), i=NIVELES.indexOf(n);
+      t.classList.remove('bloqueada','superada');
+      var badge=t.querySelector('.tarjeta-candado');if(badge)badge.remove();
+      var bloque=t.parentElement.querySelector('.tarjeta-bloqueo');if(bloque)bloque.remove();
+      var modoViejo=t.parentElement.querySelector('.tarjeta-modo');if(modoViejo)modoViejo.remove();
+      var compraVieja=t.parentElement.querySelector('.compra-nivel');if(compraVieja)compraVieja.remove();
+      if(i===ia){
+        t.setAttribute('tabindex','0');t.removeAttribute('aria-disabled');
+        var pm=document.createElement('p');pm.className='tarjeta-modo';
+        pm.textContent=MODO_NIVEL==='suscripcion'?('Nivel activado con tu suscripción de '+PRECIOS[n]+' € al mes.'):'Activación regalada por Canal Puente por tus servicios contratados con nosotros.';
+        t.parentElement.appendChild(pm);
+        return;
+      }
+      t.setAttribute('aria-disabled','true');t.removeAttribute('tabindex');
+      var s=document.createElement('span');s.className='tarjeta-candado';
+      var p=document.createElement('p');p.className='tarjeta-bloqueo';
+      if(i>ia){
+        t.classList.add('bloqueada');s.textContent='🔒 Pendiente de activar';
+        p.textContent=(n==='diamante')?('Pendiente de activar: Canal Puente te la regala al superar los 30 servicios en un año.'):('Pendiente de activar: Canal Puente te la regala al completar '+UMBRALES[n]+' servicios en un año. Te faltan '+(UMBRALES[n]-SERVICIOS)+'.');
+        var bc=document.createElement('button');bc.type='button';bc.className='compra-nivel';
+        bc.textContent='Comprar el nivel '+NOMBRES[n]+' · '+PRECIOS[n]+' €/mes';
+        (function(nivel){bc.addEventListener('click',function(){MODO_NIVEL='suscripcion';NIVEL_ACTUAL=nivel;aplicarNiveles();});})(n);
+        t.parentElement.appendChild(bc);
+      }else{
+        t.classList.add('superada');s.textContent='Superada';
+        p.textContent='Ya no se usa: tu tarjeta actual es la '+NOMBRES[NIVEL_ACTUAL]+'.';
+      }
+      t.appendChild(s);t.parentElement.appendChild(p);
+    });
+  }
+  aplicarNiveles();
+  window.CP_TARJETA={setNivel:function(n,s){NIVEL_ACTUAL=n;SERVICIOS=s;aplicarNiveles();}};
+  // Norma de la casa, igual en todas las cuentas: el 1 de enero, las tarjetas
+  // ganadas con servicios se apagan y el contador vuelve a cero. La tarjeta
+  // por suscripcion se mantiene mientras se pague la mensualidad.
+  window.CP_TARJETA.reinicioDeAno=function(){
+    if(MODO_NIVEL==='suscripcion')return 'suscripcion: se mantiene';
+    SERVICIOS=0;NIVEL_ACTUAL=null;aplicarNiveles();
+    return 'ganada: contador a cero';
+  };
+})();
+</script>
+<p class="tarjetas-progreso">Tú llevas <strong>6 servicios</strong> y <strong>1.240 puntos</strong> en este año.</p>
+</section>
+
+
+<script>
+(function(){
+  var CLAVE='cp-datos-solicitudes';
+  function leer(){try{return JSON.parse(localStorage.getItem(CLAVE)||'{}')}catch(e){return{}}}
+  function guardar(d){try{localStorage.setItem(CLAVE,JSON.stringify(d))}catch(e){}}
+  function pintar(){
+    var datos=leer();
+    document.querySelectorAll('.dato-fila').forEach(function(fila){
+      var form=fila.querySelector('.dato-form');if(!form)return;
+      var nombre=form.dataset.form, boton=fila.querySelector('.dato-cambiar'), estado=fila.querySelector('.dato-estado');
+      if(datos[nombre]){
+        boton.textContent='Solicitud enviada';boton.disabled=true;
+        estado.textContent='Solicitud enviada: «'+datos[nombre]+'». Pendiente de que Canal Puente la acepte.';
+      }
+    });
+  }
+  document.querySelectorAll('.dato-cambiar').forEach(function(boton){
+    boton.addEventListener('click',function(){
+      var form=boton.closest('.dato-fila').querySelector('.dato-form');
+      form.classList.toggle('oculto');
+      var input=form.querySelector('input');if(input&&!form.classList.contains('oculto'))input.focus();
+    });
+  });
+  function procesar(form){
+    var input=form.querySelector('input'),valor=(input.value||'').trim();if(!valor)return;
+    var datos=leer();datos[form.dataset.form]=valor;guardar(datos);
+    form.classList.add('oculto');pintar();
+  }
+  document.querySelectorAll('.dato-form').forEach(function(form){
+    form.querySelector('.dato-enviar').addEventListener('click',function(){procesar(form);});
+    form.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();procesar(form);}});
+  });
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  var CLAVE_FOTO='cp-foto-solicitud';
+  var boton=document.getElementById('foto-cambiar'), input=document.getElementById('input-foto-solicitud'), estado=document.getElementById('foto-estado');
+  if(!boton||!input||!estado)return;
+  function pintarFoto(){
+    var hay=false;try{hay=!!localStorage.getItem(CLAVE_FOTO)}catch(e){}
+    if(hay){
+      boton.textContent='Solicitud enviada';boton.disabled=true;
+      estado.textContent='Solicitud enviada: tu foto nueva está pendiente de que Canal Puente la acepte. Tu foto no cambia hasta que la aceptemos.';
+    }
+  }
+  boton.addEventListener('click',function(){input.click();});
+  input.addEventListener('change',function(){
+    var file=input.files&&input.files[0];if(!file)return;
+    var lector=new FileReader();
+    lector.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var max=480,esc=Math.min(1,max/Math.max(img.width,img.height));
+          var lienzo=document.createElement('canvas');
+          lienzo.width=Math.round(img.width*esc);lienzo.height=Math.round(img.height*esc);
+          lienzo.getContext('2d').drawImage(img,0,0,lienzo.width,lienzo.height);
+          localStorage.setItem(CLAVE_FOTO,lienzo.toDataURL('image/jpeg',0.85));
+        }catch(e){}
+        pintarFoto();
+      };
+      img.src=lector.result;
+    };
+    lector.readAsDataURL(file);
+  });
+  pintarFoto();
+  var fotoBoton=document.getElementById('foto-boton'), panel=document.getElementById('mis-datos'), pista=document.getElementById('foto-pista');
+  if(fotoBoton&&panel){
+    fotoBoton.addEventListener('click',function(){
+      var cerrado=panel.classList.toggle('oculto');
+      fotoBoton.setAttribute('aria-expanded',String(!cerrado));
+      if(pista)pista.textContent=cerrado?'Toca tu foto para abrir tus datos':'Toca tu foto para cerrar tus datos';
+      if(!cerrado)setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'start'});},60);
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  function decirF(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
+  function aplicarFondo(fondo,boton){
+    document.body.style.setProperty('background',fondo,'important');var m=document.querySelector('main');if(m)m.style.setProperty('background',fondo,'important');
+    document.querySelectorAll('[data-fondo]').forEach(function(x){x.style.setProperty('background',x.dataset.fondo,'important');x.style.setProperty('color','#fff9e9','important');});
+    document.querySelectorAll('[data-fondo]').forEach(function(b){b.setAttribute('aria-pressed',b===boton?'true':'false');});
+  }
+  try{
+    var fg=localStorage.getItem('cp-fondo-especialista');
+    if(fg){var bg=null;document.querySelectorAll('[data-fondo]').forEach(function(b){if(b.dataset.fondo===fg)bg=b;});aplicarFondo(fg,bg);}
+  }catch(e){}
+  document.querySelectorAll('.perfil-abierto [data-fondo]').forEach(function(b){
+    b.addEventListener('click',function(){
+      aplicarFondo(b.dataset.fondo,b);
+      try{localStorage.setItem('cp-fondo-especialista',b.dataset.fondo);}catch(e){}
+      decirF('estado-fondo','✅ Fondo cambiado: '+b.textContent+'. Tu cuenta, a tu gusto.');
+    });
+  });
+})();
+</script>
 
 <section class="mi-perfil" aria-label="Mi perfil">
 <p class="mi-perfil-etiqueta">✦ MI PERFIL · CUENTA ESPECIALISTA · EJEMPLO PARA PROBAR EL CIRCUITO</p><p class="estado">Datos inventados de ejemplo: no son una persona real ni dinero real. La identidad profesional y la custodia real aún no están conectadas.</p>
@@ -608,4 +1057,48 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   });
 });
 })();
-</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20261223"></script></body></html>
+</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20261223"></script><script>
+(function(){
+  var D={
+    es:{actualizar:'Actualizar',inicio:'Inicio',idioma:'Idioma',cuenta:'Cuenta Especialista',foto:'Cambiar mi foto',datos:'Mis datos',identidad:'Identidad verificada',pendiente:'Pendiente',antiguedad:'Antigüedad',puntos:'Puntos',nivel:'Nivel de tarjeta',misanuncios:'Mis ofertas',servicios:'Servicios realizados',fondo:'Fondo de mi cuenta',cerrar:'Cerrar sesión',tarjeta:'Mi Tarjeta Canal Puente',publicar:'Publicar una oferta'},
+    en:{actualizar:'Refresh',inicio:'Home',idioma:'Language',cuenta:'Specialist Account',foto:'Change my photo',datos:'My details',identidad:'Verified identity',pendiente:'Pending',antiguedad:'Member for',puntos:'Points',nivel:'Card level',misanuncios:'My offers',servicios:'Services completed',fondo:'Account background',cerrar:'Log out',tarjeta:'My Canal Puente Card',publicar:'Post an offer'},
+    fr:{actualizar:'Actualiser',inicio:'Accueil',idioma:'Langue',cuenta:'Compte Spécialiste',foto:'Changer ma photo',datos:'Mes coordonnées',identidad:'Identité vérifiée',pendiente:'En attente',antiguedad:'Ancienneté',puntos:'Points',nivel:'Niveau de carte',misanuncios:'Mes offres',servicios:'Services réalisés',fondo:'Fond de mon compte',cerrar:'Se déconnecter',tarjeta:'Ma Carte Canal Puente',publicar:'Publier une offre'},
+    ar:{actualizar:'تحديث',inicio:'الرئيسية',idioma:'اللغة',cuenta:'حساب الأخصائية',foto:'تغيير صورتي',datos:'بياناتي',identidad:'هوية موثقة',pendiente:'قيد الانتظار',antiguedad:'الأقدمية',puntos:'النقاط',nivel:'مستوى البطاقة',misanuncios:'عروضي',servicios:'الخدمات المنجزة',fondo:'خلفية حسابي',cerrar:'تسجيل الخروج',tarjeta:'بطاقتي كانال بوينتي',publicar:'نشر عرض'},
+    pt:{actualizar:'Atualizar',inicio:'Início',idioma:'Idioma',cuenta:'Conta da Especialista',foto:'Mudar a minha foto',datos:'Os meus dados',identidad:'Identidade verificada',pendiente:'Pendente',antiguedad:'Antiguidade',puntos:'Pontos',nivel:'Nível do cartão',misanuncios:'As minhas ofertas',servicios:'Serviços realizados',fondo:'Fundo da minha conta',cerrar:'Terminar sessão',tarjeta:'O meu Cartão Canal Puente',publicar:'Publicar uma oferta'},
+    ca:{actualizar:'Actualitzar',inicio:'Inici',idioma:'Idioma',cuenta:'Compte d\'especialista',foto:'Canviar la meva foto',datos:'Les meves dades',identidad:'Identitat verificada',pendiente:'Pendent',antiguedad:'Antiguitat',puntos:'Punts',nivel:'Nivell de targeta',misanuncios:'Les meves ofertes',servicios:'Serveis realitzats',fondo:'Fons del meu compte',cerrar:'Tancar sessió',tarjeta:'La meva Targeta Canal Puente',publicar:'Publicar una oferta'}
+  };
+  var IDIOMAS=[['es','Castellano'],['ca','Català'],['en','English'],['fr','Français'],['pt','Português'],['ar','العربية'],['de','Deutsch'],['it','Italiano'],['nl','Nederlands'],['ru','Русский'],['zh','中文'],['ja','日本語'],['ko','한국어'],['hi','हिन्दी'],['tr','Türkçe'],['pl','Polski'],['uk','Українська'],['ro','Română'],['el','Ελληνικά'],['sv','Svenska'],['no','Norsk'],['da','Dansk'],['fi','Suomi'],['cs','Čeština'],['hu','Magyar'],['he','עברית'],['fa','فارسی'],['ur','اردو'],['bn','বাংলা'],['vi','Tiếng Việt'],['id','Bahasa Indonesia'],['th','ไทย'],['sw','Kiswahili'],['gl','Galego'],['eu','Euskara'],['bg','Български'],['hr','Hrvatski'],['sr','Српски'],['sk','Slovenčina'],['sl','Slovenščina'],['et','Eesti'],['lv','Latviešu'],['lt','Lietuvių'],['mk','Македонски'],['sq','Shqip'],['ka','ქართული'],['hy','Հայերեն'],['az','Azərbaycan'],['kk','Қазақша'],['uz','O‘zbek'],['ne','नेपाली'],['si','සිංහල'],['my','မြန်မာ'],['km','ខ្មែរ'],['lo','ລາວ'],['am','አማርኛ'],['so','Soomaali'],['ha','Hausa'],['yo','Yorùbá'],['ig','Igbo'],['zu','isiZulu'],['af','Afrikaans'],['ms','Bahasa Melayu'],['tl','Tagalog'],['pa','ਪੰਜਾਬੀ'],['ta','தமிழ்'],['te','తెలుగు'],['mr','मराठी'],['gu','ગુજરાતી'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['ps','پښتو'],['ku','Kurdî'],['mn','Монгол'],['tg','Тоҷикӣ'],['ky','Кыргызча'],['tk','Türkmen'],['is','Íslenska'],['ga','Gaeilge'],['cy','Cymraeg'],['mt','Malti'],['bs','Bosanski'],['yue','粵語']];
+  var boton=document.getElementById('idioma-boton'), botonTxt=document.getElementById('idioma-boton-txt'), panel=document.getElementById('idioma-panel'), nota=document.getElementById('idioma-nota');
+  function aplicar(lang){
+    var d=D[lang]||D.es;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k=el.getAttribute('data-i18n');
+      if(d[k])el.textContent=d[k];
+    });
+    document.documentElement.lang=lang;
+    nota.textContent=D[lang]?'':'Tu idioma queda guardado. La traducción completa a este idioma está en camino; de momento la cuenta se ve en castellano.';
+    try{localStorage.setItem('cp-idioma-cuenta',lang);}catch(e){}
+  }
+  IDIOMAS.forEach(function(par){
+    var b=document.createElement('button');b.type='button';b.className='idioma-op';b.textContent=par[1];
+    b.addEventListener('click',function(){
+      aplicar(par[0]);botonTxt.textContent=par[1];panel.classList.add('oculto');boton.setAttribute('aria-expanded','false');
+    });
+    panel.appendChild(b);
+  });
+  var abiertoEnI=0;
+  boton.addEventListener('click',function(){
+    if(!panel.classList.contains('oculto')){
+      if(Date.now()-abiertoEnI>400){panel.classList.add('oculto');boton.setAttribute('aria-expanded','false');}
+    }else{panel.classList.remove('oculto');abiertoEnI=Date.now();boton.setAttribute('aria-expanded','true');}
+  });
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('#idioma-boton,#idioma-panel')){panel.classList.add('oculto');boton.setAttribute('aria-expanded','false');}
+  });
+  var guardado='es';
+  try{guardado=localStorage.getItem('cp-idioma-cuenta')||'es';}catch(e){}
+  IDIOMAS.forEach(function(par){if(par[0]===guardado)botonTxt.textContent=par[1];});
+  aplicar(guardado);
+})();
+</script>
+</body></html>
