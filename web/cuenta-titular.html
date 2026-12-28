@@ -280,6 +280,8 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .tarjeta-bloqueo{font-size:21px;color:#ffb3c0;margin:14px 0 0;line-height:1.45}
 .tarjeta-modo{font-size:21px;color:#91efca;margin:14px 0 0;line-height:1.45}
 .compra-nivel{font-size:21px;font-weight:700;padding:12px 20px;border-radius:11px;border:2px solid #ffda8b;background:#ffda8b;color:#14302e;cursor:pointer;margin-top:8px}
+.normas-nivel{font-size:21px;font-weight:700;padding:12px 20px;border-radius:11px;border:2px solid #ffda8b;background:transparent;color:#ffda8b;cursor:pointer;margin-top:10px;display:block}
+.tarjeta-permiso-estado{font-size:21px;font-weight:700;color:#0a6b3a}
 .tarjetas-toca{font-size:21px;color:#ffda8b;margin:14px 0 0}
 .tarjeta-interior{background:#ffffff;color:#14302e;border:3px solid #ffda8b;border-radius:18px;padding:24px;margin-top:18px;text-align:center}
 .tarjeta-interior h3{font-size:27px;margin:0 0 10px;color:#0d2f2c}
@@ -499,6 +501,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Bronce</span></div>
 </article>
 <p class="tarjeta-regla"><strong>10</strong> servicios en un año · 1.000 puntos</p>
+<button type="button" class="normas-nivel" data-nivel="Bronce">Ver las normas de esta tarjeta</button>
 </div>
 <div class="tarjeta-bloque">
 <article class="tarjeta-nivel plata" data-nivel="Plata" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Plata">
@@ -507,6 +510,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Plata</span></div>
 </article>
 <p class="tarjeta-regla"><strong>20</strong> servicios en un año · 2.000 puntos</p>
+<button type="button" class="normas-nivel" data-nivel="Plata">Ver las normas de esta tarjeta</button>
 </div>
 <div class="tarjeta-bloque">
 <article class="tarjeta-nivel oro" data-nivel="Oro" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Oro">
@@ -515,6 +519,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Oro</span></div>
 </article>
 <p class="tarjeta-regla"><strong>30</strong> servicios en un año · 3.000 puntos</p>
+<button type="button" class="normas-nivel" data-nivel="Oro">Ver las normas de esta tarjeta</button>
 </div>
 <div class="tarjeta-bloque">
 <article class="tarjeta-nivel diamante" data-nivel="Diamante" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Diamante">
@@ -523,40 +528,63 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Diamante</span></div>
 </article>
 <p class="tarjeta-regla"><strong>Más de 30</strong> servicios en un año · Más de 3.000 puntos</p>
+<button type="button" class="normas-nivel" data-nivel="Diamante">Ver las normas de esta tarjeta</button>
 </div>
 </div>
 <p class="tarjetas-toca">Toca tu tarjeta para entrar dentro y ver tu código.</p>
 <div class="tarjeta-interior oculto" id="tarjeta-interior">
 <h3 id="tarjeta-interior-titulo">Interior de tu tarjeta Plata</h3>
 <img class="tarjeta-qr" src="/assets/cuentas/qr-tarjeta.png" alt="Código QR de tu Tarjeta Canal Puente">
-<p>Este código es único en el mundo: es solo tuyo, y solo existe dentro de este código QR. Tu historia solo se abre cuando estás en la clínica y el especialista pasa tu tarjeta por el lector de su cuenta. Sin tu tarjeta delante, nadie puede abrir tu historia.</p>
+<p>Este código es único en el mundo: es solo tuyo, y es el mismo en todas tus tarjetas: no cambia nunca, aunque subas de nivel. Tu historia solo se abre cuando estás en la clínica, el especialista pasa tu tarjeta por el lector de su cuenta y tú le das permiso en ese momento.</p>
 <p class="tarjeta-saldo" id="tarjeta-saldo"></p>
-<div class="tarjeta-normas" id="tarjeta-normas"></div>
+<button type="button" class="tarjeta-cerrar" id="tarjeta-permiso">Dar permiso a mi especialista para ver mi historia ahora</button>
+<p class="tarjeta-permiso-estado" id="tarjeta-permiso-estado"></p>
 <button type="button" class="tarjeta-cerrar" id="tarjeta-cerrar">Cerrar</button>
+</div>
+<div class="tarjeta-interior oculto" id="tarjeta-normas-panel">
+<h3 id="normas-panel-titulo">Normas de la tarjeta</h3>
+<div class="tarjeta-normas" id="normas-panel-cuerpo"></div>
+<button type="button" class="tarjeta-cerrar" id="normas-panel-cerrar">Cerrar</button>
 </div>
 <script>
 (function(){
+  var INFO={Bronce:{s:10,p:4},Plata:{s:20,p:7},Oro:{s:30,p:12},Diamante:{s:31,p:20}};
+  var panel=document.getElementById('tarjeta-normas-panel'), titulo=document.getElementById('normas-panel-titulo'), cuerpo=document.getElementById('normas-panel-cuerpo');
+  document.querySelectorAll('.normas-nivel').forEach(function(b){
+    b.addEventListener('click',function(){
+      var n=b.getAttribute('data-nivel'), info=INFO[n];
+      titulo.textContent='Normas de la tarjeta '+n;
+      var como=(n==='Diamante')?('Te la regala Canal Puente al superar los 30 servicios en un año.'):('Te la regala Canal Puente al completar '+info.s+' servicios en un año.');
+      cuerpo.innerHTML='<h4>Cómo se consigue</h4><ul><li>'+como+' Los servicios se suman entre sectores.</li><li>O la compras por '+info.p+' € al mes.</li></ul><h4>Qué te da</h4><ul><li>Tu código QR: el mismo en todas tus tarjetas, no cambia nunca.</li><li>Tu dinero en custodia, visible con su fecha de liberación.</li><li>Tu historia clínica bajo tu permiso: solo se abre cuando tú lo autorizas.</li></ul>';
+      panel.classList.remove('oculto');
+      panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+  document.getElementById('normas-panel-cerrar').addEventListener('click',function(){panel.classList.add('oculto');});
+})();
+</script>
+<script>
+(function(){
   var panel=document.getElementById('tarjeta-interior'), titulo=document.getElementById('tarjeta-interior-titulo');
-  var NORMAS_TARJETA={
-    Bronce:['Tu historia se abre con tu código cuando estás en la clínica.','Avisos de tus solicitudes y de tus citas.','Soporte de Canal Puente en horario de oficina.'],
-    Plata:['Todo lo de la tarjeta Bronce.','Revisión prioritaria de tus solicitudes.','Segunda opinión a precio reducido cuando la pides por la plataforma.'],
-    Oro:['Todo lo de la tarjeta Plata.','Atención preferente de Canal Puente.','Una segunda opinión incluida cada año.'],
-    Diamante:['Todo lo de la tarjeta Oro.','Acompañamiento personal de Canal Puente en tus casos.','Dos segundas opiniones incluidas cada año.']
-  };
-  var SALDO_TARJETA=150;
+  var SALDO_TARJETA=150, FECHA_LIBERACION='30 de diciembre de 2026';
   document.querySelectorAll('.tarjeta-nivel').forEach(function(t){
     t.addEventListener('click',function(){
       if(t.classList.contains('bloqueada')||t.classList.contains('superada'))return;
       var nivel=t.getAttribute('data-nivel');
       titulo.textContent='Interior de tu tarjeta '+nivel;
-      document.getElementById('tarjeta-saldo').textContent='Dinero guardado en tu tarjeta: '+SALDO_TARJETA+' € en custodia.';
-      var normas=NORMAS_TARJETA[nivel]||[];
-      document.getElementById('tarjeta-normas').innerHTML='<h4>Normas de tu tarjeta '+nivel+'</h4><ul>'+normas.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+      document.getElementById('tarjeta-saldo').textContent='Dinero guardado en tu tarjeta: '+SALDO_TARJETA+' € en custodia. Se libera el '+FECHA_LIBERACION+'.';
       panel.classList.remove('oculto');
       panel.scrollIntoView({behavior:'smooth',block:'nearest'});
     });
   });
   document.getElementById('tarjeta-cerrar').addEventListener('click',function(){panel.classList.add('oculto');});
+  var permisoDado=false;
+  var btnPermiso=document.getElementById('tarjeta-permiso'), estadoPermiso=document.getElementById('tarjeta-permiso-estado');
+  btnPermiso.addEventListener('click',function(){
+    permisoDado=!permisoDado;
+    if(permisoDado){estadoPermiso.textContent='Permiso dado: tu especialista puede ver tu historia ahora. Quítalo cuando quieras.';btnPermiso.textContent='Quitar el permiso';}
+    else{estadoPermiso.textContent='Permiso quitado: tu historia está cerrada.';btnPermiso.textContent='Dar permiso a mi especialista para ver mi historia ahora';}
+  });
   var NIVELES=['bronce','plata','oro','diamante'], NOMBRES={bronce:'Bronce',plata:'Plata',oro:'Oro',diamante:'Diamante'}, UMBRALES={bronce:10,plata:20,oro:30,diamante:31}, PRECIOS={bronce:4,plata:7,oro:12,diamante:20};
   var MODO_NIVEL='servicios';
   var NIVEL_ACTUAL='plata', SERVICIOS=6;
