@@ -400,8 +400,111 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .dato-enviar{font-size:21px;font-weight:700;color:#fff9e9;background:#176142;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px}
 .dato-estado{flex-basis:100%;font-size:21px;color:#ffda8b;margin:6px 0 0}
 .dato-fila>.dato-estado{margin-top:2px}
+
+/* ===== Formato 2026-12-29 (maquetas de Aina): fondo crema, barra superior
+   verde petróleo con el logo real, tarjetas blancas redondeadas y menú
+   lateral. Solo cambia el formato: se conservan todos los elementos,
+   botones y funciones de la página. ===== */
+body{background:#f4f0e3;color:#14302e}
+header.barra-cuenta{background:#07332f;border-bottom:3px solid #c9962a;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;text-align:left}
+.barra-marca{display:flex;align-items:center;text-decoration:none}
+.barra-logo{height:58px;width:auto;display:block}
+.barra-derecha{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.barra-tipo{font-size:20px;font-weight:800;letter-spacing:2.5px;color:#fff9e9;text-transform:uppercase}
+header.barra-cuenta .cerrar-sesion{margin:0;background:linear-gradient(135deg,#ffda8b,#e8b95a);color:#07332f;border:2px solid #ffda8b;font-size:20px;font-weight:800;padding:12px 26px;min-height:56px}
+header.barra-cuenta .cerrar-sesion:hover,header.barra-cuenta .cerrar-sesion:focus{background:#ffe3a1;color:#07332f}
+.cuenta-layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:26px;max-width:1440px;margin:0 auto;padding:26px 22px 44px;align-items:start}
+.cuenta-layout main{max-width:none;margin:0;padding:0;width:100%}
+.lateral{background:#ffffff;border-radius:24px;box-shadow:0 12px 30px #002e2e1a;padding:22px 18px;position:sticky;top:20px}
+.lateral nav{display:flex;flex-direction:column;gap:6px}
+.lateral-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:transparent;border:none;border-radius:14px;padding:15px 16px;font-size:21px;font-weight:600;color:#14302e;cursor:pointer;min-height:60px}
+.lateral-btn .flecha{font-size:22px;color:#8a6414;font-weight:900}
+.lateral-btn:hover,.lateral-btn:focus-visible{background:#eef4ef}
+.lateral-btn[aria-pressed="true"]{background:#07332f;color:#fff9e9}
+.lateral-btn[aria-pressed="true"] .flecha{color:#ffda8b}
+.lateral-pie{border-top:1px solid #e3dcc4;margin-top:16px;padding-top:16px}
+.lateral-foto{display:block;width:100%;text-align:left;background:none;border:none;font-size:21px;font-weight:800;color:#0b6b5f;cursor:pointer;padding:6px 4px;min-height:52px}
+.lateral-pie p{font-size:20px;color:#5a6b67;margin:2px 4px 0}
+@media(max-width:920px){.cuenta-layout{grid-template-columns:1fr;padding:18px 12px 30px}.lateral{position:static}.lateral nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}}
+.perfil-abierto{background:#ffffff;border-radius:26px;box-shadow:0 12px 30px #002e2e1a;padding:34px 26px 26px;margin:0 0 26px}
+.cuenta-tipo-marca{color:#8a6414}
+.cuenta-tipo{color:#0d2f2c;font-family:Georgia,serif;font-weight:700}
+.perfil-abierto-nombre{color:#0d2f2c;font-family:Georgia,serif}
+.perfil-abierto-estado{color:#8a6414;border-color:#c9962a}
+.perfil-abierto-datos div{border-left-color:#e3dcc4}
+.perfil-abierto-datos small{color:#8a6414}
+.perfil-abierto-datos strong{color:#0d2f2c}
+.foto-pista{color:#8a6414}
+.foto-estado{color:#8a6414}
+.idioma-boton{color:#0d2f2c;border-color:#0d2f2c}
+.idioma-nota{color:#8a6414}
+.actualizar-pagina{color:#0d2f2c;border-color:#0d2f2c}
+.actualizar-pagina:hover,.actualizar-pagina:focus{background:#0d2f2c;color:#ffda8b}
+.perfil-abierto .mis-datos{margin:30px auto 0}
+.mis-datos-titulo{color:#0d2f2c;font-family:Georgia,serif}
+.mis-datos-nota{color:#44524f}
+.dato-fila{border-bottom-color:#e3dcc4}
+.dato-info small{color:#8a6414}
+.dato-info strong{color:#0d2f2c}
+.dato-form label{color:#14302e}
+.dato-estado{color:#8a6414}
+.perfil-abierto .perfil-fondo h2{color:#0d2f2c}
+.perfil-fondo p{color:#44524f}
+.fondos button{border-color:#002e2e33}
+.tarjetas{background:#ffffff;border-radius:26px;box-shadow:0 12px 30px #002e2e1a;padding:30px 26px;margin:0 0 26px;max-width:none}
+.tarjetas-titulo{color:#0d2f2c;font-family:Georgia,serif}
+.tarjetas-norma{color:#44524f}
+.tarjeta-regla{color:#14302e}
+.tarjetas-toca{color:#8a6414}
+.tarjetas-progreso{color:#14302e}
+.normas-nivel{border-color:#0d2f2c;color:#0d2f2c}
+.tarjeta-bloqueo{color:#8c2f47}
+.tarjeta-modo{color:#147a4d}
+.mis-anuncios{background:#ffffff;border-radius:26px;box-shadow:0 12px 30px #002e2e1a;padding:30px 26px;margin:0 0 26px;max-width:none}
+.mis-anuncios-titulo{color:#0d2f2c;font-family:Georgia,serif}
+.publicar-form{background:#fbf9f1;border-color:#e3dcc4}
+.publicar-form label{color:#14302e}
+.pub-sector{color:#8a6414}
+.pub-rango{color:#8a6414}
+.pub-error{color:#b00020}
+.pub-esp{color:#14302e}
+.pub-esp.activa{color:#8a6414;border-bottom-color:#c9962a}
+.pub-esp-fila{border-bottom-color:#e3dcc4}
+.pub-marco-estado{color:#8a6414}
+.anuncios-tab{color:#0d2f2c;border-color:#0d2f2c}
+.anuncios-tab[aria-pressed="true"]{background:#07332f;color:#fff9e9}
+.mi-anuncio{border:1px solid #e3dcc4;box-shadow:0 4px 14px #002e2e0d}
+.secciones-card{background:#ffffff;border-radius:26px;box-shadow:0 12px 30px #002e2e1a;padding:28px 26px;margin:0 0 26px}
+.secciones-titulo{color:#0d2f2c;font-family:Georgia,serif;margin:0 0 6px}
+.secciones-nota{color:#44524f}
+.estado-espacio{color:#14302e}
+.estado-espacio strong{color:#8a6414}
+nav.menu button{background:#ffffff;color:#14302e;border-color:#d8d2ba}
+nav.menu button[aria-pressed="true"]{background:#07332f;color:#fff9e9}
+nav.menu button[aria-pressed="true"] .num{background:#c9962a;color:#07332f;border-color:#ffda8b}
+section.panel{border-radius:24px;box-shadow:0 12px 30px #002e2e1a}
+footer{background:#07332f;color:#fff9e9cc;padding:26px 20px}
+footer a{color:#ffda8b}
 </style></head><body>
-<header><a class="logo" href="/index.html">CANAL PUENTE<small>PLATAFORMA INTEGRAL DE SERVICIOS</small></a></header>
+<header class="barra-cuenta"><a class="barra-marca" href="/index.html" aria-label="Canal Puente: ir al inicio"><img class="barra-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"></a><div class="barra-derecha"><span class="barra-tipo" data-i18n="cuenta">Cuenta Cliente</span><button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'"><span data-i18n="cerrar">Cerrar sesión</span></button></div></header>
+<div class="cuenta-layout">
+<aside class="lateral" aria-label="Menú de mi cuenta">
+<nav aria-label="Secciones de mi cuenta">
+<button type="button" class="lateral-btn" data-lateral="mensajes" aria-pressed="false">Mensajes <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="anuncios" aria-pressed="false">Mis anuncios <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="espacio" aria-pressed="false">Espacio compartido <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="citas" aria-pressed="false">Mis citas <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="dinero" aria-pressed="false">Mi dinero y protección <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="documentos" aria-pressed="false">Mis documentos <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="informes" aria-pressed="false">Mis informes <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="valoraciones" aria-pressed="false">Mis valoraciones <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="configuracion" aria-pressed="false">Configuración <span class="flecha" aria-hidden="true">›</span></button>
+</nav>
+<div class="lateral-pie">
+<button type="button" class="lateral-foto" id="lateral-foto">Cambiar foto o nombre</button>
+<p>Requiere aprobación de Canal Puente</p>
+</div>
+</aside>
 <main>
 <section class="perfil-abierto" aria-label="Mi foto y mis datos">
 <p class="cuenta-tipo-marca">CANAL PUENTE</p>
@@ -484,7 +587,6 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 </div>
 <p class="estado" id="estado-fondo"></p>
 </div>
-<button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'"><span data-i18n="cerrar">Cerrar sesión</span></button>
 
 </section>
 
@@ -733,6 +835,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 </ol>
 </section>
 
+<div class="secciones-card">
 <h2 class="secciones-titulo">Secciones de tu cuenta</h2>
 <p class="secciones-nota">Toca una sección para abrirla. Una cosa cada vez.</p>
 
@@ -751,6 +854,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <button data-panel="normas" aria-pressed="false"><span class="num">9</span>🏠 Normas de la casa</button>
 </nav>
 <p class="estado-espacio" id="estado-espacio" aria-live="polite">Bloqueado · <strong>Espacio compartido desactivado.</strong> Solo se abre después de pagar en custodia y activar tu match, con el anuncio de ese match activado. Sin pago no hay chat, para que nadie se salte el puente.</p>
+</div>
 
 <section class="panel activo" id="anuncios"><h2><span class="seccion-num">1</span>Mis anuncios</h2>
 <p>Puedes publicar las solicitudes que quieras, una por cada servicio que busques. Tus anuncios se ven igual dentro que fuera, para que reconozcas siempre tu tarjeta.</p>
@@ -989,7 +1093,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 
 <h3>Tu cita</h3>
 <p>La cita la confirma tu especialista según la disponibilidad que marcaste en tu anuncio. Si necesitas cambiarla, se lo pides por el chat, como en la vida real.</p>
-<div class="cita"><img src="/assets/cuentas/foto-cita-dental.jpg" alt="Primera visita en la clínica dental: la dentista trabajando con su paciente">
+<div class="cita" id="bloque-cita"><img src="/assets/cuentas/foto-cita-dental.jpg" alt="Primera visita en la clínica dental: la dentista trabajando con su paciente">
 <div class="cuerpo"><small style="color:#ffda8b;font-weight:bold;letter-spacing:1.5px">CITA DE EJEMPLO CONFIRMADA POR TU ESPECIALISTA</small>
 <h3>Primera visita y radiografía</h3>
 <p style="font-size:20px">📅 Jueves · 🕠 17:30 · 📍 Clínica en Barcelona</p>
@@ -1005,7 +1109,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <div class="noti" style="margin-top:10px"><strong>Canal Puente · 3 horas antes</strong><br>🔔 Hoy a las 17:30, tu cita en Barcelona. Ejemplo: sin dinero real en custodia.</div><p style="font-size:20px">Esto es una maqueta de ejemplo: las notificaciones al móvil todavía no están conectadas y la custodia con dinero real tampoco está activa.</p></div>
 
 <h3>Documentos y presupuesto</h3>
-<div class="card"><p>📄 Presupuesto cerrado: <strong>1.050 €</strong> · 📄 Consentimiento informado · 📄 Garantía por escrito</p>
+<div class="card" id="bloque-documentos"><p>📄 Presupuesto cerrado: <strong>1.050 €</strong> · 📄 Consentimiento informado · 📄 Garantía por escrito</p>
 <button class="btn" data-accion="estado-doc" data-mensaje="EJEMPLO: documentos guardados en vuestro espacio compartido, con versiones conservadas.">Ver y firmar documentos</button>
 <p class="estado" id="estado-doc"></p></div></section>
 
@@ -1172,6 +1276,7 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 <button class="btn" id="paso-pago-volver">Volver sin pagar</button>
 </div></div>
 </main>
+</div>
 <footer>Canal Puente · Donde quien busca un servicio y quien lo ofrece se encuentran.<br><a href="/iniciar-sesion.html?cambiar=1" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}">Cerrar sesión</a></footer>
 <script src="/assets/cp-cuenta.js"></script>
 <script src="/assets/cp-qrcode.js"></script>
@@ -2340,6 +2445,63 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   try{guardado=localStorage.getItem('cp-idioma-cuenta')||'es';}catch(e){}
   IDIOMAS.forEach(function(par){if(par[0]===guardado)botonTxt.textContent=par[1];});
   aplicar(guardado);
+})();
+</script>
+<script>
+// Menu lateral (formato 2026-12-29): cada entrada lleva a la seccion real
+// existente mas cercana. Los paneles se abren con el mismo mecanismo de
+// siempre (los botones del menu de secciones). El espacio compartido
+// respeta su candado: sin match pagado no se abre, y la entrada lleva a
+// su nota de estado, donde la cuenta lo explica.
+(function(){
+  function marcar(btn){
+    document.querySelectorAll('.lateral-btn').forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false');});
+  }
+  function abrirPanel(id,destino){
+    document.querySelectorAll('nav.menu button,[data-ruta-panel]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset&&x.dataset.panel===id?'true':'false');});
+    document.querySelectorAll('section.panel').forEach(function(s){s.classList.toggle('activo',s.id===id);});
+    var p=document.getElementById(id);
+    if(destino){var d=document.querySelector(destino);if(d){setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'center'});},80);return;}}
+    if(p)p.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function clicMenu(id){
+    var b=null;
+    document.querySelectorAll('nav.menu button').forEach(function(x){if(x.dataset.panel===id)b=x;});
+    if(b&&!b.disabled){b.click();return true;}
+    return false;
+  }
+  function irAlEspacio(destino){
+    // El espacio compartido solo se abre con match pagado y su anuncio
+    // activado (la propia pagina lo cierra si no). Si esta activo, se abre
+    // su panel con el boton de siempre; si no, se va a su nota de estado,
+    // que es donde la cuenta explica el candado.
+    if(clicMenu('espacio')){
+      if(destino){var d=document.querySelector(destino);if(d)setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'center'});},350);}
+      return;
+    }
+    var n=document.getElementById('estado-espacio');
+    if(n)n.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  var acciones={
+    mensajes:function(){if(!clicMenu('bandeja'))abrirPanel('bandeja');},
+    anuncios:function(){var s=document.querySelector('.mis-anuncios');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},
+    espacio:function(){irAlEspacio(null);},
+    citas:function(){irAlEspacio('#bloque-cita');},
+    dinero:function(){if(!clicMenu('dinero'))abrirPanel('dinero');},
+    documentos:function(){irAlEspacio('#bloque-documentos');},
+    informes:function(){if(!clicMenu('historia'))abrirPanel('historia');},
+    valoraciones:function(){if(!clicMenu('avisos'))abrirPanel('avisos');},
+    configuracion:function(){var s=document.querySelector('.perfil-abierto');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});}
+  };
+  document.querySelectorAll('.lateral-btn').forEach(function(b){
+    b.addEventListener('click',function(){marcar(b);var f=acciones[b.getAttribute('data-lateral')];if(f)f();});
+  });
+  var lf=document.getElementById('lateral-foto');
+  if(lf)lf.addEventListener('click',function(){
+    var s=document.querySelector('.perfil-abierto');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});
+    var md=document.getElementById('mis-datos');
+    if(md&&md.classList.contains('oculto')){var fb=document.getElementById('foto-boton');if(fb)fb.click();}
+  });
 })();
 </script>
 </body></html>
