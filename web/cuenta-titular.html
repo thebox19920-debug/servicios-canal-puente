@@ -485,6 +485,214 @@ nav.menu button[aria-pressed="true"] .num{background:#c9962a;color:#07332f;borde
 section.panel{border-radius:24px;box-shadow:0 12px 30px #002e2e1a}
 footer{background:#07332f;color:#fff9e9cc;padding:26px 20px}
 footer a{color:#ffda8b}
+
+/* ===== Tramo 2 (2026-12-29): elegancia completa, como las maquetas =====
+   Aina, sobre el tramo 1: «esto no es igual de elegante que el modelo».
+   Esta capa convierte TODA la pagina al sistema de sus maquetas: tarjetas
+   blancas con esquinas muy redondeadas y sombra suave sobre crema calido,
+   verde petroleo oscuro en botones principales, dorado suave solo como
+   acento, titulos en serif verde petroleo, filas con divisores finos y
+   mucho aire. No se elimina ningun elemento, boton ni funcion: las reglas
+   anteriores quedan debajo y estas, al ir despues, mandan en lo visual. */
+main :focus-visible{outline:3px solid #c9962a;outline-offset:2px;box-shadow:none}
+
+/* --- Paneles de secciones: de bloque oscuro a tarjeta blanca --- */
+section.panel{background:#ffffff;color:#14302e;border:1px solid #e8e1cb;border-radius:26px;box-shadow:0 10px 28px #07332f14;padding:32px 30px}
+section.panel>h2{font-family:Georgia,serif;color:#0d2f2c;border-bottom:1px solid #e8e1cb;padding-bottom:16px}
+section.panel h3{font-family:Georgia,serif;color:#0d2f2c}
+.seccion-num{background:#07332f;color:#ffda8b;border:none;box-shadow:none}
+section.panel .card{border:1px solid #e8e1cb;border-radius:20px;box-shadow:0 4px 14px #07332f0d}
+section.panel input,section.panel textarea,section.panel select{border:1.5px solid #cfc7a8;border-radius:14px}
+.dorado{color:#8a6414}
+
+/* --- Menu de secciones: filas claras con flecha, como el lateral --- */
+nav.menu{gap:10px}
+nav.menu button{border:1px solid #e0d9bf;border-radius:16px;box-shadow:0 2px 8px #07332f08;font-family:inherit}
+nav.menu button::after{content:"\203A";margin-left:auto;font-size:26px;font-weight:900;color:#8a6414;line-height:1}
+nav.menu button[aria-pressed="true"]::after{color:#ffda8b}
+nav.menu .num{background:#07332f;color:#ffda8b;border:none}
+nav.menu button[aria-pressed="true"] .num{background:#c9962a;color:#07332f;border:none}
+.estado-espacio{background:#fdf6e0;border:1px solid #e8e1cb;border-radius:16px;padding:16px 18px}
+.estado-espacio.activo{border-color:#9fc7ae}
+
+/* --- Botones: dorado suave de secundario, petroleo de principal --- */
+.btn{border:1.5px solid #c9962a;box-shadow:0 3px 10px #07332f12}
+.btn.granate{background:#07332f;color:#fff9e9;border-color:#07332f}
+.btn.granate:hover,.btn.granate:focus-visible{background:#0d2f2c;color:#fff9e9}
+
+/* --- Tu camino, paso a paso: filas-tarjeta con aire --- */
+.ruta-principal{background:#ffffff;border:1px solid #e8e1cb;border-radius:26px;box-shadow:0 10px 28px #07332f14;padding:32px 30px;color:#14302e}
+.ruta-principal .eyebrow{color:#8a6414}
+.ruta-principal h2{color:#0d2f2c}
+.ruta-pasos{display:grid;grid-template-columns:1fr;gap:12px}
+.ruta-paso{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;width:100%;box-sizing:border-box;text-align:left;background:#fbf9f1;border:1px solid #e8e1cb;border-radius:18px;padding:18px 20px;color:#14302e;font-family:inherit;font-size:21px;font-weight:700;cursor:pointer;text-decoration:none;min-height:76px}
+.ruta-paso small{flex:1 1 100%;margin-left:62px;color:#5a6b67;font-weight:600}
+.ruta-paso:hover,.ruta-paso:focus-visible{border-color:#c9962a;outline:3px solid #ffda8b;outline-offset:2px}
+.ruta-num{flex:none;background:#07332f;color:#ffda8b}
+.ruta-estado{background:#e9f2ec;color:#14302e;border-radius:16px}
+
+/* --- Circuito de cinco pasos: tarjeta blanca con pasos en fila --- */
+.circuito{background:#ffffff;border:1px solid #e8e1cb;border-radius:26px;box-shadow:0 10px 28px #07332f14;color:#14302e;padding:32px 30px}
+.circuito h2{color:#0d2f2c;font-family:Georgia,serif}
+.circuito .circuito-nota{color:#5a6b67}
+.circuito li{background:#fbf9f1;border:1px solid #e8e1cb;border-radius:16px;padding:16px}
+.circuito li .paso-num{background:#07332f;color:#ffda8b;border:none}
+.circuito li.cerrado{background:#f3efe1;color:#5a6b67}
+
+/* --- Tarjetas de anuncio: blancas, como las tarjetas de la maqueta --- */
+.ad{background:#ffffff;border:1px solid #e8e1cb;box-shadow:0 10px 28px #07332f14;color:#14302e}
+.ad .status{color:#147a4d}
+.ad .pending{color:#a8741a}
+.ad .muted{color:#5a6b67}
+.ad small{color:#8a6414}
+.ad .person{border-top-color:#e8e1cb}
+.ad .person strong{color:#0d2f2c}
+.ad .trust{color:#5a6b67}
+.ad h3{color:#0d2f2c}
+.ad .desc{color:#33413d}
+.ad .meta{color:#44524f}
+.ad .details{border-block-color:#e8e1cb;color:#14302e}
+.ad .end{color:#5a6b67}
+.ad time{color:#0b6b5f}
+.ad .estado{color:#147a4d}
+.ad[data-estado="desactivado"]{background:#f4f0e2;border:1px dashed #b9b09a;box-shadow:none}
+.ad[data-estado="desactivado"] .status{color:#8a6d1d}
+.ad[data-estado="desactivado"] .acciones [data-alternar]{border:2px solid #07332f}
+
+/* --- Perfiles compatibles: filas con divisores finos --- */
+.compatibles{background:#fbf9f1;border:1px solid #e8e1cb;border-radius:22px}
+.compatibles h4{border-bottom:1px solid #e8e1cb;color:#0d2f2c;font-family:Georgia,serif}
+.compatible{border-top:1px solid #e8e1cb}
+.compatible .pic{outline:none;border:1px solid #e8e1cb;background-color:#eef0e4}
+.compatible .pic-protegida{display:grid;place-items:center;text-align:center;color:#8a6414;font-weight:800;background:#f1ecd9;border-radius:999px;width:fit-content;min-width:150px;height:60px;padding:6px 18px}
+.compatible strong{color:#0d2f2c}
+.precio-oferta .importe{color:#0d2f2c}
+.precio-oferta .custodia{color:#5a6b67}
+.compatible .oferta b{color:#0d2f2c}
+.identidad-protegida{background:#07332f;color:#ffda8b;border:none}
+.perfil-completo h5{color:#0d2f2c}
+.reiniciar-match{color:#8a6414}
+.circuito-match{background:#fbf9f1;border:1px solid #e8e1cb;color:#14302e;box-shadow:none}
+.circuito-match h4{color:#0d2f2c;font-family:Georgia,serif}
+.circuito-match .paso-ok{color:#147a4d}
+.circuito-match .paso-espera{color:#a8741a}
+.dispo{border:1px solid #e8e1cb;border-radius:18px;background:#fbf9f1}
+.dispo legend{color:#0d2f2c}
+.dispo .ayuda{color:#5a6b67}
+
+/* --- Espacio compartido: chat como el de la maqueta --- */
+.chatbox{background:#ffffff;border:1px solid #e8e1cb;border-radius:22px}
+.chatbox .quien{border-bottom-color:#e8e1cb;color:#14302e}
+.chatbox .quien .pic{outline:none;border:2px solid #c9962a}
+.chatbox .quien span{color:#5a6b67!important}
+.chatbox .quien span:last-child{color:#147a4d!important}
+.chatbox label{color:#14302e!important}
+.chatbox>p:not(.aviso-chat){color:#5a6b67!important}
+.msg{padding:14px 18px;border-radius:18px;margin:10px 0}
+.msg.ella{background:#e3ede6;color:#14302e;border:none}
+.msg.ella .nombre{color:#0b6b5f}
+.msg.yo{background:#07332f;color:#fff9e9}
+.msg.yo .nombre{color:#ffda8b}
+.msg.sistema{background:#fdeee3;color:#7c2233;border:1px solid #eec9b8}
+.msg.sistema .nombre{color:#7c2233}
+.aviso-chat{background:#fdeee3;color:#7c2233;border:1px solid #eec9b8}
+.candado-chat{border:2px dashed #c98a7a;background:#fdf3ec;color:#14302e}
+.cita{background:#ffffff;border:1px solid #e8e1cb;color:#14302e;box-shadow:0 10px 28px #07332f14}
+.cita h3{color:#0d2f2c}
+.cita small{color:#8a6414!important}
+.cita .cuerpo p{color:#44524f!important}
+#estado-cita{color:#147a4d!important}
+.movil{background:#07332f;border:2px solid #07332f;color:#fff9e9;box-shadow:0 14px 34px #07332f33}
+.movil>p{color:#ffda8b!important}
+.movil .noti{background:#ffffff;color:#14302e;border:none}
+.movil .noti strong{color:#0d2f2c}
+
+/* --- Mi dinero y mi escudo --- */
+.fase{border:1px solid #e8e1cb;border-radius:20px}
+.fase.hecha{border-color:#147a4d}
+.fase.custodia{border-color:#c9962a;background:#fdf6dd}
+.fase .importe{color:#0d2f2c}
+.escala{background:#ffffff;border:1px solid #e8e1cb;color:#14302e;box-shadow:0 10px 28px #07332f14;border-radius:26px}
+.escala h3{color:#0d2f2c}
+.escala .tramo{border:1px solid #e8e1cb;background:#fbf9f1}
+.escala .tramo.actual{border:1.5px solid #c9962a;background:#fdf3d7;color:#14302e}
+.escala .porcentaje{color:#8a6414}
+.escala .tramo.actual .porcentaje{color:#0d2f2c}
+.escala .hoy{background:#e9f2ec;color:#14302e}
+.escudo-publi{background:#ffffff;border:1px solid #e8e1cb;color:#14302e;box-shadow:0 10px 28px #07332f14}
+.escudo-publi h3{color:#0d2f2c}
+.escudo-publi small{color:#8a6414!important}
+.escudo-publi .cuerpo>p:not(.precio){color:#44524f!important}
+.escudo-publi .precio{color:#8a6414}
+#estado-escudo{color:#147a4d!important}
+
+/* --- Mi historia --- */
+.candado{border:2px dashed #c98a7a;background:#fdf3ec}
+
+/* --- Panel Tarjeta: la tarjeta digital, en claro y elegante --- */
+.tarjeta-digital{background:#fffdf4;border:1px solid #e3c878;color:#14302e;box-shadow:0 10px 28px #07332f14}
+.tarjeta-digital .marca{color:#8a6414}
+.tarjeta-digital .nivel{font-family:Georgia,serif;color:#0d2f2c}
+.tarjeta-digital strong{color:#8a6414!important}
+.qr-pie{color:#5a6b67}
+.progreso{background:#eee5c8;border-color:#c9962a}
+.nivel-card{border:1px solid #e8e1cb}
+.nivel-card.actual{border:1.5px solid #c9962a;background:#fdf3d7;color:#14302e}
+
+/* --- Normas y firma --- */
+.normas{background:#ffffff;border:1px solid #e8e1cb;color:#14302e;box-shadow:0 10px 28px #07332f14}
+.normas strong{color:#0d2f2c}
+.normas h3{color:#0d2f2c!important}
+.normas label{color:#14302e!important}
+.expulsion{background:#fdeee3;color:#7c2233;border:1px solid #eec9b8}
+.firma-normas{background:#fbf9f1;border:1px solid #e8e1cb;border-radius:24px;box-shadow:0 10px 28px #07332f0d}
+.firma-normas input[type=checkbox]{accent-color:#07332f}
+#estado-presupuesto{color:#147a4d!important}
+#estado-denuncia{color:#147a4d!important}
+
+/* --- Dialogo de pago: tarjeta blanca --- */
+.mis-datos .dato-form .btn{background:#0d2f2c;color:#fdfcf8}
+.paso-pago{background:#ffffff;backdrop-filter:none;border:1px solid #e8e1cb;border-radius:26px;box-shadow:0 10px 28px #07332f14;color:#14302e}
+.paso-pago h3{font-family:Georgia,serif;color:#0d2f2c}
+.paso-pago .importe{color:#0d2f2c}
+
+/* --- Publicar: piezas que quedaban oscuras dentro del formulario --- */
+.pub-paso{background:#ffffff;border:1px solid #e8e1cb;color:#14302e}
+.pub-sintoma{background:#ffffff;border:1px solid #e8e1cb;color:#14302e}
+.pub-hecha{color:#147a4d}
+.pub-escaner .pub-btn{background:#07332f;color:#ffda8b;border-color:#07332f}
+.pub-resultados{border-color:#e8e1cb}
+.tarjeta-interior{border:1px solid #e3c878}
+
+/* --- Menu lateral: divisores finos entre filas --- */
+.lateral nav{gap:2px}
+.lateral-btn{border-bottom:1px solid #f0ead6;border-radius:10px}
+.lateral nav .lateral-btn:last-child{border-bottom:none}
+
+/* --- Cabecera de perfil como la tarjeta «Bienvenida» de la maqueta:
+   foto redonda a la izquierda, nombre en serif grande a su lado y las
+   pastillas debajo del nombre. En movil se queda centrada, como ahora. --- */
+@media(min-width:921px){
+.perfil-abierto{display:grid;grid-template-columns:190px auto 1fr;column-gap:24px;align-items:start;text-align:left;padding:36px 38px 30px;grid-template-areas:"marca marca marca" "tipo tipo tipo" "idioma idioma idioma" "btnact lnk lnk" "foto nombre nombre" "cambiar identidad identidad" "estado estado estado" "pista pista pista" "datos datos datos" "misdatos misdatos misdatos" "fondo fondo fondo"}
+.perfil-abierto .cuenta-tipo-marca{grid-area:marca}
+.perfil-abierto .cuenta-tipo{grid-area:tipo}
+.perfil-abierto .idioma-fila{grid-area:idioma}
+.perfil-abierto button.actualizar-pagina{grid-area:btnact;justify-self:start}
+.perfil-abierto a.actualizar-pagina{grid-area:lnk;justify-self:start}
+.perfil-abierto .foto-boton{grid-area:foto;margin-top:20px}
+.perfil-abierto .perfil-abierto-foto{margin:0}
+.perfil-abierto-nombre{grid-area:nombre;align-self:center;margin:20px 0 0;text-align:left}
+.perfil-abierto .foto-cambiar{grid-area:cambiar;justify-self:start;margin-top:16px}
+.perfil-abierto-identidad{grid-area:identidad;justify-content:flex-start;align-self:center;margin:16px 0 0}
+.perfil-abierto .foto-estado{grid-area:estado;margin-left:0;margin-right:0;max-width:none}
+.perfil-abierto .foto-pista{grid-area:pista;margin-left:0;margin-right:0}
+.perfil-abierto-datos{grid-area:datos;justify-content:flex-start}
+.perfil-abierto-datos div:first-child{padding-left:0}
+.perfil-abierto .mis-datos{grid-area:misdatos}
+.perfil-abierto .perfil-fondo{grid-area:fondo;text-align:left}
+.perfil-abierto .fondos{justify-content:flex-start}
+}
+
 </style></head><body>
 <header class="barra-cuenta"><a class="barra-marca" href="/index.html" aria-label="Canal Puente: ir al inicio"><img class="barra-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"></a><div class="barra-derecha"><span class="barra-tipo" data-i18n="cuenta">Cuenta Cliente</span><button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'"><span data-i18n="cerrar">Cerrar sesión</span></button></div></header>
 <div class="cuenta-layout">
