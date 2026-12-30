@@ -2901,8 +2901,26 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     valoraciones:function(){if(!clicMenu('avisos'))abrirPanel('avisos');},
     configuracion:function(){var s=document.querySelector('.perfil-abierto');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});}
   };
+  // NORMA DE LA PLATAFORMA (Aina, 2026-12-30): todo botón del menú que abre
+  // algo lo cierra al volver a apretarlo. Se aplica a todos, no botón a botón.
+  var ultimoBotonMenu=null;
+  var panelDeBoton={mensajes:'bandeja',espacio:'espacio',citas:'espacio',documentos:'espacio',dinero:'dinero',informes:'historia',valoraciones:'avisos'};
   document.querySelectorAll('.lateral-btn').forEach(function(b){
-    b.addEventListener('click',function(){marcar(b);var f=acciones[b.getAttribute('data-lateral')];if(f)f();});
+    b.addEventListener('click',function(){
+      var clave=b.getAttribute('data-lateral');
+      var pid=panelDeBoton[clave]||null;
+      var panel=pid?document.getElementById(pid):null;
+      if(panel&&ultimoBotonMenu===b&&panel.classList.contains('activo')){
+        panel.classList.remove('activo');
+        document.querySelectorAll('nav.menu button,[data-ruta-panel]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+        b.setAttribute('aria-pressed','false');
+        ultimoBotonMenu=null;
+        return;
+      }
+      marcar(b);
+      ultimoBotonMenu=b;
+      var f=acciones[clave];if(f)f();
+    });
   });
   var lf=document.getElementById('lateral-foto');
   if(lf)lf.addEventListener('click',function(){
