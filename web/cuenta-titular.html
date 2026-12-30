@@ -907,7 +907,8 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <div><small data-i18n="servicios">Servicios contratados</small><strong>6</strong></div>
 </div>
 <style>
-.perfil-fondo .fondos{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+.perfil-fondo .fondo-boton{font:600 16px Arial;padding:8px 16px;border-radius:999px;border:1.5px solid #c9a227;background:transparent;color:inherit;cursor:pointer}
+.perfil-fondo .fondos{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;padding:14px 16px;border:1px solid rgba(0,0,0,.14);border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.13);width:fit-content;max-width:100%}
 .perfil-fondo .fondos .fondo-op{display:flex;flex-direction:column;align-items:center;gap:6px;background:none!important;border:none!important;padding:2px;cursor:pointer;width:auto!important;height:auto!important;min-width:0!important;color:inherit}
 .perfil-fondo .fondos .fondo-circulo{display:block;width:42px;height:42px;border-radius:50%;border:2px solid rgba(0,0,0,.18);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
 .perfil-fondo .fondos .fondo-op[aria-pressed="true"] .fondo-circulo{outline:3px solid #c9a227;outline-offset:2px}
@@ -915,7 +916,8 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 </style>
 <div class="perfil-fondo">
 <h2 data-i18n="fondo">Fondo de mi cuenta</h2>
-<div class="fondos" role="group" aria-label="Cambiar el fondo de mi cuenta">
+<button type="button" class="fondo-boton" id="fondo-toggle" aria-expanded="false">Elegir fondo ▾</button>
+<div class="fondos" id="fondos-panel" role="group" aria-label="Cambiar el fondo de mi cuenta" hidden>
 <button type="button" class="fondo-op" data-fondo="ninguno" aria-pressed="true"><span class="fondo-circulo" style="background:#f5efe2"></span><span class="fondo-nombre">Sin fondo</span></button>
 <button type="button" class="fondo-op" data-fondo="linear-gradient(160deg,#002e2e,#004040)" aria-pressed="false"><span class="fondo-circulo" style="background:linear-gradient(160deg,#002e2e,#004040)"></span><span class="fondo-nombre">Verde petróleo</span></button>
 <button type="button" class="fondo-op" data-fondo="linear-gradient(160deg,#701d37,#2b0a16)" aria-pressed="false"><span class="fondo-circulo" style="background:linear-gradient(160deg,#701d37,#2b0a16)"></span><span class="fondo-nombre">Granate</span></button>
@@ -2126,11 +2128,14 @@ try{
   var fondoGuardado=localStorage.getItem('cp-fondo-titular');
   if(fondoGuardado){var bg=null;document.querySelectorAll('[data-fondo]').forEach(function(b){if(b.dataset.fondo===fondoGuardado)bg=b;});aplicarFondo(fondoGuardado,bg);}
 }catch(e){}
+var fondoToggle2=document.getElementById('fondo-toggle'),fondosPanel2=document.getElementById('fondos-panel');
+if(fondoToggle2&&fondosPanel2){fondoToggle2.addEventListener('click',function(){var abrir=fondosPanel2.hidden;fondosPanel2.hidden=!abrir;fondoToggle2.setAttribute('aria-expanded',abrir?'true':'false');});}
 document.querySelectorAll('[data-fondo]').forEach(function(b){
   b.addEventListener('click',function(){
     aplicarFondo(b.dataset.fondo,b);
     try{localStorage.setItem('cp-fondo-titular',b.dataset.fondo);}catch(e){}
     decir('estado-fondo','✅ Fondo cambiado: '+b.textContent+'. Tu cuenta, a tu gusto.');
+    if(fondosPanel2){fondosPanel2.hidden=true;if(fondoToggle2)fondoToggle2.setAttribute('aria-expanded','false');}
   });
 });
 })();
