@@ -1090,6 +1090,32 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <div class="pub-resultados oculto" id="pub-resultados"></div>
 <p class="pub-sector" id="pub-sector"></p>
 <label>Explica exactamente qué necesitas<textarea id="pub-nota" rows="3" placeholder="Cuéntalo con tus palabras"></textarea></label>
+<label>País<span class="campo-puerta"><input type="text" id="pub-pais" placeholder="Escribe tu país..." autocomplete="off"><span class="flecha">▾</span></span></label>
+<div class="pub-resultados oculto" id="pub-pais-resultados"></div>
+<label>Ciudad<span class="campo-puerta"><input type="text" id="pub-ciudad" placeholder="Busca tu ciudad" autocomplete="off"><span class="flecha">▾</span></span></label>
+<div class="pub-resultados oculto" id="pub-ciudad-resultados"></div>
+<p class="pub-rango" id="pub-ciudad-ayuda">Elige primero el país y se cargan sus ciudades.</p>
+<div class="pub-fila">
+<label>Día preferente<select id="pub-dia"><option>Indiferente</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a viernes</option><option>Fines de semana</option></select></label>
+<label>Idioma<select id="pub-idioma"><option>Castellano</option><option>Catalán</option><option>Valenciano</option><option>Gallego</option><option>Euskera</option><option>Inglés</option><option>Francés</option><option>Alemán</option><option>Italiano</option><option>Portugués</option><option>Árabe</option><option>Ruso</option><option>Chino mandarín</option><option>Chino cantonés</option><option>Hindi</option><option>Urdu</option><option>Bengalí</option><option>Panyabí</option><option>Tamil</option><option>Telugu</option><option>Maratí</option><option>Japonés</option><option>Coreano</option><option>Vietnamita</option><option>Tailandés</option><option>Indonesio</option><option>Malayo</option><option>Tagalo (filipino)</option><option>Turco</option><option>Persa</option><option>Pastún</option><option>Kurdo</option><option>Hebreo</option><option>Griego</option><option>Neerlandés</option><option>Sueco</option><option>Noruego</option><option>Danés</option><option>Finés</option><option>Islandés</option><option>Polaco</option><option>Checo</option><option>Eslovaco</option><option>Húngaro</option><option>Rumano</option><option>Búlgaro</option><option>Serbio</option><option>Croata</option><option>Bosnio</option><option>Esloveno</option><option>Macedonio</option><option>Albanés</option><option>Ucraniano</option><option>Bielorruso</option><option>Lituano</option><option>Letón</option><option>Estonio</option><option>Georgiano</option><option>Armenio</option><option>Azerbaiyano</option><option>Kazajo</option><option>Uzbeko</option><option>Turcomano</option><option>Kirguís</option><option>Tayiko</option><option>Mongol</option><option>Nepalí</option><option>Cingalés</option><option>Birmano</option><option>Jemer</option><option>Lao</option><option>Amhárico</option><option>Somalí</option><option>Suajili</option><option>Hausa</option><option>Yoruba</option><option>Igbo</option><option>Zulú</option><option>Afrikáans</option><option>Malgache</option><option>Quechua</option><option>Guaraní</option><option>Lengua de signos</option><option>Otro idioma</option></select></label>
+</div>
+<div class="pub-fila">
+<label>Hora preferente, desde<input type="time" id="pub-desde"></label>
+<label>Hora preferente, hasta<input type="time" id="pub-hasta"></label>
+</div>
+<p class="pub-rango" id="pub-rango">Elige primero el servicio y te digo su rango de presupuesto.</p>
+<div class="pub-fila">
+<label>Presupuesto, desde (€)<input type="number" id="pub-pmin" min="0" inputmode="numeric"></label>
+<label>Presupuesto, hasta (€)<input type="number" id="pub-pmax" min="0" inputmode="numeric"></label>
+</div>
+<p class="pub-error" id="pub-error-precio" role="alert"></p>
+<div class="pub-fila">
+<label>Garantía que te gustaría<select id="pub-garantia"><option>La estándar del servicio</option><option>6 meses</option><option>1 año</option><option>2 años</option></select></label>
+<label>Tiempo de prueba que te gustaría<select id="pub-prueba"><option>Sin tiempo de prueba</option><option>24 horas</option><option>48 horas</option><option>72 horas</option><option>1 semana</option><option>15 días</option><option>1 mes</option></select></label>
+</div>
+<button type="button" class="publicar-enviar" id="publicar-enviar">Publicar solicitud</button>
+<p class="dato-estado" id="publicar-estado" role="status"></p>
+</div>
 <div class="pub-escaner" id="pub-informe">
 <label>Tu problema, en fotos: Canal Puente te guía paso a paso</label>
 <p class="pub-ayuda">Primero marca la especialidad, porque cada una pide fotos y preguntas distintas. Esto es privado: antes de que elijas, los especialistas solo ven lo necesario para saber si encajan contigo (el servicio, tu presupuesto, tu día, tu hora y tu idioma). Tus fotos y tus datos clínicos no los ve nadie. Solo cuando tú eliges a tu especialista y pagas, él recibe tu informe completo.</p>
@@ -1124,32 +1150,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 </div>
 </div>
 </div>
-<label>País<span class="campo-puerta"><input type="text" id="pub-pais" placeholder="Escribe tu país..." autocomplete="off"><span class="flecha">▾</span></span></label>
-<div class="pub-resultados oculto" id="pub-pais-resultados"></div>
-<label>Ciudad<span class="campo-puerta"><input type="text" id="pub-ciudad" placeholder="Busca tu ciudad" autocomplete="off"><span class="flecha">▾</span></span></label>
-<div class="pub-resultados oculto" id="pub-ciudad-resultados"></div>
-<p class="pub-rango" id="pub-ciudad-ayuda">Elige primero el país y se cargan sus ciudades.</p>
-<div class="pub-fila">
-<label>Día preferente<select id="pub-dia"><option>Indiferente</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a viernes</option><option>Fines de semana</option></select></label>
-<label>Idioma<select id="pub-idioma"><option>Castellano</option><option>Catalán</option><option>Valenciano</option><option>Gallego</option><option>Euskera</option><option>Inglés</option><option>Francés</option><option>Alemán</option><option>Italiano</option><option>Portugués</option><option>Árabe</option><option>Ruso</option><option>Chino mandarín</option><option>Chino cantonés</option><option>Hindi</option><option>Urdu</option><option>Bengalí</option><option>Panyabí</option><option>Tamil</option><option>Telugu</option><option>Maratí</option><option>Japonés</option><option>Coreano</option><option>Vietnamita</option><option>Tailandés</option><option>Indonesio</option><option>Malayo</option><option>Tagalo (filipino)</option><option>Turco</option><option>Persa</option><option>Pastún</option><option>Kurdo</option><option>Hebreo</option><option>Griego</option><option>Neerlandés</option><option>Sueco</option><option>Noruego</option><option>Danés</option><option>Finés</option><option>Islandés</option><option>Polaco</option><option>Checo</option><option>Eslovaco</option><option>Húngaro</option><option>Rumano</option><option>Búlgaro</option><option>Serbio</option><option>Croata</option><option>Bosnio</option><option>Esloveno</option><option>Macedonio</option><option>Albanés</option><option>Ucraniano</option><option>Bielorruso</option><option>Lituano</option><option>Letón</option><option>Estonio</option><option>Georgiano</option><option>Armenio</option><option>Azerbaiyano</option><option>Kazajo</option><option>Uzbeko</option><option>Turcomano</option><option>Kirguís</option><option>Tayiko</option><option>Mongol</option><option>Nepalí</option><option>Cingalés</option><option>Birmano</option><option>Jemer</option><option>Lao</option><option>Amhárico</option><option>Somalí</option><option>Suajili</option><option>Hausa</option><option>Yoruba</option><option>Igbo</option><option>Zulú</option><option>Afrikáans</option><option>Malgache</option><option>Quechua</option><option>Guaraní</option><option>Lengua de signos</option><option>Otro idioma</option></select></label>
-</div>
-<div class="pub-fila">
-<label>Hora preferente, desde<input type="time" id="pub-desde"></label>
-<label>Hora preferente, hasta<input type="time" id="pub-hasta"></label>
-</div>
-<p class="pub-rango" id="pub-rango">Elige primero el servicio y te digo su rango de presupuesto.</p>
-<div class="pub-fila">
-<label>Presupuesto, desde (€)<input type="number" id="pub-pmin" min="0" inputmode="numeric"></label>
-<label>Presupuesto, hasta (€)<input type="number" id="pub-pmax" min="0" inputmode="numeric"></label>
-</div>
-<p class="pub-error" id="pub-error-precio" role="alert"></p>
-<div class="pub-fila">
-<label>Garantía que te gustaría<select id="pub-garantia"><option>La estándar del servicio</option><option>6 meses</option><option>1 año</option><option>2 años</option></select></label>
-<label>Tiempo de prueba que te gustaría<select id="pub-prueba"><option>Sin tiempo de prueba</option><option>24 horas</option><option>48 horas</option><option>72 horas</option><option>1 semana</option><option>15 días</option><option>1 mes</option></select></label>
-</div>
-<button type="button" class="publicar-enviar" id="publicar-enviar">Publicar solicitud</button>
-<p class="dato-estado" id="publicar-estado" role="status"></p>
-</div>
+
 <div class="anuncios-tabs" role="group" aria-label="Filtrar mis anuncios">
 <button type="button" class="anuncios-tab" data-filtro="todos" aria-pressed="true">Todos</button>
 <button type="button" class="anuncios-tab" data-filtro="activado" aria-pressed="false">Activados</button>
@@ -2146,7 +2147,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
 });
 })();
 
-</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20261223"></script><script>document.getElementById('incidencia-form')?.addEventListener('submit',function(e){e.preventDefault();document.getElementById('estado-incidencia').textContent='EJEMPLO: así se abriría tu incidencia en mediación y el dinero seguiría retenido. En esta cuenta de prueba no se guarda ni se envía nada.';});</script><script>
+</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20261230"></script><script>document.getElementById('incidencia-form')?.addEventListener('submit',function(e){e.preventDefault();document.getElementById('estado-incidencia').textContent='EJEMPLO: así se abriría tu incidencia en mediación y el dinero seguiría retenido. En esta cuenta de prueba no se guarda ni se envía nada.';});</script><script>
 (function(){
   var CLAVE='cp-datos-solicitudes';
   function leer(){try{return JSON.parse(localStorage.getItem(CLAVE)||'{}')}catch(e){return{}}}
