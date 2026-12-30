@@ -19,7 +19,7 @@ ok(pv.includes('SCP_PRICES_APPROVED')&&pv.includes('pricesApproved()'),'paypal-v
 // Textos honestos
 const tit=R('web/cuenta-titular.html');
 ok(!tit.includes('QR real de tu tarjeta'),'titular aun dice QR real');
-ok(tit.includes('QR de ejemplo de tu tarjeta'),'titular sin QR de ejemplo');
+ok(tit.includes('id="qr-real"')&&tit.includes('El especialista lo escanea en la visita'),'titular sin el QR de la tarjeta fusionada');
 const esp=R('web/cuenta-especialista.html');
 ok(!esp.includes('Laboratorios Puente conectados'),'especialista aun dice laboratorios conectados');
 ok(esp.includes('EJEMPLO: así se vería la ficha abierta'),'especialista sin EJEMPLO en ficha');

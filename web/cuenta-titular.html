@@ -949,7 +949,7 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 
 <section class="tarjetas" id="bloque-tarjetas" aria-label="Mis tarjetas Canal Puente" hidden>
 <h2 class="tarjetas-titulo" data-i18n="tarjeta">Mis Tarjetas Canal Puente</h2>
-<p class="tarjetas-norma">Cada servicio que contratas dentro de Canal Puente te da <strong>100 puntos</strong>. Las tarjetas se ganan con los servicios de un año: el 1 de enero el contador vuelve a cero y la tarjeta ganada se apaga. Solo puede haber una tarjeta activa. Los servicios se suman entre sectores: cuentan igual los de Odontología, los de Derecho y los de Medicina privada. La tarjeta por suscripción se mantiene mientras pagues tu mensualidad.</p>
+<p class="tarjetas-norma">Cada servicio que contratas dentro de Canal Puente te da <strong>100 puntos</strong>. Las tarjetas se ganan con los servicios de un año: el 1 de enero el contador vuelve a cero y la tarjeta ganada se apaga. Solo puede haber una tarjeta activa. Los servicios se suman entre sectores: cuentan igual los de Odontología, los de Derecho y los de Medicina privada. La tarjeta comprada se mantiene mientras la tengas pagada.</p>
 <div class="tarjetas-fila">
 <div class="tarjeta-bloque">
 <article class="tarjeta-nivel bronce" data-nivel="Bronce" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Bronce">
@@ -1077,42 +1077,33 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
     var ia=NIVELES.indexOf(NIVEL_ACTUAL);
     document.querySelectorAll('.tarjeta-nivel').forEach(function(t){
       var n=(t.getAttribute('data-nivel')||'').toLowerCase(), i=NIVELES.indexOf(n);
-      t.classList.remove('bloqueada','superada');
+      t.classList.remove('bloqueada','superada','activa');
       var badge=t.querySelector('.tarjeta-candado');if(badge)badge.remove();
-      var bloque=t.parentElement.querySelector('.tarjeta-bloqueo');if(bloque)bloque.remove();
-      var modoViejo=t.parentElement.querySelector('.tarjeta-modo');if(modoViejo)modoViejo.remove();
-      var compraVieja=t.parentElement.querySelector('.compra-nivel');if(compraVieja)compraVieja.remove();
+      var bloque=t.closest('.tarjeta-bloque');
+      bloque.querySelectorAll('.tarjeta-bloqueo,.tarjeta-modo,.compra-nivel').forEach(function(x){x.remove();});
+      var s=document.createElement('span');s.className='tarjeta-candado';
       if(i===ia){
-        t.setAttribute('tabindex','0');t.removeAttribute('aria-disabled');
-        var pm=document.createElement('p');pm.className='tarjeta-modo';
-        pm.textContent=MODO_NIVEL==='suscripcion'?('Nivel activado con tu suscripción de '+PRECIOS[n]+' € al mes.'):'Activación regalada por Canal Puente por tus servicios contratados con nosotros.';
-        t.parentElement.appendChild(pm);
+        t.classList.add('activa');t.setAttribute('tabindex','0');t.removeAttribute('aria-disabled');
+        s.textContent='\u2713 ACTIVA';s.classList.add('candado-activa');t.appendChild(s);
         return;
       }
       t.setAttribute('aria-disabled','true');t.removeAttribute('tabindex');
-      var s=document.createElement('span');s.className='tarjeta-candado';
-      var p=document.createElement('p');p.className='tarjeta-bloqueo';
-      if(i>ia){
-        t.classList.add('bloqueada');s.textContent='🔒 Pendiente de activar';
-        p.textContent=(n==='diamante')?('Pendiente de activar: Canal Puente te la regala al superar los 30 servicios en un año.'):('Pendiente de activar: Canal Puente te la regala al completar '+UMBRALES[n]+' servicios en un año. Te faltan '+(UMBRALES[n]-SERVICIOS)+'.');
-        var bc=document.createElement('button');bc.type='button';bc.className='compra-nivel';
-        bc.textContent='Comprar el nivel '+NOMBRES[n]+' · '+PRECIOS[n]+' €/mes';
-        (function(nivel){bc.addEventListener('click',function(){MODO_NIVEL='suscripcion';NIVEL_ACTUAL=nivel;aplicarNiveles();});})(n);
-        t.parentElement.appendChild(bc);
-      }else{
-        t.classList.add('superada');s.textContent='Superada';
-        p.textContent='Ya no se usa: tu tarjeta actual es la '+NOMBRES[NIVEL_ACTUAL]+'.';
-      }
-      t.appendChild(s);t.parentElement.appendChild(p);
+      if(i>ia){t.classList.add('bloqueada');s.textContent='\uD83D\uDD12 Pendiente de activar';}
+      else{t.classList.add('superada');s.textContent='Superada';}
+      t.appendChild(s);
+      var bc=document.createElement('button');bc.type='button';bc.className='compra-nivel';
+      bc.textContent='Comprar '+NOMBRES[n]+' \u00B7 '+PRECIOS[n]+' \u20AC al mes';
+      (function(nivel){bc.addEventListener('click',function(){MODO_NIVEL='compra';NIVEL_ACTUAL=nivel;aplicarNiveles();});})(n);
+      bloque.insertBefore(bc,t.nextElementSibling);
     });
   }
   aplicarNiveles();
   window.CP_TARJETA={setNivel:function(n,s){NIVEL_ACTUAL=n;SERVICIOS=s;aplicarNiveles();}};
   // Norma de la casa, igual en todas las cuentas: el 1 de enero, las tarjetas
   // ganadas con servicios se apagan y el contador vuelve a cero. La tarjeta
-  // por suscripcion se mantiene mientras se pague la mensualidad.
+  // comprada se mantiene mientras se tenga pagada.
   window.CP_TARJETA.reinicioDeAno=function(){
-    if(MODO_NIVEL==='suscripcion')return 'suscripcion: se mantiene';
+    if(MODO_NIVEL==='compra')return 'comprada: se mantiene';
     SERVICIOS=0;NIVEL_ACTUAL=null;aplicarNiveles();
     return 'ganada: contador a cero';
   };
@@ -2950,4 +2941,11 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   });
 })();
 </script>
+
+<style>
+/* Estados de tarjeta SIN frases (orden de Aina, 2026-12-31): la activa brilla
+   con anillo dorado y distintivo; la pendiente y la superada se apagan. */
+.tarjeta-nivel.activa{box-shadow:0 0 0 3px #c9a227,0 18px 34px rgba(0,0,0,.4),inset 0 1px 0 #ffffff66!important}
+.tarjeta-candado.candado-activa{background:#c9a227!important;color:#0d2f2c!important}
+</style>
 </body></html>
