@@ -2881,7 +2881,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     if(n)n.scrollIntoView({behavior:'smooth',block:'center'});
   }
   var acciones={
-    tarjetas:function(){var s=document.getElementById('bloque-tarjetas');if(s){s.hidden=false;s.scrollIntoView({behavior:'smooth',block:'start'});}},
+    tarjetas:function(){var s=document.getElementById('bloque-tarjetas');if(!s)return;if(s.hidden){s.hidden=false;s.scrollIntoView({behavior:'smooth',block:'start'});}else{s.hidden=true;}},
     mensajes:function(){if(!clicMenu('bandeja'))abrirPanel('bandeja');},
     anuncios:function(){var s=document.querySelector('.mis-anuncios');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},
     espacio:function(){irAlEspacio(null);},
