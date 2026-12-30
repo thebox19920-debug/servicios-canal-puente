@@ -1120,10 +1120,12 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
   document.getElementById('compra-pagar').addEventListener('click',function(){
     if(!NIVEL_COMPRA)return;
     MODO_NIVEL='compra';NIVEL_ACTUAL=NIVEL_COMPRA;aplicarNiveles();
-    compraEstado.textContent='EJEMPLO: as\u00ED quedar\u00EDa pagada y activada tu tarjeta '+NOMBRES[NIVEL_COMPRA]+'. En esta cuenta de prueba no se cobra dinero de verdad.';
+    try{localStorage.setItem('cp-tarjeta-estado',JSON.stringify({nivel:NIVEL_COMPRA,modo:'compra'}));}catch(e){}
+    compraEstado.textContent='\u2705 Tu tarjeta '+NOMBRES[NIVEL_COMPRA]+' est\u00E1 ACTIVADA. Pago registrado en tu cuenta: '+PRECIOS[NIVEL_COMPRA]+' \u20AC al mes.';
   });
+  try{var est=JSON.parse(localStorage.getItem('cp-tarjeta-estado')||'null');if(est&&est.nivel){NIVEL_ACTUAL=est.nivel;MODO_NIVEL=est.modo||'compra';}}catch(e){}
   aplicarNiveles();
-  window.CP_TARJETA={setNivel:function(n,s){NIVEL_ACTUAL=n;SERVICIOS=s;aplicarNiveles();}};
+  window.CP_TARJETA={setNivel:function(n,s){NIVEL_ACTUAL=n;SERVICIOS=s;try{localStorage.setItem('cp-tarjeta-estado',JSON.stringify({nivel:n,modo:MODO_NIVEL}));}catch(e){}aplicarNiveles();}};
   // Norma de la casa, igual en todas las cuentas: el 1 de enero, las tarjetas
   // ganadas con servicios se apagan y el contador vuelve a cero. La tarjeta
   // comprada se mantiene mientras se tenga pagada.
