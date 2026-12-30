@@ -821,6 +821,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <div class="cuenta-layout">
 <aside class="lateral" aria-label="Menú de mi cuenta">
 <nav aria-label="Secciones de mi cuenta">
+<button type="button" class="lateral-btn" data-lateral="tarjetas" aria-pressed="false">Mis tarjetas <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="mensajes" aria-pressed="false">Mensajes <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="anuncios" aria-pressed="false">Mis anuncios <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="espacio" aria-pressed="false">Espacio compartido <span class="flecha" aria-hidden="true">›</span></button>
@@ -936,8 +937,8 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 
 
 
-<section class="tarjetas" aria-label="Mi Tarjeta Canal Puente">
-<h2 class="tarjetas-titulo" data-i18n="tarjeta">Mi Tarjeta Canal Puente</h2>
+<section class="tarjetas" id="bloque-tarjetas" aria-label="Mis tarjetas Canal Puente" hidden>
+<h2 class="tarjetas-titulo" data-i18n="tarjeta">Mis Tarjetas Canal Puente</h2>
 <p class="tarjetas-norma">Cada servicio que contratas dentro de Canal Puente te da <strong>100 puntos</strong>. Las tarjetas se ganan con los servicios de un año: el 1 de enero el contador vuelve a cero y la tarjeta ganada se apaga. Solo puede haber una tarjeta activa. Los servicios se suman entre sectores: cuentan igual los de Odontología, los de Derecho y los de Medicina privada. La tarjeta por suscripción se mantiene mientras pagues tu mensualidad.</p>
 <div class="tarjetas-fila">
 <div class="tarjeta-bloque">
@@ -1099,6 +1100,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 </div>
 <div id="pub-pasos"></div>
 <div class="pub-camara oculto" id="pub-camara"><video id="pub-escaner-video" playsinline muted></video><div class="pub-marco" id="pub-marco"></div></div>
+<input type="file" id="pub-foto-input" accept="image/*" capture="environment" hidden>
 <p class="pub-marco-estado" id="pub-marco-estado"></p>
 <button type="button" class="pub-btn oculto" id="pub-escaner-foto">Hacer esta foto yo</button>
 <p class="pub-ayuda" id="pub-guia-texto"></p>
@@ -2653,19 +2655,63 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     }catch(e){}
   }
   function abrirCamaraInforme(p){
+    // Formato sencillo (corrección de Aina, 2026-12-30): nada de cámara rara
+    // dentro de la página. Se abre la cámara o la galería normal del móvil,
+    // como en cualquier aplicación, y la foto se revisa después, en grande.
     pasoActual=p;
-    document.getElementById('pub-guia-texto').textContent='Guía: '+p[2]+' Coloca lo que fotografías dentro del marco.';
-    var wrap=document.getElementById('pub-camara'), video=document.getElementById('pub-escaner-video'), btnFoto=document.getElementById('pub-escaner-foto'), marco=document.getElementById('pub-marco');
-    marco.className='pub-marco'+(especialidadActual()==='der'?' rect':'');
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
-    navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:4096},height:{ideal:3072}}}).then(function(s){
-      streamInf=s;video.srcObject=s;wrap.classList.remove('oculto');btnFoto.classList.remove('oculto');video.play();
-      try{var pista=s.getVideoTracks()[0];if(pista&&pista.applyConstraints)pista.applyConstraints({advanced:[{torch:true}]}).catch(function(){});}catch(e){}
-      if(analisisId)clearInterval(analisisId);
-      estableDesde=0;
-      analisisId=setInterval(function(){analizarMarco(video);},300);
-    }).catch(function(){});
+    document.getElementById('pub-guia-texto').textContent='Guía: '+p[2]+' Haz la foto con la cámara de tu móvil o elígela de tu galería.';
+    var inp=document.getElementById('pub-foto-input');
+    if(inp){inp.value='';inp.click();}
   }
+  function fotoElegida(dataUrl){
+    urlPendiente=dataUrl;
+    var avisos=[];
+    try{
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var mini=document.createElement('canvas');mini.width=64;mini.height=64;
+          var mctx=mini.getContext('2d');mctx.drawImage(img,0,0,64,64);
+          var datos=mctx.getImageData(0,0,64,64).data, gris=[], suma=0;
+          for(var i=0;i<datos.length;i+=4){var g=0.299*datos[i]+0.587*datos[i+1]+0.114*datos[i+2];gris.push(g);suma+=g;}
+          var media=suma/gris.length;
+          if(media<55)avisos.push('La foto se ve muy oscura: busca más luz o enciende el flash y repítela.');
+          var mediaLap=0, laps=[];
+          for(var y=1;y<63;y++)for(var x=1;x<63;x++){var idx=y*64+x, lap=gris[idx-64]+gris[idx+64]+gris[idx-1]+gris[idx+1]-4*gris[idx];laps.push(lap);mediaLap+=lap;}
+          mediaLap/=laps.length;
+          var varianza=0;
+          for(var j=0;j<laps.length;j++)varianza+=(laps[j]-mediaLap)*(laps[j]-mediaLap);
+          varianza/=laps.length;
+          if(varianza<25)avisos.push('La foto parece movida o borrosa: apóyate, no te muevas y repítela.');
+        }catch(e){}
+        mostrarRevision(avisos);
+      };
+      img.onerror=function(){mostrarRevision(avisos);};
+      img.src=dataUrl;
+    }catch(e){mostrarRevision(avisos);}
+  }
+  function mostrarRevision(avisos){
+    var avisoEl=document.getElementById('pub-pendiente-aviso');
+    var btnGuardar=document.getElementById('pub-pendiente-guardar');
+    if(avisos.length){
+      avisoEl.className='pub-aviso-malo';
+      avisoEl.textContent='⚠ '+avisos.join(' ')+' Esta foto no pasa el control y no se puede guardar: repítela.';
+      btnGuardar.disabled=true;
+    }else{
+      avisoEl.className='pub-aviso-bueno';
+      avisoEl.textContent='✓ Foto aprobada por el control: buena luz y nítida.';
+      btnGuardar.disabled=false;
+    }
+    document.getElementById('pub-pendiente-img').src=urlPendiente;
+    document.getElementById('pub-pendiente-txt').textContent='¿Se ve bien esto: «'+pasoActual[1]+'»? Si no se ve lo que pide el paso, repite la foto.';
+    document.getElementById('pub-pendiente').classList.remove('oculto');
+  }
+  document.getElementById('pub-foto-input').addEventListener('change',function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    var lector=new FileReader();
+    lector.onload=function(){fotoElegida(lector.result);};
+    lector.readAsDataURL(f);
+  });
   function cerrarCamaraInforme(){
     if(analisisId){clearInterval(analisisId);analisisId=null;}
     var marcoC=document.getElementById('pub-marco');if(marcoC)marcoC.classList.remove('bien');
@@ -2805,6 +2851,8 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
 (function(){
   function marcar(btn){
     document.querySelectorAll('.lateral-btn').forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false');});
+    var bt=document.getElementById('bloque-tarjetas');
+    if(bt&&btn.getAttribute('data-lateral')!=='tarjetas')bt.hidden=true;
   }
   function abrirPanel(id,destino){
     document.querySelectorAll('nav.menu button,[data-ruta-panel]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset&&x.dataset.panel===id?'true':'false');});
@@ -2832,6 +2880,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     if(n)n.scrollIntoView({behavior:'smooth',block:'center'});
   }
   var acciones={
+    tarjetas:function(){var s=document.getElementById('bloque-tarjetas');if(s){s.hidden=false;s.scrollIntoView({behavior:'smooth',block:'start'});}},
     mensajes:function(){if(!clicMenu('bandeja'))abrirPanel('bandeja');},
     anuncios:function(){var s=document.querySelector('.mis-anuncios');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},
     espacio:function(){irAlEspacio(null);},
