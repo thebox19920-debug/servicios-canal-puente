@@ -841,7 +841,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <section class="perfil-abierto" aria-label="Mi foto y mis datos">
 <p class="cuenta-tipo-marca">CANAL PUENTE</p>
 <p class="cuenta-tipo" data-i18n="cuenta">Cuenta Cliente</p>
-<div class="idioma-fila"><div class="idioma-wrap"><button type="button" class="idioma-boton" id="idioma-boton" aria-expanded="false">🌐 <span id="idioma-boton-txt">Castellano</span> ▾</button><div class="idioma-panel oculto" id="idioma-panel"></div></div><p class="idioma-nota" id="idioma-nota" role="status"></p></div>
+<div class="idioma-fila"><label class="idioma-wrap"><span aria-hidden="true">🌐</span> <select id="idioma-select" class="idioma-select" aria-label="Idioma"></select></label><p class="idioma-nota" id="idioma-nota" role="status"></p></div>
 <button type="button" class="actualizar-pagina" onclick="location.replace(location.pathname+'?v='+Date.now())">⟳ <span data-i18n="actualizar">Actualizar</span></button>
 <a class="actualizar-pagina" href="/" style="text-decoration:none;margin-left:10px">⌂ <span data-i18n="inicio">Inicio</span></a>
 <button type="button" class="foto-boton" id="foto-boton" aria-expanded="false" aria-controls="mis-datos" aria-label="Abrir o cerrar mis datos"><img class="perfil-abierto-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de María García López" width="190" height="190"></button>
@@ -918,6 +918,7 @@ body .idioma-op{border-bottom:1px solid #f0ead6;border-radius:10px;padding:12px 
 body .idioma-op:hover,body .idioma-op:focus-visible{background:#eef4ef}
 body .perfil-abierto :is(.foto-cambiar,.actualizar-pagina,.idioma-boton){background:#ffffff!important;border:1.5px solid #c9a227!important;color:#0d2f2c!important;border-radius:999px!important;padding:10px 20px!important;font-weight:600;box-shadow:0 2px 8px rgba(7,51,47,.07);min-height:48px}
 body .perfil-abierto :is(.foto-cambiar,.actualizar-pagina,.idioma-boton):hover{background:#073c3e!important;color:#fff9e9!important;border-color:#073c3e!important}
+body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background:#ffffff;border:1.5px solid #c9a227;border-radius:999px;padding:10px 18px;min-height:48px;cursor:pointer;box-shadow:0 2px 8px rgba(7,51,47,.07)}
 .perfil-abierto .perfil-abierto-verificada,.perfil-abierto .perfil-abierto-estado{background:none!important;border:none!important;border-radius:0!important;padding:0!important;box-shadow:none!important;cursor:default!important;font-weight:600;letter-spacing:0;text-transform:none}
 .perfil-abierto .perfil-abierto-verificada{color:#1e6b4f!important}
 .perfil-abierto .perfil-abierto-verificada::before{content:"✓ "}
@@ -2819,7 +2820,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     ca:{actualizar:'Actualitzar',inicio:'Inici',idioma:'Idioma',cuenta:'Compte de client',foto:'Canviar la meva foto',datos:'Les meves dades',identidad:'Identitat verificada',pendiente:'Pendent',antiguedad:'Antiguitat',puntos:'Punts',nivel:'Nivell de targeta',misanuncios:'Els meus anuncis',servicios:'Serveis contractats',fondo:'Fons del meu compte',cerrar:'Tancar sessió',tarjeta:'La meva Targeta Canal Puente',publicar:'Publicar una sol·licitud de servei'}
   };
   var IDIOMAS=[['es','Castellano'],['ca','Català'],['en','English'],['fr','Français'],['pt','Português'],['ar','العربية'],['de','Deutsch'],['it','Italiano'],['nl','Nederlands'],['ru','Русский'],['zh','中文'],['ja','日本語'],['ko','한국어'],['hi','हिन्दी'],['tr','Türkçe'],['pl','Polski'],['uk','Українська'],['ro','Română'],['el','Ελληνικά'],['sv','Svenska'],['no','Norsk'],['da','Dansk'],['fi','Suomi'],['cs','Čeština'],['hu','Magyar'],['he','עברית'],['fa','فارسی'],['ur','اردو'],['bn','বাংলা'],['vi','Tiếng Việt'],['id','Bahasa Indonesia'],['th','ไทย'],['sw','Kiswahili'],['gl','Galego'],['eu','Euskara'],['bg','Български'],['hr','Hrvatski'],['sr','Српски'],['sk','Slovenčina'],['sl','Slovenščina'],['et','Eesti'],['lv','Latviešu'],['lt','Lietuvių'],['mk','Македонски'],['sq','Shqip'],['ka','ქართული'],['hy','Հայերեն'],['az','Azərbaycan'],['kk','Қазақша'],['uz','O‘zbek'],['ne','नेपाली'],['si','සිංහල'],['my','မြန်မာ'],['km','ខ្មែរ'],['lo','ລາວ'],['am','አማርኛ'],['so','Soomaali'],['ha','Hausa'],['yo','Yorùbá'],['ig','Igbo'],['zu','isiZulu'],['af','Afrikaans'],['ms','Bahasa Melayu'],['tl','Tagalog'],['pa','ਪੰਜਾਬੀ'],['ta','தமிழ்'],['te','తెలుగు'],['mr','मराठी'],['gu','ગુજરાતી'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['ps','پښتو'],['ku','Kurdî'],['mn','Монгол'],['tg','Тоҷикӣ'],['ky','Кыргызча'],['tk','Türkmen'],['is','Íslenska'],['ga','Gaeilge'],['cy','Cymraeg'],['mt','Malti'],['bs','Bosanski'],['yue','粵語']];
-  var boton=document.getElementById('idioma-boton'), botonTxt=document.getElementById('idioma-boton-txt'), panel=document.getElementById('idioma-panel'), nota=document.getElementById('idioma-nota');
+  var sel=document.getElementById('idioma-select'), nota=document.getElementById('idioma-nota');
   function aplicar(lang){
     var d=D[lang]||D.es;
     document.querySelectorAll('[data-i18n]').forEach(function(el){
@@ -2831,24 +2832,12 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     try{localStorage.setItem('cp-idioma-cuenta',lang);}catch(e){}
   }
   IDIOMAS.forEach(function(par){
-    var b=document.createElement('button');b.type='button';b.className='idioma-op';b.textContent=par[1];
-    b.addEventListener('click',function(){
-      aplicar(par[0]);botonTxt.textContent=par[1];panel.classList.add('oculto');boton.setAttribute('aria-expanded','false');
-    });
-    panel.appendChild(b);
-  });
-  var abiertoEnI=0;
-  boton.addEventListener('click',function(){
-    if(!panel.classList.contains('oculto')){
-      if(Date.now()-abiertoEnI>400){panel.classList.add('oculto');boton.setAttribute('aria-expanded','false');}
-    }else{panel.classList.remove('oculto');abiertoEnI=Date.now();boton.setAttribute('aria-expanded','true');}
-  });
-  document.addEventListener('click',function(e){
-    if(!e.target.closest('#idioma-boton,#idioma-panel')){panel.classList.add('oculto');boton.setAttribute('aria-expanded','false');}
+    var o=document.createElement('option');o.value=par[0];o.textContent=par[1];sel.appendChild(o);
   });
   var guardado='es';
   try{guardado=localStorage.getItem('cp-idioma-cuenta')||'es';}catch(e){}
-  IDIOMAS.forEach(function(par){if(par[0]===guardado)botonTxt.textContent=par[1];});
+  sel.value=guardado;
+  sel.addEventListener('change',function(){aplicar(sel.value);});
   aplicar(guardado);
 })();
 </script>
