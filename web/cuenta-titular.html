@@ -908,9 +908,11 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 </div>
 <div class="perfil-fondo">
 <h2 data-i18n="fondo">Fondo de mi cuenta</h2>
-<p>Elige el fondo de tu cuenta, como tu casa: ponla a tu gusto.</p>
-<div class="fondos" role="group" aria-label="Cambiar el fondo de mi cuenta">
-<button type="button" data-fondo="linear-gradient(160deg,#002e2e,#004040)" aria-pressed="true" style="background:linear-gradient(160deg,#002e2e,#004040)">Verde petróleo</button>
+<p>Tu cuenta viene con su fondo neutro. Solo si quieres, cámbialo.</p>
+<button type="button" id="fondo-toggle" aria-expanded="false" style="font:700 17px Arial;padding:10px 18px;border-radius:12px;border:2px solid #ffda8b;background:transparent;color:inherit;cursor:pointer">Cambiar fondo</button>
+<div class="fondos" id="fondos-panel" role="group" aria-label="Cambiar el fondo de mi cuenta" hidden>
+<button type="button" data-fondo="ninguno" aria-pressed="true" style="background:#f5efe2;color:#22343a">Sin fondo</button>
+<button type="button" data-fondo="linear-gradient(160deg,#002e2e,#004040)" aria-pressed="false" style="background:linear-gradient(160deg,#002e2e,#004040)">Verde petróleo</button>
 <button type="button" data-fondo="linear-gradient(160deg,#701d37,#2b0a16)" aria-pressed="false" style="background:linear-gradient(160deg,#701d37,#2b0a16)">Granate</button>
 <button type="button" data-fondo="linear-gradient(160deg,#0a1e3c,#123a6b)" aria-pressed="false" style="background:linear-gradient(160deg,#0a1e3c,#123a6b)">Azul noche</button>
 <button type="button" data-fondo="linear-gradient(160deg,#123524,#1e5c3a)" aria-pressed="false" style="background:linear-gradient(160deg,#123524,#1e5c3a)">Verde bosque</button>
@@ -2110,9 +2112,14 @@ function aplicarFoto(url){
 try{var fotoGuardada=localStorage.getItem('cp-foto-titular');if(fotoGuardada)aplicarFoto(fotoGuardada);}catch(e){}
 
 function aplicarFondo(fondo,boton){
-  document.body.style.setProperty('background',fondo,'important');var m=document.querySelector('main');if(m)m.style.setProperty('background',fondo,'important');document.querySelectorAll('[data-fondo]').forEach(function(x){x.style.setProperty('background',x.dataset.fondo,'important');x.style.setProperty('color','#fff9e9','important')});
+  var m=document.querySelector('main');
+  if(fondo==='ninguno'){document.body.style.removeProperty('background');if(m)m.style.removeProperty('background');}
+  else{document.body.style.setProperty('background',fondo,'important');if(m)m.style.setProperty('background',fondo,'important');}
+  document.querySelectorAll('[data-fondo]').forEach(function(x){if(x.dataset.fondo==='ninguno'){x.style.setProperty('background','#f5efe2','important');x.style.setProperty('color','#22343a','important');}else{x.style.setProperty('background',x.dataset.fondo,'important');x.style.setProperty('color','#fff9e9','important');}});
   document.querySelectorAll('[data-fondo]').forEach(function(b){b.setAttribute('aria-pressed',b===boton?'true':'false');});
 }
+var fondoToggle=document.getElementById('fondo-toggle'),fondosPanel=document.getElementById('fondos-panel');
+if(fondoToggle&&fondosPanel){fondoToggle.addEventListener('click',function(){var abierto=fondosPanel.hidden;fondosPanel.hidden=!abierto;fondoToggle.setAttribute('aria-expanded',abierto?'true':'false');fondoToggle.textContent=abierto?'Cerrar fondos':'Cambiar fondo';});}
 try{
   var fondoGuardado=localStorage.getItem('cp-fondo-titular');
   if(fondoGuardado){var bg=null;document.querySelectorAll('[data-fondo]').forEach(function(b){if(b.dataset.fondo===fondoGuardado)bg=b;});aplicarFondo(fondoGuardado,bg);}
