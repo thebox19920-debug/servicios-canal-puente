@@ -910,7 +910,10 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <style>
 .perfil-fondo .fondo-boton{font:600 16px Arial;padding:8px 16px;border-radius:999px;border:1.5px solid #c9a227;background:transparent;color:inherit;cursor:pointer}
 #fondos-panel[hidden]{display:none!important}
-body .idioma-panel{border:1px solid #c9a227;border-radius:16px;box-shadow:0 14px 34px rgba(7,51,47,.18);padding:6px;min-width:264px;max-height:55vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+body .idioma-panel{border:1px solid #c9a227;border-radius:16px;box-shadow:0 14px 34px rgba(7,51,47,.18);padding:6px;min-width:264px;max-height:min(320px,55vh);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:auto;scrollbar-color:#c9a227 #f3ecd4}
+body .idioma-panel::-webkit-scrollbar{width:12px}
+body .idioma-panel::-webkit-scrollbar-track{background:#f3ecd4;border-radius:8px}
+body .idioma-panel::-webkit-scrollbar-thumb{background:#c9a227;border-radius:8px;border:2px solid #f3ecd4}
 body .idioma-op{border-bottom:1px solid #f0ead6;border-radius:10px;padding:12px 14px}
 body .idioma-op:hover,body .idioma-op:focus-visible{background:#eef4ef}
 body .perfil-abierto :is(.foto-cambiar,.actualizar-pagina,.idioma-boton){background:#ffffff!important;border:1.5px solid #c9a227!important;color:#0d2f2c!important;border-radius:999px!important;padding:10px 20px!important;font-weight:600;box-shadow:0 2px 8px rgba(7,51,47,.07);min-height:48px}
