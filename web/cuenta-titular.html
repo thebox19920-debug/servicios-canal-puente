@@ -693,6 +693,129 @@ nav.menu button[aria-pressed="true"] .num{background:#c9962a;color:#07332f;borde
 .perfil-abierto .fondos{justify-content:flex-start}
 }
 
+</style>
+<style>
+/* Cuenta Cliente · presentación */
+:root{--cp-tinta:#073c3e;--cp-verde:#006b65;--cp-oro:#f6d395;--cp-sombra:0 6px 24px #073c3e0b}
+html body{background:#f4f5ef;color:var(--cp-tinta);font:20px/1.48 "Segoe UI",Arial,sans-serif}
+body *,body *::before,body *::after{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+body :is(button,input,textarea,select,option){font-family:inherit;max-width:100%}
+body :is(button,.btn){white-space:normal;line-height:1.32;border-radius:12px}
+body :focus-visible{outline:3px solid #b77c15;outline-offset:3px}
+body header.barra-cuenta{background:#073c3e;border:0;padding:16px max(2.4vw,(100vw - 1300px)/2);min-height:92px}
+.barra-marca,.barra-logo{max-width:100%}
+header .barra-logo{height:62px;object-fit:contain}
+header .barra-tipo{letter-spacing:.5px;font-weight:600;color:white}
+body header.barra-cuenta button.cerrar-sesion{background:#f6d395;color:#073c3e;border:0;border-radius:12px;min-height:50px;padding:11px 30px;font-weight:600}
+body header.barra-cuenta button.cerrar-sesion:hover{background:#ffe5af}
+body .cuenta-layout{max-width:1360px;padding:24px 2.4% 44px;grid-template-columns:clamp(310px,26vw,350px) minmax(0,1fr);gap:22px 26px}
+.cuenta-layout>main{display:contents}
+.cuenta-layout>main>*{grid-column:2;max-width:100%;margin-block:0}
+.cuenta-layout>main>.perfil-abierto{grid-column:1/-1;grid-row:1}
+.cuenta-layout>.lateral{grid-row:2;grid-column:1;position:static;padding:18px 14px}
+body :is(.lateral,.perfil-abierto,.mis-anuncios,.ruta-principal,.circuito,.secciones-card,.ad,.card,.oferta,.noti,.cita,.normas,.escudo-publi,.tarjetas,.tarjeta-digital,.firma-normas){border:0;border-radius:20px;background:white;color:#073c3e;box-shadow:var(--cp-sombra)}
+.lateral nav .lateral-btn{padding:10px 16px;min-height:52px;font-weight:400;border:none;border-radius:11px;color:#073c3e;background:white}
+.lateral nav .lateral-btn:hover{background:#e0efea}
+.lateral nav .lateral-btn[aria-pressed=true]{background:#073c3e;color:white;font-weight:600}
+.lateral-btn .flecha{color:#476562;font-weight:500}
+.lateral .lateral-pie{border-color:#d5e4de}
+.lateral .lateral-foto{color:#006b65;font-weight:600}
+.cuenta-layout .perfil-abierto{display:grid;align-items:center;text-align:left;gap:12px 20px;padding:24px 28px;grid-template-columns:120px minmax(0,1fr) auto auto;grid-template-areas:"foto nombre nombre idioma" "foto identidad identidad idioma" "marca tipo btnact lnk" "cambiar cambiar pista pista" "estado estado estado estado" "misdatos misdatos misdatos misdatos" "datos datos datos datos" "fondo fondo fondo fondo"}
+.perfil-abierto .foto-boton{grid-area:foto;width:116px;height:116px;margin:0;padding:0;border:0;border-radius:50%;background:#e0efea}
+.perfil-abierto .perfil-abierto-foto{width:116px;height:116px;object-fit:cover;border-radius:50%;border:0;box-shadow:none;margin:0}
+.perfil-abierto .perfil-abierto-nombre{grid-area:nombre;font:400 clamp(32px,3vw,42px)/1.16 Georgia,serif;text-align:left;margin:0;color:#073c3e;letter-spacing:normal}
+.perfil-abierto .perfil-abierto-identidad{grid-area:identidad;margin:0;justify-content:flex-start;flex-wrap:wrap}
+.perfil-abierto .cuenta-tipo-marca{grid-area:marca;font:600 20px/1.15 "Segoe UI",sans-serif;color:#76530e;letter-spacing:0;margin:0}
+.perfil-abierto .cuenta-tipo{grid-area:tipo;font:400 25px Georgia,serif;margin:0}
+.perfil-abierto .idioma-fila{grid-area:idioma;margin:0;flex-wrap:wrap}
+.perfil-abierto button.actualizar-pagina{grid-area:btnact}
+.perfil-abierto a.actualizar-pagina{grid-area:lnk}
+.perfil-abierto .foto-cambiar{grid-area:cambiar}
+.perfil-abierto .foto-estado{grid-area:estado;margin:0}
+.perfil-abierto .foto-pista{grid-area:pista;margin:0;color:#476562}
+.perfil-abierto .mis-datos{grid-area:misdatos}
+.perfil-abierto .perfil-abierto-datos{grid-area:datos;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;background:#f4f8f6;padding:18px;border-radius:16px;margin:0}
+.perfil-abierto .perfil-abierto-datos div{border:none;padding:0}
+.perfil-abierto .perfil-abierto-datos small{color:#476562}
+.perfil-abierto .perfil-fondo{grid-area:fondo;text-align:left;margin:0;padding:12px 0 0;border:0}
+.perfil-abierto .fondos{justify-content:flex-start;flex-wrap:wrap;gap:12px}
+.perfil-abierto .fondos button{height:auto;min-height:54px;width:auto;min-width:0;padding:10px 16px;border-radius:12px}
+body .perfil-abierto :is(.foto-cambiar,.actualizar-pagina,.idioma-boton){margin:0!important;background:#e0efea;color:#005c56;border:0;padding:12px 16px;border-radius:12px;min-height:48px;justify-self:start}
+body .perfil-abierto :is(.foto-cambiar,.actualizar-pagina,.idioma-boton):hover{background:#073c3e;color:white}
+body main :is(h2,h3){font-family:Georgia,serif;font-weight:400;line-height:1.25}
+body main :is(.btn,.publicar-btn,.pub-btn,.publicar-enviar):not(:disabled):not(.granate){background:#006b65;color:white;border:1px solid #006b65;border-radius:12px}
+body main :is(.btn,.publicar-btn,.pub-btn):not(:disabled):hover{background:#073c3e}
+body main :is(.row,.acciones,.botones,.anuncios-tabs){flex-wrap:wrap}
+body main :is(img,video,canvas,iframe){max-width:100%}
+body main :is(.mis-anuncios,.tarjetas,.ruta-principal,.circuito,.secciones-card){padding:clamp(16px,2vw,28px)}
+body main .panel{border-radius:20px;box-shadow:var(--cp-sombra);background:white;color:#073c3e}
+@media(max-width:980px){
+body .cuenta-layout{grid-template-columns:minmax(0,1fr);padding:16px 12px 32px;gap:16px}
+.cuenta-layout>main>*{grid-column:1}
+.lateral nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
+.cuenta-layout .perfil-abierto{grid-template-columns:116px minmax(0,1fr);grid-template-areas:"foto nombre" "foto identidad" "marca tipo" "idioma idioma" "btnact lnk" "cambiar pista" "estado estado" "misdatos misdatos" "datos datos" "fondo fondo";padding:18px}
+}
+@media(max-width:680px){
+body header.barra-cuenta{padding:16px;justify-content:center;gap:14px}
+.barra-derecha{justify-content:center;gap:10px}
+.cuenta-layout .perfil-abierto{grid-template-columns:minmax(0,1fr);grid-template-areas:"foto" "nombre" "identidad" "marca" "tipo" "idioma" "btnact" "lnk" "cambiar" "pista" "estado" "misdatos" "datos" "fondo";text-align:center;justify-items:center;padding:16px}
+.perfil-abierto .perfil-abierto-nombre{text-align:center}
+.perfil-abierto .perfil-abierto-identidad,.perfil-abierto .fondos{justify-content:center}
+body .perfil-abierto :is(.foto-cambiar,.actualizar-pagina,.idioma-boton){justify-self:stretch;text-align:center}
+body main :is(.grid,.mis-anuncios-grid,.ruta-pasos,.niveles,.pasos-mini,.escala,.fases,.pub-fila,.dato-fila,.tarjetas-grid){grid-template-columns:minmax(0,1fr);flex-wrap:wrap}
+body main :is(.panel,.card,.ad,.oferta,.noti,.normas,.cita,.caja){padding:14px;max-width:100%}
+body main :is(.precio,.meta,.estado,.importe,.dato-info,.btn){white-space:normal}
+}
+html body :is(small,button,input,textarea,select,option,label,time,summary,.lateral-btn,.actualizar-pagina,.idioma-boton,.foto-cambiar,.barra-tipo,.cerrar-sesion,.fondos button,.flecha),body input::placeholder,body textarea::placeholder,body input::file-selector-button{font-size:20px!important}
+body>:is(label,.pub-fila,.pub-rango,.pub-error,.dato-estado,.anuncios-tabs,.mis-anuncios-grid,.ruta-principal,.circuito,.secciones-card,.panel,.publicar-enviar){
+  width:min(95.2%,1295px);max-width:calc(100% - 24px);margin-inline:auto;box-sizing:border-box
+}
+body>:is(label,.pub-fila,.pub-rango:not(:empty)){background:#fff;color:#073c3e;padding:16px;border-radius:16px;margin-block:8px}
+body>.publicar-enviar{margin-inline:max(2.4%,(100% - 1295px)/2);width:auto;background:#006b65;color:white;padding:14px 22px}
+body>:is(.ruta-principal,.circuito,.secciones-card,.panel){padding:clamp(16px,2.4vw,32px);margin-block:22px;border:0;border-radius:20px;box-shadow:var(--cp-sombra);background:white;color:#073c3e}
+body .panel .btn:not(.granate):not(:disabled){background:#006b65;color:white;border:1px solid #006b65}
+body .panel .btn:not(.granate):not(:disabled):hover{background:#073c3e}
+body .panel :is(.row,.acciones,.botones){flex-wrap:wrap}
+body .panel img{max-width:100%}
+body footer{background:#073c3e;color:white}
+body footer a{color:#f6d395}
+body .cuenta-layout .lateral{position:sticky;top:14px}
+@media(max-height:730px),(max-width:980px){body .cuenta-layout .lateral{position:static}}
+@media(min-width:1150px){body .tarjetas-fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}}
+@media(max-width:680px){
+body .perfil-abierto .perfil-abierto-datos{width:100%;padding:12px;gap:6px}
+body .perfil-abierto .perfil-abierto-datos div{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;gap:6px}
+body .perfil-abierto .perfil-abierto-datos small{text-transform:none;letter-spacing:0}
+body .perfil-abierto .perfil-abierto-datos strong{margin:0;font-size:23px}
+body .perfil-abierto .perfil-fondo{max-width:100%}
+body .perfil-abierto .fondos button{flex:1 1 124px;padding:8px 4px;line-height:1.25}
+body :is(.grid,.mis-anuncios-grid,.ruta-pasos,.niveles,.pasos-mini,.escala,.fases,.pub-fila,.dato-fila){grid-template-columns:minmax(0,1fr);flex-wrap:wrap}
+body .panel :is(.card,.ad,.oferta,.noti,.normas,.cita,.caja){padding:14px;max-width:100%}
+body .panel :is(.precio,.meta,.estado,.importe,.dato-info,.btn){white-space:normal}
+}
+body :is(p,span,div,li,td,th,a,em,strong,b,i,legend,figcaption,footer,article,section,nav,form,details):not([class]):not(h1 *,h2 *,h3 *,h4 *){font-size:max(20px,1em)}
+@media(min-width:981px){
+html body{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,26vw,350px) 26px minmax(0,min(95.2% - clamp(310px,26vw,350px) - 26px,919px)) minmax(0,1fr);align-items:start}
+body>header.barra-cuenta{grid-area:1/1/2/-1}
+body>.cuenta-layout{display:contents}
+body .cuenta-layout>main>.perfil-abierto{grid-area:2/2/3/5;margin:24px 0 22px;grid-template-columns:165px minmax(0,1fr) auto auto}
+body .cuenta-layout>.lateral{grid-area:3/2/4/3}
+body .cuenta-layout>main>:not(.perfil-abierto),body>:is(label,.pub-fila,.pub-rango,.pub-error,.publicar-enviar,.dato-estado,.anuncios-tabs,.mis-anuncios-grid,.ruta-principal,.circuito,.secciones-card,.panel){grid-column:4;margin-inline:0;width:100%;max-width:100%}
+body .cuenta-layout>main>:not(.perfil-abierto){margin-bottom:20px}
+body>.panel.activo:not(#anuncios){grid-row:3;margin-top:0}
+body>footer{grid-column:1/-1}
+body>#bandeja.panel{padding:0;background:transparent;box-shadow:none}
+body>#bandeja.panel>:is(h2,p){background:#fff;padding:18px 22px;margin:0;border:none}
+body>#bandeja.panel>h2{border-radius:18px 18px 0 0}
+body>#bandeja.panel>p{border-radius:0 0 18px 18px}
+body #bandeja .oferta{padding:24px;margin-block:18px;border:0;border-radius:20px;box-shadow:var(--cp-sombra)}
+}
+body .tarjeta-nivel-nombre{white-space:normal;line-height:1.2}
+body .perfil-abierto .perfil-abierto-datos strong{font-size:25px}
+body #bandeja>.compatible{background:white;border:0;border-radius:20px;box-shadow:var(--cp-sombra);margin:18px 0;padding:clamp(14px,2vw,26px)}
+body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:none;padding:14px;border-radius:12px}
+@media(max-width:400px){body .tarjeta-nivel{padding-inline:10px}body .tarjeta-nivel *{white-space:normal;max-width:100%}}
+
 </style></head><body>
 <header class="barra-cuenta"><a class="barra-marca" href="/index.html" aria-label="Canal Puente: ir al inicio"><img class="barra-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"></a><div class="barra-derecha"><span class="barra-tipo" data-i18n="cuenta">Cuenta Cliente</span><button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'"><span data-i18n="cerrar">Cerrar sesión</span></button></div></header>
 <div class="cuenta-layout">
