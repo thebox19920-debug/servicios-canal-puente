@@ -1,6 +1,5 @@
 /* Canal Puente · recordatorios de citas (formato sencillo de Aina, 2026-12-30):
-   solo lo necesario. Fuera «Tu cuenta en cualquier móvil», fuera la tienda de
-   proveedores en la cuenta del Cliente y fuera notas internas de borrador. */
+   solo lo necesario, sin bloques ajenos al cliente ni notas internas. */
 (function(){
 'use strict';
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
