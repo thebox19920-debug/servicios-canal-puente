@@ -1079,7 +1079,7 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
   });
   var NIVELES=['bronce','plata','oro','diamante'], NOMBRES={bronce:'Bronce',plata:'Plata',oro:'Oro',diamante:'Diamante'}, UMBRALES={bronce:10,plata:20,oro:30,diamante:31}, PRECIOS={bronce:4,plata:7,oro:12,diamante:20};
   var MODO_NIVEL='servicios';
-  var NIVEL_ACTUAL='plata', SERVICIOS=6;
+  var NIVEL_ACTUAL=null, SERVICIOS=6;
   function aplicarNiveles(){
     var ia=NIVELES.indexOf(NIVEL_ACTUAL);
     document.querySelectorAll('.tarjeta-nivel').forEach(function(t){
