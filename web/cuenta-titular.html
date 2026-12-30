@@ -1003,6 +1003,34 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background:#fff
 <div class="tarjeta-normas" id="normas-panel-cuerpo"></div>
 <button type="button" class="tarjeta-cerrar" id="normas-panel-cerrar">Cerrar</button>
 </div>
+
+<div class="tarjeta-digital-zona">
+<h3>Tu tarjeta digital</h3>
+<p>Como una tarjeta sanitaria, pero privada y tuya: vive en tu móvil, sin plástico. Cuidamos el medio ambiente.</p>
+<div class="tarjeta-digital"><div class="tarjeta-flex"><div>
+<p class="marca">CANAL PUENTE · TARJETA DIGITAL</p>
+<p class="nivel">🥈 Nivel Plata</p>
+<p style="font-size:20px">María García López · Antigüedad: <strong>8 meses</strong> · Servicios dentro: <strong>6</strong> · Puntos: <strong>1.240</strong></p>
+<p style="font-size:20px">🛡️ Sin escudo, tu devolución de hoy: <strong style="color:#ffda8b">50 %</strong> · Con escudo: <strong style="color:#ffda8b">100 %</strong></p>
+<p>Tu código de acceso: <strong id="codigo-visita-actual" style="font-size:34px;letter-spacing:3px">· · · · · ·</strong><br><span id="codigo-caduca">Todavía no has creado ningún código. Créalo solo cuando lo necesites.</span></p>
+</div><div><div class="qr-real" id="qr-real" role="img" aria-label="Código QR de tu Tarjeta Canal Puente: el especialista lo escanea en la visita para abrir tu historia solo contigo presente"></div><p class="qr-pie">El especialista lo escanea en la visita</p></div></div>
+<p>Progreso a Oro: 1.240 de 2.000 puntos</p><div class="progreso"><i style="width:62%"></i></div></div>
+<button class="btn granate" id="btn-codigo-visita">Crear código</button>
+<button class="btn" id="btn-tarjeta-fisica">Solicitar tarjeta física</button>
+<button class="btn" id="btn-bloquear-tarjeta">Bloquear tarjeta por pérdida</button>
+<div id="fisica-form" class="oculto">
+<label>Dirección donde te la enviamos<input type="text" id="fisica-direccion" autocomplete="street-address"></label>
+<p>La tarjeta física con chip cuesta 5 €. Se paga al pedirla.</p>
+<button class="btn granate" id="btn-fisica-pedir">Pedir mi tarjeta física · 5 €</button>
+</div>
+<p class="estado" id="estado-tarjeta"></p>
+<div class="escala">
+<h3>Lo que tu antigüedad te devuelve</h3>
+<p style="font-size:20px">Sin suscripción al escudo, si hay un problema verificado: <strong>50 %</strong> en tu primera etapa dentro, <strong>70 %</strong> con más de 10 servicios y <strong>90 %</strong> a partir de 20 servicios, subiendo así con tu categoría. Con el escudo suscrito: <strong>100 %</strong>.</p>
+<p class="hoy">📍 Hoy, con 6 servicios dentro y sin escudo, estás en el <strong>50 %</strong>: de los 1.050 € en custodia te devolveríamos <strong>525 €</strong>. Al pasar de 10 servicios subirías al 70 % y, a partir de 20, al 90 %.</p>
+</div>
+<p class="aviso-chat">⚠️ Si te vas fuera de Canal Puente, pierdes tu antigüedad, tus puntos y tu nivel. Dentro, cada visita suma.</p>
+</div>
 <script>
 (function(){
   var INFO={Bronce:{s:10,p:4},Plata:{s:20,p:7},Oro:{s:30,p:12},Diamante:{s:31,p:20}};
@@ -1206,8 +1234,8 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background:#fff
 <button data-panel="dinero" aria-pressed="false"><span class="num">4</span>🛡️ Mi dinero y mi escudo</button>
 <button data-panel="historia" aria-pressed="false"><span class="num">5</span>🗂️ Mi historia</button>
 <button data-panel="avisos" aria-pressed="false"><span class="num">6</span>🔔 Avisos y estrellas</button>
-<button data-panel="tarjeta" aria-pressed="false"><span class="num">7</span>💳 Mi Tarjeta Canal Puente</button>
-<button data-panel="trasvisita" aria-pressed="false"><span class="num">8</span>🛡️ Después de tu visita</button>
+
+<button data-panel="trasvisita" aria-pressed="false"><span class="num">7</span>🛡️ Después de tu visita</button>
 <button data-panel="normas" aria-pressed="false"><span class="num">9</span>🏠 Normas de la casa</button>
 </nav>
 <p class="estado-espacio" id="estado-espacio" aria-live="polite">Bloqueado · <strong>Espacio compartido desactivado.</strong> Solo se abre después de pagar en custodia y activar tu match, con el anuncio de ese match activado. Sin pago no hay chat, para que nadie se salte el puente.</p>
@@ -1531,31 +1559,9 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background:#fff
 <p class="estado" id="estado-estrellas"></p>
 <p>Estrellas y comentarios de ejemplo: la reputación se gana, no se vende.</p></section>
 
-<section class="panel" id="tarjeta"><h2><span class="seccion-num">7</span>Mi Tarjeta Canal Puente</h2>
-<p>Tu tarjeta digital, como una tarjeta sanitaria pero privada y tuya: vive en tu móvil, sin gastar en plástico. Si quieres la física con chip, se pide aparte y, si se pierde, se bloquea y se duplica con código nuevo.</p>
-<div class="tarjeta-digital"><div class="tarjeta-flex"><div>
-<p class="marca">CANAL PUENTE · TARJETA DIGITAL</p>
-<p class="nivel">🥈 Nivel Plata</p>
-<p style="font-size:20px">María García López · Antigüedad: <strong>8 meses</strong> · Servicios dentro: <strong>6</strong> · Puntos: <strong>1.240</strong></p>
-<p style="font-size:20px">🛡️ Sin escudo, tu devolución de hoy: <strong style="color:#ffda8b">50 %</strong> · Con escudo: <strong style="color:#ffda8b">100 %</strong></p>
-<p>Tu código de visita de ahora: <strong id="codigo-visita-actual" style="font-size:34px;color:#ffda8b;letter-spacing:3px">······</strong><br><span id="codigo-caduca">Cambia cada 60 segundos y caduca: una foto vieja no abre nada.</span></p>
-</div><div><div class="qr-real" id="qr-real" role="img" aria-label="Código QR de ejemplo de tu Tarjeta Canal Puente: el especialista lo escanea en la visita para abrir tu historia solo contigo presente"></div><p class="qr-pie">QR de ejemplo de tu tarjeta<br>El especialista lo escanea en la visita</p></div></div>
-<p>Progreso a Oro: 1.240 de 2.000 puntos</p><div class="progreso"><i style="width:62%"></i></div></div>
-<div class="niveles">
-<div class="nivel-card"><h3>🥉 Bronce</h3><p>Al entrar: escudo orientativo 7 €/mes (sin cobro todavía), garantía estándar y tu historia protegida dentro.</p></div>
-<div class="nivel-card actual"><h3>🥈 Plata · tú estás aquí</h3><p>Escudo orientativo: <strong>7 €/mes</strong> (sin cobro todavía), prioridad al mostrarte especialistas compatibles y garantía más larga.</p></div>
-<div class="nivel-card"><h3>🥇 Oro</h3><p>Escudo orientativo <strong>4 €/mes</strong> (sin cobro todavía), máxima prioridad, garantía más larga y ventajas en cada sector.</p></div>
-</div>
-<div class="escala">
-<h3>Lo que tu antigüedad te devuelve</h3>
-<p style="font-size:20px">Sin suscripción al escudo, si hay un problema verificado: <strong>50 %</strong> en tu primera etapa dentro, <strong>70 %</strong> con más de 10 servicios y <strong>90 %</strong> a partir de 20 servicios, subiendo así con tu categoría. Con el escudo suscrito: <strong>100 %</strong>.</p>
-<p class="hoy">📍 Hoy, con 6 servicios dentro y sin escudo, estás en el <strong>50 %</strong>: de los 1.050 € en custodia te devolveríamos <strong>525 €</strong>. Al pasar de 10 servicios subirías al 70 % y, a partir de 20, al 90 %.</p>
-</div>
-<p class="aviso-chat">⚠️ Si te vas fuera de Canal Puente, pierdes tu antigüedad, tus puntos y tu nivel. Dentro, cada visita suma.</p>
-<button class="btn granate" id="btn-codigo-visita">Mostrar mi código de visita</button>
-<p class="estado" id="estado-tarjeta"></p></section>
 
-<section class="panel" id="trasvisita"><h2><span class="seccion-num">8</span>Después de tu visita</h2>
+
+<section class="panel" id="trasvisita"><h2><span class="seccion-num">7</span>Después de tu visita</h2>
 <p style="font-size:20px">Al salir de cada visita verás este aviso dentro de tu cuenta. Los avisos al móvil aún no están conectados. Tú estás en la clínica y tú nos cuentas: así la venta nueva nace dentro del puente, protegida.</p>
 <div class="movil"><p style="text-align:center;color:#b4d2ce;margin:0 0 12px">📱 Tu móvil · al salir de la visita</p>
 <div class="noti"><strong>Canal Puente · ahora</strong><br>🛡️ <strong>¿Te han ofrecido más tratamiento?</strong><br>Publícalo dentro en un toque: tú marcas tu precio, tu disponibilidad y tus normas, y los especialistas ofertan dentro, con tu dinero en custodia.</div></div>
@@ -2047,22 +2053,47 @@ document.getElementById('btn-cambiar-cita').addEventListener('click',function(){
   t.focus();t.scrollIntoView({behavior:'smooth',block:'center'});
   decir('estado-cita','Mensaje preparado en el chat: revísalo y pulsa Enviar. La nueva cita la confirma tu especialista.');
 });
-// Tarjeta: QR de ejemplo escaneable y código de visita que rota cada 60 segundos
+// Tarjeta: QR escaneable y código que la titular CREA al instante con su
+// botón (orden de Aina, 2026-12-30): sin código a la vista hasta que lo crea;
+// caduca a los 60 segundos y desaparece.
 function pintarTarjeta(){
   var qr=qrcode(0,'M');
   qr.addData(CPTarjeta.contenidoQR());
   qr.make();
   document.getElementById('qr-real').innerHTML=qr.createSvgTag(6,12);
-  document.getElementById('codigo-visita-actual').textContent=CPTarjeta.codigoActual();
 }
+var codigoMostrado='';
+function pares(c){return c.replace(/(\d{2})(\d{2})(\d{2})/,'$1 $2 $3');}
 function relojTarjeta(){
   var s=CPTarjeta.segundosRestantes();
-  document.getElementById('codigo-caduca').textContent='Caduca en '+s+' segundos y cambia solo. Una foto vieja no abre nada.';
   if(s===CPTarjeta.ventanaSegundos)pintarTarjeta();
+  if(!codigoMostrado)return;
+  if(CPTarjeta.codigoActual()!==codigoMostrado){
+    codigoMostrado='';
+    document.getElementById('codigo-visita-actual').textContent='· · · · · ·';
+    document.getElementById('codigo-caduca').textContent='El código ha caducado. Crea otro cuando lo necesites.';
+  }else{
+    document.getElementById('codigo-caduca').textContent='Caduca en '+s+' segundos. Una foto vieja no abre nada.';
+  }
 }
 pintarTarjeta();relojTarjeta();setInterval(relojTarjeta,1000);
 document.getElementById('btn-codigo-visita').addEventListener('click',function(){
-  decir('estado-tarjeta','Tu código de visita de ahora es '+CPTarjeta.codigoActual()+'. Enséñalo en la visita o deja que escaneen tu QR: solo así, contigo presente, se abre tu historia. Caduca en '+CPTarjeta.segundosRestantes()+' segundos.');
+  codigoMostrado=CPTarjeta.codigoActual();
+  document.getElementById('codigo-visita-actual').textContent=pares(codigoMostrado);
+  document.getElementById('codigo-caduca').textContent='Caduca en '+CPTarjeta.segundosRestantes()+' segundos. Una foto vieja no abre nada.';
+  decir('estado-tarjeta','Código creado: '+pares(codigoMostrado)+'. Dáselo a tu especialista solo con tu permiso: en la visita, o desde tu casa si quieres dejarle entrar en tu historia. Caduca en '+CPTarjeta.segundosRestantes()+' segundos.');
+});
+document.getElementById('btn-tarjeta-fisica').addEventListener('click',function(){
+  document.getElementById('fisica-form').classList.toggle('oculto');
+});
+document.getElementById('btn-fisica-pedir').addEventListener('click',function(){
+  var d=document.getElementById('fisica-direccion').value.trim();
+  if(!d){decir('estado-tarjeta','Escribe la dirección donde quieres recibir tu tarjeta física.');return;}
+  decir('estado-tarjeta','EJEMPLO: tarjeta física pedida para «'+d+'». En la cuenta real se pagaría ahora: 5 €.');
+  document.getElementById('fisica-form').classList.add('oculto');
+});
+document.getElementById('btn-bloquear-tarjeta').addEventListener('click',function(){
+  decir('estado-tarjeta','EJEMPLO: tu tarjeta quedaría bloqueada al momento, como en el banco, y se crearía otra con un código nuevo. Tu dinero y tu historia no se pierden.');
 });
 document.getElementById('btn-abrir-historia').addEventListener('click',function(){
   var c=document.getElementById('codigo-historia').value.trim();
