@@ -2150,7 +2150,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   b.addEventListener('click',function(){
     aplicarFondo(b.dataset.fondo,b);
     try{localStorage.setItem('cp-fondo-titular',b.dataset.fondo);}catch(e){}
-    decir('estado-fondo','✅ Fondo cambiado: '+b.textContent+'. Tu cuenta, a tu gusto.');
+    document.getElementById('estado-fondo').textContent='';
     if(fondosPanel2){fondosPanel2.hidden=true;if(fondoToggle2)fondoToggle2.setAttribute('aria-expanded','false');}
   });
 });
