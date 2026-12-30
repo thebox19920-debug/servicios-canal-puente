@@ -841,7 +841,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <section class="perfil-abierto" aria-label="Mi foto y mis datos">
 <p class="cuenta-tipo-marca">CANAL PUENTE</p>
 <p class="cuenta-tipo" data-i18n="cuenta">Cuenta Cliente</p>
-<div class="idioma-fila"><label class="idioma-wrap"><span aria-hidden="true">🌐</span> <select id="idioma-select" class="idioma-select" aria-label="Idioma"></select></label><p class="idioma-nota" id="idioma-nota" role="status"></p></div>
+<div class="idioma-fila"><label class="idioma-wrap"><select id="idioma-select" class="idioma-select" aria-label="Idioma"></select></label><p class="idioma-nota" id="idioma-nota" role="status"></p></div>
 <button type="button" class="actualizar-pagina" onclick="location.replace(location.pathname+'?v='+Date.now())">⟳ <span data-i18n="actualizar">Actualizar</span></button>
 <a class="actualizar-pagina" href="/" style="text-decoration:none;margin-left:10px">⌂ <span data-i18n="inicio">Inicio</span></a>
 <button type="button" class="foto-boton" id="foto-boton" aria-expanded="false" aria-controls="mis-datos" aria-label="Abrir o cerrar mis datos"><img class="perfil-abierto-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de María García López" width="190" height="190"></button>
@@ -918,7 +918,7 @@ body .idioma-op{border-bottom:1px solid #f0ead6;border-radius:10px;padding:12px 
 body .idioma-op:hover,body .idioma-op:focus-visible{background:#eef4ef}
 body .perfil-abierto :is(.foto-cambiar,.actualizar-pagina,.idioma-boton){background:#ffffff!important;border:1.5px solid #c9a227!important;color:#0d2f2c!important;border-radius:999px!important;padding:10px 20px!important;font-weight:600;box-shadow:0 2px 8px rgba(7,51,47,.07);min-height:48px}
 body .perfil-abierto :is(.foto-cambiar,.actualizar-pagina,.idioma-boton):hover{background:#073c3e!important;color:#fff9e9!important;border-color:#073c3e!important}
-body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background:#ffffff;border:1.5px solid #c9a227;border-radius:999px;padding:10px 18px;min-height:48px;cursor:pointer;box-shadow:0 2px 8px rgba(7,51,47,.07)}
+body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-color:#ffffff;border:1.5px solid #c9a227;border-radius:999px;padding:10px 44px 10px 20px;min-height:48px;cursor:pointer;box-shadow:0 2px 8px rgba(7,51,47,.07);appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23c9a227' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
 .perfil-abierto .perfil-abierto-verificada,.perfil-abierto .perfil-abierto-estado{background:none!important;border:none!important;border-radius:0!important;padding:0!important;box-shadow:none!important;cursor:default!important;font-weight:600;letter-spacing:0;text-transform:none}
 .perfil-abierto .perfil-abierto-verificada{color:#1e6b4f!important}
 .perfil-abierto .perfil-abierto-verificada::before{content:"✓ "}
