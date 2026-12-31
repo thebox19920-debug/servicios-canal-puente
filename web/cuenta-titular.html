@@ -1035,14 +1035,7 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 </div>
 <p class="tarjetas-toca">Toca tu tarjeta para entrar dentro y ver tu código.</p>
 <div class="tarjeta-interior oculto" id="tarjeta-interior">
-<h3 id="tarjeta-interior-titulo">Interior de tu tarjeta Plata</h3>
-<img class="tarjeta-qr" src="/assets/cuentas/qr-tarjeta.png" alt="Código QR de tu Tarjeta Canal Puente">
-<p>Este código es único en el mundo: es solo tuyo, y es el mismo en todas tus tarjetas: no cambia nunca, aunque subas de nivel. Tu historia solo se abre cuando estás en la clínica, el especialista pasa tu tarjeta por el lector de su cuenta y tú le das permiso en ese momento.</p>
-<p class="tarjeta-saldo" id="tarjeta-saldo"></p>
-<button type="button" class="tarjeta-cerrar" id="tarjeta-permiso">Dar permiso a mi especialista para ver mi historia ahora</button>
-<p class="tarjeta-permiso-estado" id="tarjeta-permiso-estado"></p>
-<button type="button" class="tarjeta-cerrar" id="tarjeta-cerrar">Cerrar</button>
-</div>
+<h3 id="tarjeta-interior-titulo">Interior de tu tarjeta</h3>
 <div class="tarjeta-digital-zona">
 <h3>Tu tarjeta digital</h3>
 <p>Como una tarjeta sanitaria, pero privada y tuya: vive en tu móvil, sin plástico. Cuidamos el medio ambiente.</p>
@@ -1065,6 +1058,16 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <p class="estado" id="estado-tarjeta"></p>
 
 </div>
+<div class="custodia-servicios">
+<h4>Tu dinero en custodia, por servicio</h4>
+<p>Implante completo · <strong>1.050 €</strong> en custodia · Se libera al terminar el tratamiento completo y pasar mínimo 1 mes de prueba.</p>
+<p class="tarjeta-saldo" id="tarjeta-saldo"></p>
+</div>
+<button type="button" class="tarjeta-cerrar" id="tarjeta-permiso">Dar permiso a mi especialista para ver mi historia ahora</button>
+<p class="tarjeta-permiso-estado" id="tarjeta-permiso-estado"></p>
+<button type="button" class="tarjeta-cerrar" id="tarjeta-cerrar">Cerrar</button>
+</div>
+
 <script>
 (function(){
   var panel=document.getElementById('tarjeta-normas-panel');
@@ -1080,7 +1083,7 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
       if(t.classList.contains('bloqueada')||t.classList.contains('superada'))return;
       var nivel=t.getAttribute('data-nivel');
       titulo.textContent='Interior de tu tarjeta '+nivel;
-      document.getElementById('tarjeta-saldo').textContent='Dinero guardado en tu tarjeta: '+SALDO_TARJETA+' € en custodia. Se libera el '+FECHA_LIBERACION+'.';
+      document.getElementById('tarjeta-saldo').textContent='Total en custodia: 1.050 €. Cada servicio se libera cuando termina y pasa su garantía.';
       panel.classList.remove('oculto');
       panel.scrollIntoView({behavior:'smooth',block:'nearest'});
     });
@@ -1095,6 +1098,7 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
   });
   var NIVELES=['bronce','plata','oro','diamante'], NOMBRES={bronce:'Bronce',plata:'Plata',oro:'Oro',diamante:'Diamante'}, UMBRALES={bronce:10,plata:20,oro:30,diamante:40}, PRECIOS={bronce:4,plata:7,oro:12,diamante:20};
   var MODO_NIVEL='servicios';
+  var TARJETA_BLOQUEADA=false;
   var NIVEL_ACTUAL=null, SERVICIOS=6;
   function aplicarNiveles(){
     var ia=NIVELES.indexOf(NIVEL_ACTUAL);
@@ -1107,7 +1111,9 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
       var s=document.createElement('span');s.className='tarjeta-candado';
       if(i===ia){
         t.classList.add('activa');t.setAttribute('tabindex','0');t.removeAttribute('aria-disabled');
-        s.textContent='\u2713 ACTIVA';s.classList.add('candado-activa');t.appendChild(s);
+        if(TARJETA_BLOQUEADA){t.classList.add('bloqueada');s.textContent='\uD83D\uDD12 BLOQUEADA';}
+        else{s.textContent='\u2713 ACTIVA';s.classList.add('candado-activa');}
+        t.appendChild(s);
         var bcA=document.createElement('button');bcA.type='button';bcA.className='compra-nivel';bcA.disabled=true;
         bcA.textContent='Comprar '+NOMBRES[n]+' \u00B7 '+PRECIOS[n]+' \u20AC al mes';
         bloque.insertBefore(bcA,t.nextElementSibling);
@@ -1141,9 +1147,10 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
     try{localStorage.setItem('cp-tarjeta-estado',JSON.stringify({nivel:NIVEL_COMPRA,modo:'compra'}));}catch(e){}
     compraEstado.textContent='\u2705 Tu tarjeta '+NOMBRES[NIVEL_COMPRA]+' est\u00E1 ACTIVADA. Pago registrado en tu cuenta: '+PRECIOS[NIVEL_COMPRA]+' \u20AC al mes.';
   });
-  try{var est=JSON.parse(localStorage.getItem('cp-tarjeta-estado')||'null');if(est&&est.nivel){NIVEL_ACTUAL=est.nivel;MODO_NIVEL=est.modo||'compra';}}catch(e){}
+  try{var est=JSON.parse(localStorage.getItem('cp-tarjeta-estado')||'null');if(est&&est.nivel){NIVEL_ACTUAL=est.nivel;MODO_NIVEL=est.modo||'compra';}if(est&&est.bloqueada){TARJETA_BLOQUEADA=true;}}catch(e){}
   aplicarNiveles();
-  window.CP_TARJETA={setNivel:function(n,s){NIVEL_ACTUAL=n;SERVICIOS=s;try{localStorage.setItem('cp-tarjeta-estado',JSON.stringify({nivel:n,modo:MODO_NIVEL}));}catch(e){}aplicarNiveles();}};
+  window.CP_TARJETA={bloquear:function(){TARJETA_BLOQUEADA=true;try{var e=JSON.parse(localStorage.getItem('cp-tarjeta-estado')||'{}');e.bloqueada=true;if(NIVEL_ACTUAL)e.nivel=NIVEL_ACTUAL;localStorage.setItem('cp-tarjeta-estado',JSON.stringify(e));}catch(x){}aplicarNiveles();},
+  setNivel:function(n,s){NIVEL_ACTUAL=n;SERVICIOS=s;try{localStorage.setItem('cp-tarjeta-estado',JSON.stringify({nivel:n,modo:MODO_NIVEL}));}catch(e){}aplicarNiveles();}};
   // Norma de la casa, igual en todas las cuentas: el 1 de enero, las tarjetas
   // ganadas con servicios se apagan y el contador vuelve a cero. La tarjeta
   // comprada se mantiene mientras se tenga pagada.
@@ -2138,7 +2145,8 @@ document.getElementById('btn-fisica-pedir').addEventListener('click',function(){
   document.getElementById('fisica-form').classList.add('oculto');
 });
 document.getElementById('btn-bloquear-tarjeta').addEventListener('click',function(){
-  decir('estado-tarjeta','EJEMPLO: tu tarjeta quedaría bloqueada al momento, como en el banco, y se crearía otra con un código nuevo. Tu dinero y tu historia no se pierden.');
+  if(window.CP_TARJETA&&CP_TARJETA.bloquear)CP_TARJETA.bloquear();
+  decir('estado-tarjeta','\uD83D\uDD12 Tu tarjeta está BLOQUEADA desde este momento: nadie puede usarla. Tu dinero y tu historia están a salvo. Cuando quieras, pide una nueva con «Solicitar tarjeta física».');
 });
 document.getElementById('btn-abrir-historia').addEventListener('click',function(){
   var c=document.getElementById('codigo-historia').value.trim();
