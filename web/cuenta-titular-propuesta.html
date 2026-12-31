@@ -1484,14 +1484,22 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <p>Los especialistas te sugieren match, y Canal Puente te avisa de los perfiles compatibles contigo. Tú aceptas o rechazas.</p>
 <div id="bandeja-solicitudes" aria-live="polite"></div>
 <div class="mensaje-match">
-<div class="pic pic-protegida" aria-hidden="true">🔒</div>
-<div class="datos"><strong>Un especialista en implantes</strong> te sugiere match para tu anuncio «Busco implante dental».<br><span class="confianza">Su identidad se revela solo cuando el match se activa.</span></div>
-<div class="botones"><button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-b" data-especialista="Especialista dental de ejemplo · B" data-importe="1090">Aceptar</button><button class="btn btn-rechazar" type="button">Rechazar</button></div>
+<div class="pic"><img src="/assets/cuentas/foto-especialista-chat.jpg" alt="Foto de la especialista que te sugiere match"></div>
+<div class="datos"><strong>Una especialista en implantes</strong> te sugiere match para tu anuncio «Busco implante dental».</div>
+<div class="botones"><button class="btn btn-ver-oferta" type="button">Ver perfil</button><button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-b" data-especialista="Especialista dental de ejemplo · B" data-importe="1090">Aceptar</button></div>
+<div class="perfil-oferta oculto">
+<p><strong>Especialista dental de ejemplo · B</strong> · Dentista · Implantes · Zona: Vallès Occidental · ★ 4,8 (21 comentarios)</p>
+<p>Su oferta para tu anuncio: <strong>implante completo</strong>, presupuesto cerrado antes de empezar, con garantía por escrito: <strong>1.090 €</strong>, en custodia hasta terminar el servicio completo y su garantía.</p>
+</div>
 </div>
 <div class="mensaje-match">
-<div class="pic pic-protegida" aria-hidden="true">🔒</div>
-<div class="datos"><strong>Canal Puente</strong> te sugiere un perfil compatible contigo: una abogada de contratos, para tu anuncio «Quiero revisar un contrato antes de firmar».<br><span class="confianza">Su identidad se revela solo cuando el match se activa.</span></div>
-<div class="botones"><button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-a" data-especialista="Especialista jurídico de ejemplo · A" data-importe="120">Aceptar</button><button class="btn btn-rechazar" type="button">Rechazar</button></div>
+<div class="pic pic-logo"><img src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"></div>
+<div class="datos"><strong>Canal Puente · Notificación de compatibilidad:</strong> hemos encontrado una oferta compatible con tu anuncio «Quiero revisar un contrato antes de firmar».</div>
+<div class="botones"><button class="btn btn-ver-oferta" type="button">Ver oferta</button><button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-a" data-especialista="Especialista jurídico de ejemplo · A" data-importe="120">Aceptar</button></div>
+<div class="perfil-oferta oculto">
+<p><strong>Especialista jurídico de ejemplo · A</strong> · Abogacía · Contratos · Zona: Barcelonès norte · ★ 4,9 (27 comentarios)</p>
+<p>Su oferta para tu anuncio: <strong>revisión completa de contrato</strong>, en lenguaje claro, antes de firmar nada: <strong>120 €</strong>, precio cerrado, en custodia hasta terminar el servicio completo.</p>
+</div>
 </div>
 <div class="circuito-match oculto" data-circuito="dental" aria-live="polite"></div>
 <div class="circuito-match oculto" data-circuito="juridico" aria-live="polite"></div>
@@ -3024,17 +3032,21 @@ body .perfil-abierto-datos strong{display:block;font-family:Georgia,'Times New R
 /* Mensajes como un correo (orden de Aina, 2026-12-31): propuestas limpias,
    solo Aceptar o Rechazar. */
 .mensaje-match{display:flex;gap:16px;align-items:center;background:#ffffff;border:1px solid #e7e1cd;border-radius:16px;padding:18px 20px;margin:14px 0;flex-wrap:wrap}
-.mensaje-match .pic{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#f3efe0;font-size:24px}
+.mensaje-match .pic{flex:none;width:58px;height:58px;border-radius:50%;overflow:hidden;background:#f3efe0}
+.mensaje-match .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.mensaje-match .pic-logo{background:#07332f;display:grid;place-items:center}
+.mensaje-match .pic-logo img{width:70%;height:70%;object-fit:contain}
+.mensaje-match .perfil-oferta{flex:1 1 100%;border-top:1px solid #e7e1cd;padding-top:12px;font-size:20px}
 .mensaje-match .datos{flex:1 1 260px;font-size:20px}
 .mensaje-match .botones{display:flex;gap:10px;flex-wrap:wrap}
 .mensaje-match.rechazada{opacity:.55}
 </style>
 <script>
-document.querySelectorAll('.btn-rechazar').forEach(function(b){
+document.querySelectorAll('.btn-ver-oferta').forEach(function(b){
   b.addEventListener('click',function(){
     var fila=b.closest('.mensaje-match');if(!fila)return;
-    fila.classList.add('rechazada');
-    fila.querySelector('.botones').innerHTML='<p class="estado" style="margin:0">Propuesta rechazada.</p>';
+    var p=fila.querySelector('.perfil-oferta');if(!p)return;
+    p.classList.toggle('oculto');
   });
 });
 </script>
