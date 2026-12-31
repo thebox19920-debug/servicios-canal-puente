@@ -816,7 +816,64 @@ body #bandeja>.compatible{background:white;border:0;border-radius:20px;box-shado
 body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:none;padding:14px;border-radius:12px}
 @media(max-width:400px){body .tarjeta-nivel{padding-inline:10px}body .tarjeta-nivel *{white-space:normal;max-width:100%}}
 
-</style></head><body>
+</style><style>
+/* PROPUESTA DE DISEÑO ELEGANTE (2026-12-30, para Aina): mismo contenido y
+   mismos botones funcionando; solo cambia el vestido. Internacional, serio,
+   fino: como una clínica privada o un despacho de abogados de nivel. */
+body{background:#faf7ef!important;color:#17322e}
+body main,body .cuenta-layout{background:transparent!important}
+body :is(section.panel,.perfil-abierto,.mis-anuncios,.secciones-card,.tarjetas,.lateral,.card,.ad,.cita,.tarjeta-digital,.tarjeta-interior){border:1px solid #e7e1cd!important;border-radius:16px!important;box-shadow:0 3px 14px rgba(7,51,47,.05)!important;background:#ffffff!important}
+body h2{font-family:Georgia,'Times New Roman',serif!important;font-size:27px!important;font-weight:600!important;color:#0d2f2c!important;letter-spacing:.2px}
+body h3{font-family:Georgia,'Times New Roman',serif!important;font-weight:600!important;color:#0d2f2c!important}
+body .tarjetas-titulo,body .mis-anuncios-titulo{font-size:27px!important}
+body .btn,body .pub-btn,body .tarjeta-cerrar,body .compra-nivel,body .normas-nivel,body .fondo-boton{border-radius:10px!important;border:1px solid #d8d2ba!important;background:#ffffff!important;color:#0d2f2c!important;font-weight:600!important;box-shadow:none!important;min-height:48px!important;padding:10px 18px!important}
+body .btn:hover,body .pub-btn:hover,body .tarjeta-cerrar:hover,body .compra-nivel:hover,body .normas-nivel:hover{background:#f3efe0!important}
+body .btn.granate,body .publicar-btn{background:#07332f!important;color:#fff9e9!important;border:1px solid #07332f!important;border-radius:10px!important;font-weight:600!important;box-shadow:none!important;min-height:50px!important;padding:11px 22px!important}
+body .btn.granate:hover,body .publicar-btn:hover{background:#0d2f2c!important}
+body nav.menu button{background:#ffffff!important;border:1px solid #e7e1cd!important;border-radius:12px!important;padding:13px 16px!important;box-shadow:none!important}
+body nav.menu button[aria-pressed="true"]{background:#f3efe0!important;color:#0d2f2c!important;border-color:#c9a227!important}
+body nav.menu .num{background:transparent!important;border:1px solid #c9a227!important;color:#0d2f2c!important;font-weight:600!important;width:32px!important;height:32px!important}
+body nav.menu button[aria-pressed="true"] .num{background:#07332f!important;color:#fff9e9!important}
+body .lateral{padding:16px 12px!important}
+body .lateral-btn{border-bottom:1px solid #f0ead6!important;border-radius:8px!important;padding:11px 14px!important;min-height:50px!important;font-weight:500!important;background:transparent!important;color:#14302e!important}
+body .lateral-btn:hover{background:#f7f3e6!important}
+body .lateral-btn[aria-pressed="true"]{background:#f3efe0!important;color:#0d2f2c!important;font-weight:600!important;box-shadow:inset 3px 0 0 #c9a227!important}
+body .lateral-btn .flecha{color:#c9a227!important;font-weight:400!important}
+body :is(input,select,textarea){border:1px solid #cfc7a8!important;border-radius:10px!important;background:#ffffff!important;padding:10px 12px!important;box-shadow:none!important}
+body header.barra-cuenta .cerrar-sesion,body .cerrar-sesion{background:#ffffff!important;border:1.5px solid #c9a227!important;color:#0d2f2c!important;font-weight:700!important;border-radius:10px!important;min-height:48px!important;padding:10px 18px!important;box-shadow:0 2px 8px rgba(7,51,47,.10)!important}
+body .perfil-abierto :is(.foto-cambiar,.actualizar-pagina){border-radius:10px!important}
+body .idioma-select{border-radius:10px!important}
+body .progreso{height:8px!important;border-radius:99px!important;background:#eee8d2!important}
+body .progreso i{background:#c9a227!important;border-radius:99px!important}
+body .tarjeta-candado{border:1px solid #d8d2ba!important;background:#f7f3e6!important;color:#0d2f2c!important;border-radius:99px!important;font-weight:600!important}
+body .pub-esp{border:1px solid #d8d2ba!important;background:#ffffff!important;color:#0d2f2c!important;border-radius:10px!important;font-weight:600!important;box-shadow:none!important}
+body .pub-esp[aria-pressed="true"]{background:#07332f!important;color:#fff9e9!important;border-color:#07332f!important}
+</style>
+<style>
+/* PROPUESTA V2 — EL REDISEÑO DEL PLANNING (2026-12-31): estructura de
+   aplicación seria, cabecera fina, una sola familia de botones, un solo menú
+   visible y el dorado solo en detalles. La oficial no se toca. */
+body header.barra-cuenta{background:#07332f!important;border-bottom:3px solid #c9962a!important}
+body .secciones-card{display:none!important}
+body .perfil-abierto{padding:20px 24px!important}
+body .perfil-abierto-foto{border:2px solid #c9a227!important}
+body .perfil-abierto-nombre{font-family:Georgia,'Times New Roman',serif!important;font-size:27px!important;font-weight:600!important;color:#0d2f2c!important}
+body .perfil-abierto-datos{display:flex!important;flex-wrap:wrap!important;gap:8px 30px!important;border-top:1px solid #eee5c8!important;padding-top:12px!important;margin-top:10px!important}
+body .perfil-abierto-datos small{color:#7a7461!important;font-weight:500!important}
+body .perfil-abierto-datos strong{color:#0d2f2c!important;font-weight:600!important}
+body .cuenta-layout button:not(.fondo-op):not(.tarjeta-nivel){border-radius:10px!important;box-shadow:none!important}
+body .cuenta-layout :is(.btn,.pub-btn,.tarjeta-cerrar,.tarjeta-permiso,.compra-nivel,.normas-nivel,.dato-cambiar,.publicar-btn,.pub-esp,.barra-tipo,.seguir-btn,.oferta-btn){border:1px solid #d8d2ba!important;background:#ffffff!important;color:#0d2f2c!important;font-weight:600!important;min-height:48px!important;padding:10px 18px!important}
+body .cuenta-layout :is(.btn.granate,.publicar-btn){background:#07332f!important;color:#fff9e9!important;border-color:#07332f!important}
+body .cuenta-layout :is(.btn,.pub-btn,.tarjeta-cerrar,.compra-nivel,.normas-nivel):hover{background:#f3efe0!important}
+body .cuenta-layout .btn.granate:hover,body .cuenta-layout .publicar-btn:hover{background:#0d2f2c!important}
+body section.panel{padding:26px 28px!important}
+body .cp-tramo{background:#ffffff;border:1px solid #e7e1cd;border-radius:16px;padding:22px 24px;box-shadow:0 3px 14px rgba(7,51,47,.05);margin:20px 0}
+body .cp-tramo h2{font-family:Georgia,'Times New Roman',serif;font-size:24px;color:#0d2f2c}
+body .tarjeta-nivel{box-shadow:0 6px 18px rgba(7,51,47,.12)!important}
+body .mis-anuncios{padding:22px 24px!important}
+body .ad{border:1px solid #e7e1cd!important;box-shadow:none!important}
+</style>
+</head><body>
 <header class="barra-cuenta"><a class="barra-marca" href="/index.html" aria-label="Canal Puente: ir al inicio"><img class="barra-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"></a><div class="barra-derecha"><span class="barra-tipo" data-i18n="cuenta">Cuenta Cliente</span><button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'"><span data-i18n="cerrar">Cerrar sesión</span></button></div></header>
 <div class="cuenta-layout">
 <aside class="lateral" aria-label="Menú de mi cuenta">
@@ -831,6 +888,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <button type="button" class="lateral-btn" data-lateral="documentos" aria-pressed="false">Mis documentos <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="informes" aria-pressed="false">Mis informes <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="valoraciones" aria-pressed="false">Mis valoraciones <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="valorar" aria-pressed="false">Valorar a mi especialista <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="configuracion" aria-pressed="false">Configuración <span class="flecha" aria-hidden="true">›</span></button>
 </nav>
 <div class="lateral-pie">
@@ -948,6 +1006,26 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 
 
 
+<section class="tarjetas" id="bloque-valorar" aria-label="Valorar a mi especialista" hidden>
+<div class="tarjetas-cabecera"><h2>Valorar a mi especialista</h2></div>
+<div class="valorar-fila">
+<img class="valorar-foto" src="/assets/cuentas/foto-especialista-chat.jpg" alt="Foto del especialista">
+<div class="valorar-datos"><strong>Especialista dental</strong><br>Implante completo <span class="ejemplo-tag">Ejemplo</span></div>
+</div>
+<div class="valorar-estrellas" role="group" aria-label="Tu nota en estrellas">
+<button type="button" class="estrella" data-nota="1" aria-label="1 estrella">★</button>
+<button type="button" class="estrella" data-nota="2" aria-label="2 estrellas">★</button>
+<button type="button" class="estrella" data-nota="3" aria-label="3 estrellas">★</button>
+<button type="button" class="estrella" data-nota="4" aria-label="4 estrellas">★</button>
+<button type="button" class="estrella" data-nota="5" aria-label="5 estrellas">★</button>
+</div>
+<p class="valorar-nota-texto" id="valorar-nota-texto" role="status"></p>
+<label class="valorar-label" for="valorar-texto">Tu comentario</label>
+<textarea id="valorar-texto" rows="3" placeholder="Escribe tu comentario"></textarea>
+<button type="button" class="btn granate valorar-enviar" id="valorar-enviar">Enviar mi valoración</button>
+<p class="valorar-estado" id="valorar-estado" role="status"></p>
+<div id="valorar-lista"></div>
+</section>
 <section class="tarjetas" id="bloque-tarjetas" aria-label="Mis tarjetas Canal Puente" hidden>
 <h2 class="tarjetas-titulo" data-i18n="tarjeta">Mis Tarjetas Canal Puente</h2>
 <div class="tarjeta-interior oculto" id="tarjeta-normas-panel">
@@ -2951,6 +3029,8 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     document.querySelectorAll('.lateral-btn').forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false');});
     var bt=document.getElementById('bloque-tarjetas');
     if(bt&&btn.getAttribute('data-lateral')!=='tarjetas'&&btn.getAttribute('data-lateral')!=='normas')bt.hidden=true;
+    var bv=document.getElementById('bloque-valorar');
+    if(bv&&btn.getAttribute('data-lateral')!=='valorar')bv.hidden=true;
   }
   function abrirPanel(id,destino){
     document.querySelectorAll('nav.menu button,[data-ruta-panel]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset&&x.dataset.panel===id?'true':'false');});
@@ -2988,6 +3068,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     documentos:function(){irAlEspacio('#bloque-documentos');},
     informes:function(){if(!clicMenu('historia'))abrirPanel('historia');},
     valoraciones:function(){if(!clicMenu('avisos'))abrirPanel('avisos');},
+    valorar:function(){var s=document.getElementById('bloque-valorar');if(!s)return;if(s.hidden){s.hidden=false;s.scrollIntoView({behavior:'smooth',block:'start'});}else{s.hidden=true;}},
     configuracion:function(){var s=document.querySelector('.perfil-abierto');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});}
   };
   // NORMA DE LA PLATAFORMA (Aina, 2026-12-30): todo botón del menú que abre
@@ -3078,61 +3159,57 @@ document.querySelectorAll('.btn-ver-oferta').forEach(function(b){
 <script src="/api/supabase-config" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/assets/cp-cuenta-datos.js?v=20261231" defer></script>
+
 <style>
-/* PROPUESTA DE DISEÑO ELEGANTE (2026-12-30, para Aina): mismo contenido y
-   mismos botones funcionando; solo cambia el vestido. Internacional, serio,
-   fino: como una clínica privada o un despacho de abogados de nivel. */
-body{background:#faf7ef!important;color:#17322e}
-body main,body .cuenta-layout{background:transparent!important}
-body :is(section.panel,.perfil-abierto,.mis-anuncios,.secciones-card,.tarjetas,.lateral,.card,.ad,.cita,.tarjeta-digital,.tarjeta-interior){border:1px solid #e7e1cd!important;border-radius:16px!important;box-shadow:0 3px 14px rgba(7,51,47,.05)!important;background:#ffffff!important}
-body h2{font-family:Georgia,'Times New Roman',serif!important;font-size:27px!important;font-weight:600!important;color:#0d2f2c!important;letter-spacing:.2px}
-body h3{font-family:Georgia,'Times New Roman',serif!important;font-weight:600!important;color:#0d2f2c!important}
-body .tarjetas-titulo,body .mis-anuncios-titulo{font-size:27px!important}
-body .btn,body .pub-btn,body .tarjeta-cerrar,body .compra-nivel,body .normas-nivel,body .fondo-boton{border-radius:10px!important;border:1px solid #d8d2ba!important;background:#ffffff!important;color:#0d2f2c!important;font-weight:600!important;box-shadow:none!important;min-height:48px!important;padding:10px 18px!important}
-body .btn:hover,body .pub-btn:hover,body .tarjeta-cerrar:hover,body .compra-nivel:hover,body .normas-nivel:hover{background:#f3efe0!important}
-body .btn.granate,body .publicar-btn{background:#07332f!important;color:#fff9e9!important;border:1px solid #07332f!important;border-radius:10px!important;font-weight:600!important;box-shadow:none!important;min-height:50px!important;padding:11px 22px!important}
-body .btn.granate:hover,body .publicar-btn:hover{background:#0d2f2c!important}
-body nav.menu button{background:#ffffff!important;border:1px solid #e7e1cd!important;border-radius:12px!important;padding:13px 16px!important;box-shadow:none!important}
-body nav.menu button[aria-pressed="true"]{background:#f3efe0!important;color:#0d2f2c!important;border-color:#c9a227!important}
-body nav.menu .num{background:transparent!important;border:1px solid #c9a227!important;color:#0d2f2c!important;font-weight:600!important;width:32px!important;height:32px!important}
-body nav.menu button[aria-pressed="true"] .num{background:#07332f!important;color:#fff9e9!important}
-body .lateral{padding:16px 12px!important}
-body .lateral-btn{border-bottom:1px solid #f0ead6!important;border-radius:8px!important;padding:11px 14px!important;min-height:50px!important;font-weight:500!important;background:transparent!important;color:#14302e!important}
-body .lateral-btn:hover{background:#f7f3e6!important}
-body .lateral-btn[aria-pressed="true"]{background:#f3efe0!important;color:#0d2f2c!important;font-weight:600!important;box-shadow:inset 3px 0 0 #c9a227!important}
-body .lateral-btn .flecha{color:#c9a227!important;font-weight:400!important}
-body :is(input,select,textarea){border:1px solid #cfc7a8!important;border-radius:10px!important;background:#ffffff!important;padding:10px 12px!important;box-shadow:none!important}
-body header.barra-cuenta .cerrar-sesion,body .cerrar-sesion{background:#ffffff!important;border:1.5px solid #c9a227!important;color:#0d2f2c!important;font-weight:700!important;border-radius:10px!important;min-height:48px!important;padding:10px 18px!important;box-shadow:0 2px 8px rgba(7,51,47,.10)!important}
-body .perfil-abierto :is(.foto-cambiar,.actualizar-pagina){border-radius:10px!important}
-body .idioma-select{border-radius:10px!important}
-body .progreso{height:8px!important;border-radius:99px!important;background:#eee8d2!important}
-body .progreso i{background:#c9a227!important;border-radius:99px!important}
-body .tarjeta-candado{border:1px solid #d8d2ba!important;background:#f7f3e6!important;color:#0d2f2c!important;border-radius:99px!important;font-weight:600!important}
-body .pub-esp{border:1px solid #d8d2ba!important;background:#ffffff!important;color:#0d2f2c!important;border-radius:10px!important;font-weight:600!important;box-shadow:none!important}
-body .pub-esp[aria-pressed="true"]{background:#07332f!important;color:#fff9e9!important;border-color:#07332f!important}
+/* Valorar a mi especialista (orden de Aina, 2026-12-31): estrellas grandes
+   que se tocan, comentario y envío; la valoración queda guardada y listada. */
+#bloque-valorar{background:#ffffff;border:1px solid #e8e1cb;border-radius:26px;box-shadow:0 10px 28px #07332f14;padding:32px 30px;color:#14302e;margin:18px 0}
+#bloque-valorar h2{font-family:Georgia,serif;color:#0d2f2c;margin:0}
+.valorar-fila{display:flex;gap:16px;align-items:center;margin:18px 0 6px}
+.valorar-foto{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.valorar-datos{font-size:21px}
+.ejemplo-tag{background:#f3efe0;border:1px solid #e8e1cb;border-radius:999px;padding:2px 10px;font-size:17px;color:#7a7461}
+.valorar-estrellas{display:flex;gap:8px;margin:10px 0 2px}
+.estrella{background:none;border:none;font-size:46px;line-height:1;color:#d8d2ba;cursor:pointer;padding:2px 4px}
+.estrella.encendida{color:#c9962a}
+.valorar-nota-texto{font-size:20px;color:#5a6b67;min-height:26px;margin:4px 0}
+.valorar-label{display:block;font-size:20px;font-weight:700;margin:12px 0 6px}
+#valorar-texto{width:100%;box-sizing:border-box;border:1.5px solid #cfc7a8;border-radius:14px;padding:12px 14px;font-size:20px;font-family:inherit}
+.valorar-enviar{margin-top:14px;font-size:21px}
+.valorar-estado{font-size:20px;color:#147a4d;margin:10px 0 0}
+.valorar-item{border-top:1px solid #e8e1cb;padding:12px 0;font-size:20px}
+.valorar-item .estrellas-dadas{color:#c9962a;font-size:24px;letter-spacing:2px}
 </style>
-<style>
-/* PROPUESTA V2 — EL REDISEÑO DEL PLANNING (2026-12-31): estructura de
-   aplicación seria, cabecera fina, una sola familia de botones, un solo menú
-   visible y el dorado solo en detalles. La oficial no se toca. */
-body header.barra-cuenta{background:#07332f!important;border-bottom:3px solid #c9962a!important}
-body .secciones-card{display:none!important}
-body .perfil-abierto{padding:20px 24px!important}
-body .perfil-abierto-foto{border:2px solid #c9a227!important}
-body .perfil-abierto-nombre{font-family:Georgia,'Times New Roman',serif!important;font-size:27px!important;font-weight:600!important;color:#0d2f2c!important}
-body .perfil-abierto-datos{display:flex!important;flex-wrap:wrap!important;gap:8px 30px!important;border-top:1px solid #eee5c8!important;padding-top:12px!important;margin-top:10px!important}
-body .perfil-abierto-datos small{color:#7a7461!important;font-weight:500!important}
-body .perfil-abierto-datos strong{color:#0d2f2c!important;font-weight:600!important}
-body .cuenta-layout button:not(.fondo-op):not(.tarjeta-nivel){border-radius:10px!important;box-shadow:none!important}
-body .cuenta-layout :is(.btn,.pub-btn,.tarjeta-cerrar,.tarjeta-permiso,.compra-nivel,.normas-nivel,.dato-cambiar,.publicar-btn,.pub-esp,.barra-tipo,.seguir-btn,.oferta-btn){border:1px solid #d8d2ba!important;background:#ffffff!important;color:#0d2f2c!important;font-weight:600!important;min-height:48px!important;padding:10px 18px!important}
-body .cuenta-layout :is(.btn.granate,.publicar-btn){background:#07332f!important;color:#fff9e9!important;border-color:#07332f!important}
-body .cuenta-layout :is(.btn,.pub-btn,.tarjeta-cerrar,.compra-nivel,.normas-nivel):hover{background:#f3efe0!important}
-body .cuenta-layout .btn.granate:hover,body .cuenta-layout .publicar-btn:hover{background:#0d2f2c!important}
-body section.panel{padding:26px 28px!important}
-body .cp-tramo{background:#ffffff;border:1px solid #e7e1cd;border-radius:16px;padding:22px 24px;box-shadow:0 3px 14px rgba(7,51,47,.05);margin:20px 0}
-body .cp-tramo h2{font-family:Georgia,'Times New Roman',serif;font-size:24px;color:#0d2f2c}
-body .tarjeta-nivel{box-shadow:0 6px 18px rgba(7,51,47,.12)!important}
-body .mis-anuncios{padding:22px 24px!important}
-body .ad{border:1px solid #e7e1cd!important;box-shadow:none!important}
-</style>
+<script>
+(function(){
+  var bloque=document.getElementById('bloque-valorar');if(!bloque)return;
+  var nota=0;
+  var estrellas=bloque.querySelectorAll('.estrella');
+  var notaTexto=document.getElementById('valorar-nota-texto');
+  var estado=document.getElementById('valorar-estado');
+  function pintar(){estrellas.forEach(function(e){e.classList.toggle('encendida',+e.getAttribute('data-nota')<=nota);});notaTexto.textContent=nota?('Tu nota: '+nota+' de 5'):'';}
+  estrellas.forEach(function(e){e.addEventListener('click',function(){nota=+e.getAttribute('data-nota');pintar();});});
+  function leer(){try{return JSON.parse(localStorage.getItem('cp-valoraciones-dadas')||'[]');}catch(e){return[];}}
+  function pintarLista(){
+    var lista=document.getElementById('valorar-lista');var datos=leer();
+    if(!datos.length){lista.innerHTML='';return;}
+    var h='<h3>Tus valoraciones enviadas</h3>';
+    datos.slice().reverse().forEach(function(v){
+      h+='<div class="valorar-item"><span class="estrellas-dadas">'+'★★★★★'.slice(0,v.nota)+'☆☆☆☆☆'.slice(0,5-v.nota)+'</span><br><strong>'+v.especialista+'</strong> · '+v.fecha+(v.texto?'<br>'+v.texto:'')+'</div>';
+    });
+    lista.innerHTML=h;
+  }
+  document.getElementById('valorar-enviar').addEventListener('click',function(){
+    if(!nota){estado.textContent='Toca las estrellas para poner tu nota.';return;}
+    var texto=document.getElementById('valorar-texto').value.trim();
+    var datos=leer();
+    datos.push({especialista:'Especialista dental · Implante completo',nota:nota,texto:texto,fecha:new Date().toLocaleDateString('es-ES')});
+    try{localStorage.setItem('cp-valoraciones-dadas',JSON.stringify(datos));}catch(e){}
+    estado.textContent='✅ Tu valoración se ha enviado. Gracias.';
+    nota=0;pintar();document.getElementById('valorar-texto').value='';
+    pintarLista();
+  });
+  pintarLista();
+})();
+</script>
 </body></html>

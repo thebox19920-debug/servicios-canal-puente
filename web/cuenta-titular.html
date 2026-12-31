@@ -831,6 +831,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <button type="button" class="lateral-btn" data-lateral="documentos" aria-pressed="false">Mis documentos <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="informes" aria-pressed="false">Mis informes <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="valoraciones" aria-pressed="false">Mis valoraciones <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="valorar" aria-pressed="false">Valorar a mi especialista <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="configuracion" aria-pressed="false">Configuración <span class="flecha" aria-hidden="true">›</span></button>
 </nav>
 <div class="lateral-pie">
@@ -948,6 +949,26 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 
 
 
+<section class="tarjetas" id="bloque-valorar" aria-label="Valorar a mi especialista" hidden>
+<div class="tarjetas-cabecera"><h2>Valorar a mi especialista</h2></div>
+<div class="valorar-fila">
+<img class="valorar-foto" src="/assets/cuentas/foto-especialista-chat.jpg" alt="Foto del especialista">
+<div class="valorar-datos"><strong>Especialista dental</strong><br>Implante completo <span class="ejemplo-tag">Ejemplo</span></div>
+</div>
+<div class="valorar-estrellas" role="group" aria-label="Tu nota en estrellas">
+<button type="button" class="estrella" data-nota="1" aria-label="1 estrella">★</button>
+<button type="button" class="estrella" data-nota="2" aria-label="2 estrellas">★</button>
+<button type="button" class="estrella" data-nota="3" aria-label="3 estrellas">★</button>
+<button type="button" class="estrella" data-nota="4" aria-label="4 estrellas">★</button>
+<button type="button" class="estrella" data-nota="5" aria-label="5 estrellas">★</button>
+</div>
+<p class="valorar-nota-texto" id="valorar-nota-texto" role="status"></p>
+<label class="valorar-label" for="valorar-texto">Tu comentario</label>
+<textarea id="valorar-texto" rows="3" placeholder="Escribe tu comentario"></textarea>
+<button type="button" class="btn granate valorar-enviar" id="valorar-enviar">Enviar mi valoración</button>
+<p class="valorar-estado" id="valorar-estado" role="status"></p>
+<div id="valorar-lista"></div>
+</section>
 <section class="tarjetas" id="bloque-tarjetas" aria-label="Mis tarjetas Canal Puente" hidden>
 <h2 class="tarjetas-titulo" data-i18n="tarjeta">Mis Tarjetas Canal Puente</h2>
 <div class="tarjeta-interior oculto" id="tarjeta-normas-panel">
@@ -2951,6 +2972,8 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     document.querySelectorAll('.lateral-btn').forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false');});
     var bt=document.getElementById('bloque-tarjetas');
     if(bt&&btn.getAttribute('data-lateral')!=='tarjetas'&&btn.getAttribute('data-lateral')!=='normas')bt.hidden=true;
+    var bv=document.getElementById('bloque-valorar');
+    if(bv&&btn.getAttribute('data-lateral')!=='valorar')bv.hidden=true;
   }
   function abrirPanel(id,destino){
     document.querySelectorAll('nav.menu button,[data-ruta-panel]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset&&x.dataset.panel===id?'true':'false');});
@@ -2988,6 +3011,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     documentos:function(){irAlEspacio('#bloque-documentos');},
     informes:function(){if(!clicMenu('historia'))abrirPanel('historia');},
     valoraciones:function(){if(!clicMenu('avisos'))abrirPanel('avisos');},
+    valorar:function(){var s=document.getElementById('bloque-valorar');if(!s)return;if(s.hidden){s.hidden=false;s.scrollIntoView({behavior:'smooth',block:'start'});}else{s.hidden=true;}},
     configuracion:function(){var s=document.querySelector('.perfil-abierto');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});}
   };
   // NORMA DE LA PLATAFORMA (Aina, 2026-12-30): todo botón del menú que abre
@@ -3078,4 +3102,57 @@ document.querySelectorAll('.btn-ver-oferta').forEach(function(b){
 <script src="/api/supabase-config" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/assets/cp-cuenta-datos.js?v=20261231" defer></script>
+
+<style>
+/* Valorar a mi especialista (orden de Aina, 2026-12-31): estrellas grandes
+   que se tocan, comentario y envío; la valoración queda guardada y listada. */
+#bloque-valorar{background:#ffffff;border:1px solid #e8e1cb;border-radius:26px;box-shadow:0 10px 28px #07332f14;padding:32px 30px;color:#14302e;margin:18px 0}
+#bloque-valorar h2{font-family:Georgia,serif;color:#0d2f2c;margin:0}
+.valorar-fila{display:flex;gap:16px;align-items:center;margin:18px 0 6px}
+.valorar-foto{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.valorar-datos{font-size:21px}
+.ejemplo-tag{background:#f3efe0;border:1px solid #e8e1cb;border-radius:999px;padding:2px 10px;font-size:17px;color:#7a7461}
+.valorar-estrellas{display:flex;gap:8px;margin:10px 0 2px}
+.estrella{background:none;border:none;font-size:46px;line-height:1;color:#d8d2ba;cursor:pointer;padding:2px 4px}
+.estrella.encendida{color:#c9962a}
+.valorar-nota-texto{font-size:20px;color:#5a6b67;min-height:26px;margin:4px 0}
+.valorar-label{display:block;font-size:20px;font-weight:700;margin:12px 0 6px}
+#valorar-texto{width:100%;box-sizing:border-box;border:1.5px solid #cfc7a8;border-radius:14px;padding:12px 14px;font-size:20px;font-family:inherit}
+.valorar-enviar{margin-top:14px;font-size:21px}
+.valorar-estado{font-size:20px;color:#147a4d;margin:10px 0 0}
+.valorar-item{border-top:1px solid #e8e1cb;padding:12px 0;font-size:20px}
+.valorar-item .estrellas-dadas{color:#c9962a;font-size:24px;letter-spacing:2px}
+</style>
+<script>
+(function(){
+  var bloque=document.getElementById('bloque-valorar');if(!bloque)return;
+  var nota=0;
+  var estrellas=bloque.querySelectorAll('.estrella');
+  var notaTexto=document.getElementById('valorar-nota-texto');
+  var estado=document.getElementById('valorar-estado');
+  function pintar(){estrellas.forEach(function(e){e.classList.toggle('encendida',+e.getAttribute('data-nota')<=nota);});notaTexto.textContent=nota?('Tu nota: '+nota+' de 5'):'';}
+  estrellas.forEach(function(e){e.addEventListener('click',function(){nota=+e.getAttribute('data-nota');pintar();});});
+  function leer(){try{return JSON.parse(localStorage.getItem('cp-valoraciones-dadas')||'[]');}catch(e){return[];}}
+  function pintarLista(){
+    var lista=document.getElementById('valorar-lista');var datos=leer();
+    if(!datos.length){lista.innerHTML='';return;}
+    var h='<h3>Tus valoraciones enviadas</h3>';
+    datos.slice().reverse().forEach(function(v){
+      h+='<div class="valorar-item"><span class="estrellas-dadas">'+'★★★★★'.slice(0,v.nota)+'☆☆☆☆☆'.slice(0,5-v.nota)+'</span><br><strong>'+v.especialista+'</strong> · '+v.fecha+(v.texto?'<br>'+v.texto:'')+'</div>';
+    });
+    lista.innerHTML=h;
+  }
+  document.getElementById('valorar-enviar').addEventListener('click',function(){
+    if(!nota){estado.textContent='Toca las estrellas para poner tu nota.';return;}
+    var texto=document.getElementById('valorar-texto').value.trim();
+    var datos=leer();
+    datos.push({especialista:'Especialista dental · Implante completo',nota:nota,texto:texto,fecha:new Date().toLocaleDateString('es-ES')});
+    try{localStorage.setItem('cp-valoraciones-dadas',JSON.stringify(datos));}catch(e){}
+    estado.textContent='✅ Tu valoración se ha enviado. Gracias.';
+    nota=0;pintar();document.getElementById('valorar-texto').value='';
+    pintarLista();
+  });
+  pintarLista();
+})();
+</script>
 </body></html>
