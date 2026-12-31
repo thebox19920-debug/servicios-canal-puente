@@ -335,7 +335,7 @@ table{font-size:20px}
 <div class="tarjeta-media"><span class="tarjeta-chip" aria-hidden="true"></span></div>
 <div class="tarjeta-pie"><p class="tarjeta-titular">Dra. Isabel Soler</p><span class="tarjeta-nivel-nombre">Diamante</span></div>
 </article>
-<p class="tarjeta-regla"><strong>Más de 30</strong> servicios en un año · Más de 3.000 puntos</p>
+<p class="tarjeta-regla"><strong>40 o más</strong> servicios en un año · 4.000 puntos o más</p>
 <button type="button" class="normas-nivel" data-nivel="Diamante">Ver las normas de esta tarjeta</button>
 </div>
 </div>
@@ -356,7 +356,7 @@ table{font-size:20px}
 </div>
 <script>
 (function(){
-  var INFO={Bronce:{s:10,p:4},Plata:{s:20,p:7},Oro:{s:30,p:12},Diamante:{s:31,p:20}};
+  var INFO={Bronce:{s:10,p:4},Plata:{s:20,p:7},Oro:{s:30,p:12},Diamante:{s:40,p:20}};
   var panel=document.getElementById('tarjeta-normas-panel'), titulo=document.getElementById('normas-panel-titulo'), cuerpo=document.getElementById('normas-panel-cuerpo');
   document.querySelectorAll('.normas-nivel').forEach(function(b){
     b.addEventListener('click',function(){
@@ -393,7 +393,7 @@ table{font-size:20px}
     if(permisoDado){estadoPermiso.textContent='Permiso dado: tu especialista puede ver tu historia ahora. Quítalo cuando quieras.';btnPermiso.textContent='Quitar el permiso';}
     else{estadoPermiso.textContent='Permiso quitado: tu historia está cerrada.';btnPermiso.textContent='Dar permiso a mi especialista para ver mi historia ahora';}
   });
-  var NIVELES=['bronce','plata','oro','diamante'], NOMBRES={bronce:'Bronce',plata:'Plata',oro:'Oro',diamante:'Diamante'}, UMBRALES={bronce:10,plata:20,oro:30,diamante:31}, PRECIOS={bronce:4,plata:7,oro:12,diamante:20};
+  var NIVELES=['bronce','plata','oro','diamante'], NOMBRES={bronce:'Bronce',plata:'Plata',oro:'Oro',diamante:'Diamante'}, UMBRALES={bronce:10,plata:20,oro:30,diamante:40}, PRECIOS={bronce:4,plata:7,oro:12,diamante:20};
   var MODO_NIVEL='servicios';
   var NIVEL_ACTUAL='plata', SERVICIOS=6;
   function aplicarNiveles(){
