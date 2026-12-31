@@ -1481,20 +1481,21 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <button class="btn granate" type="submit">Publicar mi anuncio</button></form>
 <p class="estado" id="estado-nuevo"></p></section>
 
-<section class="panel" id="bandeja"><h2><span class="seccion-num">2</span>Alguien te ha solicitado match</h2>
-<p>Un especialista puede <strong>solicitar enviarte su oferta</strong>, pero <strong>no decide él: decides tú, que eres quien paga</strong>. Aquí ves sus solicitudes con la identidad protegida y el precio cerrado. Toca <strong>«Solicitar match»</strong> y entras a pagar en custodia: solo al pagar se activa el match, se revela su identidad y se abre vuestro espacio compartido. Sin pago no hay match ni se pasa ningún dato.</p>
+<section class="panel" id="bandeja"><h2><span class="seccion-num">2</span>Mensajes</h2>
+<p>Los especialistas te sugieren match, y Canal Puente te avisa de los perfiles compatibles contigo. Tú aceptas o rechazas.</p>
 <div id="bandeja-solicitudes" aria-live="polite"></div>
-<div class="compatible"><div class="pic pic-protegida">Bloqueado</div>
-<div class="datos"><strong>Especialista dental de ejemplo · B</strong> <span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Te solicita enviarte su oferta para tu anuncio «Busco implante dental» · Dentista · Implantes · Zona: Vallès Occidental · ★ 4,8 (21 comentarios de ejemplo)</div>
-<p class="oferta">Oferta: <b>implante completo</b>. Presupuesto cerrado antes de empezar, con garantía por escrito.</p><div class="precio-oferta"><span class="importe">1.090 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo y su garantía</span></div>
-<p class="confianza">Él solicita, tú decides: toca «Solicitar match», entra a pagar en custodia y solo ese pago activa el match.</p></div>
-<div class="botones"><button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-b" data-especialista="Especialista dental de ejemplo · B" data-importe="1090">Solicitar match</button></div></div>
-<div class="compatible"><div class="pic pic-protegida">Bloqueado</div>
-<div class="datos"><strong>Especialista jurídico de ejemplo · A</strong> <span class="identidad-protegida">🔒 Identidad protegida hasta el pago</span><div class="confianza">Te solicita enviarte su oferta para tu anuncio «Quiero revisar un contrato antes de firmar» · Abogacía · Contratos · Zona: Barcelonès norte · ★ 4,9 (27 comentarios de ejemplo)</div>
-<p class="oferta">Oferta: <b>revisión completa de contrato</b>, en lenguaje claro, antes de firmar nada.</p><div class="precio-oferta"><span class="importe">120 €</span><span class="custodia">Precio cerrado · en custodia hasta terminar el servicio completo</span></div>
-<p class="confianza">Él solicita, tú decides: toca «Solicitar match», entra a pagar en custodia y solo ese pago activa el match.</p></div>
-<div class="botones"><button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-a" data-especialista="Especialista jurídico de ejemplo · A" data-importe="120">Solicitar match</button></div></div>
+<div class="mensaje-match">
+<div class="pic pic-protegida" aria-hidden="true">🔒</div>
+<div class="datos"><strong>Un especialista en implantes</strong> te sugiere match para tu anuncio «Busco implante dental».<br><span class="confianza">Su identidad se revela solo cuando el match se activa.</span></div>
+<div class="botones"><button class="btn granate" data-solicitar-match data-grupo-match="dental" data-codigo="dental-b" data-especialista="Especialista dental de ejemplo · B" data-importe="1090">Aceptar</button><button class="btn btn-rechazar" type="button">Rechazar</button></div>
+</div>
+<div class="mensaje-match">
+<div class="pic pic-protegida" aria-hidden="true">🔒</div>
+<div class="datos"><strong>Canal Puente</strong> te sugiere un perfil compatible contigo: una abogada de contratos, para tu anuncio «Quiero revisar un contrato antes de firmar».<br><span class="confianza">Su identidad se revela solo cuando el match se activa.</span></div>
+<div class="botones"><button class="btn granate" data-solicitar-match data-grupo-match="juridico" data-codigo="juridico-a" data-especialista="Especialista jurídico de ejemplo · A" data-importe="120">Aceptar</button><button class="btn btn-rechazar" type="button">Rechazar</button></div>
+</div>
 <div class="circuito-match oculto" data-circuito="dental" aria-live="polite"></div>
+<div class="circuito-match oculto" data-circuito="juridico" aria-live="polite"></div>
 </section>
 
 <section class="panel" id="espacio"><h2><span class="seccion-num">3</span>Espacio compartido</h2>
@@ -3019,6 +3020,25 @@ body .perfil-abierto-datos small{display:block;font-size:20px;color:#8a8271;lett
 body .perfil-abierto-datos strong{display:block;font-family:Georgia,'Times New Roman',serif;font-size:25px;font-weight:600;color:#0d2f2c}
 @media(max-width:760px){body .perfil-abierto-datos{grid-template-columns:repeat(2,1fr);gap:16px 0}body .perfil-abierto-datos div{border-left:none}}
 </style>
+
+<style>
+/* Mensajes como un correo (orden de Aina, 2026-12-31): propuestas limpias,
+   solo Aceptar o Rechazar. */
+.mensaje-match{display:flex;gap:16px;align-items:center;background:#ffffff;border:1px solid #e7e1cd;border-radius:16px;padding:18px 20px;margin:14px 0;flex-wrap:wrap}
+.mensaje-match .pic{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#f3efe0;font-size:24px}
+.mensaje-match .datos{flex:1 1 260px;font-size:20px}
+.mensaje-match .botones{display:flex;gap:10px;flex-wrap:wrap}
+.mensaje-match.rechazada{opacity:.55}
+</style>
+<script>
+document.querySelectorAll('.btn-rechazar').forEach(function(b){
+  b.addEventListener('click',function(){
+    var fila=b.closest('.mensaje-match');if(!fila)return;
+    fila.classList.add('rechazada');
+    fila.querySelector('.botones').innerHTML='<p class="estado" style="margin:0">Propuesta rechazada.</p>';
+  });
+});
+</script>
 <style>
 /* PROPUESTA DE DISEÑO ELEGANTE (2026-12-30, para Aina): mismo contenido y
    mismos botones funcionando; solo cambia el vestido. Internacional, serio,
