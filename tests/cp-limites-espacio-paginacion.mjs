@@ -41,12 +41,16 @@ for(const s of ['portal_admin_attempts','order_messages_order_page_idx','order_d
 }
 
 // Páginas de prueba luminosas y marcadas.
-for(const f of ['web/cuenta-prueba.html','web/iniciar-sesion-prueba.html','web/prueba-alta.html','web/prueba-alta-titular.html','web/cuenta-titular-demo.html']){
+for(const f of ['web/iniciar-sesion-prueba.html','web/prueba-alta.html','web/prueba-alta-titular.html']){
   const h=R(f);
   ok(h.includes('cp-luminoso.css'),'no luminosa '+f);
   ok(h.includes('cp-luminoso'),'sin clase luminosa '+f);
 }
-ok(R('web/cuenta-titular-demo.html').includes('noindex,nofollow'),'demo titular indexable');
+// Unificación (2026-12-31): cuenta-prueba y cuenta-titular-demo ya no son
+// páginas propias; sus direcciones llevan solas a la Cuenta Cliente oficial.
+for(const f of ['web/cuenta-prueba.html','web/cuenta-titular-demo.html']){
+  ok(R(f).includes('url=cuenta-titular.html'),'retirada sin redirección '+f);
+}
 ok(R('web/prueba-alta.html').includes('.demo-banner{border:2px solid #d9b778;background:#ffda8b'),'banner de prueba-alta aun oscuro');
 ok(R('web/prueba-alta.html').includes('#demo-feedback{background:#eef6f2}'),'feedback de prueba-alta ilegible');
 ok(R('web/assets/cp-luminoso.css').includes('main p a:not(.button)'),'enlaces de texto sin dorado legible');

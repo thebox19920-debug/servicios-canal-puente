@@ -3,13 +3,16 @@ import { readFileSync } from 'node:fs';
 const read = p => readFileSync(new URL('../web/' + p, import.meta.url), 'utf8');
 
 // 1) Dentro de Registro y de las cuentas NO sale la barra de menú pública
-for (const f of ['registro.html', 'registrarme.html', 'mi-cuenta.html']) {
+for (const f of ['registro.html', 'registrarme.html']) {
   const h = read(f);
   assert.ok(!h.includes('lex-primary-nav'), f + ': sin barra de menú pública');
   assert.ok(!h.includes('lex-organized-header'), f + ': sin cabezal público');
   assert.ok(h.includes('cp-interior-bar'), f + ': barra interior mínima con logo');
   assert.ok(h.includes('canal-puente-logo-orbital-iii.svg'), f + ': logo único');
 }
+// Unificación (2026-12-31): mi-cuenta.html ya no es una página propia;
+// lleva sola a la única Cuenta Cliente oficial.
+assert.ok(read('mi-cuenta.html').includes('url=cuenta-titular.html'), 'mi-cuenta: redirige a la cuenta oficial');
 for (const f of ['cuenta-titular.html', 'cuenta-titular-demo.html', 'cuenta-especialista.html']) {
   const h = read(f);
   assert.ok(!h.includes('lex-primary-nav'), f + ': sin barra de menú pública');
@@ -31,7 +34,7 @@ assert.ok(read('cuenta-especialista.html').includes('El cliente paga en custodia
 assert.ok(!read('cuenta-titular.html').includes('CUENTA TITULAR'), 'Cliente: sin «CUENTA TITULAR»');
 assert.ok(read('cuenta-titular.html').includes('Cuenta Cliente'), 'Cliente: «Cuenta Cliente»');
 assert.ok(!read('cuenta-titular-demo.html').includes('Cuenta titular'), 'Demo Cliente: sin «Cuenta titular»');
-assert.ok(read('cuenta-titular-demo.html').includes('Cuenta de cliente'), 'Demo Cliente: «Cuenta de cliente»');
+assert.ok(read('cuenta-titular-demo.html').includes('url=cuenta-titular.html'), 'Demo Cliente: redirige a la cuenta oficial');
 assert.ok(read('administracion.html').includes('Después, los clientes.'), 'Administración: «Después, los clientes»');
 // Restos en el código que pinta Administración y en el recorrido (tramo 2026-12-24 18:15):
 // etiquetas y frases visibles que genera el JS, no solo el HTML fijo.

@@ -4,7 +4,9 @@ const r=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const admin=r('web/administracion.html'),portal=r('web/assets/lexpuente-portal.js'),cuenta=r('web/mi-cuenta.html'),app=r('web/assets/scp-supabase-app.js'),planes=r('web/planes.html'),login=r('web/iniciar-sesion.html'),css=r('web/assets/cp-luminoso.css'),api=r('api/portal-admin.js'),test=r('worker/test-accounts.mjs'),prueba=r('web/prueba-alta.html'),ej=r('web/assets/cp-admin-ejemplos.js');
 assert(admin.includes('cobros aún no conectados')&&admin.includes('Visitantes que aceptaron estadísticas'));
 assert(!portal.includes("'portal-admin-subs','portal-collaborator-subs'"),'dinero fuera del archivo antiguo');
-assert(cuenta.includes('Firma en pausa')&&!cuenta.includes('Gestionar una suscripción vinculada'));
+// Unificación (2026-12-31): mi-cuenta.html ya no es una página propia;
+// lleva sola a la única Cuenta Cliente oficial.
+assert(cuenta.includes('url=cuenta-titular.html')&&!cuenta.includes('Gestionar una suscripción vinculada'));
 assert(app.includes('Todavía no hay contratos archivados')&&app.includes('Todavía no hay suscripciones conectadas'));
 assert(!/14,90|149 €|49 €/.test(planes)&&planes.includes('Precio por cerrar'));
 assert(!login.includes('Titular2026')&&!login.includes('Especialista2026'));

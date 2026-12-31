@@ -36,6 +36,8 @@ assert.ok(titular.includes('/assets/cuentas/foto-perfil-titular.jpg'),'perfil y 
 assert.ok(titular.includes('/assets/cuentas/foto-especialista-chat.jpg'),'el especialista del chat con su foto real');
 assert.ok(titular.includes('/assets/cuentas/foto-cita-dental.jpg'),'la cita con foto real de la visita');
 assert.ok(especialista.includes('/assets/cuentas/foto-perfil-especialista.jpg'),'perfil de la especialista con su foto real');
-assert.ok(demo.includes('/assets/cuentas/foto-perfil-titular.jpg'),'avatar de la demo con foto real');
+// Unificación (2026-12-31): la demo ya no es una página propia; lleva sola
+// a la Cuenta Cliente oficial, donde vive la foto real de la titular.
+assert.ok(demo.includes('url=cuenta-titular.html'),'la demo retirada redirige a la cuenta oficial');
 assert.ok(persistencia.includes('/assets/cuentas/foto-perfil-titular.jpg'),'anuncios recreados con la foto real de la titular');
 console.log('cp-fotos-reales-cuentas OK');
