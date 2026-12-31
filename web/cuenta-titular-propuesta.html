@@ -949,7 +949,7 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 
 <section class="tarjetas" id="bloque-tarjetas" aria-label="Mis tarjetas Canal Puente" hidden>
 <h2 class="tarjetas-titulo" data-i18n="tarjeta">Mis Tarjetas Canal Puente</h2>
-<p class="tarjetas-norma">Cada servicio que contratas dentro de Canal Puente te da <strong>100 puntos</strong>. Las tarjetas se ganan con los servicios de un año: el 1 de enero el contador vuelve a cero y la tarjeta ganada se apaga. Solo puede haber una tarjeta activa. Los servicios se suman entre sectores: cuentan igual los de Odontología, los de Derecho y los de Medicina privada. La tarjeta comprada se mantiene mientras la tengas pagada.</p>
+
 <div class="tarjetas-fila">
 <div class="tarjeta-bloque">
 <article class="tarjeta-nivel bronce" data-nivel="Bronce" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Bronce">
@@ -958,7 +958,6 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Bronce</span></div>
 </article>
 <p class="tarjeta-regla"><strong>10</strong> servicios en un año · 1.000 puntos</p>
-<button type="button" class="normas-nivel" data-nivel="Bronce">Ver las normas de esta tarjeta</button>
 </div>
 <div class="tarjeta-bloque">
 <article class="tarjeta-nivel plata" data-nivel="Plata" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Plata">
@@ -967,7 +966,6 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Plata</span></div>
 </article>
 <p class="tarjeta-regla"><strong>20</strong> servicios en un año · 2.000 puntos</p>
-<button type="button" class="normas-nivel" data-nivel="Plata">Ver las normas de esta tarjeta</button>
 </div>
 <div class="tarjeta-bloque">
 <article class="tarjeta-nivel oro" data-nivel="Oro" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Oro">
@@ -976,7 +974,6 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Oro</span></div>
 </article>
 <p class="tarjeta-regla"><strong>30</strong> servicios en un año · 3.000 puntos</p>
-<button type="button" class="normas-nivel" data-nivel="Oro">Ver las normas de esta tarjeta</button>
 </div>
 <div class="tarjeta-bloque">
 <article class="tarjeta-nivel diamante" data-nivel="Diamante" tabindex="0" role="button" aria-label="Entrar dentro de la tarjeta Diamante">
@@ -985,9 +982,9 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <div class="tarjeta-pie"><p class="tarjeta-titular">María García López</p><span class="tarjeta-nivel-nombre">Diamante</span></div>
 </article>
 <p class="tarjeta-regla"><strong>Más de 30</strong> servicios en un año · Más de 3.000 puntos</p>
-<button type="button" class="normas-nivel" data-nivel="Diamante">Ver las normas de esta tarjeta</button>
 </div>
 </div>
+<button type="button" class="normas-nivel" id="normas-todas-btn">Ver las normas de las tarjetas</button>
 <div class="tarjeta-interior oculto" id="compra-panel">
 <h3 id="compra-panel-titulo">Comprar la tarjeta</h3>
 <p id="compra-panel-texto" style="font-size:20px"></p>
@@ -1006,8 +1003,21 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <button type="button" class="tarjeta-cerrar" id="tarjeta-cerrar">Cerrar</button>
 </div>
 <div class="tarjeta-interior oculto" id="tarjeta-normas-panel">
-<h3 id="normas-panel-titulo">Normas de la tarjeta</h3>
-<div class="tarjeta-normas" id="normas-panel-cuerpo"></div>
+<h3 id="normas-panel-titulo">Normas de las tarjetas Canal Puente</h3>
+<div class="tarjeta-normas" id="normas-panel-cuerpo">
+<h4>Cómo se consigue cada tarjeta</h4>
+<p>Cada servicio que contratas dentro de Canal Puente te da <strong>100 puntos</strong>. Las tarjetas se ganan con los servicios de un año: <strong>Bronce</strong>, 10 servicios (1.000 puntos) · <strong>Plata</strong>, 20 servicios (2.000 puntos) · <strong>Oro</strong>, 30 servicios (3.000 puntos) · <strong>Diamante</strong>, más de 30 servicios. Los servicios se suman entre sectores: cuentan igual los de Odontología, los de Derecho y los de Medicina privada.</p>
+<h4>O la compras</h4>
+<p>Bronce <strong>4 €</strong> · Plata <strong>7 €</strong> · Oro <strong>12 €</strong> · Diamante <strong>20 €</strong> al mes. Puedes comprar la que quieras, aunque no tengas ningún servicio. Solo puede haber <strong>una tarjeta activa</strong>.</p>
+<h4>El 1 de enero</h4>
+<p>El contador vuelve a cero y la tarjeta ganada con servicios se apaga. La tarjeta comprada se mantiene mientras la tengas pagada.</p>
+<h4>Qué te da tu tarjeta</h4>
+<p>Tu código QR, único en el mundo y el mismo en todas tus tarjetas: no cambia nunca. Tu dinero en custodia, visible con su fecha de liberación. Y tu historia clínica bajo tu permiso: solo se abre cuando tú lo autorizas.</p>
+<h4>Si hay un problema verificado, te devolvemos según tu tarjeta</h4>
+<p>Bronce: <strong>50 %</strong> · Plata: <strong>70 %</strong> · Oro: <strong>90 %</strong> · Diamante: <strong>100 %</strong>. Con el escudo Canal Puente: <strong>100 %</strong> con cualquier tarjeta.</p>
+<h4>Fuera de Canal Puente no suma</h4>
+<p>Lo que contratas fuera no da puntos, no cuenta para tu tarjeta y no tiene devolución. Dentro, cada visita suma.</p>
+</div>
 <button type="button" class="tarjeta-cerrar" id="normas-panel-cerrar">Cerrar</button>
 </div>
 
@@ -1031,26 +1041,15 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <button class="btn granate" id="btn-fisica-pedir">Pedir mi tarjeta física · 5 €</button>
 </div>
 <p class="estado" id="estado-tarjeta"></p>
-<div class="escala">
-<h3>Lo que tu antigüedad te devuelve</h3>
-<p style="font-size:20px">Sin suscripción al escudo, si hay un problema verificado: <strong>50 %</strong> en tu primera etapa dentro, <strong>70 %</strong> con más de 10 servicios y <strong>90 %</strong> a partir de 20 servicios, subiendo así con tu categoría. Con el escudo suscrito: <strong>100 %</strong>.</p>
-<p class="hoy">📍 Hoy, con 6 servicios dentro y sin escudo, estás en el <strong>50 %</strong>: de los 1.050 € en custodia te devolveríamos <strong>525 €</strong>. Al pasar de 10 servicios subirías al 70 % y, a partir de 20, al 90 %.</p>
-</div>
-<p class="aviso-chat">⚠️ Si te vas fuera de Canal Puente, pierdes tu antigüedad, tus puntos y tu nivel. Dentro, cada visita suma.</p>
+
 </div>
 <script>
 (function(){
-  var INFO={Bronce:{s:10,p:4},Plata:{s:20,p:7},Oro:{s:30,p:12},Diamante:{s:31,p:20}};
-  var panel=document.getElementById('tarjeta-normas-panel'), titulo=document.getElementById('normas-panel-titulo'), cuerpo=document.getElementById('normas-panel-cuerpo');
-  document.querySelectorAll('.normas-nivel').forEach(function(b){
-    b.addEventListener('click',function(){
-      var n=b.getAttribute('data-nivel'), info=INFO[n];
-      titulo.textContent='Normas de la tarjeta '+n;
-      var como=(n==='Diamante')?('Te la regala Canal Puente al superar los 30 servicios en un año.'):('Te la regala Canal Puente al completar '+info.s+' servicios en un año.');
-      cuerpo.innerHTML='<h4>Cómo se consigue</h4><ul><li>'+como+' Los servicios se suman entre sectores.</li><li>O la compras por '+info.p+' € al mes.</li></ul><h4>Qué te da</h4><ul><li>Tu código QR: el mismo en todas tus tarjetas, no cambia nunca.</li><li>Tu dinero en custodia, visible con su fecha de liberación.</li><li>Tu historia clínica bajo tu permiso: solo se abre cuando tú lo autorizas.</li></ul>';
-      panel.classList.remove('oculto');
-      panel.scrollIntoView({behavior:'smooth',block:'nearest'});
-    });
+  var panel=document.getElementById('tarjeta-normas-panel');
+  var btnT=document.getElementById('normas-todas-btn');
+  btnT.addEventListener('click',function(){
+    if(panel.classList.contains('oculto')){panel.classList.remove('oculto');panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    else{panel.classList.add('oculto');}
   });
   document.getElementById('normas-panel-cerrar').addEventListener('click',function(){panel.classList.add('oculto');});
 })();
@@ -1087,7 +1086,7 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
       t.classList.remove('bloqueada','superada','activa');
       var badge=t.querySelector('.tarjeta-candado');if(badge)badge.remove();
       var bloque=t.closest('.tarjeta-bloque');
-      bloque.querySelectorAll('.tarjeta-bloqueo,.tarjeta-modo,.compra-nivel').forEach(function(x){x.remove();});
+      bloque.querySelectorAll('.tarjeta-bloqueo,.tarjeta-modo,.compra-nivel,.compra-nota').forEach(function(x){x.remove();});
       var s=document.createElement('span');s.className='tarjeta-candado';
       if(i===ia){
         t.classList.add('activa');t.setAttribute('tabindex','0');t.removeAttribute('aria-disabled');
@@ -1105,6 +1104,8 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
       bc.textContent='Comprar '+NOMBRES[n]+' \u00B7 '+PRECIOS[n]+' \u20AC al mes';
       (function(nivel){bc.addEventListener('click',function(){abrirCompra(nivel);});})(n);
       bloque.insertBefore(bc,t.nextElementSibling);
+      var cn=document.createElement('p');cn.className='compra-nota';cn.textContent='Pago seguro \u00B7 Tu tarjeta se activa al pagar';
+      bloque.insertBefore(cn,bc.nextElementSibling);
     });
   }
   var compraPanel=document.getElementById('compra-panel'), compraTitulo=document.getElementById('compra-panel-titulo'), compraTexto=document.getElementById('compra-panel-texto'), compraEstado=document.getElementById('compra-estado'), NIVEL_COMPRA=null;
@@ -2975,6 +2976,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
 .tarjeta-nivel.activa{box-shadow:0 0 0 3px #c9a227,0 18px 34px rgba(0,0,0,.4),inset 0 1px 0 #ffffff66!important}
 .tarjeta-candado.candado-activa{background:#c9a227!important;color:#0d2f2c!important}
 .compra-nivel:disabled{opacity:.45;cursor:not-allowed}
+.compra-nota{font-size:20px;color:#7a7461;text-align:center;margin:6px 0 0}
 </style>
 <style>
 /* PROPUESTA DE DISEÑO ELEGANTE (2026-12-30, para Aina): mismo contenido y
