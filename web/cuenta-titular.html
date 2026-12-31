@@ -3007,4 +3007,15 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
 .normas-pct div{flex:1 1 120px;text-align:center;border:1px solid #e7e1cd;border-radius:12px;padding:12px;font-size:20px}
 .normas-pct strong{display:block;font-size:32px;color:#0d2f2c}
 </style>
+
+<style>
+/* La fila de datos de la cuenta, bonita (orden de Aina, 2026-12-31): cinco
+   datos en fila limpia, con aire, líneas finas y números en letra de libro. */
+body .perfil-abierto-datos{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:24px;border-top:1px solid #eee5c8;padding-top:20px}
+body .perfil-abierto-datos div{padding:2px 12px;border-left:1px solid #e7e1cd;text-align:center}
+body .perfil-abierto-datos div:first-child{border-left:none}
+body .perfil-abierto-datos small{display:block;font-size:20px;color:#8a8271;letter-spacing:.4px;margin-bottom:5px}
+body .perfil-abierto-datos strong{display:block;font-family:Georgia,'Times New Roman',serif;font-size:25px;font-weight:600;color:#0d2f2c}
+@media(max-width:760px){body .perfil-abierto-datos{grid-template-columns:repeat(2,1fr);gap:16px 0}body .perfil-abierto-datos div{border-left:none}}
+</style>
 </body></html>
