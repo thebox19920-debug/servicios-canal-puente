@@ -68,6 +68,11 @@
     if (d.nombre) {
       var h1 = document.querySelector('.perfil-abierto-nombre');
       if (h1) h1.textContent = d.nombre;
+      // El mismo nombre en todos los sitios de la titular (norma de Aina,
+      // 2026-12-31): datos, tarjetas y anuncios no pueden decir otro.
+      document.querySelectorAll('.nombre-titular-dyn').forEach(function (el) {
+        el.textContent = d.nombre;
+      });
     }
     if (antiguedad && $('cuenta-antiguedad')) $('cuenta-antiguedad').textContent = antiguedad;
     if (typeof d.anuncios === 'number' && $('cuenta-mis-anuncios-num')) {
