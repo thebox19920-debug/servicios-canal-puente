@@ -902,11 +902,11 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <h1 class="perfil-abierto-nombre">María García López</h1>
 <div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada" data-i18n="identidad">Identidad verificada</span><span class="perfil-abierto-estado" data-i18n="pendiente">Pendiente</span></div>
 <div class="perfil-abierto-datos">
-<div><small data-i18n="antiguedad">Antigüedad</small><strong>8 meses</strong></div>
-<div><small data-i18n="puntos">Puntos</small><strong>1.240</strong></div>
-<div><small data-i18n="nivel">Nivel de tarjeta</small><strong>Plata</strong></div>
+<div><small data-i18n="antiguedad">Antigüedad</small><strong id="cuenta-antiguedad">8 meses</strong></div>
+<div><small data-i18n="puntos">Puntos</small><strong id="cuenta-puntos">1.240</strong></div>
+<div><small data-i18n="nivel">Nivel de tarjeta</small><strong id="cuenta-nivel">Plata</strong></div>
 <div><small data-i18n="misanuncios">Mis anuncios</small><strong id="cuenta-mis-anuncios-num">3</strong></div>
-<div><small data-i18n="servicios">Servicios contratados</small><strong>6</strong></div>
+<div><small data-i18n="servicios">Servicios contratados</small><strong id="cuenta-servicios-num">6</strong></div>
 </div>
 <style>
 .perfil-fondo .fondo-boton{font:600 16px Arial;padding:8px 16px;border-radius:999px;border:1.5px solid #c9a227;background:transparent;color:inherit;cursor:pointer}
@@ -1041,12 +1041,12 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <p>Como una tarjeta sanitaria, pero privada y tuya: vive en tu móvil, sin plástico. Cuidamos el medio ambiente.</p>
 <div class="tarjeta-digital"><div class="tarjeta-flex"><div>
 <p class="marca">CANAL PUENTE · TARJETA DIGITAL</p>
-<p class="nivel">🥈 Nivel Plata</p>
-<p style="font-size:20px">María García López · Antigüedad: <strong>8 meses</strong> · Servicios dentro: <strong>6</strong> · Puntos: <strong>1.240</strong></p>
+<p class="nivel" id="tarjeta-nivel-nombre">🥈 Nivel Plata</p>
+<p style="font-size:20px" id="tarjeta-datos-linea">María García López · Antigüedad: <strong>8 meses</strong> · Servicios dentro: <strong>6</strong> · Puntos: <strong>1.240</strong></p>
 <p style="font-size:20px">🛡️ Tu escudo es tu tarjeta: Bronce <strong style="color:#ffda8b">50 %</strong> · Plata <strong style="color:#ffda8b">70 %</strong> · Oro <strong style="color:#ffda8b">90 %</strong> · Diamante <strong style="color:#ffda8b">100 %</strong></p>
 <p>Tu código de acceso: <strong id="codigo-visita-actual" style="font-size:34px;letter-spacing:3px">· · · · · ·</strong><br><span id="codigo-caduca">Todavía no has creado ningún código. Créalo solo cuando lo necesites.</span></p>
 </div><div><div class="qr-real" id="qr-real" role="img" aria-label="Código QR de tu Tarjeta Canal Puente: el especialista lo escanea en la visita para abrir tu historia solo contigo presente"></div><p class="qr-pie">El especialista lo escanea en la visita</p></div></div>
-<p>Progreso a Plata: 1.240 de 2.000 puntos</p><div class="progreso"><i style="width:62%"></i></div></div>
+<p id="tarjeta-progreso-linea">Progreso a Plata: 1.240 de 2.000 puntos</p><div class="progreso"><i id="tarjeta-progreso-barra" style="width:62%"></i></div></div>
 <button class="btn granate" id="btn-codigo-visita">Crear código</button>
 <button class="btn" id="btn-tarjeta-fisica">Solicitar tarjeta física</button>
 <button class="btn" id="btn-bloquear-tarjeta">Bloquear tarjeta por pérdida</button>
@@ -3055,6 +3055,9 @@ document.querySelectorAll('.btn-ver-oferta').forEach(function(b){
   });
 });
 </script>
+<script src="/api/supabase-config" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="/assets/cp-cuenta-datos.js?v=20261231" defer></script>
 <style>
 /* PROPUESTA DE DISEÑO ELEGANTE (2026-12-30, para Aina): mismo contenido y
    mismos botones funcionando; solo cambia el vestido. Internacional, serio,
