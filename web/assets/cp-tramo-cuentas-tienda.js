@@ -13,5 +13,5 @@ var f=el('form');f.innerHTML='<label>Qué cita es <input required name="que" aut
 var ul=el('ul');ul.id='cp-recordatorios-lista';
 function pintar(){ul.replaceChildren();lista().forEach(function(r,i){var li=el('li','',r.que+' · '+formatoCuando(r.cuando)+(r.con?' · con '+r.con:'')+' ');var b=el('button','','Quitar');b.type='button';b.onclick=function(){var v=lista();v.splice(i,1);guardar(v);pintar()};li.append(b);ul.append(li)})}
 f.onsubmit=function(e){e.preventDefault();var d=new FormData(f);var v=lista();v.push({que:d.get('que'),cuando:d.get('cuando'),con:d.get('con')});guardar(v);f.reset();pintar()};
-s.append(f,ul);main.append(s);pintar();
+s.append(f,ul);(document.getElementById('bloque-recordatorios')||main).append(s);pintar();
 })();
