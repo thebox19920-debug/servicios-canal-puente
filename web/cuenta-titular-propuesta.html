@@ -821,6 +821,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <div class="cuenta-layout">
 <aside class="lateral" aria-label="Menú de mi cuenta">
 <nav aria-label="Secciones de mi cuenta">
+<button type="button" class="lateral-btn" id="normas-todas-btn" data-lateral="normas" aria-pressed="false">Ver las normas de las tarjetas <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="tarjetas" aria-pressed="false">Mis tarjetas <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="mensajes" aria-pressed="false">Mensajes <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="anuncios" aria-pressed="false">Mis anuncios <span class="flecha" aria-hidden="true">›</span></button>
@@ -948,7 +949,7 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 
 
 <section class="tarjetas" id="bloque-tarjetas" aria-label="Mis tarjetas Canal Puente" hidden>
-<div class="tarjetas-cabecera"><h2 class="tarjetas-titulo" data-i18n="tarjeta">Mis Tarjetas Canal Puente</h2><button type="button" class="normas-destacado" id="normas-todas-btn">Ver las normas de las tarjetas</button></div>
+<h2 class="tarjetas-titulo" data-i18n="tarjeta">Mis Tarjetas Canal Puente</h2>
 <div class="tarjeta-interior oculto" id="tarjeta-normas-panel">
 <h3 id="normas-panel-titulo">Tu tarjeta es tu Escudo</h3>
 <div class="tarjeta-normas" id="normas-panel-cuerpo">
@@ -1067,11 +1068,6 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <script>
 (function(){
   var panel=document.getElementById('tarjeta-normas-panel');
-  var btnT=document.getElementById('normas-todas-btn');
-  btnT.addEventListener('click',function(){
-    if(panel.classList.contains('oculto')){panel.classList.remove('oculto');}
-    else{panel.classList.add('oculto');}
-  });
   document.getElementById('normas-panel-cerrar').addEventListener('click',function(){panel.classList.add('oculto');});
 })();
 </script>
@@ -2928,7 +2924,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   function marcar(btn){
     document.querySelectorAll('.lateral-btn').forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false');});
     var bt=document.getElementById('bloque-tarjetas');
-    if(bt&&btn.getAttribute('data-lateral')!=='tarjetas')bt.hidden=true;
+    if(bt&&btn.getAttribute('data-lateral')!=='tarjetas'&&btn.getAttribute('data-lateral')!=='normas')bt.hidden=true;
   }
   function abrirPanel(id,destino){
     document.querySelectorAll('nav.menu button,[data-ruta-panel]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset&&x.dataset.panel===id?'true':'false');});
@@ -2957,6 +2953,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   }
   var acciones={
     tarjetas:function(){var s=document.getElementById('bloque-tarjetas');if(!s)return;if(s.hidden){s.hidden=false;s.scrollIntoView({behavior:'smooth',block:'start'});}else{s.hidden=true;}},
+    normas:function(){var s=document.getElementById('bloque-tarjetas');var p=document.getElementById('tarjeta-normas-panel');if(!s||!p)return;if(!s.hidden&&!p.classList.contains('oculto')){p.classList.add('oculto');return;}s.hidden=false;p.classList.remove('oculto');},
     mensajes:function(){if(!clicMenu('bandeja'))abrirPanel('bandeja');},
     anuncios:function(){var s=document.querySelector('.mis-anuncios');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},
     espacio:function(){irAlEspacio(null);},
