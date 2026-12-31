@@ -1485,6 +1485,7 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 
 <section class="panel" id="bandeja"><h2><span class="seccion-num">2</span>Mensajes</h2>
 <p>Los especialistas te sugieren match, y Canal Puente te avisa de los perfiles compatibles contigo. Tú aceptas o rechazas.</p>
+<div id="bandeja-avisos"></div>
 <div id="bandeja-solicitudes" aria-live="polite"></div>
 <div class="mensaje-match">
 <div class="pic"><img src="/assets/cuentas/foto-especialista-chat.jpg" alt="Foto de la especialista que te sugiere match"></div>
@@ -2148,11 +2149,28 @@ document.getElementById('btn-bloquear-tarjeta').addEventListener('click',functio
   if(window.CP_TARJETA&&CP_TARJETA.bloquear)CP_TARJETA.bloquear();
   decir('estado-tarjeta','\uD83D\uDD12 Tu tarjeta está BLOQUEADA desde este momento: nadie puede usarla. Tu dinero y tu historia están a salvo. Cuando quieras, pide una nueva con «Solicitar tarjeta física».');
 });
+function pintarAvisosHistoria(){
+  var caja=document.getElementById('bandeja-avisos');if(!caja)return;
+  var lista=[];try{lista=JSON.parse(localStorage.getItem('cp-avisos-historia')||'[]');}catch(e){}
+  caja.innerHTML=lista.map(function(a){
+    return '<div class="mensaje-match mensaje-aviso"><img class="foto" src="assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"><div class="datos"><strong>Canal Puente · Aviso importante:</strong> tu historia clínica ha sido abierta.<p class="mensaje-fecha">'+a+'</p></div></div>';
+  }).join('');
+}
+function avisoHistoriaAbierta(){
+  var ahora=new Date();
+  var fecha=ahora.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})+' · '+ahora.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+  var lista=[];try{lista=JSON.parse(localStorage.getItem('cp-avisos-historia')||'[]');}catch(e){}
+  lista.unshift(fecha);
+  try{localStorage.setItem('cp-avisos-historia',JSON.stringify(lista.slice(0,20)));}catch(e){}
+  pintarAvisosHistoria();
+}
+pintarAvisosHistoria();
 document.getElementById('btn-abrir-historia').addEventListener('click',function(){
   var c=document.getElementById('codigo-historia').value.trim();
   if(CPTarjeta.valido(c)){
     document.getElementById('historia-abierta').classList.remove('oculto');
-    decir('estado-historia','✅ Código correcto. Historia abierta solo para esta visita, dentro de Canal Puente.');
+    avisoHistoriaAbierta();
+    decir('estado-historia','✅ Código correcto. Historia abierta solo para esta visita, dentro de Canal Puente. El aviso ya está en tus Mensajes.');
   }else{
     document.getElementById('historia-abierta').classList.add('oculto');
     decir('estado-historia','⛔ Código no válido o caducado. Sin tu QR o tu código de esta visita, tu historia no se abre. Mira el código de ahora en tu tarjeta.');
@@ -3037,6 +3055,8 @@ body .perfil-abierto-datos strong{display:block;font-family:Georgia,'Times New R
 /* Mensajes como un correo (orden de Aina, 2026-12-31): propuestas limpias,
    solo Aceptar o Rechazar. */
 .mensaje-match{display:flex;gap:16px;align-items:center;background:#ffffff;border:1px solid #e7e1cd;border-radius:16px;padding:18px 20px;margin:14px 0;flex-wrap:wrap}
+.mensaje-aviso{border-left:6px solid #c9a227}
+.mensaje-fecha{color:#7a7461;margin:4px 0 0}
 .mensaje-match .pic{flex:none;width:58px;height:58px;border-radius:50%;overflow:hidden;background:#f3efe0}
 .mensaje-match .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .mensaje-match .pic-logo{background:#07332f;display:grid;place-items:center}
