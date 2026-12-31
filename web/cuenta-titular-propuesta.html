@@ -949,6 +949,48 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 
 <section class="tarjetas" id="bloque-tarjetas" aria-label="Mis tarjetas Canal Puente" hidden>
 <div class="tarjetas-cabecera"><h2 class="tarjetas-titulo" data-i18n="tarjeta">Mis Tarjetas Canal Puente</h2><button type="button" class="normas-destacado" id="normas-todas-btn">Ver las normas de las tarjetas</button></div>
+<div class="tarjeta-interior oculto" id="tarjeta-normas-panel">
+<h3 id="normas-panel-titulo">Tu tarjeta es tu Escudo</h3>
+<div class="tarjeta-normas" id="normas-panel-cuerpo">
+<p>Puedes ganar tu tarjeta con servicios o pagar una cuota mensual para empezar en el nivel que elijas. Solo puedes tener una tarjeta activa. Sin tarjeta puedes contratar, pero sin la protección del Escudo Canal Puente.</p>
+<table class="normas-tabla">
+<tr><th>Nivel</th><th>Servicios</th><th>Puntos</th><th>Cuota al mes</th></tr>
+<tr><td><strong>Bronce</strong></td><td>10 a 19</td><td>1.000–1.900</td><td>4 €</td></tr>
+<tr><td><strong>Plata</strong></td><td>20 a 29</td><td>2.000–2.900</td><td>7 €</td></tr>
+<tr><td><strong>Oro</strong></td><td>30 a 39</td><td>3.000–3.900</td><td>12 €</td></tr>
+<tr><td><strong>Diamante</strong></td><td>40 o más</td><td>4.000 o más</td><td>20 €</td></tr>
+</table>
+<h4>Cómo se suman los servicios</h4>
+<p>Cada servicio contratado dentro de Canal Puente suma <strong>100 puntos</strong>. Se acumulan los de odontología, derecho y medicina privada durante el mismo año natural.</p>
+<h4>El ejemplo de María</h4>
+<p>María paga 4 € al mes por Bronce. Empieza en el nivel equivalente a 10 servicios. Al contratar 10 servicios más, suma 1.000 puntos nuevos, llega al nivel de 20 servicios y pasa a Plata. La compra le da el nivel de partida, sin crear servicios ficticios en su historial.</p>
+<h4>El 1 de enero</h4>
+<p>El contador anual de servicios y puntos vuelve a cero. El nivel ganado con servicios caduca. Si sigues pagando una tarjeta, conservas el nivel contratado.</p>
+<h4>Tu código QR</h4>
+<p>Cada titular tiene un código personal y único. Al cambiar de nivel, conservas el mismo QR.</p>
+<h4>El dinero del servicio</h4>
+<p>Puedes consultar el importe en custodia y la fecha prevista de liberación. La cuota mensual de la tarjeta y el dinero reservado para el servicio se muestran por separado.</p>
+<h4>Tu información clínica</h4>
+<p>En el espacio compartido, tú autorizas el acceso a la información clínica que compartes con el especialista. El código QR por sí solo no concede ese permiso.</p>
+<h4>Contrataciones externas</h4>
+<p>Los servicios contratados fuera de Canal Puente no suman puntos, no cuentan para subir de nivel y no entran en el programa de devoluciones de las tarjetas.</p>
+<h4>Si hay una incidencia</h4>
+<p><strong>1. Comunicas lo ocurrido.</strong> Desde tu cuenta o el espacio compartido puedes solicitar que continúe el servicio, pedir un cambio de especialista o solicitar una devolución.</p>
+<p><strong>2. El equipo escucha a las dos partes.</strong> El departamento de incidencias revisa lo acordado, escucha al cliente y al especialista y decide si procede devolver dinero al cliente o pagar al especialista. La solicitud no activa automáticamente una devolución.</p>
+<p><strong>3. Si procede una devolución.</strong> Una vez verificada la incidencia, la devolución se calcula multiplicando el importe total del servicio contratado por el porcentaje de tu tarjeta. Solo el Escudo Diamante cubre el 100 %.</p>
+<div class="normas-pct">
+<div><strong>50 %</strong>Bronce</div>
+<div><strong>70 %</strong>Plata</div>
+<div><strong>90 %</strong>Oro</div>
+<div><strong>100 %</strong>Diamante</div>
+</div>
+<p><strong>Ejemplo para un servicio de 1.000 €:</strong> con Bronce se devuelven 500 €, con Plata 700 €, con Oro 900 € y con Diamante 1.000 €. Sin tarjeta no hay devolución por el Escudo. La cuota mensual no forma parte del cálculo.</p>
+</div>
+</div>
+<button type="button" class="tarjeta-cerrar" id="normas-panel-cerrar">Cerrar</button>
+</div>
+
+
 
 <div class="tarjetas-fila">
 <div class="tarjeta-bloque">
@@ -1001,47 +1043,6 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <p class="tarjeta-permiso-estado" id="tarjeta-permiso-estado"></p>
 <button type="button" class="tarjeta-cerrar" id="tarjeta-cerrar">Cerrar</button>
 </div>
-<div class="tarjeta-interior oculto" id="tarjeta-normas-panel">
-<h3 id="normas-panel-titulo">Tu tarjeta es tu Escudo</h3>
-<div class="tarjeta-normas" id="normas-panel-cuerpo">
-<p>Puedes ganar tu tarjeta con servicios o pagar una cuota mensual para empezar en el nivel que elijas. Solo puedes tener una tarjeta activa. Sin tarjeta puedes contratar, pero sin la protección del Escudo Canal Puente.</p>
-<table class="normas-tabla">
-<tr><th>Nivel</th><th>Servicios</th><th>Puntos</th><th>Cuota al mes</th></tr>
-<tr><td><strong>Bronce</strong></td><td>10 a 19</td><td>1.000–1.900</td><td>4 €</td></tr>
-<tr><td><strong>Plata</strong></td><td>20 a 29</td><td>2.000–2.900</td><td>7 €</td></tr>
-<tr><td><strong>Oro</strong></td><td>30 a 39</td><td>3.000–3.900</td><td>12 €</td></tr>
-<tr><td><strong>Diamante</strong></td><td>40 o más</td><td>4.000 o más</td><td>20 €</td></tr>
-</table>
-<h4>Cómo se suman los servicios</h4>
-<p>Cada servicio contratado dentro de Canal Puente suma <strong>100 puntos</strong>. Se acumulan los de odontología, derecho y medicina privada durante el mismo año natural.</p>
-<h4>El ejemplo de María</h4>
-<p>María paga 4 € al mes por Bronce. Empieza en el nivel equivalente a 10 servicios. Al contratar 10 servicios más, suma 1.000 puntos nuevos, llega al nivel de 20 servicios y pasa a Plata. La compra le da el nivel de partida, sin crear servicios ficticios en su historial.</p>
-<h4>El 1 de enero</h4>
-<p>El contador anual de servicios y puntos vuelve a cero. El nivel ganado con servicios caduca. Si sigues pagando una tarjeta, conservas el nivel contratado.</p>
-<h4>Tu código QR</h4>
-<p>Cada titular tiene un código personal y único. Al cambiar de nivel, conservas el mismo QR.</p>
-<h4>El dinero del servicio</h4>
-<p>Puedes consultar el importe en custodia y la fecha prevista de liberación. La cuota mensual de la tarjeta y el dinero reservado para el servicio se muestran por separado.</p>
-<h4>Tu información clínica</h4>
-<p>En el espacio compartido, tú autorizas el acceso a la información clínica que compartes con el especialista. El código QR por sí solo no concede ese permiso.</p>
-<h4>Contrataciones externas</h4>
-<p>Los servicios contratados fuera de Canal Puente no suman puntos, no cuentan para subir de nivel y no entran en el programa de devoluciones de las tarjetas.</p>
-<h4>Si hay una incidencia</h4>
-<p><strong>1. Comunicas lo ocurrido.</strong> Desde tu cuenta o el espacio compartido puedes solicitar que continúe el servicio, pedir un cambio de especialista o solicitar una devolución.</p>
-<p><strong>2. El equipo escucha a las dos partes.</strong> El departamento de incidencias revisa lo acordado, escucha al cliente y al especialista y decide si procede devolver dinero al cliente o pagar al especialista. La solicitud no activa automáticamente una devolución.</p>
-<p><strong>3. Si procede una devolución.</strong> Una vez verificada la incidencia, la devolución se calcula multiplicando el importe total del servicio contratado por el porcentaje de tu tarjeta. Solo el Escudo Diamante cubre el 100 %.</p>
-<div class="normas-pct">
-<div><strong>50 %</strong>Bronce</div>
-<div><strong>70 %</strong>Plata</div>
-<div><strong>90 %</strong>Oro</div>
-<div><strong>100 %</strong>Diamante</div>
-</div>
-<p><strong>Ejemplo para un servicio de 1.000 €:</strong> con Bronce se devuelven 500 €, con Plata 700 €, con Oro 900 € y con Diamante 1.000 €. Sin tarjeta no hay devolución por el Escudo. La cuota mensual no forma parte del cálculo.</p>
-</div>
-</div>
-<button type="button" class="tarjeta-cerrar" id="normas-panel-cerrar">Cerrar</button>
-</div>
-
 <div class="tarjeta-digital-zona">
 <h3>Tu tarjeta digital</h3>
 <p>Como una tarjeta sanitaria, pero privada y tuya: vive en tu móvil, sin plástico. Cuidamos el medio ambiente.</p>
@@ -1069,7 +1070,7 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
   var panel=document.getElementById('tarjeta-normas-panel');
   var btnT=document.getElementById('normas-todas-btn');
   btnT.addEventListener('click',function(){
-    if(panel.classList.contains('oculto')){panel.classList.remove('oculto');panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    if(panel.classList.contains('oculto')){panel.classList.remove('oculto');}
     else{panel.classList.add('oculto');}
   });
   document.getElementById('normas-panel-cerrar').addEventListener('click',function(){panel.classList.add('oculto');});
@@ -2998,8 +2999,8 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
 </style>
 
 .tarjetas-cabecera{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.normas-destacado{background:linear-gradient(135deg,#8a2440,#701d37);color:#fff9e9;border:1px solid #701d37;border-radius:12px;padding:12px 20px;font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(112,29,55,.30)}
-.normas-destacado:hover{background:#701d37}
+.normas-destacado{background:#ffffff;color:#0d2f2c;border:1.5px solid #c9a227;border-radius:12px;padding:12px 20px;font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(7,51,47,.08)}
+.normas-destacado:hover{background:#f3efe0}
 .normas-tabla{width:100%;border-collapse:collapse;font-size:20px;margin:14px 0}
 .normas-tabla th{background:#07332f;color:#fff9e9;text-align:left;padding:10px 12px}
 .normas-tabla td{border-bottom:1px solid #e7e1cd;padding:10px 12px}
