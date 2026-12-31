@@ -894,13 +894,33 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <p class="dato-estado" role="status"></p>
 </div>
 <div class="dato-fila">
-<div class="dato-info"><small>Contraseña</small><strong>••••••••</strong></div>
-<button type="button" class="dato-cambiar" data-dato="Contraseña">Cambiar</button>
-<div class="dato-form oculto" data-form="Contraseña">
-<label>Nueva contraseña<input type="password" autocomplete="new-password" required></label>
-<button type="button" class="dato-enviar">Enviar solicitud</button>
+<div class="dato-info"><small>Contraseña</small><strong id="contra-valor">••••••••</strong></div>
+<button type="button" class="dato-cambiar" id="contra-ver">Ver</button>
+<button type="button" class="dato-cambiar" id="contra-cambiar">Cambiar contraseña</button>
+<div class="dato-form oculto" id="contra-form">
+<label>Tu correo, para enviarte el enlace de cambio<input type="email" id="contra-email" autocomplete="email" value="maria.garcia@correo.es"></label>
+<button type="button" class="dato-enviar" id="contra-enviar">Enviar enlace</button>
+<p class="tarjeta-aviso" style="flex-basis:100%">Por seguridad, la contraseña no se cambia escribiéndola aquí: te llega un enlace a tu correo y desde ahí pones la nueva. En esta cuenta de ejemplo el correo no se envía de verdad.</p>
 </div>
-<p class="dato-estado" role="status"></p>
+<p class="dato-estado" role="status" id="contra-estado"></p>
+<script>
+(function(){
+  var valor=document.getElementById('contra-valor'), ver=document.getElementById('contra-ver'), visible=false;
+  ver.addEventListener('click',function(){
+    visible=!visible;
+    valor.textContent=visible?'Puente·2026 (ejemplo)':'••••••••';
+    ver.textContent=visible?'Ocultar':'Ver';
+  });
+  var form=document.getElementById('contra-form');
+  document.getElementById('contra-cambiar').addEventListener('click',function(){form.classList.toggle('oculto');});
+  document.getElementById('contra-enviar').addEventListener('click',function(){
+    var em=document.getElementById('contra-email').value.trim(), est=document.getElementById('contra-estado');
+    if(!em||em.indexOf('@')<0){est.textContent='Escribe tu correo para poder enviarte el enlace.';return;}
+    est.textContent='Enlace enviado a '+em+'. Ábrelo desde tu correo para poner tu contraseña nueva.';
+    form.classList.add('oculto');
+  });
+})();
+</script>
 </div>
 </section>
 <h1 class="perfil-abierto-nombre nombre-titular-dyn">María García López</h1>
@@ -2960,7 +2980,14 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     document.querySelectorAll('.lateral-btn').forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false');});
     var clave=btn.getAttribute('data-lateral');
     var bloques={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios'};
-    Object.keys(bloques).forEach(function(k){var b=document.getElementById(bloques[k]);if(b)b.hidden=(k!==clave);});
+    var idT=bloques[clave];
+    var tgt=idT?document.getElementById(idT):null;
+    var estabaAbierto=!!(tgt&&!tgt.hidden);
+    Object.keys(bloques).forEach(function(k){var b=document.getElementById(bloques[k]);if(b)b.hidden=true;});
+    if(tgt&&!estabaAbierto){
+      tgt.hidden=false;
+      setTimeout(function(){tgt.scrollIntoView({behavior:'smooth',block:'start'});},60);
+    }
   }
   function abrirPanel(id,destino){
     document.querySelectorAll('nav.menu button,[data-ruta-panel]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset&&x.dataset.panel===id?'true':'false');});
