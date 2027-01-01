@@ -851,6 +851,15 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <button type="button" class="lateral-btn" data-lateral="citas" aria-pressed="false">Mis citas <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="mapa" aria-pressed="false">El mapa de tu servicio <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="asistente" aria-pressed="false">Asistente Noor <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="informes" aria-pressed="false">Informes y resultados <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="diagnosticos" aria-pressed="false">Mis diagnósticos <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="tratamientos" aria-pressed="false">Mis tratamientos <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="recetas" aria-pressed="false">Recetas <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="alergias" aria-pressed="false">Mis alergias <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="cuestionarios" aria-pressed="false">Cuestionarios de salud <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="seguimiento" aria-pressed="false">Cuestionario de seguimiento <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="registro" aria-pressed="false">Quién ha visto mi historia <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="encuesta" aria-pressed="false">Encuesta de la plataforma <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="recordatorios" aria-pressed="false">Recordatorios de citas <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="dinero" aria-pressed="false">Mi dinero y mi escudo <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="documentos" aria-pressed="false">Mis documentos <span class="flecha" aria-hidden="true">›</span></button>
@@ -1221,6 +1230,109 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
   form.addEventListener('submit',function(ev){ev.preventDefault();enviar(input.value);input.value='';});
   document.querySelectorAll('[data-pregunta]').forEach(function(b){b.addEventListener('click',function(){enviar(b.getAttribute('data-pregunta'));});});
 })();
+</script>
+
+<style>
+.salud-lista{display:grid;gap:12px}
+.salud-item{background:#fff;border:2px solid #d8e2dd;border-left:8px solid #c9a227;border-radius:14px;padding:16px 18px}
+.salud-item h4{margin:0 0 6px;font-size:21px}
+.salud-item p{margin:4px 0;font-size:20px;line-height:1.45}
+.salud-form{display:grid;gap:14px;background:#fff;border:2px solid #d8e2dd;border-radius:14px;padding:18px}
+.salud-form label{font-size:20px;font-weight:600;display:grid;gap:6px}
+.salud-form input[type=text],.salud-form textarea,.salud-form select{font-size:20px;border:2px solid #9db3ab;border-radius:10px;padding:11px 12px;width:100%}
+.salud-form input[type=range]{width:100%;accent-color:#c9a227;height:34px}
+.salud-enviar{font-size:20px;font-weight:800;border-radius:12px;padding:13px 20px;cursor:pointer;border:2px solid #0d2f2c;background:#0d2f2c;color:#fff}
+.guardado-ok{background:#eef6f2;border:2px solid #2e7d5b;border-radius:12px;padding:14px 16px;font-size:20px}
+</style>
+<section class="tarjetas" id="bloque-informes" aria-label="Informes y resultados" hidden>
+<h3 style="margin:8px 0 6px">Informes y resultados <span class="ejemplo-tag">Ejemplo</span></h3>
+<p style="font-size:20px;margin:0 0 14px">Cada visita deja aquí su informe, escrito por tu especialista, para que lo veas y lo descargues cuando quieras.</p>
+<div class="salud-lista">
+<article class="salud-item"><h4>Informe de tu visita · Limpieza dental</h4><p>Dra. Nora Ríos · 18 de diciembre de 2026</p><p>Limpieza completa realizada. Encías con inflamación leve. Se recomienda revisión en 6 meses.</p></article>
+<article class="salud-item"><h4>Radiografía panorámica · Resultado</h4><p>Clínica Dental Ríos · 18 de diciembre de 2026</p><p>Sin caries activas. Se observa desgaste por bruxismo en molares.</p></article>
+<article class="salud-item"><h4>Plan de tu ortodoncia invisible</h4><p>Dra. Nora Ríos · 20 de diciembre de 2026</p><p>Tratamiento en 4 fases. Duración estimada: 8 meses.</p></article>
+</div>
+</section>
+<section class="tarjetas" id="bloque-diagnosticos" aria-label="Mis diagnósticos" hidden>
+<h3 style="margin:8px 0 6px">Mis diagnósticos <span class="ejemplo-tag">Ejemplo</span></h3>
+<p style="font-size:20px;margin:0 0 14px">Lo que tus especialistas han diagnosticado. Solo lo escribe un especialista; tú lo puedes ver siempre.</p>
+<div class="salud-lista">
+<article class="salud-item"><h4>Gingivitis leve</h4><p>Dra. Nora Ríos · 18 de diciembre de 2026 · En tratamiento</p></article>
+<article class="salud-item"><h4>Bruxismo nocturno</h4><p>Dra. Nora Ríos · 18 de diciembre de 2026 · En seguimiento</p></article>
+</div>
+</section>
+<section class="tarjetas" id="bloque-tratamientos" aria-label="Mis tratamientos" hidden>
+<h3 style="margin:8px 0 6px">Mis tratamientos <span class="ejemplo-tag">Ejemplo</span></h3>
+<div class="salud-lista">
+<article class="salud-item"><h4>Ortodoncia invisible · En curso</h4><p>Dra. Nora Ríos · Fase 2 de 4</p><p>En casa: lleva los alineadores 22 horas al día; quítatelos solo para comer y cepillarte.</p></article>
+<article class="salud-item"><h4>Tratamiento de encías · En curso</h4><p>Dra. Nora Ríos</p><p>En casa: cepillado suave dos veces al día y enjuague sin alcohol por la noche.</p></article>
+</div>
+</section>
+<section class="tarjetas" id="bloque-recetas" aria-label="Recetas" hidden>
+<h3 style="margin:8px 0 6px">Recetas <span class="ejemplo-tag">Ejemplo</span></h3>
+<p style="font-size:20px;margin:0 0 14px">Lo que tu especialista te receta, con su pauta, para verlo y descargarlo.</p>
+<div class="salud-lista">
+<article class="salud-item"><h4>Clorhexidina 0,12 % · Enjuague</h4><p>Dra. Nora Ríos · 18 de diciembre de 2026</p><p>Pauta: un enjuague de 30 segundos, dos veces al día, durante 7 días. No comer ni beber en los 30 minutos siguientes.</p></article>
+</div>
+</section>
+<section class="tarjetas" id="bloque-alergias" aria-label="Mis alergias" hidden>
+<h3 style="margin:8px 0 6px">Mis alergias <span class="ejemplo-tag">Ejemplo</span></h3>
+<p style="font-size:20px;margin:0 0 14px">Tus alergias viajan con tu historia: tu especialista las ve en tu visita, con tu permiso, y cada vez que tu historia se abre te llega un aviso.</p>
+<div class="salud-lista">
+<article class="salud-item"><h4>Penicilina</h4><p>Reacción: erupción en la piel. Anotada por ti el 2 de diciembre de 2026.</p></article>
+<article class="salud-item"><h4>Látex</h4><p>Reacción: picor y enrojecimiento. Anotada por ti el 2 de diciembre de 2026.</p></article>
+</div>
+</section>
+<section class="tarjetas" id="bloque-cuestionarios" aria-label="Cuestionarios de salud" hidden>
+<h3 style="margin:8px 0 6px">Cuestionarios de salud <span class="ejemplo-tag">Ejemplo</span></h3>
+<p style="font-size:20px;margin:0 0 14px">Antes de tu visita, tu especialista te puede pedir este cuestionario corto. Tus respuestas van a tu historia.</p>
+<form class="salud-form" data-guardar="cp-cuestionario-previo">
+<label>¿Tomas alguna medicación ahora? <input type="text" placeholder="Escribe cuál, o «ninguna»"></label>
+<label>¿Tienes alguna alergia nueva? <input type="text" placeholder="Escribe cuál, o «ninguna»"></label>
+<label>¿Cuánto te duele hoy? (0 = nada · 10 = muchísimo) <input type="range" min="0" max="10" value="0"></label>
+<label>¿Fumas? <select><option>No</option><option>Sí</option><option>Lo estoy dejando</option></select></label>
+<button type="submit" class="salud-enviar">Enviar mis respuestas</button>
+</form>
+<p class="guardado-ok" hidden>✓ Recibido. Tu especialista lo verá en tu historia antes de tu visita.</p>
+</section>
+<section class="tarjetas" id="bloque-seguimiento" aria-label="Cuestionario de seguimiento" hidden>
+<h3 style="margin:8px 0 6px">Cuestionario de seguimiento <span class="ejemplo-tag">Ejemplo</span></h3>
+<p style="font-size:20px;margin:0 0 14px">Después de tu consulta, cuéntanos cómo sigues. Si algo va mal, tu especialista y Canal Puente lo sabremos por aquí.</p>
+<form class="salud-form" data-guardar="cp-cuestionario-seguimiento">
+<label>¿Cuánto te duele hoy? (0 = nada · 10 = muchísimo) <input type="range" min="0" max="10" value="0"></label>
+<label>¿Has podido comer con normalidad? <select><option>Sí</option><option>Con molestias</option><option>No</option></select></label>
+<label>¿Algo que quieras contarnos? <textarea rows="3" placeholder="Escribe aquí…"></textarea></label>
+<button type="submit" class="salud-enviar">Enviar</button>
+</form>
+<p class="guardado-ok" hidden>✓ Gracias por contarlo. Queda guardado en tu historia.</p>
+</section>
+<section class="tarjetas" id="bloque-registro" aria-label="Quién ha visto mi historia" hidden>
+<h3 style="margin:8px 0 6px">Quién ha visto mi historia <span class="ejemplo-tag">Ejemplo</span></h3>
+<p style="font-size:20px;margin:0 0 14px">Cada vez que un especialista abre tu historia con tu permiso, queda escrito aquí y te llega un aviso a Mensajes.</p>
+<div class="salud-lista">
+<article class="salud-item"><h4>Dra. Nora Ríos abrió tu historia</h4><p>18 de diciembre de 2026 · 17:02 · Durante tu visita, con tu código.</p></article>
+</div>
+</section>
+<section class="tarjetas" id="bloque-encuesta" aria-label="Encuesta de la plataforma" hidden>
+<h3 style="margin:8px 0 6px">Encuesta de la plataforma <span class="ejemplo-tag">Ejemplo</span></h3>
+<p style="font-size:20px;margin:0 0 14px">Tu opinión sobre Canal Puente. Nos ayuda a mejorar la plataforma para ti.</p>
+<form class="salud-form" data-guardar="cp-encuesta-plataforma">
+<label>¿Cómo de fácil te resulta usar tu cuenta? <select><option>Muy fácil</option><option>Fácil</option><option>Regular</option><option>Difícil</option></select></label>
+<label>¿Recomendarías Canal Puente a alguien que quieres? <select><option>Sí, seguro</option><option>Quizá</option><option>No</option></select></label>
+<label>¿Qué mejorarías? <textarea rows="3" placeholder="Cuéntanoslo con tus palabras…"></textarea></label>
+<button type="submit" class="salud-enviar">Enviar mi opinión</button>
+</form>
+<p class="guardado-ok" hidden>✓ Opinión recibida. Gracias por ayudarnos a mejorar.</p>
+</section>
+<script>
+document.querySelectorAll('form[data-guardar]').forEach(function(f){
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    try{localStorage.setItem(f.getAttribute('data-guardar'),'enviado-'+Date.now());}catch(e){}
+    var ok=f.parentElement.querySelector('.guardado-ok');
+    f.hidden=true; if(ok)ok.hidden=false;
+  });
+});
 </script>
 <section class="tarjetas" id="bloque-recordatorios" aria-label="Recordatorios de citas" hidden></section>
 <section class="tarjetas" id="bloque-tarjetas" aria-label="Mi tarjeta Canal Puente" hidden>
@@ -3261,7 +3373,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   function marcar(btn){
     document.querySelectorAll('.lateral-btn').forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false');});
     var clave=btn.getAttribute('data-lateral');
-    var bloques={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar',mapa:'bloque-mapa',asistente:'bloque-asistente'};
+    var bloques={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar',mapa:'bloque-mapa',asistente:'bloque-asistente',informes:'bloque-informes',diagnosticos:'bloque-diagnosticos',tratamientos:'bloque-tratamientos',recetas:'bloque-recetas',alergias:'bloque-alergias',cuestionarios:'bloque-cuestionarios',seguimiento:'bloque-seguimiento',registro:'bloque-registro',encuesta:'bloque-encuesta'};
     var idT=bloques[clave];
     var tgt=idT?document.getElementById(idT):null;
     var estabaAbierto=!!(tgt&&!tgt.hidden);
@@ -3313,7 +3425,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   // Al apretar uno, se oculta todo lo demás; al apretarlo otra vez, se cierra.
   var zonaActual=null;
   function ocultarZonas(){
-    ['bloque-tarjetas','bloque-normas','bloque-valorar','bloque-recordatorios','bloque-publicar','bloque-mapa','bloque-estado-espacio','bloque-asistente'].forEach(function(id){var b=document.getElementById(id);if(b)b.hidden=true;});
+    ['bloque-tarjetas','bloque-normas','bloque-valorar','bloque-recordatorios','bloque-publicar','bloque-mapa','bloque-estado-espacio','bloque-asistente','bloque-informes','bloque-diagnosticos','bloque-tratamientos','bloque-recetas','bloque-alergias','bloque-cuestionarios','bloque-seguimiento','bloque-registro','bloque-encuesta'].forEach(function(id){var b=document.getElementById(id);if(b)b.hidden=true;});
     document.querySelectorAll('section.panel').forEach(function(x){x.classList.remove('activo');});
     var ma=document.querySelector('.mis-anuncios');if(ma)ma.hidden=true;
   }
@@ -3323,7 +3435,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},60);
   }
   var panelDeBoton={mensajes:'bandeja',espacio:'espacio',citas:'espacio',documentos:'espacio',dinero:'dinero',informes:'historia',valoraciones:'avisos'};
-  var bloqueDeBoton={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar',mapa:'bloque-mapa',asistente:'bloque-asistente'};
+  var bloqueDeBoton={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar',mapa:'bloque-mapa',asistente:'bloque-asistente',informes:'bloque-informes',diagnosticos:'bloque-diagnosticos',tratamientos:'bloque-tratamientos',recetas:'bloque-recetas',alergias:'bloque-alergias',cuestionarios:'bloque-cuestionarios',seguimiento:'bloque-seguimiento',registro:'bloque-registro',encuesta:'bloque-encuesta'};
   document.querySelectorAll('.lateral-btn').forEach(function(b){
     b.addEventListener('click',function(){
       var clave=b.getAttribute('data-lateral');
