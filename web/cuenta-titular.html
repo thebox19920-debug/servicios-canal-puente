@@ -873,7 +873,8 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <button type="button" class="actualizar-pagina" onclick="location.replace(location.pathname+'?v='+Date.now())">⟳ <span data-i18n="actualizar">Actualizar</span></button>
 <a class="actualizar-pagina" href="/" style="text-decoration:none;margin-left:10px">⌂ <span data-i18n="inicio">Inicio</span></a>
 <style>
-.matching-etiqueta{font-size:20px;font-weight:700;letter-spacing:3px;color:#ffda8b;margin:26px 0 16px;text-transform:uppercase;text-align:center}
+.matching-banda{background:#0d2f2c;border:2px solid #ffda8b;border-radius:22px;max-width:880px;margin:26px auto 8px;padding:24px 18px 26px}
+.matching-etiqueta{font-size:20px;font-weight:700;letter-spacing:3px;color:#ffda8b;margin:0 0 16px;text-transform:uppercase;text-align:center}
 .matching-lado{display:flex;align-items:flex-start;justify-content:center;gap:20px;flex-wrap:wrap}
 .matching-flecha{display:flex;flex-direction:column;align-items:center;padding-top:64px}
 .matching-flecha .f-palabra{font-size:20px;font-weight:800;letter-spacing:2px;color:#ffda8b;text-transform:uppercase}
@@ -885,6 +886,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 .matching-persona .m-nombre{display:block;font-size:20px;font-weight:700;color:#fff9e9;margin-top:8px;line-height:1.25}
 .matching-persona .m-esp{display:block;font-size:20px;color:#ffda8b;margin-top:1px}
 </style>
+<div class="matching-banda">
 <p class="matching-etiqueta">En matching ahora · 3</p>
 <div class="matching-lado">
 <button type="button" class="foto-boton" id="foto-boton" aria-expanded="false" aria-controls="mis-datos" aria-label="Abrir o cerrar mis datos"><img class="perfil-abierto-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de María García López" width="190" height="190"></button>
@@ -893,6 +895,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <button type="button" class="matching-persona" data-ir-a="mensajes"><img src="/assets/cuentas/foto-especialista-chat.jpg" alt="Foto de la Dra. Nora Ríos"><span class="m-nombre">Dra. Nora Ríos</span><span class="m-esp">Odontóloga</span></button>
 <button type="button" class="matching-persona" data-ir-a="mensajes"><img src="/assets/cuentas/foto-perfil-especialista.jpg" alt="Foto del Dr. Daniel Costa"><span class="m-nombre">Dr. Daniel Costa</span><span class="m-esp">Odontólogo</span></button>
 <button type="button" class="matching-persona" data-ir-a="mensajes"><span class="matching-iniciales" aria-hidden="true">JV</span><span class="m-nombre">Jordi Vidal</span><span class="m-esp">Abogado</span></button>
+</div>
 </div>
 </div>
 <script>
@@ -1157,10 +1160,16 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
   function mostrarForm(){ if(form){form.hidden=false; form.scrollIntoView({behavior:'smooth',block:'center'});} }
   if(mal)mal.addEventListener('click',mostrarForm);
   if(abrir)abrir.addEventListener('click',mostrarForm);
-  if(bien)bien.addEventListener('click',function(){ try{localStorage.setItem('cp-mapa-todo-bien','si');}catch(e){} if(gracias)gracias.hidden=false; });
+  if(bien)bien.addEventListener('click',function(){ try{localStorage.setItem('cp-mapa-todo-bien','si');}catch(e){} if(form)form.hidden=true; if(gracias)gracias.hidden=false; });
   if(form)form.addEventListener('submit',function(ev){ ev.preventDefault(); try{var t=document.getElementById('mapa-texto');localStorage.setItem('cp-incidencia-mapa',(t?t.value:'')+' · '+new Date().toISOString());}catch(e){} if(recibido)recibido.hidden=false; });
 })();
 </script>
+
+<section class="tarjetas" id="bloque-estado-espacio" aria-label="Estado del espacio compartido" hidden>
+<div class="tarjetas-cabecera"><h2>Tu espacio compartido</h2></div>
+<p style="font-size:21px;line-height:1.55">Tu espacio compartido se abre cuando tienes un <strong>match pagado</strong>. Dentro vivís tu especialista y tú durante el servicio: ahí están <strong>tus citas, tus documentos y tu historia</strong>, todo en un solo sitio.</p>
+<p style="font-size:21px;line-height:1.55">Ahora mismo no tienes ningún match pagado activo, y por eso el espacio está cerrado. En cuanto pagues un match, este botón te llevará directo a tu espacio. <span class="ejemplo-tag">Ejemplo</span></p>
+</section>
 <section class="tarjetas" id="bloque-recordatorios" aria-label="Recordatorios de citas" hidden></section>
 <section class="tarjetas" id="bloque-tarjetas" aria-label="Mi tarjeta Canal Puente" hidden>
 <h2 class="tarjetas-titulo" data-i18n="tarjeta">Mi tarjeta Canal Puente</h2>
@@ -3252,7 +3261,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   // Al apretar uno, se oculta todo lo demás; al apretarlo otra vez, se cierra.
   var zonaActual=null;
   function ocultarZonas(){
-    ['bloque-tarjetas','bloque-normas','bloque-valorar','bloque-recordatorios','bloque-publicar','bloque-mapa'].forEach(function(id){var b=document.getElementById(id);if(b)b.hidden=true;});
+    ['bloque-tarjetas','bloque-normas','bloque-valorar','bloque-recordatorios','bloque-publicar','bloque-mapa','bloque-estado-espacio'].forEach(function(id){var b=document.getElementById(id);if(b)b.hidden=true;});
     document.querySelectorAll('section.panel').forEach(function(x){x.classList.remove('activo');});
     var ma=document.querySelector('.mis-anuncios');if(ma)ma.hidden=true;
   }
@@ -3281,13 +3290,16 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
         if(zona){zona.hidden=false;ensena(zona);}
       }else if(clave==='espacio'||clave==='citas'||clave==='documentos'){
         var f=acciones[clave];if(f)f();
-        zonaActual=document.querySelector('section.panel.activo')||null;
+        var panelEsp=document.getElementById('espacio');
+        if(panelEsp&&panelEsp.classList.contains('activo')){zonaActual=panelEsp;}
+        else{var nota=document.getElementById('bloque-estado-espacio');if(nota){nota.hidden=false;ensena(nota);}}
       }else if(panelDeBoton[clave]){
         abrirPanel(panelDeBoton[clave]);
         zonaActual=document.getElementById(panelDeBoton[clave]);
       }else{
         var f2=acciones[clave];if(f2)f2();
         zonaActual=null;
+        if(clave==='configuracion')b.setAttribute('aria-pressed','false');
       }
     });
   });
