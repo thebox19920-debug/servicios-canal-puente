@@ -375,6 +375,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .mi-anuncio-foto{width:100%;height:150px;object-fit:cover;display:block}
 .mi-anuncio-cuerpo{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .mi-anuncio-tipo{font-size:20px;font-weight:800;letter-spacing:1px;color:#8a6d1d;margin:0}
+.mi-anuncio-tipo.oferta{color:#0e5a63}
+.publicados-titulo{font-size:30px;color:#0d2f2c;font-family:Georgia,serif;margin:34px 0 6px}
+.publicados-nota{font-size:21px;color:#33473f;margin:0 0 16px}
 .mi-anuncio-cuerpo h3{font-size:24px;margin:0;color:#14302e}
 .mi-anuncio-meta{font-size:21px;margin:0}
 .mi-anuncio-dispo{font-size:20px;margin:0;color:#44524f}
@@ -1232,6 +1235,14 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <button type="button" class="anuncios-tab" data-filtro="desactivado" aria-pressed="false">Desactivados</button>
 </div>
 <div class="mis-anuncios-grid" id="mis-anuncios-grid"></div>
+<h3 class="publicados-titulo">Todos los anuncios publicados</h3>
+<p class="publicados-nota">En Canal Puente hay dos tipos de anuncios: las <strong>solicitudes</strong>, de quien busca un servicio, y las <strong>ofertas</strong>, de los especialistas. Aquí se ven todos, como se ven fuera. <span class="ejemplo-tag">Ejemplo</span></p>
+<div class="mis-anuncios-grid" id="publicados-grid">
+<article class="mi-anuncio"><img class="mi-anuncio-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de la titular del anuncio"><div class="mi-anuncio-cuerpo"><p class="mi-anuncio-tipo">SOLICITUD · EJEMPLO</p><h3>Busco implante dental</h3><p class="mi-anuncio-meta">Barcelona · <strong>700–1.100 €</strong></p><p class="mi-anuncio-dispo">Odontología · Puente Dental</p><p class="mi-anuncio-detalle">«Quiero un implante con presupuesto cerrado antes de empezar y garantía por escrito.»</p></div></article>
+<article class="mi-anuncio"><img class="mi-anuncio-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de la titular del anuncio"><div class="mi-anuncio-cuerpo"><p class="mi-anuncio-tipo">SOLICITUD · EJEMPLO</p><h3>Quiero revisar un contrato antes de firmar</h3><p class="mi-anuncio-meta">Badalona · <strong>80–150 €</strong></p><p class="mi-anuncio-dispo">Derecho · Puente Jurídico · Martes y jueves · 17:00–19:00</p><p class="mi-anuncio-detalle">«Busco un abogado que revise mi contrato y me explique cada cláusula en lenguaje claro antes de firmar nada.»</p></div></article>
+<article class="mi-anuncio"><img class="mi-anuncio-foto" src="/assets/anuncios/cp-oferta-dental.webp" alt="Foto de la oferta de implantes"><div class="mi-anuncio-cuerpo"><p class="mi-anuncio-tipo oferta">OFERTA · EJEMPLO</p><h3>Ofrezco implantes con garantía por escrito</h3><p class="mi-anuncio-meta">Dra. Isabel Soler · Dentista · Implantes · <strong>★ 4,9</strong> (38 comentarios)</p><p class="mi-anuncio-dispo">Odontología · Puente Dental · Tarifa 1ª visita: 30 €</p><p class="mi-anuncio-detalle">«Presupuesto cerrado antes de empezar y garantía de 1 a 2 años por escrito.»</p></div></article>
+<article class="mi-anuncio"><img class="mi-anuncio-foto" src="/assets/anuncios/cp-oferta-dental.webp" alt="Foto de la oferta de valoración de implantes"><div class="mi-anuncio-cuerpo"><p class="mi-anuncio-tipo oferta">OFERTA · EJEMPLO</p><h3>Valoración de implantes sin compromiso</h3><p class="mi-anuncio-meta">Dr. Daniel Costa · Dentista · Implantes · <strong>★ 4,8</strong> (21 comentarios)</p><p class="mi-anuncio-dispo">Odontología · Puente Dental · Tarifa 1ª visita: 40 €</p><p class="mi-anuncio-detalle">«Revisamos tu caso en consulta y te explico las alternativas, los plazos y el presupuesto cerrado.»</p></div></article>
+</div>
 <div class="publicar-form oculto" id="publicar-form">
 <label>¿Qué servicio buscas?<input type="text" id="pub-buscar" placeholder="Escribe: implante, contrato, limpieza..." autocomplete="off"></label>
 <div class="pub-resultados oculto" id="pub-resultados"></div>

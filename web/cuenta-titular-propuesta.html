@@ -375,6 +375,9 @@ nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-
 .mi-anuncio-foto{width:100%;height:150px;object-fit:cover;display:block}
 .mi-anuncio-cuerpo{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .mi-anuncio-tipo{font-size:20px;font-weight:800;letter-spacing:1px;color:#8a6d1d;margin:0}
+.mi-anuncio-tipo.oferta{color:#0e5a63}
+.publicados-titulo{font-size:30px;color:#0d2f2c;font-family:Georgia,serif;margin:34px 0 6px}
+.publicados-nota{font-size:21px;color:#33473f;margin:0 0 16px}
 .mi-anuncio-cuerpo h3{font-size:24px;margin:0;color:#14302e}
 .mi-anuncio-meta{font-size:21px;margin:0}
 .mi-anuncio-dispo{font-size:20px;margin:0;color:#44524f}
@@ -817,6 +820,698 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 @media(max-width:400px){body .tarjeta-nivel{padding-inline:10px}body .tarjeta-nivel *{white-space:normal;max-width:100%}}
 
 </style><style>
+/* Tarjeta de anuncio: mismo formato que las publicaciones de fuera */
+.ad{border-radius:26px;background:linear-gradient(135deg,#16494bfa,#05252cf7 72%);box-shadow:inset 0 0 0 4px #06282b,inset 0 0 0 5px #67d7c638,0 12px 30px #00141838;border:1px solid #66b2ac;padding:clamp(20px,2.1vw,34px);display:flex;flex-direction:column;color:#fffbef;margin:16px 0}
+.ad .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ad .status{color:#91efca;font-size:20px;font-weight:700}.ad .pending{color:#ffda8b}
+.ad .muted{color:#b4d2ce;font-size:20px}
+.ad small{color:#ffda8b;font-size:20px;letter-spacing:1.55px;font-weight:bold;text-transform:uppercase}
+.ad .person{display:flex;align-items:center;gap:16px;margin:18px 0 10px;border-top:1px solid #72afa74a;padding-top:18px}
+.ad .pic{width:92px;height:92px}
+.ad .person strong{font-size:21px;color:#fff9e9}
+.ad .trust{font-size:20px;color:#abd2ce;margin-top:3px}
+.ad h3{font:normal clamp(25px,2.6vw,34px)/1.15 Georgia;margin:8px 0;color:#fff9e9}
+.ad .desc{color:#d0e3e1;font-size:20px}
+.ad .meta{margin:6px 0 14px;color:#ffdfaa;font-size:20px}
+.ad .details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:20px;border-block:1px solid #81b9b345;padding:15px 0;color:#fff9e9}
+.ad .details small{display:block;font-size:20px;margin-bottom:5px}
+.ad .end{margin:14px 0;color:#b9d8d5;font-size:20px}.ad time{font-size:20px;font-weight:bold;color:#91efdf}
+.ad .acciones{display:flex;gap:10px;flex-wrap:wrap}.ad .acciones .btn{flex:1 1 200px;min-height:58px;display:flex;align-items:center;justify-content:center}
+.ad .estado{color:#91efca}
+/* Anuncio desactivado: se ve desactivado a simple vista, apagado y como de fondo.
+   El texto sigue legible y el botón «Activar anuncio» queda nítido y en dorado.
+   Al activarlo (data-estado="activado") la tarjeta vuelve nítida al momento. */
+.ad{transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+.ad>.row,.ad>.person,.ad>h3,.ad>.desc,.ad>.meta,.ad>.details,.ad>.end{transition:opacity .35s ease,filter .35s ease}
+.ad[data-estado="desactivado"]{background:linear-gradient(135deg,#2b3537f2,#1c2527f5 72%);border:1px dashed #8a9a9c;box-shadow:inset 0 0 0 4px #232d2f,inset 0 0 0 5px #8a9a9c33}
+.ad[data-estado="desactivado"]>.row,.ad[data-estado="desactivado"]>.person,.ad[data-estado="desactivado"]>h3,.ad[data-estado="desactivado"]>.desc,.ad[data-estado="desactivado"]>.meta,.ad[data-estado="desactivado"]>.details,.ad[data-estado="desactivado"]>.end{opacity:.68;filter:saturate(.22)}
+.ad[data-estado="desactivado"] .pic{filter:grayscale(1);opacity:.62;outline-color:#8a9a9c}
+.ad[data-estado="desactivado"] .status{color:#d8c690}
+.ad[data-estado="desactivado"] .compatibles{filter:saturate(.55)}
+.ad[data-estado="desactivado"] .acciones .btn{opacity:.85;filter:saturate(.45)}
+.ad[data-estado="desactivado"] .acciones [data-alternar]{opacity:1;filter:none;background:linear-gradient(135deg,#ffda8b,#e8b95a);color:#002e2e;border:3px solid #fff9e9;font-weight:900;box-shadow:0 6px 18px #00000055}
+.chatbox{background:#032228;border:1px solid #5a968f;border-radius:22px;padding:18px}
+.candado-chat{border:3px dashed #701d37;border-radius:22px;background:#fff3f5;color:#032228;padding:20px 22px;margin:14px 0;font-size:20px;line-height:1.5}
+.chat-cerrado{filter:blur(5px) grayscale(.7);opacity:.55;pointer-events:none;user-select:none}
+.chatbox .quien{display:flex;align-items:center;gap:14px;border-bottom:1px solid #72afa74a;padding-bottom:14px;margin-bottom:14px;color:#fff9e9}
+.chatbox .quien .pic{width:72px;height:72px;border-radius:50%;outline:2px solid #ffda8b;outline-offset:2px;background-size:cover;background-position:center;flex:none}
+.msg{max-width:94%;font-size:20px;line-height:1.45}
+.msg .nombre{display:block;font-size:20px;font-weight:800;letter-spacing:.6px;margin-bottom:4px}
+.msg.ella{background:#0b373c;color:#fff9e9;border:1px solid #538380}
+.msg.ella .nombre{color:#ffda8b}
+.msg.yo{background:#ffda8b;color:#002e2e;margin-left:auto;font-weight:600}
+.msg.yo .nombre{color:#701d37}
+.cita{border-radius:26px;overflow:hidden;border:1px solid #66b2ac;background:#05252c;color:#fff9e9;margin:16px 0;box-shadow:0 12px 30px #00141838}
+.cita img{width:100%;height:220px;object-fit:cover;display:block}
+.cita .cuerpo{padding:22px}
+.cita h3{font:normal clamp(24px,3vw,32px) Georgia;margin:4px 0;color:#fff9e9}
+.movil{max-width:340px;margin:16px auto;background:#00181c;border:3px solid #ffda8b;border-radius:34px;padding:18px;color:#fff9e9;box-shadow:0 18px 45px #0008}
+.movil .noti{background:#0b373c;border:1px solid #538380;border-radius:18px;padding:14px;font-size:20px}
+.movil .noti strong{color:#ffda8b}
+.escudo-publi{border-radius:26px;overflow:hidden;border:2px solid #ffda8b;background:#002e2e;color:#fff9e9;margin:16px 0}
+.escudo-publi img{width:100%;height:240px;object-fit:cover;display:block}
+.escudo-publi .cuerpo{padding:24px}
+.escudo-publi h3{font:normal clamp(26px,3.4vw,38px) Georgia;margin:6px 0;color:#fff9e9}
+.escudo-publi .precio{font-size:40px;font-weight:900;color:#ffda8b}
+.estado-escudo{font-size:20px;font-weight:900}
+.msg.sistema{background:#701d37;color:#fff9e9;border:2px solid #ffda8b;font-weight:700;max-width:96%}
+.msg.sistema .nombre{color:#ffda8b}
+.aviso-chat{background:#701d37;color:#fff9e9;border:2px solid #ffda8b;border-radius:18px;padding:16px 18px;font-size:20px;font-weight:800;line-height:1.45;margin:14px 0}
+.normas{border:2px solid #ffda8b;border-radius:26px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0}
+.normas li{font-size:20px;line-height:1.55;margin:12px 0}
+.normas strong{color:#ffda8b}
+.oculto{display:none!important}
+.tarjeta-digital{border-radius:30px;background:linear-gradient(135deg,#002e2e,#0b4a4a 60%,#701d37);color:#fff9e9;border:3px solid #ffda8b;padding:28px;margin:16px 0;box-shadow:0 22px 50px #0007}
+.tarjeta-digital .marca{letter-spacing:3px;font-weight:900;color:#ffda8b}
+.tarjeta-digital .nivel{font-size:clamp(34px,6vw,54px);font-weight:900;margin:8px 0}
+.qr-real{background:#fff;border-radius:16px;padding:10px;line-height:0}.qr-real svg{width:200px;height:200px;display:block}.qr-pie{font-size:20px;text-align:center;margin-top:8px;color:#fff9e9}
+.tarjeta-flex{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.progreso{height:22px;background:#fff9e933;border:2px solid #ffda8b;border-radius:999px;overflow:hidden}.progreso i{display:block;height:100%;background:linear-gradient(90deg,#b87333,#c0c0c0,#ffda8b)}
+.fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.fase{border:2px solid #002e2e;border-radius:20px;padding:18px;background:#fff}.fase.hecha{border-color:#147a4d}.fase.custodia{border-color:#b8860b;background:#fff8df}.fase .importe{font-size:32px;font-weight:900}
+.candado{border:3px dashed #701d37;border-radius:22px;padding:22px;background:#fff3f5;margin:16px 0}
+.niveles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.nivel-card{border-radius:20px;padding:18px;border:2px solid #002e2e;background:#fff}.nivel-card.actual{border-color:#ffda8b;background:#002e2e;color:#fff9e9}
+.escala{border:3px solid #ffda8b;border-radius:26px;background:linear-gradient(135deg,#0b373c,#002e2e);color:#fff9e9;padding:24px;margin:16px 0}
+.escala h3{font:normal clamp(26px,3.4vw,38px) Georgia;margin:4px 0 10px;color:#fff9e9}
+.escala .tramos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}
+.escala .tramo{border:2px solid #66b2ac;border-radius:20px;padding:18px;background:#ffffff12}
+.escala .tramo.actual{border-color:#ffda8b;background:#ffda8b;color:#002e2e}
+.escala .porcentaje{font-size:44px;font-weight:900;line-height:1;color:#ffda8b}
+.escala .tramo.actual .porcentaje{color:#701d37}
+.escala .hoy{font-size:21px;line-height:1.5;background:#fff9e9;color:#002e2e;border-radius:18px;padding:18px;font-weight:700}
+@media(max-width:640px){.ad .pic{width:92px;height:92px}.msg{max-width:94%}}
+.firma-normas{border:3px solid #ffda8b;border-radius:26px;background:#fff9e9;color:#002e2e;padding:24px;margin:16px 0}
+.firma-normas label{display:flex;gap:14px;align-items:flex-start;font-size:21px;font-weight:800;line-height:1.45;cursor:pointer}
+.firma-normas input[type=checkbox]{width:34px;height:34px;flex:none;margin-top:2px;accent-color:#701d37}
+.firma-normas .estado{font-size:20px;font-weight:800}
+.perfil{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}
+.perfil-foto{box-shadow:0 0 0 6px #002e2e,0 0 0 9px #ffda8b,0 0 42px #ffda8b66}
+.perfil h1{margin:2px 0}
+.perfil .quien{color:#ffda8b;font-weight:800;font-size:20px}
+.fondos{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.fondos button{width:76px;height:76px;border-radius:18px;border:3px solid #fff9e9;cursor:pointer;color:#fff9e9;font:800 13px Arial;padding:6px}
+.fondos button[aria-pressed="true"]{border-color:#ffda8b;outline:3px solid #ffda8b;outline-offset:2px}
+.dispo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;border:2px solid #002e2e;border-radius:18px;padding:16px;margin:14px 0}
+.dispo legend{font-weight:900;font-size:20px;padding:0 8px}
+@media(max-width:640px){.perfil-foto{box-shadow:0 0 0 6px #002e2e,0 0 0 9px #ffda8b,0 0 42px #ffda8b66}}
+.cerrar-sesion{display:inline-block;padding:10px 22px;margin:14px 0 4px;border:2px solid #ffda8b;border-radius:999px;background:transparent;color:#fff9e9;font:700 17px Arial;cursor:pointer}
+.cerrar-sesion:hover,.cerrar-sesion:focus{background:#701d37}
+.ad .acciones .btn{flex:1 1 200px;min-height:58px;display:flex;align-items:center;justify-content:center}
+.compatibles{margin:16px 0 4px;border:2px solid #ffda8b;border-radius:20px;background:#fff9e9;color:#002e2e;padding:20px}
+.compatibles h4{border-bottom:2px solid #701d37;padding-bottom:10px}
+.compatibles .nota{font-size:20px;line-height:1.5}
+.compatible{padding:16px}
+.compatible .pic{flex:none;width:84px;height:84px;border-radius:50%;outline:2px solid #701d37;outline-offset:2px;background-color:#16595a;background-size:cover;background-position:center}
+.compatible .datos{flex:1;min-width:220px}
+.compatible strong{font-size:21px}
+.compatible .confianza{font-size:20px}
+.compatible .oferta{font-size:20px}
+.compatible .oferta b{color:#701d37}
+.dispo .ayuda{font-size:20px;font-weight:400;color:#334f4d;margin:4px 0 0}
+.circuito-match{border:3px solid #ffda8b;border-radius:22px;background:#002e2e;color:#fff9e9;padding:22px;margin:16px 0;font-size:20px;line-height:1.55}
+.circuito-match h4{margin:0 0 10px;font:normal 27px Georgia;color:#ffda8b}
+.circuito-match ol{margin:10px 0;padding-left:28px}.circuito-match li{margin:8px 0}
+.circuito-match .paso-ok{color:#91efca;font-weight:800}.circuito-match .paso-espera{color:#ffda8b;font-weight:800}
+.circuito-match .btn{font-size:20px;padding:16px 24px;margin:8px 8px 0 0}
+button[data-solicitar-match]:disabled{opacity:.45;filter:grayscale(.7);cursor:not-allowed}
+.precio-oferta{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0}
+.precio-oferta .importe{font:900 38px Arial;color:#701d37}
+.precio-oferta .custodia{font-size:20px;font-weight:700;color:#334f4d}
+.compatible .botones .btn{flex:1 1 100%;font-size:20px;min-height:62px}
+button[data-solicitar-match]{font-weight:900}
+.reiniciar-match{background:none;border:none;color:#b4d2ce;text-decoration:underline;font:600 16px Arial;cursor:pointer;padding:8px 0;min-height:48px}
+.compatible .pic-protegida{width:64px;height:64px;font-size:20px}
+.identidad-protegida{display:inline-block;background:#701d37;color:#fff9e9;border:2px solid #ffda8b;border-radius:999px;padding:4px 14px;font-size:20px;font-weight:800;margin:4px 0}
+.perfil-completo{font-size:20px;line-height:1.6}
+.perfil-completo h5{margin:0 0 14px;font:normal 30px Georgia;color:#701d37}
+.perfil-completo .precio-oferta .importe{font-size:44px}
+.perfil-completo li{font-size:21px}
+.compatible .botones{flex:1 1 100%}
+.expulsion{border:3px solid #ffda8b;border-radius:22px;background:#701d37;color:#fff9e9;padding:20px 22px;margin:16px 0;font-size:21px;line-height:1.5}
+.paso-pago{background:#002e2ed9;backdrop-filter:blur(4px)}
+.paso-pago .caja{padding:24px 18px;font-size:20px;line-height:1.55}
+.paso-pago h3{font-size:38px}
+.paso-pago .importe{font:900 52px Arial;color:#701d37}
+.paso-pago .btn{min-height:66px;font-size:22px;border-radius:16px}
+
+/* ===== Orden y claridad (2026-12-20): una cosa por bloque, todo numerado ===== */
+.mi-perfil{position:relative;border:2px solid #ffda8b;border-radius:30px;padding:30px 28px 24px;margin:6px 0 22px;background:linear-gradient(150deg,#004040 0%,#002e2e 55%,#3d0f20 130%);box-shadow:0 24px 55px #0009,inset 0 1px 0 #fff9e94d;overflow:hidden}
+.mi-perfil::before{content:"";position:absolute;inset:-45% -20% auto auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#ffda8b2e 0%,transparent 65%);pointer-events:none}
+.mi-perfil-etiqueta{font-size:20px}
+.mi-perfil .perfil{position:relative;margin:0}
+.perfil-figura{margin:0 auto}
+.perfil-figura figcaption{font-size:20px}
+.perfil-foto{box-shadow:0 0 0 6px #002e2e,0 0 0 9px #ffda8b,0 0 42px #ffda8b66}
+.perfil-datos{text-align:center}
+.perfil-datos h1{color:#fff9e9}
+.perfil-resumen{justify-content:center}
+.perfil-resumen li{background:#fff9e914;border:1px solid #ffda8b88;border-radius:16px;padding:10px 18px;text-align:center;min-width:110px}
+.perfil-resumen strong{display:block;font-size:26px;color:#ffda8b;line-height:1.15}
+.perfil-resumen span{font-size:20px;font-weight:700;color:#fff9e9}
+.perfil-fondo{position:relative;border-top:1px solid #ffda8b55;margin-top:22px;padding-top:18px}
+.perfil-fondo h2{font-size:22px;color:#ffda8b;margin:0 0 4px}
+.perfil-fondo p{margin:4px 0 10px}
+.circuito{border:2px solid #ffda8b;border-radius:26px;background:linear-gradient(150deg,#003636,#002e2e);padding:24px 26px;margin:0 0 8px;box-shadow:0 18px 45px #0006}
+.circuito h2{color:#ffda8b;margin:0 0 4px}
+.circuito .circuito-nota{margin:0 0 16px;font-size:20px;color:#e8f2ef}
+.circuito ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;list-style:none;margin:0;padding:0;counter-reset:paso}
+.circuito li{font-size:20px;line-height:1.35}
+.circuito li .paso-num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#701d37;color:#fff9e9;font-size:20px;font-weight:900;margin-bottom:8px;border:2px solid #ffda8b}
+.circuito li small{font-size:20px}
+.circuito li.cerrado{background:#d9e2e0;color:#334f4d}
+.secciones-titulo{margin:26px 0 0;color:#ffda8b}
+.secciones-nota{font-size:20px}
+nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:16px 18px;border-radius:16px}
+nav.menu .num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#701d37;color:#fff9e9;font-size:20px;font-weight:900;border:2px solid #ffda8b}
+nav.menu button[aria-pressed="true"] .num{background:#002e2e;color:#ffda8b}
+section.panel>h2{display:flex;align-items:center;gap:14px;border-bottom:3px solid #ffda8b;padding-bottom:14px;margin-bottom:18px}
+.seccion-num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#701d37;color:#fff9e9;font-size:22px;font-weight:900;border:2px solid #ffda8b}
+.compatibles h4{border-bottom:2px solid #701d37;padding-bottom:10px}
+.compatibles .nota{font-size:20px;line-height:1.5}
+.pasos-mini{margin:10px 0 4px;padding-left:26px}
+.pasos-mini li{margin:6px 0}
+.compatible{padding:16px}
+.compatible .botones{flex:1 1 100%}
+.compatible .botones .btn{flex:1 1 100%}
+@media(max-width:640px){.mi-perfil{padding:24px 18px}.perfil-figura{margin:0 auto}.perfil-datos{text-align:center}.perfil-resumen{justify-content:center}}
+/* Anuncios <-> espacio compartido: sin match pagado y anuncio activado, candado */
+nav.menu button.espacio-apagado{opacity:.55;filter:grayscale(.8);border-style:dashed!important;cursor:not-allowed}
+.estado-espacio{font-size:20px;line-height:1.5}
+.estado-espacio.activo{border-style:solid;border-color:#91efca}
+.estado-espacio strong{color:#ffda8b}
+
+/* ===== Fusion 2026-12-20: lo mejor de cada version =====
+   De la otra version: letra mas grande, botones mas altos, foco visible,
+   ventana de pago clara y textos cortos. De la nuestra: seriedad,
+   elegancia futurista, Mi perfil claro y blindaje completo. */
+main{font-size:20px;line-height:1.55;overflow-wrap:anywhere}
+main *{animation:none!important;transition:none!important}
+main p,main li,main label,main .desc,main .details,main .confianza,main .nota,main .custodia,main .estado,main .msg,main .end,main .meta{font-size:clamp(20px,1.35vw,22px);line-height:1.55}
+main .ad .status,main .ad .muted,main .ad .trust,main .ad small,main .ad .details small{font-size:20px;line-height:1.5}
+main small{font-size:20px}
+main button,main .btn,main summary{min-height:62px;height:auto;cursor:pointer;white-space:normal;font-size:21px;padding:14px 22px}
+main .ad .acciones .btn{min-height:66px}
+main .compatible .botones .btn{min-height:66px;font-size:21px}
+main .cerrar-sesion{min-height:54px;font-size:20px;padding:12px 26px}
+main :focus-visible{outline:4px solid #ffda8b;outline-offset:2px;box-shadow:0 0 0 7px #002e2e}
+main input,main textarea,main select{max-width:100%;font-size:20px;padding:12px;border-radius:12px}
+main input[type=checkbox],main input[type=radio]{width:28px;height:28px}
+nav.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+nav.menu button{display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:16px 18px;border-radius:16px}
+.compatible .precio-oferta .importe{font-size:44px}
+.compatible .confianza{font-size:20px}
+.compatible .oferta{font-size:20px}
+.perfil-completo{font-size:21px}
+.perfil-completo li{font-size:21px}
+.paso-pago{background:#002e2ed9;backdrop-filter:blur(4px)}
+.paso-pago .caja{padding:24px 18px}
+.paso-pago h3{font-size:38px}
+.paso-pago .btn{min-height:70px;font-size:23px;border-radius:16px}
+.mi-perfil-etiqueta{font-size:20px}
+.perfil-figura figcaption{font-size:20px}
+.circuito li{font-size:20px}
+.circuito li small{font-size:20px}
+.secciones-nota{font-size:20px}
+.estado-espacio{font-size:20px}
+@media(max-width:680px){main{padding:10px}.compatible{padding:16px}.compatible .pic-protegida{width:64px;height:64px;font-size:20px}.compatible .botones .btn{flex:1 1 100%}.paso-pago .caja{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){main *{animation:none!important;transition:none!important}}
+.perfil-abierto{text-align:center;padding:38px 16px 14px}
+.perfil-abierto-foto{width:190px;height:190px;object-fit:cover;border-radius:50%;border:4px solid #ffda8b;display:block;margin:0 auto}
+.perfil-abierto-nombre{font-size:46px;line-height:1.15;margin:22px 0 14px;color:#fff9e9}
+.perfil-abierto-identidad{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 10px}
+.perfil-abierto-verificada{font-size:21px;font-weight:700;letter-spacing:.4px;color:#002e2e;background:#ffda8b;border-radius:999px;padding:10px 22px}
+.perfil-abierto-estado{font-size:21px;font-weight:700;color:#ffda8b;border:2px solid #ffda8b;border-radius:999px;padding:8px 20px}
+.perfil-abierto-datos{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-top:20px}
+.perfil-abierto-datos div{padding:4px 30px;border-left:1px solid #ffda8b55}
+.perfil-abierto-datos div:first-child{border-left:none}
+.perfil-abierto-datos small{display:block;font-size:20px;letter-spacing:1.6px;color:#ffda8b;text-transform:uppercase}
+.perfil-abierto-datos strong{display:block;font-size:32px;margin-top:4px;color:#fff9e9}
+@media(max-width:680px){.perfil-abierto-datos div{padding:4px 18px}}
+.perfil-abierto .perfil-fondo{border-top:none;margin-top:28px;padding-top:0}
+.perfil-abierto .perfil-fondo h2{font-size:24px}
+.perfil-abierto .fondos{justify-content:center}
+.perfil-abierto .fondos button{width:98px;height:84px}
+.perfil-abierto .cerrar-sesion{margin-top:16px}
+.foto-cambiar{display:inline-block;font-size:21px;font-weight:700;color:#002e2e;background:#ffda8b;border:none;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-top:16px}
+.foto-cambiar[disabled]{opacity:.55;cursor:default}
+.foto-estado{font-size:21px;color:#ffda8b;margin:12px auto 0;max-width:640px}
+.foto-boton{background:none;border:none;padding:0;cursor:pointer;border-radius:50%;display:inline-block}
+.foto-boton:focus-visible{outline:3px solid #ffda8b;outline-offset:4px}
+.foto-pista{font-size:20px;color:#ffda8b;margin:10px auto 0}
+.cuenta-tipo-marca{font-size:20px;letter-spacing:2.5px;color:#ffda8b;margin:0}
+.cuenta-tipo{font-size:37px;font-weight:800;color:#fff9e9;margin:2px 0 18px}
+.idioma-fila{margin:0 0 16px}
+.idioma-cuenta{font-size:21px;font-weight:700;color:#fff9e9;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.idioma-wrap{position:relative;display:inline-block}
+.idioma-boton{font-size:20px;font-weight:700;color:#ffda8b;background:transparent;border:1.5px solid #ffda8b;border-radius:999px;padding:9px 18px;cursor:pointer}
+.idioma-panel{position:absolute;top:calc(100% + 8px);left:0;background:#ffffff;border:2px solid #ffda8b;border-radius:12px;max-height:320px;overflow:auto;min-width:250px;z-index:60;box-shadow:0 16px 30px #00000066}
+.idioma-op{display:block;width:100%;text-align:left;font-size:20px;padding:11px 16px;background:#ffffff;color:#14302e;border:none;border-bottom:1px solid #eee3c0;cursor:pointer}
+.idioma-nota{font-size:20px;color:#ffda8b;margin:8px 0 0}
+.actualizar-pagina{display:inline-block;font-size:21px;font-weight:700;color:#ffda8b;background:transparent;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;margin-bottom:22px}
+.actualizar-pagina:hover,.actualizar-pagina:focus{background:#ffda8b;color:#002e2e}
+.tarjetas{max-width:860px;margin:48px auto 0;padding:0 16px;text-align:left}
+.tarjetas-titulo{font-size:36px;color:#fff9e9;margin:0 0 6px}
+.tarjetas-norma{font-size:21px;color:#ffda8b;margin:0 0 18px}
+.tarjetas-fila{display:flex;flex-direction:column;gap:38px}
+.tarjeta-bloque{max-width:430px;width:100%}
+.tarjeta-nivel{min-height:232px;border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 18px 34px #00000066,inset 0 1px 0 #ffffff66;position:relative;overflow:hidden;cursor:pointer;box-sizing:border-box}
+.tarjeta-nivel::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#ffffff2e 0%,transparent 42%);pointer-events:none}
+.tarjeta-cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tarjeta-logo{height:40px;width:auto;background:#063f3c;padding:9px 14px;border-radius:10px;box-sizing:content-box}
+.tarjeta-nivel-nombre{font-size:28px;font-weight:800;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;flex:none}
+.tarjeta-media{display:flex;align-items:center;gap:18px}
+.tarjeta-chip{width:52px;height:40px;border-radius:9px;background:linear-gradient(145deg,#f7dc8a,#caa02f 55%,#f1d27a);box-shadow:inset 0 0 0 2px #8a6414aa;display:block;flex:none}
+.tarjeta-numero{font-size:22px;font-weight:700;letter-spacing:2px;margin:0;text-shadow:0 1px 1px #00000077;white-space:nowrap}
+.tarjeta-pie{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.tarjeta-titular{font-size:20px;letter-spacing:1.6px;margin:0;text-transform:uppercase;flex:1 1 auto;min-width:0}
+.tarjeta-desde{font-size:20px;margin:0;opacity:.92;white-space:nowrap}
+.tarjeta-regla{font-size:21px;color:#fff9e9;margin:10px 0 0}
+.tarjeta-regla strong{font-size:26px}
+.tarjeta-nivel.bronce{background:linear-gradient(140deg,#7c4a21,#a9713a 48%,#d9a05f);color:#ffffff;border:1px solid #eec491}
+.tarjeta-nivel.plata{background:linear-gradient(140deg,#9fadb3,#5f7076 48%,#c3ced2);color:#ffffff;border:1px solid #e6edef}
+.tarjeta-nivel.oro{background:linear-gradient(140deg,#8a6414,#c9962a 48%,#ecca77);color:#fffbe9;border:1px solid #ffe9a8}
+.tarjeta-nivel.diamante{background:linear-gradient(140deg,#081f1d,#12473f 48%,#1d7a68);color:#eafffb;border:1px solid #ffda8b}
+.tarjeta-nivel.bloqueada{filter:grayscale(.55) brightness(.8);cursor:not-allowed}
+.tarjeta-nivel.superada{filter:grayscale(.7) brightness(.72);cursor:not-allowed}
+.tarjeta-candado{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#000000a8;color:#ffffff;font-size:20px;font-weight:700;padding:8px 16px;border-radius:999px;border:2px solid #ffffff88;white-space:nowrap;z-index:2}
+.tarjeta-bloqueo{font-size:21px;color:#ffb3c0;margin:14px 0 0;line-height:1.45}
+.tarjeta-modo{font-size:21px;color:#91efca;margin:14px 0 0;line-height:1.45}
+.compra-nivel{display:block;width:100%;box-sizing:border-box;font-size:21px;font-weight:800;padding:14px 20px;border-radius:12px;border:1px solid #a87f1f;background:linear-gradient(135deg,#f3cd72,#c9962a);color:#07332f;cursor:pointer;margin-top:10px;box-shadow:0 6px 16px rgba(169,124,31,.35);letter-spacing:.3px}
+.normas-nivel{font-size:21px;font-weight:700;padding:12px 20px;border-radius:11px;border:2px solid #ffda8b;background:transparent;color:#ffda8b;cursor:pointer;margin-top:10px;display:block}
+.tarjeta-permiso-estado{font-size:21px;font-weight:700;color:#0a6b3a}
+.tarjetas-toca{font-size:21px;color:#ffda8b;margin:14px 0 0}
+.tarjeta-interior{background:#ffffff;color:#14302e;border:3px solid #ffda8b;border-radius:18px;padding:24px;margin-top:18px;text-align:center}
+.tarjeta-interior h3{font-size:27px;margin:0 0 10px;color:#0d2f2c}
+.tarjeta-qr{width:230px;height:230px;max-width:70vw}
+.tarjeta-codigo{font-size:34px;font-weight:800;letter-spacing:3px;margin:10px 0;color:#0d2f2c}
+.tarjeta-interior p{font-size:21px;color:#33413d}
+.tarjeta-saldo{font-size:24px;font-weight:800;color:#0d2f2c}
+.tarjeta-normas{text-align:left;max-width:520px;margin:10px auto 0}
+.tarjeta-normas h4{font-size:22px;color:#0d2f2c;margin:0 0 6px}
+.tarjeta-normas li{font-size:20px;color:#33413d;margin:4px 0}
+.tarjeta-cerrar{font-size:22px;font-weight:700;background:#0d2f2c;color:#ffda8b;border:2px solid #ffda8b;border-radius:12px;padding:12px 26px;cursor:pointer;min-height:56px}
+.tarjetas-progreso{font-size:22px;color:#fff9e9;margin:18px 0 0}
+.pub-resultados{display:flex;flex-direction:column;background:#ffffff;border:2px solid #ffda8b;border-radius:14px;padding:6px;max-height:330px;overflow-y:auto;box-shadow:0 14px 30px #00000055}
+.pub-opcion{font-size:21px;text-align:left;background:transparent;color:#14302e;border:none;border-bottom:1px solid #e7ddc4;border-radius:8px;padding:13px 14px;cursor:pointer;min-height:54px}
+.pub-opcion:last-child{border-bottom:none}
+.campo-puerta{position:relative;display:block}
+.publicar-form .campo-puerta input{width:100%;box-sizing:border-box;padding-right:56px}
+.campo-puerta .flecha{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:28px;color:#a8821c;pointer-events:none}
+.pub-sector{font-size:21px;color:#ffda8b;margin:0;min-height:26px}
+.pub-rango{font-size:20px;color:#ffda8b;margin:0}
+.pub-error{font-size:21px;color:#ffb3c0;margin:0;font-weight:700}
+.pub-cerrar{font-weight:700;color:#8a6414}
+.pub-escaner{margin-top:6px}
+.pub-escaner .pub-btn{font-size:21px;font-weight:700;padding:13px 20px;border-radius:11px;border:2px solid #ffda8b;background:#123c39;color:#ffda8b;cursor:pointer;margin:6px 8px 0 0}
+.pub-escaner video{width:100%;max-width:420px;border-radius:14px;border:2px solid #ffda8b;margin-top:10px}
+.pub-escaneo-figura{background:#ffffff;color:#14302e;border-radius:12px;padding:10px;margin-top:10px}
+.pub-escaneo-figura img{width:100%;max-width:300px;border-radius:8px}
+.pub-escaneo-figura figcaption{font-size:20px}
+.pub-camara{position:relative;max-width:420px;margin-top:10px}
+.pub-camara video{width:100%;border-radius:14px;border:2px solid #ffda8b;display:block}
+.pub-marco{position:absolute;inset:14% 16%;border:4px dashed #ffda8b;border-radius:50%;pointer-events:none}
+.pub-marco.rect{border-radius:12px;inset:7% 9%}
+.pub-pendiente{background:#ffffff;color:#14302e;border-radius:14px;padding:14px;margin-top:12px}
+.pub-pendiente img{width:100%;max-width:340px;border-radius:10px}
+.pub-pendiente p{font-size:21px}
+.pub-aviso-malo{color:#b00020;font-weight:700}
+.pub-aviso-bueno{color:#0a6b3a;font-weight:700}
+.pub-marco.bien{border-color:#2ecc71;box-shadow:0 0 0 4px #2ecc7166}
+.pub-btn[disabled]{opacity:.45;cursor:not-allowed}
+.pub-marco-estado{font-size:21px;font-weight:700;color:#ffda8b;margin:8px 0 0}
+.pub-esp-fila{display:flex;border-bottom:2px solid #ffda8b44;margin:16px 0 4px}
+.pub-esp{flex:1;background:none;border:none;border-bottom:3px solid transparent;color:#fff9e9;font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 4px;cursor:pointer}
+.pub-esp.activa{color:#ffda8b;border-bottom-color:#ffda8b}
+.pub-como{margin-top:8px}
+.pub-como-caja{background:#ffffff;color:#14302e;border-radius:12px;padding:12px;margin-top:8px}
+.pub-como-caja svg{width:120px;height:84px;display:block}
+.pub-como-caja li{font-size:20px;margin:4px 0}
+.pub-sint-campo{font-size:21px;background:#ffffff;color:#14302e;border:2px solid #ffda8b;border-radius:11px;padding:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.pub-sint-ventana{background:#ffffff;border:2px solid #ffda8b;border-radius:12px;margin-top:6px;overflow:hidden}
+.pub-sint-opcion{display:block;width:100%;text-align:left;font-size:21px;padding:13px 16px;background:#ffffff;color:#14302e;border:none;border-bottom:1px solid #e5ddc4;cursor:pointer}
+.pub-sint-elegidos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pub-chip{font-size:20px;font-weight:700;background:#ffda8b;color:#14302e;border:none;border-radius:999px;padding:8px 14px;cursor:pointer}
+.pub-wiz{background:#ffffff;color:#14302e;border:2px solid #ffda8b;border-radius:16px;padding:22px;margin-top:16px}
+.pub-wiz-top{display:flex;align-items:center;font-size:20px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8a6414}
+.pub-wiz-prog{flex:1;height:6px;background:#eee5c8;border-radius:3px;margin-left:14px;overflow:hidden}
+.pub-wiz-prog i{display:block;height:100%;background:#c9962a}
+.pub-wiz-tit{font-size:24px;margin:14px 0 6px;color:#14302e}
+.pub-wiz-guia{text-align:center}
+.pub-wiz-guia svg{width:170px;height:120px}
+.pub-wiz-micros{font-size:20px;margin:8px 0;padding-left:24px;color:#14302e}
+.pub-wiz-micros li{margin:5px 0}
+.pub-wiz-accion{display:block;width:100%;font-size:22px;font-weight:800;padding:15px;border:none;border-radius:12px;background:#0d2f2c;color:#ffda8b;cursor:pointer;margin-top:14px}
+.pub-wiz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pub-wiz-link{background:none;border:none;font-size:20px;font-weight:700;color:#0d2f2c;cursor:pointer;text-decoration:underline;padding:6px 2px}
+.pub-wiz-img{width:100%;border-radius:12px;margin-top:12px}
+.pub-wiz-fila{display:flex;gap:10px;margin-top:12px}
+.pub-wiz-fila .pub-btn{flex:1}
+.pub-wiz-resumen{font-size:21px;color:#14302e;margin:10px 0}
+.pub-paso{background:#0d2f2c;border:1px solid #ffda8b55;border-radius:12px;padding:12px;margin-top:10px}
+.pub-paso-txt{font-size:21px;margin:0 0 6px}
+.pub-hecha{color:#91efca;font-weight:700}
+.pub-paso-img{width:100%;max-width:300px;border-radius:8px;margin-top:8px}
+.pub-sintoma{display:flex;align-items:center;gap:12px;font-size:21px;background:#0d2f2c;border:1px solid #ffda8b55;border-radius:12px;padding:12px;margin-top:8px;cursor:pointer}
+.pub-sintoma input{width:28px;height:28px;flex:none}
+.pub-fila{display:flex;gap:12px;flex-wrap:wrap}
+.pub-fila label{flex:1 1 180px}
+.publicar-form textarea{font-size:21px;padding:12px 14px;border-radius:12px;border:2px solid #ffda8b66;background:#ffffff;color:#14302e;font-family:inherit}
+.mi-anuncio-detalle{font-size:20px;color:#44524f;margin:0;font-style:italic}
+.mis-anuncios{max-width:860px;margin:48px auto 0;padding:0 16px;text-align:left}
+.mis-anuncios-titulo{font-size:36px;color:#fff9e9;margin:0 0 14px}
+.publicar-btn{display:inline-block;font-size:22px;font-weight:800;color:#002e2e;background:#ffda8b;border:none;border-radius:999px;padding:14px 30px;cursor:pointer;min-height:60px;margin:0 0 18px}
+.publicar-form{background:#ffffff10;border:1px solid #ffda8b55;border-radius:16px;padding:20px;margin:0 0 20px;display:flex;flex-direction:column;gap:14px}
+.publicar-form label{font-size:21px;color:#fff9e9;display:flex;flex-direction:column;gap:8px}
+.publicar-form input,.publicar-form select{font-size:21px;padding:12px 14px;border-radius:12px;border:2px solid #ffda8b66;background:#ffffff;color:#14302e}
+.publicar-enviar{font-size:21px;font-weight:700;color:#fff9e9;background:#176142;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px;align-self:flex-start}
+.anuncios-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.anuncios-tab{font-size:21px;font-weight:700;color:#ffda8b;background:transparent;border:2px solid #ffda8b;border-radius:999px;padding:10px 22px;cursor:pointer;min-height:54px}
+.anuncios-tab[aria-pressed="true"]{background:#ffda8b;color:#002e2e}
+.mis-anuncios-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.mi-anuncio{background:#fffdf7;color:#14302e;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.mi-anuncio-foto{width:100%;height:150px;object-fit:cover;display:block}
+.mi-anuncio-cuerpo{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mi-anuncio-tipo{font-size:20px;font-weight:800;letter-spacing:1px;color:#8a6d1d;margin:0}
+.mi-anuncio-cuerpo h3{font-size:24px;margin:0;color:#14302e}
+.mi-anuncio-meta{font-size:21px;margin:0}
+.mi-anuncio-dispo{font-size:20px;margin:0;color:#44524f}
+.mi-anuncio-estado{font-size:21px;font-weight:800;margin:4px 0 0}
+.mi-anuncio-estado.activado{color:#176142}
+.mi-anuncio-estado.desactivado{color:#8c2f47}
+.mi-anuncio-estado.pendiente{color:#8a6d1d}
+.mi-anuncio-nota{font-size:20px;margin:0;color:#44524f}
+.mi-anuncio-boton{margin-top:auto;font-size:21px;font-weight:700;color:#fff9e9;background:#0b3d3a;border:none;border-radius:999px;padding:12px 22px;cursor:pointer;min-height:54px}
+.mi-anuncio-boton.activar{background:#176142}
+.mis-datos{max-width:860px;margin:44px auto 0;padding:0 16px;text-align:left}
+.mis-datos-titulo{font-size:36px;color:#fff9e9;margin:0 0 6px}
+.mis-datos-nota{font-size:21px;color:#ffda8b;margin:0 0 10px}
+.dato-fila{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:20px 4px;border-bottom:1px solid #ffda8b33}
+.dato-info{flex:1 1 260px}
+.dato-info small{display:block;font-size:20px;letter-spacing:1.4px;text-transform:uppercase;color:#ffda8b}
+.dato-info strong{display:block;font-size:26px;color:#fff9e9;margin-top:4px}
+.dato-cambiar{font-size:21px;font-weight:700;color:#002e2e;background:#ffda8b;border:none;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px}
+.dato-cambiar[disabled]{opacity:.55;cursor:default}
+.dato-form{flex-basis:100%;display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-top:8px}
+.dato-form label{font-size:21px;color:#fff9e9;display:flex;flex-direction:column;gap:8px;flex:1 1 260px}
+.dato-form input{font-size:21px;padding:12px 14px;border-radius:12px;border:2px solid #ffda8b66;background:#ffffff;color:#14302e}
+.dato-enviar{font-size:21px;font-weight:700;color:#fff9e9;background:#176142;border:2px solid #ffda8b;border-radius:999px;padding:12px 26px;cursor:pointer;min-height:56px}
+.dato-estado{flex-basis:100%;font-size:21px;color:#ffda8b;margin:6px 0 0}
+.dato-fila>.dato-estado{margin-top:2px}
+
+/* ===== Formato 2026-12-29 (maquetas de Aina): fondo crema, barra superior
+   verde petróleo con el logo real, tarjetas blancas redondeadas y menú
+   lateral. Solo cambia el formato: se conservan todos los elementos,
+   botones y funciones de la página. ===== */
+body{background:#f4f0e3;color:#14302e}
+header.barra-cuenta{background:#07332f;border-bottom:3px solid #c9962a;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;text-align:left}
+.barra-marca{display:flex;align-items:center;text-decoration:none}
+.barra-logo{height:58px;width:auto;display:block}
+.barra-derecha{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.barra-tipo{font-size:20px;font-weight:800;letter-spacing:2.5px;color:#fff9e9;text-transform:uppercase}
+header.barra-cuenta .cerrar-sesion{margin:0;background:linear-gradient(135deg,#ffda8b,#e8b95a);color:#07332f;border:2px solid #ffda8b;font-size:20px;font-weight:800;padding:12px 26px;min-height:56px}
+header.barra-cuenta .cerrar-sesion:hover,header.barra-cuenta .cerrar-sesion:focus{background:#ffe3a1;color:#07332f}
+.cuenta-layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:26px;max-width:1440px;margin:0 auto;padding:26px 22px 44px;align-items:start}
+.cuenta-layout main{max-width:none;margin:0;padding:0;width:100%}
+.lateral{background:#ffffff;border-radius:24px;box-shadow:0 12px 30px #002e2e1a;padding:22px 18px;position:sticky;top:20px}
+.lateral nav{display:flex;flex-direction:column;gap:6px}
+.lateral-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:transparent;border:none;border-radius:14px;padding:15px 16px;font-size:21px;font-weight:600;color:#14302e;cursor:pointer;min-height:60px}
+.lateral-btn .flecha{font-size:22px;color:#8a6414;font-weight:900}
+.lateral-btn:hover,.lateral-btn:focus-visible{background:#eef4ef}
+.lateral-btn[aria-pressed="true"]{background:#07332f;color:#fff9e9}
+.lateral-btn[aria-pressed="true"] .flecha{color:#ffda8b}
+.lateral-pie{border-top:1px solid #e3dcc4;margin-top:16px;padding-top:16px}
+.lateral-foto{display:block;width:100%;text-align:left;background:none;border:none;font-size:21px;font-weight:800;color:#0b6b5f;cursor:pointer;padding:6px 4px;min-height:52px}
+.lateral-pie p{font-size:20px;color:#5a6b67;margin:2px 4px 0}
+@media(max-width:920px){.cuenta-layout{grid-template-columns:1fr;padding:18px 12px 30px}.lateral{position:static}.lateral nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}}
+.perfil-abierto{background:#ffffff;border-radius:26px;box-shadow:0 12px 30px #002e2e1a;padding:34px 26px 26px;margin:0 0 26px}
+.cuenta-tipo-marca{color:#8a6414}
+.cuenta-tipo{color:#0d2f2c;font-family:Georgia,serif;font-weight:700}
+.perfil-abierto-nombre{color:#0d2f2c;font-family:Georgia,serif}
+.perfil-abierto-estado{color:#8a6414;border-color:#c9962a}
+.perfil-abierto-datos div{border-left-color:#e3dcc4}
+.perfil-abierto-datos small{color:#8a6414}
+.perfil-abierto-datos strong{color:#0d2f2c}
+.foto-pista{color:#8a6414}
+.foto-estado{color:#8a6414}
+.idioma-boton{color:#0d2f2c;border-color:#0d2f2c}
+.idioma-nota{color:#8a6414}
+.actualizar-pagina{color:#0d2f2c;border-color:#0d2f2c}
+.actualizar-pagina:hover,.actualizar-pagina:focus{background:#0d2f2c;color:#ffda8b}
+.perfil-abierto .mis-datos{margin:30px auto 0}
+.mis-datos-titulo{color:#0d2f2c;font-family:Georgia,serif}
+.mis-datos-nota{color:#44524f}
+.dato-fila{border-bottom-color:#e3dcc4}
+.dato-info small{color:#8a6414}
+.dato-info strong{color:#0d2f2c}
+.dato-form label{color:#14302e}
+.dato-estado{color:#8a6414}
+.perfil-abierto .perfil-fondo h2{color:#0d2f2c}
+.perfil-fondo p{color:#44524f}
+.fondos button{border-color:#002e2e33}
+.tarjetas{background:#ffffff;border-radius:26px;box-shadow:0 12px 30px #002e2e1a;padding:30px 26px;margin:0 0 26px;max-width:none}
+.tarjetas-titulo{color:#0d2f2c;font-family:Georgia,serif}
+.tarjetas-norma{color:#44524f}
+.tarjeta-regla{color:#14302e}
+.tarjetas-toca{color:#8a6414}
+.tarjetas-progreso{color:#14302e}
+.normas-nivel{border-color:#0d2f2c;color:#0d2f2c}
+.tarjeta-bloqueo{color:#8c2f47}
+.tarjeta-modo{color:#147a4d}
+.mis-anuncios{background:#ffffff;border-radius:26px;box-shadow:0 12px 30px #002e2e1a;padding:30px 26px;margin:0 0 26px;max-width:none}
+.mis-anuncios-titulo{color:#0d2f2c;font-family:Georgia,serif}
+.publicar-form{background:#fbf9f1;border-color:#e3dcc4}
+.publicar-form label{color:#14302e}
+.pub-sector{color:#8a6414}
+.pub-rango{color:#8a6414}
+.pub-error{color:#b00020}
+.pub-esp{color:#14302e}
+.pub-esp.activa{color:#8a6414;border-bottom-color:#c9962a}
+.pub-esp-fila{border-bottom-color:#e3dcc4}
+.pub-marco-estado{color:#8a6414}
+.anuncios-tab{color:#0d2f2c;border-color:#0d2f2c}
+.anuncios-tab[aria-pressed="true"]{background:#07332f;color:#fff9e9}
+.mi-anuncio{border:1px solid #e3dcc4;box-shadow:0 4px 14px #002e2e0d}
+.secciones-card{background:#ffffff;border-radius:26px;box-shadow:0 12px 30px #002e2e1a;padding:28px 26px;margin:0 0 26px}
+.secciones-titulo{color:#0d2f2c;font-family:Georgia,serif;margin:0 0 6px}
+.secciones-nota{color:#44524f}
+.estado-espacio{color:#14302e}
+.estado-espacio strong{color:#8a6414}
+nav.menu button{background:#ffffff;color:#14302e;border-color:#d8d2ba}
+nav.menu button[aria-pressed="true"]{background:#07332f;color:#fff9e9}
+nav.menu button[aria-pressed="true"] .num{background:#c9962a;color:#07332f;border-color:#ffda8b}
+section.panel{border-radius:24px;box-shadow:0 12px 30px #002e2e1a}
+footer{background:#07332f;color:#fff9e9cc;padding:26px 20px}
+footer a{color:#ffda8b}
+
+/* ===== Tramo 2 (2026-12-29): elegancia completa, como las maquetas =====
+   Aina, sobre el tramo 1: «esto no es igual de elegante que el modelo».
+   Esta capa convierte TODA la pagina al sistema de sus maquetas: tarjetas
+   blancas con esquinas muy redondeadas y sombra suave sobre crema calido,
+   verde petroleo oscuro en botones principales, dorado suave solo como
+   acento, titulos en serif verde petroleo, filas con divisores finos y
+   mucho aire. No se elimina ningun elemento, boton ni funcion: las reglas
+   anteriores quedan debajo y estas, al ir despues, mandan en lo visual. */
+main :focus-visible{outline:3px solid #c9962a;outline-offset:2px;box-shadow:none}
+
+/* --- Paneles de secciones: de bloque oscuro a tarjeta blanca --- */
+section.panel{background:#ffffff;color:#14302e;border:1px solid #e8e1cb;border-radius:26px;box-shadow:0 10px 28px #07332f14;padding:32px 30px}
+section.panel>h2{font-family:Georgia,serif;color:#0d2f2c;border-bottom:1px solid #e8e1cb;padding-bottom:16px}
+section.panel h3{font-family:Georgia,serif;color:#0d2f2c}
+.seccion-num{background:#07332f;color:#ffda8b;border:none;box-shadow:none}
+section.panel .card{border:1px solid #e8e1cb;border-radius:20px;box-shadow:0 4px 14px #07332f0d}
+section.panel input,section.panel textarea,section.panel select{border:1.5px solid #cfc7a8;border-radius:14px}
+.dorado{color:#8a6414}
+
+/* --- Menu de secciones: filas claras con flecha, como el lateral --- */
+nav.menu{gap:10px}
+nav.menu button{border:1px solid #e0d9bf;border-radius:16px;box-shadow:0 2px 8px #07332f08;font-family:inherit}
+nav.menu button::after{content:"\203A";margin-left:auto;font-size:26px;font-weight:900;color:#8a6414;line-height:1}
+nav.menu button[aria-pressed="true"]::after{color:#ffda8b}
+nav.menu .num{background:#07332f;color:#ffda8b;border:none}
+nav.menu button[aria-pressed="true"] .num{background:#c9962a;color:#07332f;border:none}
+.estado-espacio{background:#fdf6e0;border:1px solid #e8e1cb;border-radius:16px;padding:16px 18px}
+.estado-espacio.activo{border-color:#9fc7ae}
+
+/* --- Botones: dorado suave de secundario, petroleo de principal --- */
+.btn{border:1.5px solid #c9962a;box-shadow:0 3px 10px #07332f12}
+.btn.granate{background:#07332f;color:#fff9e9;border-color:#07332f}
+.btn.granate:hover,.btn.granate:focus-visible{background:#0d2f2c;color:#fff9e9}
+
+/* --- Tu camino, paso a paso: filas-tarjeta con aire --- */
+.ruta-principal{background:#ffffff;border:1px solid #e8e1cb;border-radius:26px;box-shadow:0 10px 28px #07332f14;padding:32px 30px;color:#14302e}
+.ruta-principal .eyebrow{color:#8a6414}
+.ruta-principal h2{color:#0d2f2c}
+.ruta-pasos{display:grid;grid-template-columns:1fr;gap:12px}
+.ruta-paso{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;width:100%;box-sizing:border-box;text-align:left;background:#fbf9f1;border:1px solid #e8e1cb;border-radius:18px;padding:18px 20px;color:#14302e;font-family:inherit;font-size:21px;font-weight:700;cursor:pointer;text-decoration:none;min-height:76px}
+.ruta-paso small{flex:1 1 100%;margin-left:62px;color:#5a6b67;font-weight:600}
+.ruta-paso:hover,.ruta-paso:focus-visible{border-color:#c9962a;outline:3px solid #ffda8b;outline-offset:2px}
+.ruta-num{flex:none;background:#07332f;color:#ffda8b}
+.ruta-estado{background:#e9f2ec;color:#14302e;border-radius:16px}
+
+/* --- Circuito de cinco pasos: tarjeta blanca con pasos en fila --- */
+.circuito{background:#ffffff;border:1px solid #e8e1cb;border-radius:26px;box-shadow:0 10px 28px #07332f14;color:#14302e;padding:32px 30px}
+.circuito h2{color:#0d2f2c;font-family:Georgia,serif}
+.circuito .circuito-nota{color:#5a6b67}
+.circuito li{background:#fbf9f1;border:1px solid #e8e1cb;border-radius:16px;padding:16px}
+.circuito li .paso-num{background:#07332f;color:#ffda8b;border:none}
+.circuito li.cerrado{background:#f3efe1;color:#5a6b67}
+
+/* --- Tarjetas de anuncio: blancas, como las tarjetas de la maqueta --- */
+.ad{background:#ffffff;border:1px solid #e8e1cb;box-shadow:0 10px 28px #07332f14;color:#14302e}
+.ad .status{color:#147a4d}
+.ad .pending{color:#a8741a}
+.ad .muted{color:#5a6b67}
+.ad small{color:#8a6414}
+.ad .person{border-top-color:#e8e1cb}
+.ad .person strong{color:#0d2f2c}
+.ad .trust{color:#5a6b67}
+.ad h3{color:#0d2f2c}
+.ad .desc{color:#33413d}
+.ad .meta{color:#44524f}
+.ad .details{border-block-color:#e8e1cb;color:#14302e}
+.ad .end{color:#5a6b67}
+.ad time{color:#0b6b5f}
+.ad .estado{color:#147a4d}
+.ad[data-estado="desactivado"]{background:#f4f0e2;border:1px dashed #b9b09a;box-shadow:none}
+.ad[data-estado="desactivado"] .status{color:#8a6d1d}
+.ad[data-estado="desactivado"] .acciones [data-alternar]{border:2px solid #07332f}
+
+/* --- Perfiles compatibles: filas con divisores finos --- */
+.compatibles{background:#fbf9f1;border:1px solid #e8e1cb;border-radius:22px}
+.compatibles h4{border-bottom:1px solid #e8e1cb;color:#0d2f2c;font-family:Georgia,serif}
+.compatible{border-top:1px solid #e8e1cb}
+.compatible .pic{outline:none;border:1px solid #e8e1cb;background-color:#eef0e4}
+.compatible .pic-protegida{display:grid;place-items:center;text-align:center;color:#8a6414;font-weight:800;background:#f1ecd9;border-radius:999px;width:fit-content;min-width:150px;height:60px;padding:6px 18px}
+.compatible strong{color:#0d2f2c}
+.precio-oferta .importe{color:#0d2f2c}
+.precio-oferta .custodia{color:#5a6b67}
+.compatible .oferta b{color:#0d2f2c}
+.identidad-protegida{background:#07332f;color:#ffda8b;border:none}
+.perfil-completo h5{color:#0d2f2c}
+.reiniciar-match{color:#8a6414}
+.circuito-match{background:#fbf9f1;border:1px solid #e8e1cb;color:#14302e;box-shadow:none}
+.circuito-match h4{color:#0d2f2c;font-family:Georgia,serif}
+.circuito-match .paso-ok{color:#147a4d}
+.circuito-match .paso-espera{color:#a8741a}
+.dispo{border:1px solid #e8e1cb;border-radius:18px;background:#fbf9f1}
+.dispo legend{color:#0d2f2c}
+.dispo .ayuda{color:#5a6b67}
+
+/* --- Espacio compartido: chat como el de la maqueta --- */
+.chatbox{background:#ffffff;border:1px solid #e8e1cb;border-radius:22px}
+.chatbox .quien{border-bottom-color:#e8e1cb;color:#14302e}
+.chatbox .quien .pic{outline:none;border:2px solid #c9962a}
+.chatbox .quien span{color:#5a6b67!important}
+.chatbox .quien span:last-child{color:#147a4d!important}
+.chatbox label{color:#14302e!important}
+.chatbox>p:not(.aviso-chat){color:#5a6b67!important}
+.msg{padding:14px 18px;border-radius:18px;margin:10px 0}
+.msg.ella{background:#e3ede6;color:#14302e;border:none}
+.msg.ella .nombre{color:#0b6b5f}
+.msg.yo{background:#07332f;color:#fff9e9}
+.msg.yo .nombre{color:#ffda8b}
+.msg.sistema{background:#fdeee3;color:#7c2233;border:1px solid #eec9b8}
+.msg.sistema .nombre{color:#7c2233}
+.aviso-chat{background:#fdeee3;color:#7c2233;border:1px solid #eec9b8}
+.candado-chat{border:2px dashed #c98a7a;background:#fdf3ec;color:#14302e}
+.cita{background:#ffffff;border:1px solid #e8e1cb;color:#14302e;box-shadow:0 10px 28px #07332f14}
+.cita h3{color:#0d2f2c}
+.cita small{color:#8a6414!important}
+.cita .cuerpo p{color:#44524f!important}
+#estado-cita{color:#147a4d!important}
+.movil{background:#07332f;border:2px solid #07332f;color:#fff9e9;box-shadow:0 14px 34px #07332f33}
+.movil>p{color:#ffda8b!important}
+.movil .noti{background:#ffffff;color:#14302e;border:none}
+.movil .noti strong{color:#0d2f2c}
+
+/* --- Mi dinero y mi escudo --- */
+.fase{border:1px solid #e8e1cb;border-radius:20px}
+.fase.hecha{border-color:#147a4d}
+.fase.custodia{border-color:#c9962a;background:#fdf6dd}
+.fase .importe{color:#0d2f2c}
+.escala{background:#ffffff;border:1px solid #e8e1cb;color:#14302e;box-shadow:0 10px 28px #07332f14;border-radius:26px}
+.escala h3{color:#0d2f2c}
+.escala .tramo{border:1px solid #e8e1cb;background:#fbf9f1}
+.escala .tramo.actual{border:1.5px solid #c9962a;background:#fdf3d7;color:#14302e}
+.escala .porcentaje{color:#8a6414}
+.escala .tramo.actual .porcentaje{color:#0d2f2c}
+.escala .hoy{background:#e9f2ec;color:#14302e}
+.escudo-publi{background:#ffffff;border:1px solid #e8e1cb;color:#14302e;box-shadow:0 10px 28px #07332f14}
+.escudo-publi h3{color:#0d2f2c}
+.escudo-publi small{color:#8a6414!important}
+.escudo-publi .cuerpo>p:not(.precio){color:#44524f!important}
+.escudo-publi .precio{color:#8a6414}
+#estado-escudo{color:#147a4d!important}
+
+/* --- Mi historia --- */
+.candado{border:2px dashed #c98a7a;background:#fdf3ec}
+
+/* --- Panel Tarjeta: la tarjeta digital, en claro y elegante --- */
+.tarjeta-digital{background:#fffdf4;border:1px solid #e3c878;color:#14302e;box-shadow:0 10px 28px #07332f14}
+.tarjeta-digital .marca{color:#8a6414}
+.tarjeta-digital .nivel{font-family:Georgia,serif;color:#0d2f2c}
+.tarjeta-digital strong{color:#8a6414!important}
+.qr-pie{color:#5a6b67}
+.progreso{background:#eee5c8;border-color:#c9962a}
+.nivel-card{border:1px solid #e8e1cb}
+.nivel-card.actual{border:1.5px solid #c9962a;background:#fdf3d7;color:#14302e}
+
+/* --- Normas y firma --- */
+.normas{background:#ffffff;border:1px solid #e8e1cb;color:#14302e;box-shadow:0 10px 28px #07332f14}
+.normas strong{color:#0d2f2c}
+.normas h3{color:#0d2f2c!important}
+.normas label{color:#14302e!important}
+.expulsion{background:#fdeee3;color:#7c2233;border:1px solid #eec9b8}
+.firma-normas{background:#fbf9f1;border:1px solid #e8e1cb;border-radius:24px;box-shadow:0 10px 28px #07332f0d}
+.firma-normas input[type=checkbox]{accent-color:#07332f}
+#estado-presupuesto{color:#147a4d!important}
+#estado-denuncia{color:#147a4d!important}
+
+/* --- Dialogo de pago: tarjeta blanca --- */
+.mis-datos .dato-form .btn{background:#0d2f2c;color:#fdfcf8}
+.paso-pago{background:#ffffff;backdrop-filter:none;border:1px solid #e8e1cb;border-radius:26px;box-shadow:0 10px 28px #07332f14;color:#14302e}
+.paso-pago h3{font-family:Georgia,serif;color:#0d2f2c}
+.paso-pago .importe{color:#0d2f2c}
+
+/* --- Publicar: piezas que quedaban oscuras dentro del formulario --- */
+.pub-paso{background:#ffffff;border:1px solid #e8e1cb;color:#14302e}
+.pub-sintoma{background:#ffffff;border:1px solid #e8e1cb;color:#14302e}
+.pub-hecha{color:#147a4d}
+.pub-escaner .pub-btn{background:#07332f;color:#ffda8b;border-color:#07332f}
+.pub-resultados{border-color:#e8e1cb}
+.tarjeta-interior{border:1px solid #e3c878}
+
+/* --- Menu lateral: divisores finos entre filas --- */
+.lateral nav{gap:2px}
+.lateral-btn{border-bottom:1px solid #f0ead6;border-radius:10px}
+.lateral nav .lateral-btn:last-child{border-bottom:none}
+
+/* --- Cabecera de perfil como la tarjeta «Bienvenida» de la maqueta:
+   foto redonda a la izquierda, nombre en serif grande a su lado y las
+   pastillas debajo del nombre. En movil se queda centrada, como ahora. --- */
+@media(min-width:921px){
+.perfil-abierto{display:grid;grid-template-columns:190px auto 1fr;column-gap:24px;align-items:start;text-align:left;padding:36px 38px 30px;grid-template-areas:"marca marca marca" "tipo tipo tipo" "idioma idioma idioma" "btnact lnk lnk" "foto nombre nombre" "cambiar identidad identidad" "estado estado estado" "pista pista pista" "datos datos datos" "misdatos misdatos misdatos" "fondo fondo fondo"}
+.perfil-abierto .cuenta-tipo-marca{grid-area:marca}
+.perfil-abierto .cuenta-tipo{grid-area:tipo}
+.perfil-abierto .idioma-fila{grid-area:idioma}
+.perfil-abierto button.actualizar-pagina{grid-area:btnact;justify-self:start}
+.perfil-abierto a.actualizar-pagina{grid-area:lnk;justify-self:start}
+.perfil-abierto .foto-boton{grid-area:foto;margin-top:20px}
+.perfil-abierto .perfil-abierto-foto{margin:0}
+.perfil-abierto-nombre{grid-area:nombre;align-self:center;margin:20px 0 0;text-align:left}
+.perfil-abierto .foto-cambiar{grid-area:cambiar;justify-self:start;margin-top:16px}
+.perfil-abierto-identidad{grid-area:identidad;justify-content:flex-start;align-self:center;margin:16px 0 0}
+.perfil-abierto .foto-estado{grid-area:estado;margin-left:0;margin-right:0;max-width:none}
+.perfil-abierto .foto-pista{grid-area:pista;margin-left:0;margin-right:0}
+.perfil-abierto-datos{grid-area:datos;justify-content:flex-start}
+.perfil-abierto-datos div:first-child{padding-left:0}
+.perfil-abierto .mis-datos{grid-area:misdatos}
+.perfil-abierto .perfil-fondo{grid-area:fondo;text-align:left}
+.perfil-abierto .fondos{justify-content:flex-start}
+}
+
+</style>
+<style>
 /* PROPUESTA DE DISEÑO ELEGANTE (2026-12-30, para Aina): mismo contenido y
    mismos botones funcionando; solo cambia el vestido. Internacional, serio,
    fino: como una clínica privada o un despacho de abogados de nivel. */
@@ -1289,6 +1984,14 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <button type="button" class="anuncios-tab" data-filtro="desactivado" aria-pressed="false">Desactivados</button>
 </div>
 <div class="mis-anuncios-grid" id="mis-anuncios-grid"></div>
+<h3 class="publicados-titulo">Todos los anuncios publicados</h3>
+<p class="publicados-nota">En Canal Puente hay dos tipos de anuncios: las <strong>solicitudes</strong>, de quien busca un servicio, y las <strong>ofertas</strong>, de los especialistas. Aquí se ven todos, como se ven fuera. <span class="ejemplo-tag">Ejemplo</span></p>
+<div class="mis-anuncios-grid" id="publicados-grid">
+<article class="mi-anuncio"><img class="mi-anuncio-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de la titular del anuncio"><div class="mi-anuncio-cuerpo"><p class="mi-anuncio-tipo">SOLICITUD · EJEMPLO</p><h3>Busco implante dental</h3><p class="mi-anuncio-meta">Barcelona · <strong>700–1.100 €</strong></p><p class="mi-anuncio-dispo">Odontología · Puente Dental</p><p class="mi-anuncio-detalle">«Quiero un implante con presupuesto cerrado antes de empezar y garantía por escrito.»</p></div></article>
+<article class="mi-anuncio"><img class="mi-anuncio-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de la titular del anuncio"><div class="mi-anuncio-cuerpo"><p class="mi-anuncio-tipo">SOLICITUD · EJEMPLO</p><h3>Quiero revisar un contrato antes de firmar</h3><p class="mi-anuncio-meta">Badalona · <strong>80–150 €</strong></p><p class="mi-anuncio-dispo">Derecho · Puente Jurídico · Martes y jueves · 17:00–19:00</p><p class="mi-anuncio-detalle">«Busco un abogado que revise mi contrato y me explique cada cláusula en lenguaje claro antes de firmar nada.»</p></div></article>
+<article class="mi-anuncio"><img class="mi-anuncio-foto" src="/assets/anuncios/cp-oferta-dental.webp" alt="Foto de la oferta de implantes"><div class="mi-anuncio-cuerpo"><p class="mi-anuncio-tipo oferta">OFERTA · EJEMPLO</p><h3>Ofrezco implantes con garantía por escrito</h3><p class="mi-anuncio-meta">Dra. Isabel Soler · Dentista · Implantes · <strong>★ 4,9</strong> (38 comentarios)</p><p class="mi-anuncio-dispo">Odontología · Puente Dental · Tarifa 1ª visita: 30 €</p><p class="mi-anuncio-detalle">«Presupuesto cerrado antes de empezar y garantía de 1 a 2 años por escrito.»</p></div></article>
+<article class="mi-anuncio"><img class="mi-anuncio-foto" src="/assets/anuncios/cp-oferta-dental.webp" alt="Foto de la oferta de valoración de implantes"><div class="mi-anuncio-cuerpo"><p class="mi-anuncio-tipo oferta">OFERTA · EJEMPLO</p><h3>Valoración de implantes sin compromiso</h3><p class="mi-anuncio-meta">Dr. Daniel Costa · Dentista · Implantes · <strong>★ 4,8</strong> (21 comentarios)</p><p class="mi-anuncio-dispo">Odontología · Puente Dental · Tarifa 1ª visita: 40 €</p><p class="mi-anuncio-detalle">«Revisamos tu caso en consulta y te explico las alternativas, los plazos y el presupuesto cerrado.»</p></div></article>
+</div>
 <div class="publicar-form oculto" id="publicar-form">
 <label>¿Qué servicio buscas?<input type="text" id="pub-buscar" placeholder="Escribe: implante, contrato, limpieza..." autocomplete="off"></label>
 <div class="pub-resultados oculto" id="pub-resultados"></div>
