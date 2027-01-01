@@ -1727,7 +1727,7 @@ body .ad{border:1px solid #e7e1cd!important;box-shadow:none!important}
 </div>
 </section>
 <h1 class="perfil-abierto-nombre nombre-titular-dyn">María García López</h1>
-<div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada" data-i18n="identidad">Identidad verificada</span></div>
+<div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada" id="identidad-estado">✓ Identidad verificada</span></div>
 <div class="perfil-abierto-datos">
 <div><small data-i18n="antiguedad">Antigüedad</small><strong id="cuenta-antiguedad">8 meses</strong></div>
 <div><small data-i18n="puntos">Puntos</small><strong id="cuenta-puntos">600</strong></div>
@@ -4109,6 +4109,17 @@ document.addEventListener('click',function(e){
   bl.hidden=!bl.hidden;
   if(estabaOculto)setTimeout(function(){bl.scrollIntoView({behavior:'smooth',block:'start'});},120);
 });
+</script>
+<script>
+// La identidad tiene UN solo rótulo, con su frase entera según el estado:
+// verificada -> «✓ Identidad verificada»; pendiente -> «Identidad pendiente de verificar».
+// Nunca las dos cosas a la vez. Esta cuenta de ejemplo está verificada.
+(function(){
+  var verificada=true;
+  try{var d=JSON.parse(localStorage.getItem('cp-identidad')||'null');if(d&&typeof d.verificada==='boolean')verificada=d.verificada;}catch(e){}
+  var el=document.getElementById('identidad-estado');
+  if(el)el.textContent=verificada?'✓ Identidad verificada':'Identidad pendiente de verificar';
+})();
 </script>
 </body></html>
 <script>
