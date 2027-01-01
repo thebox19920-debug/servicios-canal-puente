@@ -1678,6 +1678,20 @@ body .ad{border:1px solid #e7e1cd!important;box-shadow:none!important}
 .matching-persona .m-nombre{display:block;font-size:20px;font-weight:700;color:#fff9e9;margin-top:8px;line-height:1.25}
 .matching-persona .m-esp{display:block;font-size:20px;color:#ffda8b;margin-top:1px}
 </style>
+<style>
+.matching-banda{background:#0d2f2c;border:2px solid #ffda8b;border-radius:22px;max-width:880px;margin:26px auto 8px;padding:24px 18px 26px}
+.matching-etiqueta{font-size:20px;font-weight:700;letter-spacing:3px;color:#ffda8b;margin:0 0 16px;text-transform:uppercase;text-align:center}
+.matching-lado{display:flex;align-items:flex-start;justify-content:center;gap:20px;flex-wrap:wrap}
+.matching-flecha{display:flex;flex-direction:column;align-items:center;padding-top:64px}
+.matching-flecha .f-palabra{font-size:20px;font-weight:800;letter-spacing:2px;color:#ffda8b;text-transform:uppercase}
+.matching-flecha .f-signo{font-size:44px;line-height:1;color:#ffda8b;font-weight:700}
+.matching-grupo{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding-top:38px}
+.matching-persona{background:none;border:none;cursor:pointer;text-align:center;padding:0;width:104px}
+.matching-persona img,.matching-iniciales{width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid #ffda8b;display:block;margin:0 auto;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.matching-iniciales{background:#0d2f2c;color:#ffda8b;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif}
+.matching-persona .m-nombre{display:block;font-size:20px;font-weight:700;color:#fff9e9;margin-top:8px;line-height:1.25}
+.matching-persona .m-esp{display:block;font-size:20px;color:#ffda8b;margin-top:1px}
+</style>
 </head><body>
 <header class="barra-cuenta"><a class="barra-marca" href="/index.html" aria-label="Canal Puente: ir al inicio"><img class="barra-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"></a><div class="barra-derecha"><span class="barra-tipo" data-i18n="cuenta">Cuenta Cliente</span><button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'"><span data-i18n="cerrar">Cerrar sesión</span></button></div></header>
 <div class="cuenta-layout">
@@ -1713,35 +1727,7 @@ body .ad{border:1px solid #e7e1cd!important;box-shadow:none!important}
 <div class="idioma-fila"><label class="idioma-wrap"><select id="idioma-select" class="idioma-select" aria-label="Idioma"></select></label><p class="idioma-nota" id="idioma-nota" role="status"></p></div>
 <button type="button" class="actualizar-pagina" onclick="location.replace(location.pathname+'?v='+Date.now())">⟳ <span data-i18n="actualizar">Actualizar</span></button>
 <a class="actualizar-pagina" href="/" style="text-decoration:none;margin-left:10px">⌂ <span data-i18n="inicio">Inicio</span></a>
-<style>
-.matching-banda{background:#0d2f2c;border:2px solid #ffda8b;border-radius:22px;max-width:880px;margin:26px auto 8px;padding:24px 18px 26px}
-.matching-etiqueta{font-size:20px;font-weight:700;letter-spacing:3px;color:#ffda8b;margin:0 0 16px;text-transform:uppercase;text-align:center}
-.matching-lado{display:flex;align-items:flex-start;justify-content:center;gap:20px;flex-wrap:wrap}
-.matching-flecha{display:flex;flex-direction:column;align-items:center;padding-top:64px}
-.matching-flecha .f-palabra{font-size:20px;font-weight:800;letter-spacing:2px;color:#ffda8b;text-transform:uppercase}
-.matching-flecha .f-signo{font-size:44px;line-height:1;color:#ffda8b;font-weight:700}
-.matching-grupo{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding-top:38px}
-.matching-persona{background:none;border:none;cursor:pointer;text-align:center;padding:0;width:104px}
-.matching-persona img,.matching-iniciales{width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid #ffda8b;display:block;margin:0 auto;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.matching-iniciales{background:#0d2f2c;color:#ffda8b;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif}
-.matching-persona .m-nombre{display:block;font-size:20px;font-weight:700;color:#fff9e9;margin-top:8px;line-height:1.25}
-.matching-persona .m-esp{display:block;font-size:20px;color:#ffda8b;margin-top:1px}
-</style>
-<div class="matching-banda">
-<p class="matching-etiqueta">En matching ahora · 3</p>
-<div class="matching-lado">
 <button type="button" class="foto-boton" id="foto-boton" aria-expanded="false" aria-controls="mis-datos" aria-label="Abrir o cerrar mis datos"><img class="perfil-abierto-foto" src="/assets/cuentas/foto-perfil-titular.jpg" alt="Foto de María García López" width="190" height="190"></button>
-<div class="matching-flecha" aria-hidden="true"><span class="f-palabra">matching</span><span class="f-signo">&#10230;</span></div>
-<div class="matching-grupo">
-<button type="button" class="matching-persona" data-ir-a="mensajes"><img src="/assets/cuentas/foto-especialista-chat.jpg" alt="Foto de la Dra. Nora Ríos"><span class="m-nombre">Dra. Nora Ríos</span><span class="m-esp">Odontóloga</span></button>
-<button type="button" class="matching-persona" data-ir-a="mensajes"><img src="/assets/cuentas/foto-perfil-especialista.jpg" alt="Foto del Dr. Daniel Costa"><span class="m-nombre">Dr. Daniel Costa</span><span class="m-esp">Odontólogo</span></button>
-<button type="button" class="matching-persona" data-ir-a="mensajes"><span class="matching-iniciales" aria-hidden="true">JV</span><span class="m-nombre">Jordi Vidal</span><span class="m-esp">Abogado</span></button>
-</div>
-</div>
-</div>
-<script>
-document.querySelectorAll('.matching-persona').forEach(function(b){ b.addEventListener('click',function(){ var m=document.querySelector('[data-lateral="mensajes"]'); if(m)m.click(); }); });
-</script>
 <button type="button" class="foto-cambiar" id="foto-cambiar" data-i18n="foto">Cambiar mi foto</button>
 <input id="input-foto-solicitud" type="file" accept="image/*" class="oculto">
 <p class="foto-estado" id="foto-estado" role="status"></p>
@@ -1817,6 +1803,29 @@ document.querySelectorAll('.matching-persona').forEach(function(b){ b.addEventLi
 </section>
 <h1 class="perfil-abierto-nombre nombre-titular-dyn">María García López</h1>
 <div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada" id="identidad-estado">✓ Identidad verificada</span></div>
+<style>
+.matching-banda{background:#0d2f2c;border:2px solid #ffda8b;border-radius:22px;max-width:880px;margin:20px auto 8px;padding:20px 22px 22px}
+.matching-etiqueta{font-size:20px;font-weight:700;letter-spacing:3px;color:#ffda8b;margin:0 0 14px;text-transform:uppercase;text-align:left}
+.matching-etiqueta .f-signo{letter-spacing:0;font-size:24px}
+.matching-rail{display:flex;flex-direction:row;gap:26px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.matching-rail::-webkit-scrollbar{display:none}
+.matching-persona{flex:0 0 auto;width:104px;background:none;border:none;cursor:pointer;text-align:center;padding:0}
+.matching-persona img,.matching-iniciales{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #ffda8b;display:block;margin:0 auto;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.matching-iniciales{background:#123a33;color:#ffda8b;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif}
+.matching-persona .m-nombre{display:block;font-size:20px;font-weight:700;color:#fff9e9;margin-top:8px;line-height:1.25}
+.matching-persona .m-esp{display:block;font-size:20px;color:#ffda8b;margin-top:1px}
+</style>
+<div class="matching-banda">
+<p class="matching-etiqueta">En matching ahora · 3 <span class="f-signo" aria-hidden="true">&#10230;</span></p>
+<div class="matching-rail">
+<button type="button" class="matching-persona" data-ir-a="mensajes"><img src="/assets/cuentas/foto-especialista-chat.jpg" alt="Foto de la Dra. Nora Ríos"><span class="m-nombre">Dra. Nora Ríos</span><span class="m-esp">Odontóloga</span></button>
+<button type="button" class="matching-persona" data-ir-a="mensajes"><img src="/assets/cuentas/foto-perfil-especialista.jpg" alt="Foto del Dr. Daniel Costa"><span class="m-nombre">Dr. Daniel Costa</span><span class="m-esp">Odontólogo</span></button>
+<button type="button" class="matching-persona" data-ir-a="mensajes"><span class="matching-iniciales" aria-hidden="true">JV</span><span class="m-nombre">Jordi Vidal</span><span class="m-esp">Abogado</span></button>
+</div>
+</div>
+<script>
+document.querySelectorAll('.matching-persona').forEach(function(b){ b.addEventListener('click',function(){ var m=document.querySelector('[data-lateral="mensajes"]'); if(m)m.click(); }); });
+</script>
 
 <div class="perfil-abierto-datos">
 <div><small data-i18n="antiguedad">Antigüedad</small><strong id="cuenta-antiguedad">8 meses</strong></div>
