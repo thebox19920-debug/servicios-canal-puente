@@ -1346,7 +1346,10 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <div class="details"><div><small>Ubicación</small>Terrassa</div><div><small>Disponibilidad</small>Lunes · 09:00–11:00</div><div><small>Idioma</small>Castellano</div></div>
 </article>
 </div>
-<div class="publicar-form oculto" id="publicar-form">
+</section>
+<section class="bloque-cuenta" id="bloque-publicar" hidden>
+<h2 class="bloque-titulo">Publicar una solicitud de servicio</h2>
+<div class="publicar-form" id="publicar-form">
 <label>¿Qué servicio buscas?<input type="text" id="pub-buscar" placeholder="Escribe: implante, contrato, limpieza..." autocomplete="off"></label>
 <div class="pub-resultados oculto" id="pub-resultados"></div>
 <p class="pub-sector" id="pub-sector"></p>
@@ -1412,7 +1415,9 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 </div>
 </div>
 
+
 </section>
+
 
 
 
@@ -3093,7 +3098,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   function marcar(btn){
     document.querySelectorAll('.lateral-btn').forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false');});
     var clave=btn.getAttribute('data-lateral');
-    var bloques={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios'};
+    var bloques={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar'};
     var idT=bloques[clave];
     var tgt=idT?document.getElementById(idT):null;
     var estabaAbierto=!!(tgt&&!tgt.hidden);
@@ -3131,7 +3136,6 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   var acciones={
     mensajes:function(){if(!clicMenu('bandeja'))abrirPanel('bandeja');},
     anuncios:function(){var s=document.querySelector('.mis-anuncios');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},
-    publicar:function(){var f=document.getElementById('publicar-form');if(!f)return;var estabaOculto=f.classList.contains('oculto');f.classList.toggle('oculto');if(estabaOculto)setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'start'});},150);},
     espacio:function(){irAlEspacio(null);},
     citas:function(){irAlEspacio('#bloque-cita');},
     dinero:function(){if(!clicMenu('dinero'))abrirPanel('dinero');},
@@ -3290,8 +3294,11 @@ document.querySelectorAll('.btn-ver-oferta').forEach(function(b){
 document.addEventListener('click',function(e){
   var b=e.target&&e.target.closest?e.target.closest('#publicar-btn'):null;
   if(!b)return;
-  var f=document.getElementById('publicar-form');
-  if(f)f.classList.toggle('oculto');
+  var bl=document.getElementById('bloque-publicar');
+  if(!bl)return;
+  var estabaOculto=bl.hidden;
+  bl.hidden=!bl.hidden;
+  if(estabaOculto)setTimeout(function(){bl.scrollIntoView({behavior:'smooth',block:'start'});},120);
 });
 </script>
 </body></html>
