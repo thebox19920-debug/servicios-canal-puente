@@ -16,10 +16,12 @@
 // Sin sesión (la cuenta de ejemplo que revisa Aina), este archivo NO toca
 // nada: la página se ve y se comporta exactamente igual que sin él.
 // Cualquier fallo (sin claves, sin red, función aún no aplicada en
-// Supabase) se resuelve en silencio y sin mostrar números inventados:
-// si la función cp_mis_datos aún no existe, se leen solo el perfil y las
-// solicitudes, que es lo que RLS deja ver directamente, y los servicios
-// se quedan como están hasta que la función esté aplicada.
+// Supabase) se resuelve en silencio y sin tocar NADA: o llegan los datos
+// completos de una vez, o la cuenta se queda entera como está.
+// (Corrección del 2027-01-01, vídeo de Aina: el antiguo respaldo pintaba
+// solo el nombre, la antigüedad y los anuncios de su sesión real sobre la
+// cuenta de ejemplo, y el nombre bailaba entre «María García López» y
+// «Aina» al actualizar. Datos a medias = cuenta rota: prohibido.)
 (function () {
   'use strict';
 
@@ -161,32 +163,12 @@
 
       db.rpc('cp_mis_datos').then(function (r) {
         if (!r.error && r.data && r.data.ok) { aplicar(r.data); return; }
-        // La función aún no está aplicada en Supabase: respaldo con lo que
-        // RLS deja leer directamente (perfil propio y solicitudes propias).
-        // Los servicios NO se leen así a propósito: service_orders es de
-        // lectura ADMIN por RLS y un conteo directo daría cero, que sería
-        // un número falso en pantalla.
-        db.from('profiles')
-          .select('created_at, display_name, first_name, last_name')
-          .eq('id', user.id)
-          .maybeSingle()
-          .then(function (p) {
-            if (p.error || !p.data) return;
-            var nombre = (p.data.display_name || '').trim() ||
-              ((p.data.first_name || '') + ' ' + (p.data.last_name || '')).trim() || null;
-            db.from('service_requests')
-              .select('id', { count: 'exact', head: true })
-              .eq('titular_id', user.id)
-              .neq('status', 'DRAFT')
-              .then(function (s) {
-                aplicar({
-                  registrado_el: p.data.created_at,
-                  nombre: nombre,
-                  anuncios: typeof s.count === 'number' ? s.count : null,
-                  servicios: null
-                });
-              });
-          });
+        // La función aún no está aplicada en Supabase: NO se pinta nada.
+        // Pintar solo una parte (nombre, antigüedad, anuncios) sobre la
+        // cuenta de ejemplo la dejaba rota y bailando entre dos nombres.
+        // Cuando Aina aplique la migración, los datos reales llegarán
+        // completos y de una sola vez.
+        return;
       });
     }).catch(function () { /* en silencio: la cuenta queda como está */ });
   }
