@@ -1618,6 +1618,18 @@ body .tarjeta-nivel{box-shadow:0 6px 18px rgba(7,51,47,.12)!important}
 body .mis-anuncios{padding:22px 24px!important}
 body .ad{border:1px solid #e7e1cd!important;box-shadow:none!important}
 </style>
+<style>
+.matching-ahora{max-width:640px;margin:16px auto 4px;border:2px solid #ffda8b;border-radius:16px;padding:14px 16px;background:rgba(255,218,139,.08)}
+.matching-ahora-titulo{font-size:21px;font-weight:800;color:#fff9e9;margin:0 0 12px;text-align:center}
+.matching-ahora-titulo strong{color:#ffda8b}
+.matching-fila{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.matching-persona{background:none;border:none;cursor:pointer;text-align:center;padding:4px}
+.matching-persona img,.matching-iniciales{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #ffda8b;display:block;margin:0 auto}
+.matching-iniciales{background:#0d2f2c;color:#ffda8b;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.matching-persona .m-nombre{display:block;font-size:20px;font-weight:700;color:#fff9e9;margin-top:8px}
+.matching-persona .m-esp{display:block;font-size:20px;color:#ffda8b}
+.matching-nota{font-size:20px;color:#e9e2cd;text-align:center;margin:10px 0 0}
+</style>
 </head><body>
 <header class="barra-cuenta"><a class="barra-marca" href="/index.html" aria-label="Canal Puente: ir al inicio"><img class="barra-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"></a><div class="barra-derecha"><span class="barra-tipo" data-i18n="cuenta">Cuenta Cliente</span><button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'"><span data-i18n="cerrar">Cerrar sesión</span></button></div></header>
 <div class="cuenta-layout">
@@ -1730,25 +1742,22 @@ body .ad{border:1px solid #e7e1cd!important;box-shadow:none!important}
 <h1 class="perfil-abierto-nombre nombre-titular-dyn">María García López</h1>
 <div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada" id="identidad-estado">✓ Identidad verificada</span></div>
 <style>
-.matching-ahora{max-width:640px;margin:16px auto 4px;border:2px solid #ffda8b;border-radius:16px;padding:14px 16px;background:rgba(255,218,139,.08)}
-.matching-ahora-titulo{font-size:21px;font-weight:800;color:#fff9e9;margin:0 0 12px;text-align:center}
-.matching-ahora-titulo strong{color:#ffda8b}
-.matching-fila{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
-.matching-persona{background:none;border:none;cursor:pointer;text-align:center;padding:4px}
-.matching-persona img,.matching-iniciales{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #ffda8b;display:block;margin:0 auto}
-.matching-iniciales{background:#0d2f2c;color:#ffda8b;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.matching-persona .m-nombre{display:block;font-size:20px;font-weight:700;color:#fff9e9;margin-top:8px}
-.matching-persona .m-esp{display:block;font-size:20px;color:#ffda8b}
-.matching-nota{font-size:20px;color:#e9e2cd;text-align:center;margin:10px 0 0}
+.matching-ahora{max-width:640px;margin:20px auto 2px;text-align:center}
+.matching-etiqueta{font-size:20px;font-weight:700;letter-spacing:3px;color:#ffda8b;margin:0 0 14px;text-transform:uppercase}
+.matching-fila{display:flex;justify-content:center;gap:30px;flex-wrap:wrap}
+.matching-persona{background:none;border:none;cursor:pointer;text-align:center;padding:0}
+.matching-persona img,.matching-iniciales{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #ffda8b;display:block;margin:0 auto;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.matching-iniciales{background:#0d2f2c;color:#ffda8b;font-size:27px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif}
+.matching-persona .m-nombre{display:block;font-size:20px;font-weight:700;color:#fff9e9;margin-top:9px}
+.matching-persona .m-esp{display:block;font-size:20px;color:#ffda8b;margin-top:1px}
 </style>
 <div class="matching-ahora" id="matching-ahora" aria-label="Con quién estás en matching ahora">
-<p class="matching-ahora-titulo">🤝 Ahora mismo estás en <strong>matching</strong> con 3 especialistas <span class="ejemplo-tag">Ejemplo</span></p>
+<p class="matching-etiqueta">En matching ahora · 3</p>
 <div class="matching-fila">
 <button type="button" class="matching-persona" data-ir-a="mensajes"><img src="/assets/cuentas/foto-especialista-chat.jpg" alt="Foto de la Dra. Nora Ríos"><span class="m-nombre">Dra. Nora Ríos</span><span class="m-esp">Odontóloga</span></button>
 <button type="button" class="matching-persona" data-ir-a="mensajes"><img src="/assets/cuentas/foto-perfil-especialista.jpg" alt="Foto del Dr. Daniel Costa"><span class="m-nombre">Dr. Daniel Costa</span><span class="m-esp">Odontólogo</span></button>
 <button type="button" class="matching-persona" data-ir-a="mensajes"><span class="matching-iniciales" aria-hidden="true">JV</span><span class="m-nombre">Jordi Vidal</span><span class="m-esp">Abogado</span></button>
 </div>
-<p class="matching-nota">Toca una foto para ir a su conversación.</p>
 </div>
 <script>
 document.querySelectorAll('.matching-persona').forEach(function(b){ b.addEventListener('click',function(){ var m=document.querySelector('[data-lateral="mensajes"]'); if(m)m.click(); }); });
