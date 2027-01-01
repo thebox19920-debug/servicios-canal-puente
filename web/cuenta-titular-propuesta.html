@@ -835,6 +835,24 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 #anuncios-originales .ad .details small{display:block;font-size:20px;margin-bottom:5px}
 .lateral-btn.publicar-menu{background:#006b65;color:#fff;border:2px solid #006b65;font-weight:900}
 .lateral-btn.publicar-menu:hover{background:#073c3e}
+.mis-anuncios[hidden]{display:none!important}
+</style>
+<style id="anuncios-originales-css">
+#anuncios-originales .ad{border-radius:26px;background:linear-gradient(135deg,#16494bfa,#05252cf7 72%);box-shadow:inset 0 0 0 4px #06282b,inset 0 0 0 5px #67d7c638,0 12px 30px #00141838;border:1px solid #66b2ac;padding:clamp(20px,2.1vw,34px);display:flex;flex-direction:column;color:#fffbef;margin:16px 0;text-align:left}
+#anuncios-originales .ad .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#anuncios-originales .ad .status{color:#91efca;font-size:20px;font-weight:700}
+#anuncios-originales .ad .muted{color:#b4d2ce;font-size:20px}
+#anuncios-originales .ad small{color:#ffda8b;font-size:20px;letter-spacing:1.55px;font-weight:bold;text-transform:uppercase}
+#anuncios-originales .ad .person{display:flex;align-items:center;gap:16px;margin:18px 0 10px;border-top:1px solid #72afa74a;padding-top:18px}
+#anuncios-originales .ad .pic{flex:none;width:92px;height:92px;border-radius:50%;outline:1px solid #ffda8b;outline-offset:3px;margin:4px;background-color:#16595a;background-size:cover;background-position:center}
+#anuncios-originales .ad .person strong{font-size:22px;color:#fff9e9}
+#anuncios-originales .ad .trust{font-size:20px;color:#abd2ce;margin-top:3px}
+#anuncios-originales .ad h3{font:normal clamp(25px,2.6vw,34px)/1.15 Georgia,serif;margin:8px 0;color:#fff9e9}
+#anuncios-originales .ad .desc{color:#d0e3e1;font-size:21px}
+#anuncios-originales .ad .details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:20px;border-block:1px solid #81b9b345;padding:15px 0;color:#fff9e9}
+#anuncios-originales .ad .details small{display:block;font-size:20px;margin-bottom:5px}
+.lateral-btn.publicar-menu{background:#006b65;color:#fff;border:2px solid #006b65;font-weight:900}
+.lateral-btn.publicar-menu:hover{background:#073c3e}
 </style>
 <style id="anuncios-originales-css">
 #anuncios-originales .ad{border-radius:26px;background:linear-gradient(135deg,#16494bfa,#05252cf7 72%);box-shadow:inset 0 0 0 4px #06282b,inset 0 0 0 5px #67d7c638,0 12px 30px #00141838;border:1px solid #66b2ac;padding:clamp(20px,2.1vw,34px);display:flex;flex-direction:column;color:#fffbef;margin:16px 0;text-align:left}
@@ -2007,7 +2025,7 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 </script>
 <p class="tarjetas-progreso">Tú llevas <strong>6 servicios</strong> y <strong>600 puntos</strong> en este año.</p>
 </section>
-<section class="mis-anuncios" aria-label="Mis anuncios">
+<section class="mis-anuncios" aria-label="Mis anuncios" hidden>
 <h2 class="mis-anuncios-titulo" data-i18n="misanuncios">Mis anuncios</h2>
 <button type="button" class="publicar-btn" id="publicar-btn">+ <span data-i18n="publicar">Publicar una solicitud de servicio</span></button>
 <div class="anuncios-tabs" role="group" aria-label="Filtrar mis anuncios">
@@ -3910,25 +3928,47 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     casa:function(){if(!clicMenu('normas'))abrirPanel('normas');},
     configuracion:function(){var s=document.querySelector('.perfil-abierto');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});}
   };
-  // NORMA DE LA PLATAFORMA (Aina, 2026-12-30): todo botón del menú que abre
-  // algo lo cierra al volver a apretarlo. Se aplica a todos, no botón a botón.
-  var ultimoBotonMenu=null;
+  // NORMA DE AINA (2027-01-01): cada botón del menú enseña SOLO lo suyo.
+  // Al apretar uno, se oculta todo lo demás; al apretarlo otra vez, se cierra.
+  var zonaActual=null;
+  function ocultarZonas(){
+    ['bloque-tarjetas','bloque-normas','bloque-valorar','bloque-recordatorios','bloque-publicar'].forEach(function(id){var b=document.getElementById(id);if(b)b.hidden=true;});
+    document.querySelectorAll('section.panel').forEach(function(x){x.classList.remove('activo');});
+    var ma=document.querySelector('.mis-anuncios');if(ma)ma.hidden=true;
+  }
+  function ensena(el){
+    if(!el)return;
+    zonaActual=el;
+    setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},60);
+  }
   var panelDeBoton={mensajes:'bandeja',espacio:'espacio',citas:'espacio',documentos:'espacio',dinero:'dinero',informes:'historia',valoraciones:'avisos'};
+  var bloqueDeBoton={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar'};
   document.querySelectorAll('.lateral-btn').forEach(function(b){
     b.addEventListener('click',function(){
       var clave=b.getAttribute('data-lateral');
-      var pid=panelDeBoton[clave]||null;
-      var panel=pid?document.getElementById(pid):null;
-      if(panel&&ultimoBotonMenu===b&&panel.classList.contains('activo')){
-        panel.classList.remove('activo');
-        document.querySelectorAll('nav.menu button,[data-ruta-panel]').forEach(function(x){x.setAttribute('aria-pressed','false');});
-        b.setAttribute('aria-pressed','false');
-        ultimoBotonMenu=null;
-        return;
+      var zona=null;
+      if(bloqueDeBoton[clave])zona=document.getElementById(bloqueDeBoton[clave]);
+      else if(clave==='anuncios')zona=document.querySelector('.mis-anuncios');
+      else if(panelDeBoton[clave])zona=document.getElementById(panelDeBoton[clave]);
+      var esLaMisma=!!(zona&&zonaActual===zona&&!zona.hidden&&(zona.tagName!=='SECTION'||zona.classList.contains('activo')||!zona.classList.contains('panel')));
+      document.querySelectorAll('.lateral-btn').forEach(function(x){x.setAttribute('aria-pressed','false');});
+      if(esLaMisma){ocultarZonas();zonaActual=null;return;}
+      ocultarZonas();
+      b.setAttribute('aria-pressed','true');
+      if(bloqueDeBoton[clave]){
+        if(zona){zona.hidden=false;ensena(zona);}
+      }else if(clave==='anuncios'){
+        if(zona){zona.hidden=false;ensena(zona);}
+      }else if(clave==='espacio'||clave==='citas'||clave==='documentos'){
+        var f=acciones[clave];if(f)f();
+        zonaActual=document.querySelector('section.panel.activo')||null;
+      }else if(panelDeBoton[clave]){
+        abrirPanel(panelDeBoton[clave]);
+        zonaActual=document.getElementById(panelDeBoton[clave]);
+      }else{
+        var f2=acciones[clave];if(f2)f2();
+        zonaActual=null;
       }
-      marcar(b);
-      ultimoBotonMenu=b;
-      var f=acciones[clave];if(f)f();
     });
   });
   var lf=document.getElementById('lateral-foto');
