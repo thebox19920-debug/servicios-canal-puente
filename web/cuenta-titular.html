@@ -824,6 +824,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <button type="button" class="lateral-btn" id="normas-todas-btn" data-lateral="normas" aria-pressed="false">Ver las normas de las tarjetas <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="tarjetas" aria-pressed="false">Mi tarjeta Canal Puente <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="mensajes" aria-pressed="false">Mensajes <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="publicar" aria-pressed="false">Publicar una solicitud de servicio <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="anuncios" aria-pressed="false">Mis anuncios <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="espacio" aria-pressed="false">Espacio compartido <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="citas" aria-pressed="false">Mis citas <span class="flecha" aria-hidden="true">›</span></button>
@@ -924,7 +925,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 </div>
 </section>
 <h1 class="perfil-abierto-nombre nombre-titular-dyn">María García López</h1>
-<div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada" data-i18n="identidad">Identidad verificada</span><span class="perfil-abierto-estado" data-i18n="pendiente">Pendiente</span></div>
+<div class="perfil-abierto-identidad"><span class="perfil-abierto-verificada" data-i18n="identidad">Identidad verificada</span></div>
 <div class="perfil-abierto-datos">
 <div><small data-i18n="antiguedad">Antigüedad</small><strong id="cuenta-antiguedad">8 meses</strong></div>
 <div><small data-i18n="puntos">Puntos</small><strong id="cuenta-puntos">600</strong></div>
@@ -1225,6 +1226,12 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <section class="mis-anuncios" aria-label="Mis anuncios">
 <h2 class="mis-anuncios-titulo" data-i18n="misanuncios">Mis anuncios</h2>
 <button type="button" class="publicar-btn" id="publicar-btn">+ <span data-i18n="publicar">Publicar una solicitud de servicio</span></button>
+<div class="anuncios-tabs" role="group" aria-label="Filtrar mis anuncios">
+<button type="button" class="anuncios-tab" data-filtro="todos" aria-pressed="true">Todos</button>
+<button type="button" class="anuncios-tab" data-filtro="activado" aria-pressed="false">Activados</button>
+<button type="button" class="anuncios-tab" data-filtro="desactivado" aria-pressed="false">Desactivados</button>
+</div>
+<div class="mis-anuncios-grid" id="mis-anuncios-grid"></div>
 <div class="publicar-form oculto" id="publicar-form">
 <label>¿Qué servicio buscas?<input type="text" id="pub-buscar" placeholder="Escribe: implante, contrato, limpieza..." autocomplete="off"></label>
 <div class="pub-resultados oculto" id="pub-resultados"></div>
@@ -1291,12 +1298,6 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 </div>
 </div>
 
-<div class="anuncios-tabs" role="group" aria-label="Filtrar mis anuncios">
-<button type="button" class="anuncios-tab" data-filtro="todos" aria-pressed="true">Todos</button>
-<button type="button" class="anuncios-tab" data-filtro="activado" aria-pressed="false">Activados</button>
-<button type="button" class="anuncios-tab" data-filtro="desactivado" aria-pressed="false">Desactivados</button>
-</div>
-<div class="mis-anuncios-grid" id="mis-anuncios-grid"></div>
 </section>
 
 
@@ -3017,6 +3018,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   var acciones={
     mensajes:function(){if(!clicMenu('bandeja'))abrirPanel('bandeja');},
     anuncios:function(){var s=document.querySelector('.mis-anuncios');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},
+    publicar:function(){var s=document.querySelector('.mis-anuncios');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});var f=document.getElementById('publicar-form'),b=document.getElementById('publicar-btn');if(f&&b&&f.classList.contains('oculto'))setTimeout(function(){b.click();},350);},
     espacio:function(){irAlEspacio(null);},
     citas:function(){irAlEspacio('#bloque-cita');},
     dinero:function(){if(!clicMenu('dinero'))abrirPanel('dinero');},
