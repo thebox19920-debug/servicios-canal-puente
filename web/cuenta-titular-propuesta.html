@@ -4101,6 +4101,11 @@ document.addEventListener('click',function(e){
   var bl=document.getElementById('bloque-publicar');
   if(!bl)return;
   var estabaOculto=bl.hidden;
+  if(estabaOculto){
+    ['bloque-tarjetas','bloque-normas','bloque-valorar','bloque-recordatorios'].forEach(function(id){var x=document.getElementById(id);if(x)x.hidden=true;});
+    document.querySelectorAll('section.panel').forEach(function(x){x.classList.remove('activo');});
+    var ma=document.querySelector('.mis-anuncios');if(ma)ma.hidden=true;
+  }
   bl.hidden=!bl.hidden;
   if(estabaOculto)setTimeout(function(){bl.scrollIntoView({behavior:'smooth',block:'start'});},120);
 });
