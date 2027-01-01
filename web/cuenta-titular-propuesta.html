@@ -3896,7 +3896,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   var acciones={
     mensajes:function(){if(!clicMenu('bandeja'))abrirPanel('bandeja');},
     anuncios:function(){var s=document.querySelector('.mis-anuncios');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},
-    publicar:function(){var s=document.querySelector('.mis-anuncios');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});var f=document.getElementById('publicar-form'),b=document.getElementById('publicar-btn');if(f&&b&&f.classList.contains('oculto'))setTimeout(function(){b.click();},350);},
+    publicar:function(){var f=document.getElementById('publicar-form'),b=document.getElementById('publicar-btn');if(!f||!b)return;var estabaOculto=f.classList.contains('oculto');b.click();if(estabaOculto)setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'start'});},150);},
     espacio:function(){irAlEspacio(null);},
     citas:function(){irAlEspacio('#bloque-cita');},
     dinero:function(){if(!clicMenu('dinero'))abrirPanel('dinero');},
