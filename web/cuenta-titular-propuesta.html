@@ -1705,6 +1705,7 @@ body .ad{border:1px solid #e7e1cd!important;box-shadow:none!important}
 <button type="button" class="lateral-btn" data-lateral="espacio" aria-pressed="false">Espacio compartido <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="citas" aria-pressed="false">Mis citas <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="mapa" aria-pressed="false">El mapa de tu servicio <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="asistente" aria-pressed="false">Asistente Noor <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="recordatorios" aria-pressed="false">Recordatorios de citas <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="dinero" aria-pressed="false">Mi dinero y mi escudo <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="documentos" aria-pressed="false">Mis documentos <span class="flecha" aria-hidden="true">›</span></button>
@@ -2020,6 +2021,62 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <p style="font-size:21px;line-height:1.55">Tu espacio compartido se abre cuando tienes un <strong>match pagado</strong>. Dentro vivís tu especialista y tú durante el servicio: ahí están <strong>tus citas, tus documentos y tu historia</strong>, todo en un solo sitio.</p>
 <p style="font-size:21px;line-height:1.55">Ahora mismo no tienes ningún match pagado activo, y por eso el espacio está cerrado. En cuanto pagues un match, este botón te llevará directo a tu espacio. <span class="ejemplo-tag">Ejemplo</span></p>
 </section>
+
+<style>
+.asistente-cab{display:flex;align-items:center;gap:14px;margin:8px 0 14px}
+.asistente-avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#ffe9a8 0%,#f2cf6b 34%,#c9a227 62%,#0d2f2c 100%);border:3px solid #c9a227;display:flex;align-items:center;justify-content:center;font-size:28px;color:#0d2f2c;box-shadow:0 0 18px rgba(201,162,39,.55)}
+.asistente-cab h3{margin:0;font-size:23px}
+.asistente-cab p{margin:2px 0 0;font-size:20px;color:#33413c}
+#asistente-hilo{background:#fff;border:2px solid #d8e2dd;border-radius:16px;padding:16px;min-height:220px;display:flex;flex-direction:column;gap:10px}
+.msg-noor{align-self:flex-start;background:#eef6f2;border:1px solid #cfe0d8;border-radius:14px;border-bottom-left-radius:4px;padding:11px 14px;font-size:20px;line-height:1.45;max-width:88%}
+.msg-yo{align-self:flex-end;background:#0d2f2c;color:#fff;border-radius:14px;border-bottom-right-radius:4px;padding:11px 14px;font-size:20px;line-height:1.45;max-width:88%}
+.asistente-chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.asistente-chips button{font-size:20px;font-weight:700;border:2px solid #c9a227;background:#fdf6e0;color:#0d2f2c;border-radius:999px;padding:10px 16px;cursor:pointer}
+.asistente-form{display:flex;gap:10px}
+.asistente-form input{flex:1;font-size:20px;border:2px solid #9db3ab;border-radius:12px;padding:13px 14px;min-width:0}
+.asistente-form button{font-size:20px;font-weight:800;border-radius:12px;padding:13px 20px;cursor:pointer;border:2px solid #0d2f2c;background:#0d2f2c;color:#fff}
+</style>
+<section class="tarjetas" id="bloque-asistente" aria-label="Asistente Noor" hidden>
+<div class="asistente-cab"><div class="asistente-avatar" aria-hidden="true">✦</div><div><h3>Noor, tu asistente</h3><p>Estoy dentro de tu cuenta para resolver tus dudas al momento. <span class="ejemplo-tag">Ejemplo</span></p></div></div>
+<div id="asistente-hilo" aria-live="polite">
+<div class="msg-noor">Hola, soy Noor ✦. Puedo decirte dónde está tu dinero, cuándo es tu cita, qué cubre tu tarjeta o cómo avisar de una incidencia. Toca una pregunta o escríbeme la tuya.</div>
+</div>
+<div class="asistente-chips">
+<button type="button" data-pregunta="¿Dónde está mi dinero?">¿Dónde está mi dinero?</button>
+<button type="button" data-pregunta="¿Cuándo es mi cita?">¿Cuándo es mi cita?</button>
+<button type="button" data-pregunta="¿Cómo aviso de una incidencia?">¿Cómo aviso de una incidencia?</button>
+<button type="button" data-pregunta="¿Qué me cubre mi tarjeta?">¿Qué me cubre mi tarjeta?</button>
+</div>
+<form class="asistente-form" id="asistente-form">
+<input type="text" id="asistente-input" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta">
+<button type="submit">Enviar</button>
+</form>
+</section>
+<script>
+(function(){
+  var hilo=document.getElementById('asistente-hilo'), form=document.getElementById('asistente-form'), input=document.getElementById('asistente-input');
+  if(!hilo||!form)return;
+  function pinta(clase,texto){var d=document.createElement('div');d.className=clase;d.textContent=texto;hilo.appendChild(d);hilo.scrollTop=hilo.scrollHeight;}
+  function respuesta(q){
+    var t=q.toLowerCase();
+    if(t.indexOf('dinero')>-1||t.indexOf('custodia')>-1||t.indexOf('pago')>-1)return 'Tu dinero está en custodia, guardado por Canal Puente. Lo ves paso a paso en «El mapa de tu servicio»: se libera al terminar tu periodo de prueba, si no hay ninguna incidencia abierta.';
+    if(t.indexOf('cita')>-1||t.indexOf('visita')>-1)return 'Tus citas viven en tu espacio compartido, y en «Recordatorios de citas» puedes crear avisos para no perder ninguna. Si tu especialista no se presenta, avísanos enseguida desde el mapa de tu servicio.';
+    if(t.indexOf('incidencia')>-1||t.indexOf('problema')>-1||t.indexOf('reclam')>-1)return 'Abre «El mapa de tu servicio» y toca «Avisar de una incidencia». Al enviarla, la liberación de tu dinero queda en pausa hasta resolverla contigo. Tu plazo para reclamar es tu periodo de prueba.';
+    if(t.indexOf('tarjeta')>-1||t.indexOf('cubre')>-1||t.indexOf('escudo')>-1||t.indexOf('devol')>-1)return 'Tu tarjeta es tu Escudo: Bronce devuelve el 50 %, Plata el 70 %, Oro el 90 % y Diamante el 100 %. Sin tarjeta activa no hay devolución. Tienes todas las normas en «Ver las normas de las tarjetas».';
+    if(t.indexOf('garant')>-1)return 'Cada oferta escribe su periodo de garantía y qué entra exactamente en ella. Lo ves en la oferta antes de contratar y en el mapa de tu servicio cuando termine tu periodo de prueba.';
+    if(t.indexOf('matching')>-1||t.indexOf('especialista')>-1)return 'Arriba, junto a tu foto, ves con quién estás en matching ahora. Toca su foto y vas directa a su conversación en Mensajes.';
+    if(t.indexOf('hola')>-1||t.indexOf('gracias')>-1)return 'Estoy aquí para lo que necesites. Pregúntame por tu dinero, tu cita, tu tarjeta o tu servicio.';
+    return 'Eso te lo resuelvo desde tu cuenta: mira «El mapa de tu servicio» para seguir tu servicio, «Mensajes» para tus conversaciones y «Mi dinero y mi escudo» para tus cantidades. Si es algo urgente con un especialista, abre una incidencia desde el mapa.';
+  }
+  function enviar(texto){
+    var q=(texto||'').trim(); if(!q)return;
+    pinta('msg-yo',q);
+    setTimeout(function(){pinta('msg-noor',respuesta(q));},450);
+  }
+  form.addEventListener('submit',function(ev){ev.preventDefault();enviar(input.value);input.value='';});
+  document.querySelectorAll('[data-pregunta]').forEach(function(b){b.addEventListener('click',function(){enviar(b.getAttribute('data-pregunta'));});});
+})();
+</script>
 <section class="tarjetas" id="bloque-recordatorios" aria-label="Recordatorios de citas" hidden></section>
 <section class="tarjetas" id="bloque-tarjetas" aria-label="Mi tarjeta Canal Puente" hidden>
 <h2 class="tarjetas-titulo" data-i18n="tarjeta">Mi tarjeta Canal Puente</h2>
@@ -4059,7 +4116,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   function marcar(btn){
     document.querySelectorAll('.lateral-btn').forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false');});
     var clave=btn.getAttribute('data-lateral');
-    var bloques={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar',mapa:'bloque-mapa'};
+    var bloques={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar',mapa:'bloque-mapa',asistente:'bloque-asistente'};
     var idT=bloques[clave];
     var tgt=idT?document.getElementById(idT):null;
     var estabaAbierto=!!(tgt&&!tgt.hidden);
@@ -4111,7 +4168,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   // Al apretar uno, se oculta todo lo demás; al apretarlo otra vez, se cierra.
   var zonaActual=null;
   function ocultarZonas(){
-    ['bloque-tarjetas','bloque-normas','bloque-valorar','bloque-recordatorios','bloque-publicar','bloque-mapa','bloque-estado-espacio'].forEach(function(id){var b=document.getElementById(id);if(b)b.hidden=true;});
+    ['bloque-tarjetas','bloque-normas','bloque-valorar','bloque-recordatorios','bloque-publicar','bloque-mapa','bloque-estado-espacio','bloque-asistente'].forEach(function(id){var b=document.getElementById(id);if(b)b.hidden=true;});
     document.querySelectorAll('section.panel').forEach(function(x){x.classList.remove('activo');});
     var ma=document.querySelector('.mis-anuncios');if(ma)ma.hidden=true;
   }
@@ -4121,7 +4178,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},60);
   }
   var panelDeBoton={mensajes:'bandeja',espacio:'espacio',citas:'espacio',documentos:'espacio',dinero:'dinero',informes:'historia',valoraciones:'avisos'};
-  var bloqueDeBoton={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar',mapa:'bloque-mapa'};
+  var bloqueDeBoton={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar',mapa:'bloque-mapa',asistente:'bloque-asistente'};
   document.querySelectorAll('.lateral-btn').forEach(function(b){
     b.addEventListener('click',function(){
       var clave=b.getAttribute('data-lateral');
