@@ -833,6 +833,8 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 #anuncios-originales .ad .desc{color:#d0e3e1;font-size:21px}
 #anuncios-originales .ad .details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:20px;border-block:1px solid #81b9b345;padding:15px 0;color:#fff9e9}
 #anuncios-originales .ad .details small{display:block;font-size:20px;margin-bottom:5px}
+.lateral-btn.publicar-menu{background:#006b65;color:#fff;border:2px solid #006b65;font-weight:900}
+.lateral-btn.publicar-menu:hover{background:#073c3e}
 </style>
 </head><body>
 <header class="barra-cuenta"><a class="barra-marca" href="/index.html" aria-label="Canal Puente: ir al inicio"><img class="barra-logo" src="/assets/canal-puente-logo-orbital-iii.svg" alt="Canal Puente"></a><div class="barra-derecha"><span class="barra-tipo" data-i18n="cuenta">Cuenta Cliente</span><button type="button" class="cerrar-sesion" onclick="try{localStorage.removeItem('cp-sesion');sessionStorage.removeItem('cp-cuenta')}catch(e){}location.href='/iniciar-sesion.html?cambiar=1'"><span data-i18n="cerrar">Cerrar sesión</span></button></div></header>
@@ -842,7 +844,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <button type="button" class="lateral-btn" id="normas-todas-btn" data-lateral="normas" aria-pressed="false">Ver las normas de las tarjetas <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="tarjetas" aria-pressed="false">Mi tarjeta Canal Puente <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="mensajes" aria-pressed="false">Mensajes <span class="flecha" aria-hidden="true">›</span></button>
-<button type="button" class="lateral-btn" data-lateral="publicar" aria-pressed="false">Publicar una solicitud de servicio <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn publicar-menu" data-lateral="publicar" aria-pressed="false">+ Publicar una solicitud de servicio</button>
 <button type="button" class="lateral-btn" data-lateral="anuncios" aria-pressed="false">Mis anuncios <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="espacio" aria-pressed="false">Espacio compartido <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="citas" aria-pressed="false">Mis citas <span class="flecha" aria-hidden="true">›</span></button>
@@ -2398,7 +2400,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
 });
 })();
 
-</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20270101"></script><script>document.getElementById('incidencia-form')?.addEventListener('submit',function(e){e.preventDefault();document.getElementById('estado-incidencia').textContent='EJEMPLO: así se abriría tu incidencia en mediación y el dinero seguiría retenido. En esta cuenta de prueba no se guarda ni se envía nada.';});</script><script>
+</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20270101"></script><script>document.getElementById('incidencia-form')?.addEventListener('submit',function(e){e.preventDefault();document.getElementById('estado-incidencia').textContent='EJEMPLO: así se abriría tu incidencia en mediación y el dinero seguiría retenido. En esta cuenta de prueba no se guarda ni se envía nada.';});</script><script>
 (function(){
   var CLAVE='cp-datos-solicitudes';
   function leer(){try{return JSON.parse(localStorage.getItem(CLAVE)||'{}')}catch(e){return{}}}

@@ -833,6 +833,23 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 #anuncios-originales .ad .desc{color:#d0e3e1;font-size:21px}
 #anuncios-originales .ad .details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:20px;border-block:1px solid #81b9b345;padding:15px 0;color:#fff9e9}
 #anuncios-originales .ad .details small{display:block;font-size:20px;margin-bottom:5px}
+.lateral-btn.publicar-menu{background:#006b65;color:#fff;border:2px solid #006b65;font-weight:900}
+.lateral-btn.publicar-menu:hover{background:#073c3e}
+</style>
+<style id="anuncios-originales-css">
+#anuncios-originales .ad{border-radius:26px;background:linear-gradient(135deg,#16494bfa,#05252cf7 72%);box-shadow:inset 0 0 0 4px #06282b,inset 0 0 0 5px #67d7c638,0 12px 30px #00141838;border:1px solid #66b2ac;padding:clamp(20px,2.1vw,34px);display:flex;flex-direction:column;color:#fffbef;margin:16px 0;text-align:left}
+#anuncios-originales .ad .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#anuncios-originales .ad .status{color:#91efca;font-size:20px;font-weight:700}
+#anuncios-originales .ad .muted{color:#b4d2ce;font-size:20px}
+#anuncios-originales .ad small{color:#ffda8b;font-size:20px;letter-spacing:1.55px;font-weight:bold;text-transform:uppercase}
+#anuncios-originales .ad .person{display:flex;align-items:center;gap:16px;margin:18px 0 10px;border-top:1px solid #72afa74a;padding-top:18px}
+#anuncios-originales .ad .pic{flex:none;width:92px;height:92px;border-radius:50%;outline:1px solid #ffda8b;outline-offset:3px;margin:4px;background-color:#16595a;background-size:cover;background-position:center}
+#anuncios-originales .ad .person strong{font-size:22px;color:#fff9e9}
+#anuncios-originales .ad .trust{font-size:20px;color:#abd2ce;margin-top:3px}
+#anuncios-originales .ad h3{font:normal clamp(25px,2.6vw,34px)/1.15 Georgia,serif;margin:8px 0;color:#fff9e9}
+#anuncios-originales .ad .desc{color:#d0e3e1;font-size:21px}
+#anuncios-originales .ad .details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:20px;border-block:1px solid #81b9b345;padding:15px 0;color:#fff9e9}
+#anuncios-originales .ad .details small{display:block;font-size:20px;margin-bottom:5px}
 </style>
 <style>
 /* Tarjeta de anuncio: mismo formato que las publicaciones de fuera */
@@ -1591,7 +1608,7 @@ body .ad{border:1px solid #e7e1cd!important;box-shadow:none!important}
 <button type="button" class="lateral-btn" id="normas-todas-btn" data-lateral="normas" aria-pressed="false">Ver las normas de las tarjetas <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="tarjetas" aria-pressed="false">Mi tarjeta Canal Puente <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="mensajes" aria-pressed="false">Mensajes <span class="flecha" aria-hidden="true">›</span></button>
-<button type="button" class="lateral-btn" data-lateral="publicar" aria-pressed="false">Publicar una solicitud de servicio <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn publicar-menu" data-lateral="publicar" aria-pressed="false">+ Publicar una solicitud de servicio</button>
 <button type="button" class="lateral-btn" data-lateral="anuncios" aria-pressed="false">Mis anuncios <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="espacio" aria-pressed="false">Espacio compartido <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="citas" aria-pressed="false">Mis citas <span class="flecha" aria-hidden="true">›</span></button>
@@ -3147,7 +3164,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
 });
 })();
 
-</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-video-conectado.js?v=20261222noche"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20270101"></script><script>document.getElementById('incidencia-form')?.addEventListener('submit',function(e){e.preventDefault();document.getElementById('estado-incidencia').textContent='EJEMPLO: así se abriría tu incidencia en mediación y el dinero seguiría retenido. En esta cuenta de prueba no se guarda ni se envía nada.';});</script><script>
+</script><script src="/assets/cp-persistencia.js?v=20261222"></script><script src="/assets/cp-anuncios-seguros.js?v=20261222"></script><script src="/assets/cp-custodia-prueba.js?v=20261223"></script><script src="/assets/cp-tramo-cuentas-tienda.js?v=20270101"></script><script>document.getElementById('incidencia-form')?.addEventListener('submit',function(e){e.preventDefault();document.getElementById('estado-incidencia').textContent='EJEMPLO: así se abriría tu incidencia en mediación y el dinero seguiría retenido. En esta cuenta de prueba no se guarda ni se envía nada.';});</script><script>
 (function(){
   var CLAVE='cp-datos-solicitudes';
   function leer(){try{return JSON.parse(localStorage.getItem(CLAVE)||'{}')}catch(e){return{}}}
