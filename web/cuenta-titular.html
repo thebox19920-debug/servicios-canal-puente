@@ -2696,7 +2696,6 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     return base+(p?', '+p:'');
   }
   var btn=document.getElementById('publicar-btn'), form=document.getElementById('publicar-form');
-  btn.addEventListener('click',function(){form.classList.toggle('oculto');});
   document.getElementById('publicar-enviar').addEventListener('click',function(){
     var estado=document.getElementById('publicar-estado');
     var errorPrecio=document.getElementById('pub-error-precio');errorPrecio.textContent='';
@@ -3132,7 +3131,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   var acciones={
     mensajes:function(){if(!clicMenu('bandeja'))abrirPanel('bandeja');},
     anuncios:function(){var s=document.querySelector('.mis-anuncios');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},
-    publicar:function(){var f=document.getElementById('publicar-form'),b=document.getElementById('publicar-btn');if(!f||!b)return;var estabaOculto=f.classList.contains('oculto');b.click();if(estabaOculto)setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'start'});},150);},
+    publicar:function(){var f=document.getElementById('publicar-form');if(!f)return;var estabaOculto=f.classList.contains('oculto');f.classList.toggle('oculto');if(estabaOculto)setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'start'});},150);},
     espacio:function(){irAlEspacio(null);},
     citas:function(){irAlEspacio('#bloque-cita');},
     dinero:function(){if(!clicMenu('dinero'))abrirPanel('dinero');},
@@ -3286,6 +3285,14 @@ document.querySelectorAll('.btn-ver-oferta').forEach(function(b){
   });
   pintarLista();
 })();
+</script>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('#publicar-btn'):null;
+  if(!b)return;
+  var f=document.getElementById('publicar-form');
+  if(f)f.classList.toggle('oculto');
+});
 </script>
 </body></html>
 <script>
