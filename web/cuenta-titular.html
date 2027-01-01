@@ -1527,7 +1527,11 @@ document.querySelectorAll('form[data-guardar]').forEach(function(f){
 <button type="button" class="anuncios-tab" data-filtro="desactivado" aria-pressed="false">Desactivados</button>
 </div>
 <div class="mis-anuncios-grid" id="mis-anuncios-grid">
-<article class="ad" id="ad-dental" data-estado="activado">
+
+
+
+</div>
+<div id="mis-anuncios-completos"><h3 style="font-size:24px;margin:26px 0 6px">Tus anuncios, con su tarjeta completa</h3><p style="font-size:20px;margin:0 0 10px">Los mismos anuncios de arriba, en su tarjeta grande de siempre, con todos sus datos y su formulario para editarlos.</p><article class="ad" id="ad-dental" data-estado="activado">
 <div class="row"><span class="status">● Pendiente de revisión</span><span class="muted">Ejemplo · pendiente en Administración</span></div>
 <div class="row"><small>Solicitud de servicio</small><span class="muted">Odontología · Puente Dental</span></div>
 <div class="person"><div class="pic foto-propia" style="background-image:url(/assets/cuentas/foto-perfil-titular.jpg);background-size:cover;background-position:center"></div>
@@ -1709,8 +1713,7 @@ document.querySelectorAll('form[data-guardar]').forEach(function(f){
 <fieldset class="dispo"><legend>Mi disponibilidad</legend><label>Día preferente<select name="disponibilidad-dia"><option>Indiferente</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option selected>Viernes</option><option>Sábado</option><option>Domingo</option><option>Lunes a jueves</option><option>Lunes a viernes</option><option>Martes y jueves</option><option>Fines de semana</option></select></label><label>Hora preferente, desde (si quieres)<input type="time" name="disponibilidad-desde" value="10:00"></label><label>Hora preferente, hasta (si quieres)<input type="time" name="disponibilidad-hasta" value="13:00"></label><p class="ayuda">El día preferente se rellena, o elige «Indiferente». La hora preferente es opcional: si no la tienes, déjala en blanco.</p></fieldset>
 <label>Características de la cita que quiero<input name="cita" value="Revisión tranquila, con tiempo para preguntas"></label>
 <button class="btn" type="submit">Guardar cambios</button></form>
-<p class="estado" id="estado-salud"></p></article>
-</div>
+<p class="estado" id="estado-salud"></p></article></div>
 <h3 class="publicados-titulo">Todos los anuncios publicados</h3>
 <p class="publicados-nota">El modelo de anuncio de siempre, el que hicimos con calma: tarjeta azulada con su estado, su tipo, su persona, su descripción, su ciudad, su disponibilidad y su idioma. Los dos tipos: <strong>solicitudes</strong> y <strong>ofertas</strong>. <span class="ejemplo-tag">Ejemplo</span></p>
 <div id="anuncios-originales">
