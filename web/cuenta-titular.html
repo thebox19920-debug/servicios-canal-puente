@@ -3015,8 +3015,6 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     if(n)n.scrollIntoView({behavior:'smooth',block:'center'});
   }
   var acciones={
-    tarjetas:function(){var s=document.getElementById('bloque-tarjetas');if(!s)return;if(s.hidden){s.hidden=false;s.scrollIntoView({behavior:'smooth',block:'start'});}else{s.hidden=true;}},
-    normas:function(){var s=document.getElementById('bloque-normas');if(!s)return;if(s.hidden){s.hidden=false;s.scrollIntoView({behavior:'smooth',block:'start'});}else{s.hidden=true;}},
     mensajes:function(){if(!clicMenu('bandeja'))abrirPanel('bandeja');},
     anuncios:function(){var s=document.querySelector('.mis-anuncios');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},
     espacio:function(){irAlEspacio(null);},
@@ -3025,10 +3023,8 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     documentos:function(){irAlEspacio('#bloque-documentos');},
     informes:function(){if(!clicMenu('historia'))abrirPanel('historia');},
     valoraciones:function(){if(!clicMenu('avisos'))abrirPanel('avisos');},
-    recordatorios:function(){var s=document.getElementById('bloque-recordatorios');if(!s)return;if(s.hidden){s.hidden=false;s.scrollIntoView({behavior:'smooth',block:'start'});}else{s.hidden=true;}},
     visita:function(){if(!clicMenu('trasvisita'))abrirPanel('trasvisita');},
     casa:function(){if(!clicMenu('normas'))abrirPanel('normas');},
-    valorar:function(){var s=document.getElementById('bloque-valorar');if(!s)return;if(s.hidden){s.hidden=false;s.scrollIntoView({behavior:'smooth',block:'start'});}else{s.hidden=true;}},
     configuracion:function(){var s=document.querySelector('.perfil-abierto');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});}
   };
   // NORMA DE LA PLATAFORMA (Aina, 2026-12-30): todo botón del menú que abre
