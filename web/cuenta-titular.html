@@ -849,6 +849,7 @@ body #bandeja .compatible .oferta{background:#edf6f3;color:#073c3e;box-shadow:no
 <button type="button" class="lateral-btn" data-lateral="anuncios" aria-pressed="false">Mis anuncios <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="espacio" aria-pressed="false">Espacio compartido <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="citas" aria-pressed="false">Mis citas <span class="flecha" aria-hidden="true">›</span></button>
+<button type="button" class="lateral-btn" data-lateral="mapa" aria-pressed="false">El mapa de tu servicio <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="recordatorios" aria-pressed="false">Recordatorios de citas <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="dinero" aria-pressed="false">Mi dinero y mi escudo <span class="flecha" aria-hidden="true">›</span></button>
 <button type="button" class="lateral-btn" data-lateral="documentos" aria-pressed="false">Mis documentos <span class="flecha" aria-hidden="true">›</span></button>
@@ -1057,6 +1058,83 @@ body .idioma-select{font-size:20px;font-weight:600;color:#0d2f2c;background-colo
 <button type="button" class="tarjeta-cerrar" id="normas-panel-cerrar">Cerrar</button>
 </div>
 </section>
+
+<style>
+#bloque-mapa .mapa-dinero{background:#123a33;color:#fff;border:2px solid #c9a227;border-radius:14px;padding:16px 18px;font-size:21px;line-height:1.45;margin:14px 0 20px}
+#bloque-mapa .mapa-dinero strong{color:#f2cf6b}
+.mapa-pasos{list-style:none;margin:0;padding:0}
+.mapa-pasos li{display:flex;gap:14px;position:relative;padding:0 0 22px 0}
+.mapa-pasos li::before{content:"";position:absolute;left:19px;top:44px;bottom:0;width:3px;background:#cfd8d3}
+.mapa-pasos li:last-child::before{display:none}
+.mapa-punto{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#e8ecea;color:#5c6a64;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;border:2px solid #cfd8d3;z-index:1}
+.mapa-pasos li.hecho .mapa-punto{background:#1d5c4d;color:#fff;border-color:#1d5c4d}
+.mapa-pasos li.ahora .mapa-punto{background:#c9a227;color:#123a33;border-color:#c9a227;box-shadow:0 0 0 6px rgba(201,162,39,.25)}
+.mapa-cuerpo{flex:1}
+.mapa-cuerpo h3{margin:2px 0 4px;font-size:22px}
+.mapa-cuerpo p{margin:0;font-size:20px;line-height:1.45;color:#33413c}
+.mapa-cuerpo .mapa-toca{color:#1d5c4d;font-weight:600}
+.mapa-reloj{background:#fdf6e0;border:2px solid #c9a227;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:20px}
+.mapa-barra{height:14px;background:#eee3bd;border-radius:8px;margin-top:8px;overflow:hidden}
+.mapa-barra i{display:block;height:100%;background:#c9a227}
+.mapa-botones{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.mapa-btn{font-size:20px;font-weight:700;border-radius:12px;padding:13px 20px;cursor:pointer;border:2px solid #1d5c4d;background:#1d5c4d;color:#fff}
+.mapa-btn.claro{background:#fff;color:#1d5c4d}
+.mapa-incidencia{width:100%;font-size:21px;font-weight:800;border-radius:14px;padding:16px;cursor:pointer;border:3px solid #b3261e;background:#fff5f4;color:#b3261e;margin:8px 0 4px}
+#mapa-form{background:#fff;border:2px solid #b3261e;border-radius:14px;padding:16px;margin-top:12px}
+#mapa-form textarea{width:100%;font-size:20px;border:2px solid #9db3ab;border-radius:10px;padding:12px;min-height:96px;box-sizing:border-box}
+#mapa-form .mapa-btn{background:#b3261e;border-color:#b3261e;margin-top:10px}
+.mapa-fases{display:flex;gap:8px;margin:10px 0}
+.mapa-fases span{flex:1;text-align:center;font-size:19px;font-weight:700;border-radius:10px;padding:10px 4px;background:#e8ecea;color:#5c6a64;border:2px solid #cfd8d3}
+.mapa-fases span.hecha{background:#1d5c4d;color:#fff;border-color:#1d5c4d}
+.mapa-fases span.ahora{background:#c9a227;color:#123a33;border-color:#c9a227}
+.mapa-aviso-cambios{font-size:20px;color:#33413c;margin-top:16px}
+</style>
+<section class="tarjetas" id="bloque-mapa" aria-label="El mapa de tu servicio" hidden>
+<div class="tarjetas-cabecera"><h2>El mapa de tu servicio <span class="ejemplo-tag">En tiempo real</span></h2></div>
+<p style="font-size:21px;line-height:1.5">Aquí ves por dónde va tu servicio, paso a paso, dónde está tu dinero y qué te toca hacer a ti en cada paso. <span class="ejemplo-tag">Ejemplo</span></p>
+
+<h3 style="font-size:23px;margin:18px 0 6px">Limpieza dental · Dra. Nora Ríos</h3>
+<div class="mapa-dinero">💰 <strong>Tu dinero ahora:</strong> 60 € en custodia, guardado por Canal Puente. Se libera al terminar tu periodo de prueba, si no hay ninguna incidencia abierta.</div>
+<ol class="mapa-pasos">
+<li class="hecho"><div class="mapa-punto">✓</div><div class="mapa-cuerpo"><h3>Reserva confirmada</h3><p>Ayer, 16:20 · Clínica de la Dra. Nora Ríos. <span class="mapa-toca">A ti te toca: nada.</span></p></div></li>
+<li class="hecho"><div class="mapa-punto">✓</div><div class="mapa-cuerpo"><h3>Dinero guardado en custodia</h3><p>Ayer, 16:21 · 60 € guardados. No se pagará a la especialista hasta que termine tu periodo de prueba. <span class="mapa-toca">A ti te toca: nada.</span></p></div></li>
+<li class="hecho"><div class="mapa-punto">✓</div><div class="mapa-cuerpo"><h3>La especialista aceptó tu cita</h3><p>Ayer, 17:05. <span class="mapa-toca">A ti te toca: nada.</span></p></div></li>
+<li class="hecho"><div class="mapa-punto">✓</div><div class="mapa-cuerpo"><h3>Tu visita</h3><p>Hoy, 17:02 · Entraste con tu código personal. <span class="mapa-toca">A ti te tocó: estar a tu hora. Hecho.</span></p></div></li>
+<li class="hecho"><div class="mapa-punto">✓</div><div class="mapa-cuerpo"><h3>Servicio terminado, con su prueba</h3><p>Hoy, 17:40 · La especialista subió su informe del trabajo. Lo tienes en tu espacio compartido. <span class="mapa-toca">A ti te toca: mirarlo cuando quieras.</span></p></div></li>
+<li class="ahora"><div class="mapa-punto">6</div><div class="mapa-cuerpo"><h3>Estás aquí: tu periodo de prueba</h3><p>Es tu tiempo para comprobar el servicio y reclamar si algo no va bien.</p>
+<div class="mapa-reloj">⏳ <strong>Te quedan 6 días</strong> de periodo de prueba.<div class="mapa-barra"><i style="width:40%"></i></div></div>
+<div class="mapa-botones"><button type="button" class="mapa-btn" id="mapa-todo-bien">✓ Todo bien</button><button type="button" class="mapa-btn claro" id="mapa-algo-mal">Algo no va bien</button></div>
+<p id="mapa-gracias" style="margin-top:10px;font-weight:700;color:#1d5c4d" hidden>Gracias por confirmarlo. Tu periodo de prueba sigue su curso y tu garantía vendrá después.</p>
+</div></li>
+<li><div class="mapa-punto">7</div><div class="mapa-cuerpo"><h3>Liberación de tu dinero</h3><p>Al terminar tu periodo de prueba, si no hay ninguna incidencia abierta. <span class="mapa-toca">A ti te toca: nada.</span></p></div></li>
+<li><div class="mapa-punto">8</div><div class="mapa-cuerpo"><h3>Tu garantía</h3><p>Al liberarse el dinero empieza tu garantía de 1 año, con lo que cubre escrito en la oferta de tu especialista. <span class="mapa-toca">A ti te toca: nada. Si un día la necesitas, la usas desde aquí.</span></p></div></li>
+</ol>
+<button type="button" class="mapa-incidencia" id="mapa-abrir-incidencia">⚠ Avisar de una incidencia</button>
+<form id="mapa-form" hidden>
+<p style="font-size:20px;margin:0 0 10px"><strong>Cuéntanos qué ha pasado.</strong> Al enviar tu aviso, la liberación de tu dinero queda en pausa hasta que lo resolvamos contigo.</p>
+<textarea id="mapa-texto" aria-label="Qué ha pasado"></textarea>
+<button type="submit" class="mapa-btn">Enviar mi aviso a Canal Puente</button>
+<p id="mapa-recibido" style="font-size:20px;font-weight:700;color:#b3261e;margin:10px 0 0" hidden>Aviso recibido. Tu dinero queda en pausa y te contestamos en tus Mensajes.</p>
+</form>
+
+<h3 style="font-size:23px;margin:26px 0 6px">Ortodoncia invisible · Tratamiento largo <span class="ejemplo-tag">Ejemplo</span></h3>
+<div class="mapa-dinero">💰 <strong>Tu dinero ahora:</strong> 1.800 € enteros en custodia. En un tratamiento largo el dinero <strong>no se libera por fases</strong>: se libera al terminar todas las fases y tu mes de prueba.</div>
+<div class="mapa-fases"><span class="hecha">Fase 1 ✓</span><span class="ahora">Fase 2 · ahora</span><span>Fase 3</span><span>Fase 4</span></div>
+<p style="font-size:20px;line-height:1.5">Las fases enseñan cómo avanza tu tratamiento. Son el camino, no pagos sueltos: tu dinero viaja entero contigo hasta el final.</p>
+<p class="mapa-aviso-cambios">🔔 Cada vez que tu servicio cambie de paso, te llega un aviso a tus Mensajes.</p>
+</section>
+<script>
+(function(){
+  var bien=document.getElementById('mapa-todo-bien'), mal=document.getElementById('mapa-algo-mal'),
+      abrir=document.getElementById('mapa-abrir-incidencia'), form=document.getElementById('mapa-form'),
+      gracias=document.getElementById('mapa-gracias'), recibido=document.getElementById('mapa-recibido');
+  function mostrarForm(){ if(form){form.hidden=false; form.scrollIntoView({behavior:'smooth',block:'center'});} }
+  if(mal)mal.addEventListener('click',mostrarForm);
+  if(abrir)abrir.addEventListener('click',mostrarForm);
+  if(bien)bien.addEventListener('click',function(){ try{localStorage.setItem('cp-mapa-todo-bien','si');}catch(e){} if(gracias)gracias.hidden=false; });
+  if(form)form.addEventListener('submit',function(ev){ ev.preventDefault(); try{var t=document.getElementById('mapa-texto');localStorage.setItem('cp-incidencia-mapa',(t?t.value:'')+' · '+new Date().toISOString());}catch(e){} if(recibido)recibido.hidden=false; });
+})();
+</script>
 <section class="tarjetas" id="bloque-recordatorios" aria-label="Recordatorios de citas" hidden></section>
 <section class="tarjetas" id="bloque-tarjetas" aria-label="Mi tarjeta Canal Puente" hidden>
 <h2 class="tarjetas-titulo" data-i18n="tarjeta">Mi tarjeta Canal Puente</h2>
@@ -3096,7 +3174,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   function marcar(btn){
     document.querySelectorAll('.lateral-btn').forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false');});
     var clave=btn.getAttribute('data-lateral');
-    var bloques={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar'};
+    var bloques={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar',mapa:'bloque-mapa'};
     var idT=bloques[clave];
     var tgt=idT?document.getElementById(idT):null;
     var estabaAbierto=!!(tgt&&!tgt.hidden);
@@ -3148,7 +3226,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
   // Al apretar uno, se oculta todo lo demás; al apretarlo otra vez, se cierra.
   var zonaActual=null;
   function ocultarZonas(){
-    ['bloque-tarjetas','bloque-normas','bloque-valorar','bloque-recordatorios','bloque-publicar'].forEach(function(id){var b=document.getElementById(id);if(b)b.hidden=true;});
+    ['bloque-tarjetas','bloque-normas','bloque-valorar','bloque-recordatorios','bloque-publicar','bloque-mapa'].forEach(function(id){var b=document.getElementById(id);if(b)b.hidden=true;});
     document.querySelectorAll('section.panel').forEach(function(x){x.classList.remove('activo');});
     var ma=document.querySelector('.mis-anuncios');if(ma)ma.hidden=true;
   }
@@ -3158,7 +3236,7 @@ document.querySelectorAll('[data-fondo]').forEach(function(b){
     setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},60);
   }
   var panelDeBoton={mensajes:'bandeja',espacio:'espacio',citas:'espacio',documentos:'espacio',dinero:'dinero',informes:'historia',valoraciones:'avisos'};
-  var bloqueDeBoton={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar'};
+  var bloqueDeBoton={tarjetas:'bloque-tarjetas',normas:'bloque-normas',valorar:'bloque-valorar',recordatorios:'bloque-recordatorios',publicar:'bloque-publicar',mapa:'bloque-mapa'};
   document.querySelectorAll('.lateral-btn').forEach(function(b){
     b.addEventListener('click',function(){
       var clave=b.getAttribute('data-lateral');
